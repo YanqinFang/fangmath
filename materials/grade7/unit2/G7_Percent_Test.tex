@@ -1,0 +1,112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.75in,headheight=14pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{booktabs}
+\definecolor{FangBlue}{HTML}{1F4E79}
+\definecolor{Tip}{HTML}{2E7D32}
+\definecolor{Warn}{HTML}{C62828}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\fancyfoot[C]{\small \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newtcolorbox{secbox}[1]{colback=white, colframe=FangBlue, colbacktitle=FangBlue, coltitle=white, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, before skip=6pt, after skip=6pt}
+\newtcolorbox{ex}{colback=FangBlue!5, colframe=FangBlue!40, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, before skip=4pt, after skip=4pt}
+\newtcolorbox{tip}{colback=Tip!6, colframe=Tip!60, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, before skip=4pt, after skip=4pt}
+\newtcolorbox{trap}{colback=Warn!6, colframe=Warn!60, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, before skip=4pt, after skip=4pt}
+\fancyhead[L]{\small\textbf{\color{FangBlue}FangMath} \,|\, Grade 7 Enhanced Math}
+\fancyhead[R]{\small Unit 2 Test: Percent Applications}
+\newcommand{\level}[2]{\par\bigskip{\large\bfseries\color{FangBlue}#1}\hfill{\small #2}\par\hrule\medskip}
+\newcommand{\prob}[2]{\begin{minipage}[t]{\linewidth}\textbf{#1.}\ #2\end{minipage}\par\vspace{1.05in}}
+\newcommand{\ans}{\hfill Answer: \rule{1.2in}{0.4pt}}
+\newcommand{\pts}[1]{{\small\color{FangBlue}(#1 pts)}}
+\newcommand{\tq}[3]{\begin{minipage}[t]{\linewidth}\textbf{#1.}\ \pts{#3}\ #2\end{minipage}\par\vspace{0.95in}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{FangBlue} Unit 2 Test: Percent Applications}\\[2pt]
+{\small Grade 7 Enhanced \textbullet\ 50 minutes \textbullet\ Calculator allowed \textbullet\ Show all work for full credit}
+\end{center}
+Name: \rule{2.6in}{0.4pt}\hfill Date: \rule{1.3in}{0.4pt}\hfill Score: \rule{0.6in}{0.4pt}\,/\,100
+
+\level{Part A: Percent Basics}{}
+\begin{multicols}{2}
+\tq{1}{Find 35\% of 240.}{4}
+\tq{2}{18 is what percent of 72?}{4}
+\tq{3}{45 is 15\% of what number?}{4}
+\columnbreak
+\tq{4}{Find 0.6\% of 500.}{4}
+\tq{5}{Write $\dfrac{3}{8}$ as a percent.}{4}
+\end{multicols}
+
+\level{Part B: Applications}{}
+\begin{multicols}{2}
+\tq{6}{A video game is \$64. It is 25\% off, and then 8\% sales tax is added to the sale price. What is the final cost?}{6}
+\tq{7}{A town grew from 2400 people to 2760 people. What was the percent increase?}{6}
+\tq{8}{A store buys a jacket for \$40 and marks it up 65\%. What is the selling price?}{6}
+\columnbreak
+\tq{9}{Mia puts \$1500 in an account that pays 3.5\% simple interest per year. How much interest does she earn in 4 years? What is the total in the account?}{6}
+\tq{10}{Raj earns \$500 a month plus a 7\% commission on all sales \emph{over} \$5000. Last month he sold \$12{,}000. How much did he earn?}{6}
+\end{multicols}
+
+\newpage
+\level{Part C: Multi-Step Problems}{}
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+\textbf{11.} \pts{12}\ 600 students voted for their favorite sport.\\[4pt]
+\textbf{a.} How many students chose soccer?\\[0.55in]
+\textbf{b.} How many more chose soccer than swimming?\\[0.55in]
+\textbf{c.} What percent chose ``other''?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+{\small\bfseries Favorite Sport}\\[3pt]
+\begin{tikzpicture}[scale=1.6]
+\draw[thick] (0,0) circle (1);
+\foreach \a in {90,-36,-144,-198}{\draw[thick] (0,0)--(\a:1);}
+\node[font=\scriptsize,align=center] at (27:0.58) {Soccer\\35\%};
+\node[font=\scriptsize,align=center] at (-90:0.58) {Basketball\\30\%};
+\node[font=\scriptsize,align=center] at (-171:0.6) {Swim\\15\%};
+\node[font=\scriptsize] at (126:0.6) {Other};
+\end{tikzpicture}\end{minipage}
+\par\vspace{0.6in}
+\begin{multicols}{2}
+\tq{12}{Leo estimated that a bag holds 50 marbles. It actually holds 40. What is his percent error?}{6}
+\tq{13}{A \$150 coat is 20\% off. At the register, you get an extra 10\% off the sale price.\\[2pt]
+\textbf{a.} What do you pay?\\ \textbf{b.} Is that the same as 30\% off? Explain.}{10}
+\columnbreak
+\tq{14}{A photo is shrunk to 80\% of its length and width. Then the new photo is shrunk to 80\% again. The final photo's \emph{area} is about what percent of the original area?}{10}
+\tq{15}{A dinner bill is \$52 before tax. Tax is 7.75\% of the bill. The tip is 20\% of the bill \emph{before} tax. What is the total cost?}{12}
+\end{multicols}
+
+\newpage
+\begin{center}{\LARGE\bfseries\color{FangBlue} Answer Key}\end{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}rp{6.3in}@{}}
+1. & $0.35\times240=\mathbf{84}$\\
+2. & $18\div72=0.25=\mathbf{25\%}$\\
+3. & $45\div0.15=\mathbf{300}$\\
+4. & $0.006\times500=\mathbf{3}$\\
+5. & $3\div8=0.375=\mathbf{37.5\%}$\\
+6. & Sale price $64\times0.75=48$; with tax $48\times1.08=\mathbf{\$51.84}$\\
+7. & Increase $2760-2400=360$; $360\div2400=0.15=\mathbf{15\%}$ (divide by the \emph{original})\\
+8. & $40\times1.65=\mathbf{\$66}$\\
+9. & $I=Prt=1500\times0.035\times4=\mathbf{\$210}$; total $\mathbf{\$1710}$\\
+10. & Sales over \$5000: $12000-5000=7000$; $0.07\times7000=490$; $500+490=\mathbf{\$990}$\\
+11. & a.\ $0.35\times600=\mathbf{210}$ \quad b.\ $(35\%-15\%)\times600=\mathbf{120}$ \quad c.\ $100-35-30-15=\mathbf{20\%}$\\
+12. & $|50-40|=10$; $10\div40=0.25=\mathbf{25\%}$ (divide by the \emph{actual} amount)\\
+13. & a.\ $150\times0.80=120$; $120\times0.90=\mathbf{\$108}$ \quad b.\ \textbf{No.} 30\% off would be \$105. The second 10\% is taken from \$120, not \$150, so the total discount is $42\div150=28\%$.\\
+14. & Each length becomes $0.8\times0.8=0.64$ of the original; area becomes $0.64\times0.64=0.4096\approx\mathbf{41\%}$\\
+15. & Tax $0.0775\times52=4.03$; tip $0.20\times52=10.40$; total $52+4.03+10.40=\mathbf{\$66.43}$\\
+\end{tabular}
+
+\medskip
+\begin{secbox}{Scoring}\small
+Part A: 5 $\times$ 4 = 20 \quad Part B: 5 $\times$ 6 = 30 \quad Part C: 12 + 6 + 10 + 10 + 12 = 50 \quad \textbf{Total 100}.\\
+Multi-step problems: give half credit for a correct method with one arithmetic slip.
+\end{secbox}
+\end{document}

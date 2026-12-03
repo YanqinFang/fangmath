@@ -206,6 +206,24 @@ const COURSES = [
             { q: "Sam earns $\\$800$ plus $5\\%$ of $\\$9400$ in sales. How much does he earn?", answer: "1270" },
             { q: "Ana read $225$ of $360$ pages. What percent has she NOT read? (nearest whole percent)", choices: ["$38\\%$", "$62\\%$", "$63\\%$", "$37\\%$"], answer: 0, simpler: "Pages left: $360 - 225 = 135$. Then $135 \\div 360$." },
             { q: "$\\$3000$ earns $4\\%$ and $\\$5000$ earns $6\\%$ a year. Total interest in one year?", answer: "420" }
+          ] },
+        { title: "Unit 2 Test: Percent Applications (Grade 7 Enhanced)", grade: "7",
+          notes: "materials/grade7/unit2/G7_Percent_Test.pdf",
+          worksheet: "materials/grade7/unit2/G7_Percent_Test.pdf", bw: true,
+          answers: "materials/grade7/unit2/G7_Percent_Test_Key.pdf",
+          summary: "Chapter test, 100 points, 50 minutes, calculator allowed. Percent of a number, finding the percent and the whole, discount then tax, percent increase, markup, simple interest, commission over a quota, circle graph, percent error, back-to-back discounts, scaling area, and tax plus tip.",
+          example: { q: "A $\\$150$ coat is $20\\%$ off, then an extra $10\\%$ off the sale price. Is that the same as $30\\%$ off?",
+            steps: ["First discount: $150 \\times 0.80 = 120$.", "Second discount is taken from $120$: $120 \\times 0.90 = 108$.", "$30\\%$ off would be $150 \\times 0.70 = 105$. So no: the real discount is $42 \\div 150 = 28\\%$."],
+            simpler: "Start with $\\$100$: $20\\%$ off gives $\\$80$, then $10\\%$ off $\\$80$ gives $\\$72$. That is $28\\%$ off, not $30\\%$." },
+          quiz: [
+            { q: "Find $35\\%$ of $240$.", answer: "84" },
+            { q: "$45$ is $15\\%$ of what number?", answer: "300", simpler: "$45 \\div 0.15$." },
+            { q: "A town grew from $2400$ to $2760$ people. What is the percent increase? (number only)", answer: "15", simpler: "Change $\\div$ original: $360 \\div 2400$." },
+            { q: "A $\\$64$ game is $25\\%$ off, then $8\\%$ tax is added. Final cost?", choices: ["$\\$48.00$", "$\\$51.84$", "$\\$53.12$", "$\\$69.12$"], answer: 1, simpler: "$64 \\times 0.75 = 48$, then $48 \\times 1.08$." },
+            { q: "Simple interest on $\\$1500$ at $3.5\\%$ for $4$ years?", answer: "210", simpler: "$I = Prt$." },
+            { q: "Estimated $50$, actual $40$. Percent error? (number only)", answer: "25", simpler: "Divide the difference by the actual amount." },
+            { q: "Shrink a photo to $80\\%$, then to $80\\%$ again. The area is about what percent of the original?", choices: ["$64\\%$", "$60\\%$", "$41\\%$", "$80\\%$"], answer: 2, simpler: "Lengths: $0.8 \\times 0.8 = 0.64$. Area: $0.64 \\times 0.64$." },
+            { q: "Raj earns $\\$500$ plus $7\\%$ of sales over $\\$5000$. He sold $\\$12{,}000$. Total pay?", answer: "990" }
           ] }
       ] },
       { title: "3. Expressions, Equations & Inequalities", cal: { id: "grade7", weeks: [11, 15] }, lessons: [] },

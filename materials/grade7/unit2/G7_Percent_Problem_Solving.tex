@@ -1,0 +1,112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.75in,headheight=14pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{booktabs}
+\definecolor{FangBlue}{HTML}{1F4E79}
+\definecolor{Tip}{HTML}{2E7D32}
+\definecolor{Warn}{HTML}{C62828}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\fancyfoot[C]{\small \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newtcolorbox{secbox}[1]{colback=white, colframe=FangBlue, colbacktitle=FangBlue, coltitle=white, fonttitle=\bfseries, title={#1}, boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, before skip=6pt, after skip=6pt}
+\newtcolorbox{ex}{colback=FangBlue!5, colframe=FangBlue!40, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, before skip=4pt, after skip=4pt}
+\newtcolorbox{tip}{colback=Tip!6, colframe=Tip!60, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, before skip=4pt, after skip=4pt}
+\newtcolorbox{trap}{colback=Warn!6, colframe=Warn!60, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, before skip=4pt, after skip=4pt}
+\fancyhead[L]{\small\textbf{\color{FangBlue}FangMath} \,|\, Grade 7 Enhanced Math}
+\fancyhead[R]{\small Problem Solving with Percent}
+\newcommand{\level}[2]{\par\bigskip{\large\bfseries\color{FangBlue}#1}\hfill{\small #2}\par\hrule\medskip}
+\newcommand{\prob}[2]{\begin{minipage}[t]{\linewidth}\textbf{#1.}\ #2\end{minipage}\par\vspace{1.05in}}
+\newcommand{\ans}{\hfill Answer: \rule{1.2in}{0.4pt}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{FangBlue} Problem Solving with Percent}\\[2pt]
+{\small Part A: Percent of a Number \textbullet\ Part B: Mixed Applications \textbullet\ Show your work}
+\end{center}
+Name: \rule{2.6in}{0.4pt}\hfill Date: \rule{1.3in}{0.4pt}\hfill Score: \rule{0.6in}{0.4pt}\,/\,20
+
+\begin{tip}\textbf{Simple Case first.} 10\% of 50 is 5, so 30\% of 50 is $3\times5=15$.
+To find a percent of a number, change the percent to a decimal and multiply: $30\%\times 50 = 0.30\times 50 = 15$.\end{tip}
+
+\level{Part A: Percent of a Number}{}
+\begin{multicols}{2}
+\prob{1}{Maya earns \$12.40 an hour and works 8 hours a week at the bookstore. She saves 60\% of what she earns. How much does she save each week?}
+\prob{2}{Leo earns a 12\% commission on every sale. Today he sold a sofa for \$480 and a lamp for \$65. How much commission did he earn?}
+\prob{3}{Nina shrinks a photo to 75\% of its original size. The original photo is 6.4 in.\ tall and 8.8 in.\ wide. How tall is the new photo?}
+\prob{4}{A pair of headphones costs \$280 at Store A, which is offering 25\% off. Store B sells them for \$250 with 15\% off.\\[3pt]
+\textbf{a.} Sale price at Store A?\\ \textbf{b.} Sale price at Store B?\\ \textbf{c.} Which store is cheaper, and by how much?}
+\columnbreak
+\prob{5}{The Lees' lunch bill was \$40. They paid 8\% tax and left an 18\% tip, both based on the \$40 bill.\\[3pt]
+\textbf{a.} How much were the tax and tip together?\\ \textbf{b.} How much did they spend in all?}
+\prob{6}{An author earns a 10\% royalty on total sales. If 650 copies of her book sell for \$14.80 each, how much does she earn?}
+\begin{minipage}[t]{\linewidth}\textbf{7.} The school library checked out 1800 books in March.\\[2pt]
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\raggedright
+\textbf{a.} How many fiction books were checked out?\\[3pt]
+\textbf{b.} How many more fiction books than science books?\\[3pt]
+\textbf{c.} What percent were ``other''?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\centering
+{\small\bfseries March Checkouts}\\[2pt]
+\begin{tikzpicture}[scale=1.55]
+\draw[thick] (0,0) circle (1);
+\foreach \a in {90,-54,-144,-216}{\draw[thick] (0,0)--(\a:1);}
+\node[font=\scriptsize,align=center] at (18:0.58) {Fiction\\40\%};
+\node[font=\scriptsize,align=center] at (-99:0.6) {Mystery\\25\%};
+\node[font=\scriptsize,align=center] at (-180:0.58) {Science\\20\%};
+\node[font=\scriptsize] at (126:0.66) {Other};
+\end{tikzpicture}\end{minipage}
+\end{minipage}
+\end{multicols}
+
+\newpage
+\level{Part B: Mixed Applications}{Round percents to the nearest whole percent.}
+\begin{multicols}{2}
+\prob{8}{A jar holds 6 red marbles, 9 blue marbles, and 5 green marbles. What percent of the marbles are blue?}
+\prob{9}{A bike regularly costs \$360. It is on sale for 20\% off. How much does the bike cost on sale?}
+\prob{10}{A family recycles 1500 lb of material a year. Of this, 210 lb is glass. What percent of the recycling is glass?}
+\prob{11}{Sam earns \$800 a month plus 5\% of his total monthly sales. How much did he earn in a month when his sales were \$9400?}
+\columnbreak
+\prob{12}{Ana is reading a 360-page book. She has read 225 pages. What percent of the book has she \emph{not} read?}
+\prob{13}{A rug covers 60\% of the floor of a room that is 10 ft by 12 ft. What is the area of the rug?}
+\prob{14}{A quiz has 25 multiple-choice questions and 15 true--false questions. Jay got 6 questions wrong. What percent did he get right?}
+\prob{15}{Kim has \$3000 in a savings account that pays 4\% interest a year and \$5000 in a bond that pays 6\% a year. How much interest does she earn in one year?}
+\end{multicols}
+
+\begin{trap}\textbf{Watch out:} in \#12 the question asks what she has \emph{not} read. Subtract first: $360-225$ pages are left.\end{trap}
+
+\newpage
+\begin{center}{\LARGE\bfseries\color{FangBlue} Answer Key}\end{center}
+\renewcommand{\arraystretch}{1.45}
+\textbf{\color{FangBlue}Part A}\par
+\begin{tabular}{@{}rl@{}}
+1. & $12.40\times 8=99.20$;\ \ $0.60\times 99.20=\mathbf{\$59.52}$\\
+2. & $480+65=545$;\ \ $0.12\times545=\mathbf{\$65.40}$\\
+3. & $0.75\times 6.4=\mathbf{4.8\ in.}$ \ (the width 8.8 in.\ is extra information)\\
+4. & a.\ $280\times0.75=\mathbf{\$210}$ \quad b.\ $250\times0.85=\mathbf{\$212.50}$ \quad c.\ \textbf{Store A, by \$2.50}\\
+5. & a.\ $8\%+18\%=26\%$;\ $0.26\times40=\mathbf{\$10.40}$ \quad b.\ $40+10.40=\mathbf{\$50.40}$\\
+6. & $650\times14.80=9620$;\ \ $0.10\times9620=\mathbf{\$962}$\\
+7. & a.\ $0.40\times1800=\mathbf{720}$ \quad b.\ $(40\%-20\%)\times1800=0.20\times1800=\mathbf{360}$ \quad c.\ $100-40-25-20=\mathbf{15\%}$\\
+\end{tabular}
+
+\medskip\textbf{\color{FangBlue}Part B}\par
+\begin{tabular}{@{}rl@{}}
+8. & $6+9+5=20$;\ \ $9\div20=0.45=\mathbf{45\%}$\\
+9. & $360\times0.80=\mathbf{\$288}$\\
+10. & $210\div1500=0.14=\mathbf{14\%}$\\
+11. & $0.05\times9400=470$;\ \ $800+470=\mathbf{\$1270}$\\
+12. & $360-225=135$;\ \ $135\div360=0.375\approx\mathbf{38\%}$\\
+13. & $10\times12=120$ ft$^2$;\ \ $0.60\times120=\mathbf{72\ ft^2}$\\
+14. & $25+15=40$;\ \ $40-6=34$;\ \ $34\div40=0.85=\mathbf{85\%}$\\
+15. & $0.04\times3000=120$;\ \ $0.06\times5000=300$;\ \ $120+300=\mathbf{\$420}$\\
+\end{tabular}
+
+
+\end{document}

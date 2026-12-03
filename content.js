@@ -190,6 +190,22 @@ const COURSES = [
             { q: "A rectangle has vertices $(-4, 3)$, $(2, 3)$, $(2, -2)$, $(-4, -2)$. Find its area.", answer: "30", simpler: "Length $= 6$, width $= 5$." },
             { q: "Which graph shows a proportional relationship?", choices: ["a straight line through $(0, 0)$", "a straight line through $(0, 5)$", "a curve through $(0, 0)$"], answer: 0 },
             { q: "A proportional graph passes through $(6, 15)$. Find $k$.", answer: "2.5", simpler: "$k = \\dfrac{y}{x}$." }
+          ] },
+        { title: "Problem Solving with Percent (Grade 7 Enhanced)", grade: "7",
+          notes: "materials/grade7/unit2/G7_Percent_Problem_Solving_Worksheet.pdf",
+          worksheet: "materials/grade7/unit2/G7_Percent_Problem_Solving_Worksheet.pdf", bw: true,
+          answers: "materials/grade7/unit2/G7_Percent_Problem_Solving_Key.pdf",
+          summary: "Percent of a number and mixed percent word problems: savings, commission, scale, discounts, tax and tip, royalties, circle graphs, finding what percent, base pay plus commission, area and simple interest. 15 problems (20 answers).",
+          example: { q: "A lunch bill is $\\$40$. Tax is $8\\%$ and the tip is $18\\%$, both based on the bill. How much is spent in all?",
+            steps: ["Add the percents first: $8\\% + 18\\% = 26\\%$.", "Find $26\\%$ of $40$: $0.26 \\times 40 = 10.40$.", "Add it to the bill: $40 + 10.40 = \\$50.40$."],
+            simpler: "$10\\%$ of $40$ is $4$, so $20\\%$ is $8$. A percent of a number is always: change to a decimal, then multiply." },
+          quiz: [
+            { q: "Find $30\\%$ of $50$.", answer: "15", simpler: "$10\\%$ of $50$ is $5$; three of those." },
+            { q: "A $\\$360$ bike is $20\\%$ off. What is the sale price?", choices: ["$\\$72$", "$\\$288$", "$\\$340$", "$\\$432$"], answer: 1, simpler: "$20\\%$ off means you pay $80\\%$: $0.80 \\times 360$." },
+            { q: "$9$ of $20$ marbles are blue. What percent are blue? (number only)", answer: "45", simpler: "$\\tfrac{9}{20} = \\tfrac{45}{100}$." },
+            { q: "Sam earns $\\$800$ plus $5\\%$ of $\\$9400$ in sales. How much does he earn?", answer: "1270" },
+            { q: "Ana read $225$ of $360$ pages. What percent has she NOT read? (nearest whole percent)", choices: ["$38\\%$", "$62\\%$", "$63\\%$", "$37\\%$"], answer: 0, simpler: "Pages left: $360 - 225 = 135$. Then $135 \\div 360$." },
+            { q: "$\\$3000$ earns $4\\%$ and $\\$5000$ earns $6\\%$ a year. Total interest in one year?", answer: "420" }
           ] }
       ] },
       { title: "3. Expressions, Equations & Inequalities", cal: { id: "grade7", weeks: [11, 15] }, lessons: [] },

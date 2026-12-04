@@ -183,6 +183,13 @@
   .unit summary .chev{transition:transform .2s;color:var(--faint)}
   .unit[open] summary .chev{transform:rotate(90deg)}
   .unit .lessons{border-top:1px solid var(--line);padding:6px 10px 10px}
+  .fold{margin:0 0 12px}
+  .fold > summary .ft{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .fold > summary .ft b{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600}
+  .fold > summary .ft span{font-size:14px;font-weight:400;color:var(--muted)}
+  .fold > .fold-body{border-top:1px solid var(--line);padding:16px}
+  .fold .sub-box{box-shadow:none;border:0;padding:0;margin:0}
+  .fold .sub-box .sub-txt h2{display:none}
   .lesson-row{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:12px;text-decoration:none;color:inherit}
   .lesson-row:hover{background:var(--bg)}
   .lesson-row .tags{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -536,6 +543,11 @@ if (!GROUPS["Competition"]) GROUPS["Competition"] = { key:"competition", title:"
 COURSES.forEach(c => { if (!GROUPS[c.group]) c.group = c.group === "Algebra" ? "High School" : "K–8"; });
 const courseById = id => COURSES.find(c => c.id === id);
 const lessonCount = c => c.units.reduce((a, u) => a + u.lessons.length, 0);
+/* a section that opens and closes; closed by default */
+const fold = (title, sub, body, open) => h("details", { class:"card unit fold", open: open ? true : null },
+  h("summary", {}, h("span", { class:"ft" }, h("b", {}, title), sub ? h("span", {}, sub) : null), h("span", { class:"chev", "aria-hidden":"true" }, "›")),
+  h("div", { class:"fold-body" }, body));
+const courseReady = c => !!c.levels || lessonCount(c) > 0;   // home page shows ready courses as cards; the rest go in one "Coming soon" line
 const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month:"long", day:"numeric", year:"numeric" });
 function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
@@ -683,37 +695,36 @@ function pageHome(v){
     h("h1", { class:"wordmark" }, "Fang", h("span", { class:"m" }, "Math")),
     h("p", { class:"tagline" }, h("b", {}, "Experience first. "), "Symbols second. ", h("b", {}, "Understanding always.")),
     greeting(),
-    h("div", { class:"hero-cta" }, h("a", { class:"btn", href:"#/k8" }, "Grades 3–8"), h("a", { class:"btn teal", href:"#/highschool" }, "High School"), h("a", { class:"btn", style:"background:#D35400", href:"#/competition" }, "Competition"), h("a", { class:"btn", style:"background:#B7472A", href:"#/testprep" }, "SAT / ACT"), h("a", { class:"btn ghost", href:"#/challenge" }, "This week's challenge")),
-    h("a", { class:"solve-hero", href:"#/solve" },
-      h("span", { class:"ic", "aria-hidden":"true" }, "📸"),
-      h("span", { class:"txt" }, h("b", {}, "Stuck on a homework problem?"), h("span", {}, "Type it in and solve it yourself, one step at a time — I'll check every step and give hints.")),
-      h("span", { class:"btn teal" }, "Start solving →")),
-    h("p", { class:"tutor-link" }, "New to equations? Practice with hints and choices in the ", h("a", { href:"practice/tutor.html" }, "Step-by-Step Tutor →")),
-    h("p", { class:"tutor-link", style:"margin-top:4px" }, "Need paper practice? Print a ", h("a", { href:"#/worksheets" }, "worksheet, quiz or test with answer key →")),
-    ch ? h("div", { class:"card problem", style:"margin-top:22px" },
-      h("span", { class:"lbl" }, "Weekly Challenge · " + ch.level),
-      mathEl("div", ch.q, { class:"q" }),
-      h("a", { class:"btn sm teal", href:"#/challenge" }, "Try it with the Five Moves →")) : null)));
+    h("div", { class:"hero-cta" },
+      h("button", { class:"btn teal", type:"button", onclick:() => { const t = document.getElementById("courses"); if (t) t.scrollIntoView({ behavior:"smooth" }); } }, "Find a course ↓"),
+      h("a", { class:"btn ghost", href:"#/challenge" }, "This week's challenge →")))));
 
   v.append(h("section", { class:"block" }, h("div", { class:"wrap" },
-    h("div", { class:"sec-head" }, h("div", {}, h("h2", {}, "Courses"), h("p", {}, "Free notes, worksheets, answer keys and video lessons — organized by grade and course."))),
-    h("div", { class:"grid" }, COURSES.map(courseCard)))));
+    h("div", { class:"sec-head", id:"courses" }, h("div", {}, h("h2", {}, "Courses"), h("p", {}, "Free notes, worksheets, answer keys and video lessons — organized by grade and course."))),
+    (() => { const ready = COURSES.filter(courseReady), groups = [];
+      ready.forEach(c => { const g = c.group === "Calculus & Beyond" ? "AP Calculus & College" : (GROUPS[c.group] || {}).title || c.group; let e = groups.find(x => x[0] === g); if (!e) groups.push(e = [g, []]); e[1].push(c); });
+      return groups.map(([g, cs]) => fold(g, cs.map(c => c.title).join(" · "), h("div", { class:"grid" }, cs.map(courseCard)), false)); })(),
+    (() => { const soon = COURSES.filter(c => !courseReady(c)); return soon.length ? h("p", { class:"muted", style:"margin:18px 0 0;font-size:15px;line-height:1.9" }, h("b", {}, "Coming soon: "),
+      soon.map((c, i) => [i ? " · " : "", h("a", { href:"#/course/" + c.id }, c.title)])) : null; })())));
 
   v.append(h("section", { class:"block", style:"background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" }, h("div", { class:"wrap" },
-    h("div", { class:"sec-head" }, h("div", {}, h("h2", {}, "The Five Moves"), h("p", {}, "How we solve every problem — from a first look to real mastery."))),
-    h("div", { class:"moves" }, [["Observe", "What do you notice? What is it asking?"], ["Simplify", "Try a smaller or easier version."], ["Explore", "Test cases, draw, look for a pattern."], ["Generalize", "Say the rule that always works."], ["Master", "Use it on something new."]]
-      .map(([t, d]) => h("div", { class:"move" }, h("b", {}, t), h("span", {}, d)))))));
+    fold("The Five Moves", "How we solve every problem — from a first look to real mastery.", h("div", { class:"moves" }, [["Observe", "What do you notice? What is it asking?"], ["Simplify", "Try a smaller or easier version."], ["Explore", "Test cases, draw, look for a pattern."], ["Generalize", "Say the rule that always works."], ["Master", "Use it on something new."]]
+      .map(([t, d]) => h("div", { class:"move" }, h("b", {}, t), h("span", {}, d)))), false))));
 
   v.append(h("section", { class:"block" }, h("div", { class:"wrap" },
-    h("div", { class:"sec-head" }, h("div", {}, h("h2", {}, "My picture book"), h("p", {}, "A math story for ages 4–6, now on Amazon."))),
+    h("div", { class:"sec-head" }, h("div", {}, h("h2", {}, "My picture books"), h("p", {}, "Math stories for ages 4–7."))),
     h("div", { class:"promo" },
-      h("a", { class:"card", href:"https://www.amazon.com/dp/B0HRJFRTDM", target:"_blank", rel:"noopener" }, h("div", { class:"ic", style:"background:var(--gold-soft)" }, "📘"), h("div", {}, h("h3", {}, "Gugu and the Biggest Square"), h("p", {}, "A beach adventure with Gugu and Kiki about shapes and squares. Buy on Amazon →")))))));
+      h("a", { class:"card", href:"https://www.amazon.com/dp/B0HRJFRTDM", target:"_blank", rel:"noopener" }, h("div", { class:"ic", style:"background:var(--gold-soft)" }, "📘"), h("div", {}, h("h3", {}, "Gugu and the Biggest Square"), h("p", {}, "A beach adventure with Gugu and Kiki about shapes and squares. Buy on Amazon →"))),
+      h("a", { class:"card", href:"symmetry/" }, h("div", { class:"ic", style:"background:#FBE3DC" }, "🦋"), h("div", {}, h("h3", {}, "Me and My Symmetry"), h("p", {}, "Ava and her cat Pip find symmetry all through her day. Free color & complete pages →")))))));
 
-  v.append(h("section", { class:"block" }, h("div", { class:"wrap" }, subBox("home"))));
+  v.append(h("section", { class:"block" }, h("div", { class:"wrap" }, fold("📬 The Weekly Challenge, by email", "One problem, one learning tip, and what's new — once a week, free. For parents and teachers.", subBox("home"), false))));
 
   v.append(h("section", { class:"block" }, h("div", { class:"wrap" },
     h("div", { class:"sec-head" }, h("div", {}, h("h2", {}, "Practice & review"), h("p", {}, "Quick, fun ways to build fluency."))),
     h("div", { class:"promo" },
+      h("a", { class:"card", href:"#/solve" }, h("div", { class:"ic", style:"background:var(--teal-soft)" }, "📸"), h("div", {}, h("h3", {}, "Solve a homework problem"), h("p", {}, "Type it in and solve it one step at a time — every step is checked."))),
+      h("a", { class:"card", href:"practice/tutor.html" }, h("div", { class:"ic", style:"background:var(--green-soft)" }, "🧭"), h("div", {}, h("h3", {}, "Step-by-Step Tutor"), h("p", {}, "New to equations? Practice with hints and choices."))),
+      h("a", { class:"card", href:"#/worksheets" }, h("div", { class:"ic", style:"background:var(--gold-soft)" }, "🖨️"), h("div", {}, h("h3", {}, "Worksheets & tests"), h("p", {}, "Print a worksheet, quiz or test with answer key."))),
       h("a", { class:"card", href:"#/games" }, h("div", { class:"ic" }, "🎮"), h("div", {}, h("h3", {}, "Games"), h("p", {}, "Speed Facts and Solve for x — beat your best score."))),
       h("a", { class:"card", href:"#/flashcards" }, h("div", { class:"ic", style:"background:var(--gold-soft)" }, "🃏"), h("div", {}, h("h3", {}, "Flashcards"), h("p", {}, "Flip through key terms and rules, then test yourself."))),
       h("a", { class:"card", href:"#/testprep" }, h("div", { class:"ic", style:"background:#FBE3DC" }, "🎯"), h("div", {}, h("h3", {}, "SAT & ACT"), h("p", {}, "Practice by topic, timed sections, and unlimited math questions."))),
@@ -888,11 +899,11 @@ function pageCourse(v, id){
         h("a", { class:"btn sm ghost", href:`${l.href}#ch${l.ch}-practice` }, "🎯 5 levels"),
         h("a", { class:"btn sm ghost", href:`${l.href}#ch${l.ch}-quiz` }, "📝 Quiz & Test"))));
     const appRow = u.app ? h("a", { class:"lesson-row", href:`#/app/${c.id}/${ui}` }, h("span", {}, "🧩"), h("span", { style:"font-weight:500" }, (learn.length ? "More practice" : "Interactive practice") + (u.appTopics ? " · " + u.appTopics + " topics" : "")), h("span", { class:"tags" }, learn.length ? h("span", { class:"tag", style:"background:var(--gold-soft);color:#8A6415" }, "Score saved") : [h("span", { class:"tag", style:"background:var(--teal-soft);color:var(--teal)" }, "Learn"), h("span", { class:"tag", style:"background:var(--gold-soft);color:#8A6415" }, "Practice")])) : null;
-    const det = h("details", { class:"card unit", open: u.lessons.length || u.app || learn.length || u.cal ? true : null },
+    const det = h("details", { class:"card unit", open: u.lessons.length && !c.levels ? true : null },
       h("summary", {}, h("span", {}, u.title), h("span", { style:"display:flex;gap:10px;align-items:center" }, h("span", { class:"n" }, learn.length ? (learn.length > 1 ? learn.length + " lessons" : "Learn + practice") : u.lessons.length ? u.lessons.length + (u.lessons.length === 1 ? " lesson" : " lessons") : u.app ? "Practice app" : "Coming soon"), h("span", { class:"chev" }, "›"))),
       h("div", { class:"lessons" }, calRow, lvRows, appRow, u.lessons.length ? u.lessons.map((l, li) => h("a", { class:"lesson-row", href:`#/lesson/${c.id}/${ui}/${li}` },
         h("span", {}, "📄"), h("span", { style:"font-weight:500" }, l.title),
-        h("span", { class:"tags" }, l.video ? h("span", { class:"tag v" }, "▶ Video") : null, l.notes ? h("span", { class:"tag" }, "Notes") : null, l.worksheet ? h("span", { class:"tag" }, "Worksheet") : null, l.answers ? h("span", { class:"tag" }, "Answers") : null)))
+        h("span", { class:"tags" }, l.video ? h("span", { class:"tag v" }, "▶ Video") : null, l.notes && l.notes !== l.worksheet ? h("span", { class:"tag" }, "Notes") : null, l.worksheet ? h("span", { class:"tag" }, "Worksheet") : null, l.answers ? h("span", { class:"tag" }, "Answers") : null)))
         : u.app || learn.length ? null : h("div", { class:"soon" }, "Lessons for this unit are on the way.")));
     wrap.append(det);
   });
@@ -919,10 +930,10 @@ function pageLesson(v, cid, ui, li, mode){
     nextBtn.onclick = () => { if (!ex || shown >= ex.steps.length) return; const li2 = h("li", {}, mathEl("span", ex.steps[shown])); stepList.append(li2); renderMath(li2); shown++;
       nextBtn.textContent = shown >= ex.steps.length ? "All steps shown" : "Show next step"; nextBtn.disabled = shown >= ex.steps.length; };
     main = h("div", {},
-      h("div", { class:"video" }, l.video
-        ? h("iframe", { src:"https://www.youtube-nocookie.com/embed/" + encodeURIComponent(l.video), title:l.title, allow:"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture", allowfullscreen:true, loading:"lazy" })
-        : h("div", {}, h("div", { style:"font-size:40px" }, "🎬"), "Video lesson coming soon")),
-      ex ? h("div", { class:"card", style:"margin-top:18px" },
+      l.video ? h("div", { class:"video" },
+          h("iframe", { src:"https://www.youtube-nocookie.com/embed/" + encodeURIComponent(l.video), title:l.title, allow:"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture", allowfullscreen:true, loading:"lazy" })
+        ) : null,
+      ex ? h("div", { class:"card", style:l.video ? "margin-top:18px" : "" },
         h("span", { class:"tag", style:"background:var(--green-soft);color:var(--green)" }, "Watch me"),
         mathEl("p", ex.q, { style:"font-size:18px;margin:10px 0 0;font-weight:500" }),
         h("p", { class:"muted", style:"margin:6px 0 0;font-size:14px" }, "Think first — then reveal one step at a time."),

@@ -1823,5 +1823,18 @@ window.addEventListener("load",()=>{ legend(); const m=/^#(ch\d+)(?:-(learn|prac
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../mistakes.js"></script>
 <script src="fm-levels-bridge.js?v=20261102b"></script>
+<!-- GoatCounter: privacy-friendly visit counts (no cookies, no personal data) -->
+<script>
+window.goatcounter = { no_onload: true };
+function fmCount(){ if (window.goatcounter && goatcounter.count) goatcounter.count({ path: location.pathname + location.hash }); }
+window.addEventListener("hashchange", fmCount);
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  var h = a.getAttribute("href") || "";
+  if (/\.pdf($|\?)/i.test(h) && window.goatcounter && goatcounter.count)
+    goatcounter.count({ path: "pdf/" + h.replace(/^.*?(materials\/|symmetry\/)/, "$1"), title: "PDF download", event: true });
+});
+</script>
+<script data-goatcounter="https://fangmath.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="fmCount()"></script>
 </body>
 </html>

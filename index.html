@@ -1552,14 +1552,14 @@ function pageUnsubscribe(v){
 }
 function pagePrivacy(v){
   const P = t => h("p", {}, t);
-  v.append(h("div", { class:"wrap", style:"max-width:780px" }, h("div", { class:"page-head" }, h("h1", {}, "Privacy for families"), h("p", {}, "Last updated " + fmtDate("2026-09-30"))),
+  v.append(h("div", { class:"wrap", style:"max-width:780px" }, h("div", { class:"page-head" }, h("h1", {}, "Privacy for families"), h("p", {}, "Last updated " + fmtDate("2026-12-03"))),
     h("div", { class:"card" },
       h("h3", {}, "What we collect"), P("Parents and teachers: name, email and password (stored securely by our login provider)."),
       P("Students: only a nickname, grade, a picture (emoji) and a 4-digit PIN (stored scrambled/hashed). We never ask children for an email, last name, photo, location or any contact information."),
       P("Practice results: scores from quizzes, games and weekly challenges, so students, parents and teachers can see progress."),
       h("h3", { style:"margin-top:14px" }, "Who can see it"), P("A student's results are visible only to that student and to the parent or teacher who created their sign-in. We do not sell data, show ads, or share it with anyone."),
       h("h3", { style:"margin-top:14px" }, "Parents are in control"), P("A parent or guardian creates each child's sign-in and agrees to this policy. You can change a PIN or permanently delete a child and all of their records at any time from your Dashboard."),
-      h("h3", { style:"margin-top:14px" }, "Services we use"), P("Accounts and records are stored with Supabase; the website is hosted on GitHub Pages; videos are embedded from YouTube (privacy-enhanced mode)."),
+      h("h3", { style:"margin-top:14px" }, "Services we use"), P("Accounts and records are stored with Supabase; the website is hosted on GitHub Pages; videos are embedded from YouTube (privacy-enhanced mode). We count page visits with GoatCounter, which uses no cookies and collects no personal information."),
       h("h3", { style:"margin-top:14px" }, "Contact"), h("p", {}, "Questions or deletion requests: ", h("a", { href:"mailto:" + SITE.email }, SITE.email)))));
 }
 
@@ -2116,5 +2116,18 @@ async function flushLevels(){
 }
 (async () => { updateAcct(); if (accountsOn) { try { await loadAdult(); } catch (e) {} } route(); try { await flushLevels(); } catch (e) {} })();
 </script>
+<!-- GoatCounter: privacy-friendly visit counts (no cookies, no personal data) -->
+<script>
+window.goatcounter = { no_onload: true };
+function fmCount(){ if (window.goatcounter && goatcounter.count) goatcounter.count({ path: location.pathname + location.hash }); }
+window.addEventListener("hashchange", fmCount);
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  var h = a.getAttribute("href") || "";
+  if (/\.pdf($|\?)/i.test(h) && window.goatcounter && goatcounter.count)
+    goatcounter.count({ path: "pdf/" + h.replace(/^.*?(materials\/|symmetry\/)/, "$1"), title: "PDF download", event: true });
+});
+</script>
+<script data-goatcounter="https://fangmath.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="fmCount()"></script>
 </body>
 </html>

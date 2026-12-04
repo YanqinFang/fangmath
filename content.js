@@ -150,7 +150,23 @@ const COURSES = [
     blurb: "Decimals, all four fraction operations, volume, and the coordinate plane.",
     units: [
       { title: "1. Place Value & Decimals", cal: { id: "grade5", weeks: [1, 4] }, lessons: [] },
-      { title: "2. Multi-Digit & Decimal Operations", cal: { id: "grade5", weeks: [5, 10] }, lessons: [] },
+      { title: "2. Multi-Digit & Decimal Operations", cal: { id: "grade5", weeks: [5, 10] }, lessons: [
+        { title: "Area of Rectangles: 2-Digit × 2-Digit", grade: "5",
+          worksheet: "materials/grade5/unit2/G5_Area_of_Rectangles_Worksheet.pdf", bw: true,
+          answers: "materials/grade5/unit2/G5_Area_of_Rectangles_Key.pdf",
+          summary: "Find the area of a rectangle: length × width. 50 rectangles with sides from 11 to 19 cm, one page, answer key included. Builds fast, accurate 2-digit by 2-digit multiplication.",
+          example: { q: "A rectangle is $14$ cm long and $13$ cm wide. What is its area?",
+            steps: ["Area = length $\\times$ width $= 14 \\times 13$.", "Split $13$ into $10 + 3$: $14 \\times 10 = 140$ and $14 \\times 3 = 42$.", "Add: $140 + 42 = 182$. The area is $182$ cm$^2$."],
+            simpler: "A $3$ cm by $2$ cm rectangle: count the squares — $6$. That is $3 \\times 2$. Area is always length times width." },
+          quiz: [
+            { q: "Find the area of a rectangle $12$ cm by $11$ cm (in cm$^2$).", answer: "132", simpler: "$12 \\times 10 + 12 \\times 1$." },
+            { q: "Find the area of a rectangle $15$ cm by $14$ cm (in cm$^2$).", answer: "210", simpler: "$15 \\times 10 = 150$, $15 \\times 4 = 60$." },
+            { q: "A square has sides of $16$ cm. What is its area?", choices: ["$64$ cm$^2$", "$256$ cm$^2$", "$226$ cm$^2$", "$32$ cm$^2$"], answer: 1, simpler: "A square is a rectangle with equal sides: $16 \\times 16$." },
+            { q: "Which is bigger: a $19 \\times 11$ rectangle or a $15 \\times 14$ rectangle?", choices: ["$19 \\times 11$", "$15 \\times 14$", "They are equal"], answer: 1, simpler: "$209$ vs $210$." },
+            { q: "A rectangle has area $234$ cm$^2$ and width $13$ cm. How long is it?", answer: "18", simpler: "Which number times $13$ makes $234$? Try $18$." },
+            { q: "Find the area of a rectangle $17$ cm by $18$ cm (in cm$^2$).", answer: "306" }
+          ] }
+      ] },
       { title: "3. Adding & Subtracting Fractions", cal: { id: "grade5", weeks: [11, 15] }, lessons: [] },
       { title: "4. Multiplying & Dividing Fractions", cal: { id: "grade5", weeks: [16, 20] }, lessons: [] },
       { title: "5. Measurement, Data & Volume", cal: { id: "grade5", weeks: [21, 26] }, lessons: [] },

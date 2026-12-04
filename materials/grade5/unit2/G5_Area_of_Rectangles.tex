@@ -1,0 +1,68 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.45in,top=0.55in,bottom=0.55in,headheight=14pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{fancyhdr}
+\definecolor{FangBlue}{HTML}{1F4E79}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\fancyhead[L]{\small\textbf{\color{FangBlue}FangMath} \,|\, Grade 5 \textbullet\ Area of Rectangles}
+\fancyhead[R]{\small 2-digit $\times$ 2-digit (11--19)}
+\fancyfoot[L]{\footnotesize\color{gray}\textcopyright\ 2026 Yanqin Fang (FangMath). All rights reserved.}
+\fancyfoot[R]{\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\newcommand{\prob}[5]{%
+\begin{tikzpicture}
+\useasboundingbox (0,0) rectangle (3.55,2.05);
+\node[anchor=north west,font=\small\bfseries,text=FangBlue,inner sep=0pt] at (0,2.02) {#1.};
+\fill[FangBlue!8] (0.55,0.55) rectangle ++(#4,#5);
+\draw[FangBlue,line width=0.8pt] (0.55,0.55) rectangle ++(#4,#5);
+\node[font=\footnotesize,above,inner sep=1.5pt] at ({0.55+#4/2},{0.55+#5}) {#2 cm};
+\node[font=\footnotesize,right,inner sep=2pt] at ({0.55+#4},{0.55+#5/2}) {#3 cm};
+\node[anchor=west,font=\small,inner sep=0pt] at (0.05,0.15) {$A=$\,\rule{1.5cm}{0.4pt}\,cm$^2$};
+\end{tikzpicture}}
+\newcommand{\keyitem}[4]{\textbf{#1.}\ $#2\times#3=\mathbf{#4}$}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{FangBlue} Area of Rectangles}\\[1pt]
+{\small Area $=$ length $\times$ width. \ Side labels are in cm. \ Answer in cm$^2$.}
+\end{center}
+\vspace{-2pt}
+Name: \rule{2.4in}{0.4pt}\hfill Date: \rule{1.2in}{0.4pt}\hfill Score: \rule{0.5in}{0.4pt}\,/\,50
+\par\vspace{4pt}
+{\small\textbf{\color{FangBlue}Tip (Simple Case):} $14\times13 = 14\times10 + 14\times3 = 140 + 42 = 182$.}
+\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{0pt}
+\begin{tabular}{*{5}{c}}
+\prob{1}{16}{17}{1.87}{0.96} & \prob{2}{15}{18}{1.75}{1.02} & \prob{3}{13}{18}{1.51}{1.02} & \prob{4}{16}{11}{1.87}{0.56} & \prob{5}{15}{19}{1.75}{1.08} \\
+\prob{6}{18}{16}{2.11}{0.89} & \prob{7}{18}{18}{2.11}{1.02} & \prob{8}{18}{14}{2.11}{0.76} & \prob{9}{17}{14}{1.99}{0.76} & \prob{10}{17}{11}{1.99}{0.56} \\
+\prob{11}{18}{15}{2.11}{0.82} & \prob{12}{13}{16}{1.51}{0.89} & \prob{13}{14}{18}{1.63}{1.02} & \prob{14}{16}{13}{1.87}{0.70} & \prob{15}{18}{19}{2.11}{1.08} \\
+\prob{16}{15}{16}{1.75}{0.89} & \prob{17}{13}{13}{1.51}{0.70} & \prob{18}{13}{15}{1.51}{0.82} & \prob{19}{11}{12}{1.27}{0.63} & \prob{20}{11}{18}{1.27}{1.02} \\
+\prob{21}{18}{11}{2.11}{0.56} & \prob{22}{17}{19}{1.99}{1.08} & \prob{23}{16}{16}{1.87}{0.89} & \prob{24}{13}{19}{1.51}{1.08} & \prob{25}{15}{13}{1.75}{0.70} \\
+\prob{26}{19}{16}{2.23}{0.89} & \prob{27}{19}{12}{2.23}{0.63} & \prob{28}{13}{12}{1.51}{0.63} & \prob{29}{17}{15}{1.99}{0.82} & \prob{30}{19}{15}{2.23}{0.82} \\
+\prob{31}{17}{13}{1.99}{0.70} & \prob{32}{14}{12}{1.63}{0.63} & \prob{33}{19}{18}{2.23}{1.02} & \prob{34}{11}{13}{1.27}{0.70} & \prob{35}{15}{15}{1.75}{0.82} \\
+\prob{36}{14}{15}{1.63}{0.82} & \prob{37}{12}{18}{1.39}{1.02} & \prob{38}{13}{14}{1.51}{0.76} & \prob{39}{14}{14}{1.63}{0.76} & \prob{40}{12}{11}{1.39}{0.56} \\
+\prob{41}{16}{14}{1.87}{0.76} & \prob{42}{15}{14}{1.75}{0.76} & \prob{43}{17}{12}{1.99}{0.63} & \prob{44}{16}{19}{1.87}{1.08} & \prob{45}{18}{12}{2.11}{0.63} \\
+\prob{46}{18}{13}{2.11}{0.70} & \prob{47}{17}{18}{1.99}{1.02} & \prob{48}{13}{11}{1.51}{0.56} & \prob{49}{12}{15}{1.39}{0.82} & \prob{50}{19}{17}{2.23}{0.96} \\
+\end{tabular}
+\newpage
+\begin{center}{\Large\bfseries\color{FangBlue} Answer Key}\end{center}
+\renewcommand{\arraystretch}{1.7}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{*{5}{l}}
+\keyitem{1}{16}{17}{272} & \keyitem{2}{15}{18}{270} & \keyitem{3}{13}{18}{234} & \keyitem{4}{16}{11}{176} & \keyitem{5}{15}{19}{285} \\
+\keyitem{6}{18}{16}{288} & \keyitem{7}{18}{18}{324} & \keyitem{8}{18}{14}{252} & \keyitem{9}{17}{14}{238} & \keyitem{10}{17}{11}{187} \\
+\keyitem{11}{18}{15}{270} & \keyitem{12}{13}{16}{208} & \keyitem{13}{14}{18}{252} & \keyitem{14}{16}{13}{208} & \keyitem{15}{18}{19}{342} \\
+\keyitem{16}{15}{16}{240} & \keyitem{17}{13}{13}{169} & \keyitem{18}{13}{15}{195} & \keyitem{19}{11}{12}{132} & \keyitem{20}{11}{18}{198} \\
+\keyitem{21}{18}{11}{198} & \keyitem{22}{17}{19}{323} & \keyitem{23}{16}{16}{256} & \keyitem{24}{13}{19}{247} & \keyitem{25}{15}{13}{195} \\
+\keyitem{26}{19}{16}{304} & \keyitem{27}{19}{12}{228} & \keyitem{28}{13}{12}{156} & \keyitem{29}{17}{15}{255} & \keyitem{30}{19}{15}{285} \\
+\keyitem{31}{17}{13}{221} & \keyitem{32}{14}{12}{168} & \keyitem{33}{19}{18}{342} & \keyitem{34}{11}{13}{143} & \keyitem{35}{15}{15}{225} \\
+\keyitem{36}{14}{15}{210} & \keyitem{37}{12}{18}{216} & \keyitem{38}{13}{14}{182} & \keyitem{39}{14}{14}{196} & \keyitem{40}{12}{11}{132} \\
+\keyitem{41}{16}{14}{224} & \keyitem{42}{15}{14}{210} & \keyitem{43}{17}{12}{204} & \keyitem{44}{16}{19}{304} & \keyitem{45}{18}{12}{216} \\
+\keyitem{46}{18}{13}{234} & \keyitem{47}{17}{18}{306} & \keyitem{48}{13}{11}{143} & \keyitem{49}{12}{15}{180} & \keyitem{50}{19}{17}{323} \\
+\end{tabular}
+\end{document}

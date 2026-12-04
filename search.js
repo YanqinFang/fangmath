@@ -1,7 +1,7 @@
 /* =====================================================================
    PROF. FANG MATH — SITE SEARCH  (#/search/<words>)
    Finds courses, chapters, lessons (every topic on every Learn & Practice
-   page), flashcard decks, games and the main pages. Lesson topics are read
+   page), flashcard decks and the main pages. Lesson topics are read
    straight from the practice/*-levels.html pages the first time someone
    searches, so new sections show up automatically — nothing to update here.
    Press  /  anywhere on the site to search.
@@ -21,7 +21,7 @@
     [["Grades 3–8", "#/k8", "elementary middle school"], ["High School", "#/highschool", "algebra geometry precalculus calculus"], ["Competition Math", "#/competition", "amc mathcounts aime olympiad"],
      ["Weekly Challenge", "#/challenge", "problem of the week"], ["SAT / ACT practice", "#/testprep", "sat act test prep"], ["Worksheets, Quizzes & Tests", "#/worksheets", "worksheet quiz test answer key printable pdf"],
      ["Practice Calendar", "#/calendar", "daily practice calendar"], ["Mistake Log", "#/mistakes", "mistakes review spaced"], ["Flashcards", "#/flashcards", "flash cards vocabulary"],
-     ["Games", "#/games", "games"], ["Math Facts game", "#/games/facts", "times tables multiplication facts speed"], ["Solve for x game", "#/games/solve", "equations game"],
+     
      ["Solve a homework problem step by step", "#/solve", "homework solver steps hints stuck"], ["Step-by-Step Tutor", "practice/tutor.html", "equations guided tutor"]]
       .forEach(([t, h, kw]) => add("page", t, "Page", h, { kw }));
     C().forEach(c => {
@@ -85,7 +85,7 @@
     const inp = h("input", { type: "search", id: "srchQ", placeholder: "Search lessons, topics, courses… (try “midpoint” or “fractions”)", "aria-label": "Search the site", autocomplete: "off", value: q0 });
     const tabs = h("div", { class: "srch-tabs" }), list = h("div", { class: "srch-list", role: "list" }), note = h("p", { class: "muted srch-note" });
     v.append(h("div", { class: "wrap" },
-      h("div", { class: "page-head" }, h("h1", {}, "Search"), h("p", {}, "Every lesson in every course, plus worksheets, quizzes, tests, flashcards and games.")),
+      h("div", { class: "page-head" }, h("h1", {}, "Search"), h("p", {}, "Every lesson in every course, plus worksheets, quizzes, tests and flashcards.")),
       h("div", { class: "srch-box" }, h("span", { "aria-hidden": "true" }, "🔍"), inp), tabs, note, list));
     let filter = "all", timer = null, sel = -1, shown = [];
     const draw = () => {

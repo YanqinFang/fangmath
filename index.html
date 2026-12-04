@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FangMath — Experience first. Symbols second. Understanding always.</title>
-<meta name="description" content="Free Grades 3–12 math lessons, notes, worksheets, videos, games, flash cards and a weekly challenge from FangMath.">
+<meta name="description" content="Free Grades 3–12 math lessons, notes, worksheets, videos, flash cards and a weekly challenge from FangMath.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -497,7 +497,6 @@
         <a href="#/challenge" data-nav="challenge">Weekly Challenge</a>
         <a href="#/calendar" data-nav="calendar">Practice Calendar</a>
         <a href="#/flashcards" data-nav="flashcards">Flashcards</a>
-        <a href="#/games" data-nav="games">Games</a>
         <a href="#/mistakes" data-nav="mistakes">Mistake Log</a>
       </div></div>
     <a href="#/worksheets" data-nav="worksheets">Worksheets &amp; Tests</a>
@@ -614,7 +613,7 @@ function routeInner(){
   else if (page === "course") pageCourse(v, parts[1]);
   else if (page === "lesson") pageLesson(v, parts[1], +parts[2], +parts[3], parts[4]);
   else if (page === "challenge") pageChallenge(v, parts[1], parts[2]);
-  else if (page === "games") parts[1] === "facts" ? gameFacts(v) : parts[1] === "solve" ? gameSolve(v) : pageGames(v);
+  else if (page === "games") { location.replace("#/"); return; }   // games were retired (Dec 2026); old links go home
   else if (page === "flashcards") parts[1] ? pageDeck(v, parts[1]) : pageDecks(v);
   else if (page === "testprep") { if (typeof TESTS === "undefined") notFound(v); else pageTestprep(v, parts); }
   else if (page === "solve") pageSolve(v);
@@ -725,7 +724,6 @@ function pageHome(v){
       h("a", { class:"card", href:"#/solve" }, h("div", { class:"ic", style:"background:var(--teal-soft)" }, "📸"), h("div", {}, h("h3", {}, "Solve a homework problem"), h("p", {}, "Type it in and solve it one step at a time — every step is checked."))),
       h("a", { class:"card", href:"practice/tutor.html" }, h("div", { class:"ic", style:"background:var(--green-soft)" }, "🧭"), h("div", {}, h("h3", {}, "Step-by-Step Tutor"), h("p", {}, "New to equations? Practice with hints and choices."))),
       h("a", { class:"card", href:"#/worksheets" }, h("div", { class:"ic", style:"background:var(--gold-soft)" }, "🖨️"), h("div", {}, h("h3", {}, "Worksheets & tests"), h("p", {}, "Print a worksheet, quiz or test with answer key."))),
-      h("a", { class:"card", href:"#/games" }, h("div", { class:"ic" }, "🎮"), h("div", {}, h("h3", {}, "Games"), h("p", {}, "Speed Facts and Solve for x — beat your best score."))),
       h("a", { class:"card", href:"#/flashcards" }, h("div", { class:"ic", style:"background:var(--gold-soft)" }, "🃏"), h("div", {}, h("h3", {}, "Flashcards"), h("p", {}, "Flip through key terms and rules, then test yourself."))),
       h("a", { class:"card", href:"#/testprep" }, h("div", { class:"ic", style:"background:#FBE3DC" }, "🎯"), h("div", {}, h("h3", {}, "SAT & ACT"), h("p", {}, "Practice by topic, timed sections, and unlimited math questions."))),
       h("a", { class:"card", href:SITE.pma, target:"_blank", rel:"noopener" }, h("div", { class:"ic", style:"background:#E4ECFF" }, "👨‍👩‍👧"), h("div", {}, h("h3", {}, "For parents"), h("p", {}, "Join Parents Meet AI — a free community about kids, school and AI.")))))));
@@ -1367,7 +1365,7 @@ function summarize(rows){
 function statsBlock(sm){
   return h("div", { class:"stats" },
     h("div", { class:"stat" }, h("div", { class:"k" }, "Activities"), h("div", { class:"v" }, sm.total)),
-    h("div", { class:"stat" }, h("div", { class:"k" }, "Games played"), h("div", { class:"v" }, sm.games.length)),
+    h("div", { class:"stat" }, h("div", { class:"k" }, "Quizzes taken"), h("div", { class:"v" }, sm.quizzes.length)),
     h("div", { class:"stat" }, h("div", { class:"k" }, "Quiz average"), h("div", { class:"v" }, sm.qAvg == null ? "—" : sm.qAvg + "%")),
     h("div", { class:"stat" }, h("div", { class:"k" }, "Challenges solved"), h("div", { class:"v" }, sm.solved.size)));
 }
@@ -1380,7 +1378,7 @@ function historyTable(rows){
       h("td", { style:"font-size:13px;color:var(--muted)" }, (r.kind === "quiz" || r.kind === "practice") && r.detail && r.detail.missed && r.detail.missed.length ? "Missed #" + r.detail.missed.slice(0, 12).join(", #") + (r.detail.missed.length > 12 ? "…" : "") : r.kind !== "game" ? (r.score >= r.total ? "✓" : "") : ""))))));
 }
 function bestTable(best){
-  const e = Object.entries(best); if (!e.length) return null;
+  const e = Object.entries(best); if (!e.length) return null;   // only old game scores land here
   return h("div", { style:"margin-top:16px" }, h("h3", { style:"font-size:18px;margin-bottom:6px" }, "Best game scores"),
     h("div", { class:"stats" }, e.map(([t, sc]) => h("div", { class:"stat" }, h("div", { class:"k" }, t), h("div", { class:"v" }, sc)))));
 }
@@ -1394,7 +1392,7 @@ async function pageMe(v){
   const sm = summarize(data || []);
   add(wrap, h("div", { class:"card" }, statsBlock(sm), bestTable(sm.best)),
     h("div", { class:"card", style:"margin-top:16px" }, h("h3", { style:"font-size:20px;margin-bottom:8px" }, "Try something"),
-      h("div", { style:"display:flex;gap:8px;flex-wrap:wrap" }, h("a", { class:"btn sm teal", href:"#/games/facts" }, "⚡ Speed Facts"), h("a", { class:"btn sm teal", href:"#/games/solve" }, "🧩 Solve for x"), h("a", { class:"btn sm", href:"#/challenge" }, "🏆 Weekly Challenge"), h("a", { class:"btn sm ghost", href:"#/flashcards" }, "🃏 Flashcards"))),
+      h("div", { style:"display:flex;gap:8px;flex-wrap:wrap" }, h("a", { class:"btn sm teal", href:"#/solve" }, "📸 Solve a problem"), h("a", { class:"btn sm teal", href:"#/worksheets" }, "🖨️ Worksheets & tests"), h("a", { class:"btn sm", href:"#/challenge" }, "🏆 Weekly Challenge"), h("a", { class:"btn sm ghost", href:"#/flashcards" }, "🃏 Flashcards"))),
     h("div", { class:"card", style:"margin-top:16px" }, h("h3", { style:"font-size:20px;margin-bottom:8px" }, "My history"), historyTable(data || [])),
     h("div", { style:"margin-top:16px" }, h("button", { class:"btn ghost", onclick:async () => { try { await sb.rpc("fm_kid_logout", { p_token: kid.token }); } catch (e) {} setKid(null); location.hash = "#/"; } }, "Sign out")));
 }
@@ -1567,7 +1565,7 @@ function pagePrivacy(v){
     h("div", { class:"card" },
       h("h3", {}, "What we collect"), P("Parents and teachers: name, email and password (stored securely by our login provider)."),
       P("Students: only a nickname, grade, a picture (emoji) and a 4-digit PIN (stored scrambled/hashed). We never ask children for an email, last name, photo, location or any contact information."),
-      P("Practice results: scores from quizzes, games and weekly challenges, so students, parents and teachers can see progress."),
+      P("Practice results: scores from quizzes, practice and weekly challenges, so students, parents and teachers can see progress."),
       h("h3", { style:"margin-top:14px" }, "Who can see it"), P("A student's results are visible only to that student and to the parent or teacher who created their sign-in. We do not sell data, show ads, or share it with anyone."),
       h("h3", { style:"margin-top:14px" }, "Parents are in control"), P("A parent or guardian creates each child's sign-in and agrees to this policy. You can change a PIN or permanently delete a child and all of their records at any time from your Dashboard."),
       h("h3", { style:"margin-top:14px" }, "Services we use"), P("Accounts and records are stored with Supabase; the website is hosted on GitHub Pages; videos are embedded from YouTube (privacy-enhanced mode). We count page visits with GoatCounter, which uses no cookies and collects no personal information."),

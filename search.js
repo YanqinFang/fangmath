@@ -22,7 +22,7 @@
      ["Weekly Challenge", "#/challenge", "problem of the week"], ["SAT / ACT practice", "#/testprep", "sat act test prep"], ["Worksheets, Quizzes & Tests", "#/worksheets", "worksheet quiz test answer key printable pdf"],
      ["Practice Calendar", "#/calendar", "daily practice calendar"], ["Mistake Log", "#/mistakes", "mistakes review spaced"], ["Flashcards", "#/flashcards", "flash cards vocabulary"],
      
-     ["Solve a homework problem step by step", "#/solve", "homework solver steps hints stuck"], ["Step-by-Step Tutor", "practice/tutor.html", "equations guided tutor"]]
+     ["Picture books", "books/", "picture book gugu kiki triangle square ava symmetry amazon"], ["Me and My Symmetry — free coloring pages", "symmetry/", "symmetry ava pip picture book coloring printable free download"], ["Solve a homework problem step by step", "#/solve", "homework solver steps hints stuck"], ["Step-by-Step Tutor", "practice/tutor.html", "equations guided tutor"]]
       .forEach(([t, h, kw]) => add("page", t, "Page", h, { kw }));
     C().forEach(c => {
       add("course", c.title, (c.blurb || "").slice(0, 120), "#/course/" + c.id, { kw: c.group });

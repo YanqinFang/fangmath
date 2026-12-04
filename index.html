@@ -500,6 +500,7 @@
         <a href="#/mistakes" data-nav="mistakes">Mistake Log</a>
       </div></div>
     <a href="#/worksheets" data-nav="worksheets">Worksheets &amp; Tests</a>
+    <a href="books/">Picture Books</a>
     <a href="#/login" data-nav="account" id="acctLink" class="acct hidden">Sign in</a>
   </nav>
 </div></header>
@@ -711,7 +712,7 @@ function pageHome(v){
       .map(([t, d]) => h("div", { class:"move" }, h("b", {}, t), h("span", {}, d)))), false))));
 
   v.append(h("section", { class:"block" }, h("div", { class:"wrap" },
-    h("div", { class:"sec-head" }, h("div", {}, h("h2", {}, "My picture books"), h("p", {}, "Math stories for ages 3–7."))),
+    h("div", { class:"sec-head" }, h("div", {}, h("h2", {}, "My picture books"), h("p", {}, "Math stories for ages 3–7. ", h("a", { href:"books/" }, "All books & free pages →")))),
     h("div", { class:"promo" },
       h("a", { class:"card", href:"https://www.amazon.com/dp/B0HRJFRTDM", target:"_blank", rel:"noopener" }, h("div", { class:"ic", style:"background:var(--gold-soft)" }, "📘"), h("div", {}, h("h3", {}, "Gugu and the Biggest Square"), h("p", {}, "A beach adventure with Gugu and Kiki about shapes and squares. Buy on Amazon →"))),
       h("a", { class:"card", href:"https://www.amazon.com/dp/B0HTDLMFC6", target:"_blank", rel:"noopener" }, h("div", { class:"ic", style:"background:#FFF4C2" }, "🔺"), h("div", {}, h("h3", {}, "Kiki's Triangle"), h("p", {}, "Kiki the little yellow bird discovers triangles. Buy on Amazon →"))),

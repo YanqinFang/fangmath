@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture Books by Dr. Yanqin Fang | FangMath</title>
+<meta name="description" content="Math picture books for ages 3–7 by Dr. Yanqin Fang, with free printable pages: Gugu and the Biggest Square, Kiki's Triangle, Me and My Symmetry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FBF8F3;--surface:#fff;--ink:#16233B;--muted:#5B6474;--line:#E8E2D8;--navy:#1F3A68;--teal:#0F7C7C;--coral:#D96F5B;--radius:18px;--shadow:0 8px 26px rgba(22,35,59,.07)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+  h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+  a{color:var(--teal)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line)}
+  header a{font-weight:700;text-decoration:none;color:var(--navy)}
+  h1{font-size:40px;color:var(--navy);margin:36px 0 6px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .book{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 18px;box-shadow:var(--shadow)}
+  .book img,.book .tile{width:150px;height:150px;border-radius:10px;object-fit:cover}
+  .tile{display:grid;place-items:center;font-size:60px}
+  .book h2{font-size:26px}
+  .book p{margin:6px 0 12px;color:var(--muted)}
+  .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;margin:4px 8px 4px 0;font-size:15px}
+  .btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+  footer{color:var(--muted);font-size:14px;padding:24px 0 40px;border-top:1px solid var(--line);margin-top:30px}
+  @media (max-width:640px){.book{grid-template-columns:1fr}.book img,.book .tile{width:120px;height:120px}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/">FangMath</a></div></header>
+<main class="wrap">
+  <h1>Picture Books</h1>
+  <p class="sub">Math stories for ages 3–7 by Dr. Yanqin Fang — with free printable pages to go with them.</p>
+
+  <div class="book">
+    <img src="../symmetry/cover.jpg" alt="Cover of Me and My Symmetry">
+    <div><h2>Me and My Symmetry</h2>
+      <p>Ava and her cat Pip find symmetry all through one busy day — socks, shoes, a puddle mirror, a kite and a butterfly.</p>
+      <a class="btn" href="../symmetry/">Free color &amp; complete pages</a></div>
+  </div>
+
+  <div class="book">
+    <div class="tile" style="background:#FFF4C2">🔺</div>
+    <div><h2>Kiki's Triangle</h2>
+      <p>Kiki the little yellow bird discovers triangles.</p>
+      <a class="btn" href="https://www.amazon.com/dp/B0HTDLMFC6" target="_blank" rel="noopener">Buy on Amazon</a></div>
+  </div>
+
+  <div class="book">
+    <div class="tile" style="background:#FBF1DC">📘</div>
+    <div><h2>Gugu and the Biggest Square</h2>
+      <p>A beach adventure with Gugu and Kiki about shapes and squares.</p>
+      <a class="btn" href="https://www.amazon.com/dp/B0HRJFRTDM" target="_blank" rel="noopener">Buy on Amazon</a></div>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Yanqin Fang (FangMath) • <a href="/">fangmath.com</a></div></footer>
+<!-- GoatCounter: privacy-friendly visit counts (no cookies, no personal data) -->
+<script>
+window.goatcounter = { no_onload: true };
+function fmCount(){ if (window.goatcounter && goatcounter.count) goatcounter.count({ path: location.pathname + location.hash }); }
+window.addEventListener("hashchange", fmCount);
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  var h = a.getAttribute("href") || "";
+  if (/\.pdf($|\?)/i.test(h) && window.goatcounter && goatcounter.count)
+    goatcounter.count({ path: "pdf/" + h.replace(/^.*?(materials\/|symmetry\/)/, "$1"), title: "PDF download", event: true });
+});
+</script>
+<script data-goatcounter="https://fangmath.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="fmCount()"></script>
+</body>
+</html>

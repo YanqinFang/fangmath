@@ -501,7 +501,7 @@
 <main id="view"></main>
 
 <footer><div class="wrap in">
-  <div>© <span id="yr"></span> FangMath. All rights reserved.</div>
+  <div>© <span id="yr"></span> Yanqin Fang (FangMath). All rights reserved.</div>
   <div id="footLinks"></div>
 </div></footer>
 
@@ -532,7 +532,7 @@ if (typeof GROUPS === "undefined") window.GROUPS = {
   "High School":       { key:"highschool", title:"High School",       intro:"Algebra 1, Geometry, Algebra 2 and Precalculus, chapter by chapter.", alias:["algebra"] },
   "Calculus & Beyond": { key:"calculus",   title:"Calculus & Beyond", intro:"AP Calculus AB and BC, then college math: Linear Algebra and Multivariable Calculus." },
 };
-if (!GROUPS["Competition"]) GROUPS["Competition"] = { key:"competition", title:"Competition Math", intro:"A step-by-step pathway from AMC 8 and MATHCOUNTS to AMC 10/12, AIME and Olympiad proofs.", alias:["amc"] };
+if (!GROUPS["Competition"]) GROUPS["Competition"] = { key:"competition", title:"Competition Math", intro:"A step-by-step pathway from AMC 8 and MATHCOUNTS to AMC 10/12, AIME and Olympiad proofs. (Not affiliated with the MAA or MATHCOUNTS.)", alias:["amc"] };
 COURSES.forEach(c => { if (!GROUPS[c.group]) c.group = c.group === "Algebra" ? "High School" : "K–8"; });
 const courseById = id => COURSES.find(c => c.id === id);
 const lessonCount = c => c.units.reduce((a, u) => a + u.lessons.length, 0);

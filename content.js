@@ -432,7 +432,9 @@ const COURSES = [
             { q:"$y=(x+4)^2$ moves the graph of $y=x^2$ ...", choices:["4 units left","4 units right","4 units up","4 units down"], answer:0 },
             { q:"A parabola has vertex $(3,1)$ and passes through $(5,9)$. Find $a$ in $f(x)=a(x-3)^2+1$.", answer:"2" } ] },
       ] },
-      { title: "5. Polynomials & Polynomial Functions", app: "practice/algebra2.html?chapter=py", appTopics: 17, lessons: [] },
+      { title: "5. Polynomials & Polynomial Functions", app: "practice/algebra2.html?chapter=py", appTopics: 17, lessons: [
+        { title: "Practice · Polynomial Key Features: 2 Problems per Skill", worksheet: "materials/algebra2/ch05/Alg2_ch05_Polynomial_Key_Features_Practice.pdf", summary: "Two problems for each of 12 skills: relative extrema from a graph, relative vs. absolute extrema, increasing vs. positive, writing a polynomial from its graph, description or table to standard form, graphing from roots, factoring and graphing, sign charts (two levels), sketching from a sign chart, and graphing from roots and a sign chart (two levels). Graphs on grids, a full answer key with sign charts and answer graphs." }
+      ] },
       { title: "6. Radical Functions & Rational Exponents", app: "practice/algebra2.html?chapter=rf", appTopics: 7, lessons: [
         { title: "Review · Algebra 2 Mixed Practice", worksheet: "materials/algebra2/ch06/Alg2_ch06_Mixed_Practice.pdf", summary: "Seven topics, each with a short summary and worked examples, then Easy → Hard practice: arithmetic sequences, piecewise functions, systems of equations and inequalities, rational exponents, and rational and radical equations. Full solutions at the end." },
         { title: "6-7 Inverse Relations & Functions",

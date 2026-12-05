@@ -1,0 +1,309 @@
+% =====================================================================
+%  Polynomial Key Features -- 2 problems for each skill, with answer key
+%  Fang Math house style. Self-contained; compile with pdflatex.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.8in,headheight=15pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage{needspace}
+
+\definecolor{FangBlue}{HTML}{1F4E79}
+\definecolor{FangLight}{HTML}{E8EEF5}
+\definecolor{FangGold}{HTML}{C9932B}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{FangBlue}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{FangBlue}\textbf{Fang Math}\quad Algebra 2}
+\fancyhead[R]{\small\color{FangBlue}Polynomial Key Features}
+\fancyfoot[L]{\footnotesize\color{gray}\copyright\ 2026 Yanqin Fang (FangMath)}
+\fancyfoot[R]{\footnotesize\color{gray}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% ---- skill box ----
+\newtcolorbox{skill}[1]{enhanced,colback=white,colframe=FangBlue,
+  coltitle=white,colbacktitle=FangBlue,fonttitle=\bfseries,title={#1},
+  arc=2mm,boxrule=0.8pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+% ---- graph of f:  \pgraph[axis options]{xmin}{xmax}{ymin}{ymax}{expr}{extra} ----
+\newcommand{\pgraph}[7][]{%
+\begin{tikzpicture}
+\begin{axis}[width=6.3cm,height=5.4cm,axis lines=middle,
+  xmin=#2,xmax=#3,ymin=#4,ymax=#5,
+  xtick distance=1,ytick distance=1,grid=both,grid style={gray!22},
+  tick label style={font=\tiny},xlabel={\scriptsize$x$},ylabel={\scriptsize$y$},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south},
+  clip=true,#1]
+  \addplot[very thick,FangBlue,domain=#2:#3,samples=300]{#6};
+  #7
+\end{axis}
+\end{tikzpicture}}
+
+% ---- blank grid for students ----
+\newcommand{\blankgrid}[5][]{%
+\begin{tikzpicture}
+\begin{axis}[width=6.3cm,height=5.4cm,axis lines=middle,
+  xmin=#2,xmax=#3,ymin=#4,ymax=#5,
+  xtick distance=1,ytick distance=1,grid=both,grid style={gray!22},
+  tick label style={font=\tiny},xlabel={\scriptsize$x$},ylabel={\scriptsize$y$},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south},#1]
+  \addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}}
+
+% ---- sign chart:  \signchart{zeros, comma list}{signs, comma list} ----
+\newcommand{\signchart}[2]{%
+\begin{tikzpicture}[baseline=-3pt]
+  \foreach \z [count=\i] in {#1}{\xdef\nz{\i}}
+  \draw[<->,thick] (0,0)--({1.7*(\nz+1)},0);
+  \foreach \z [count=\i] in {#1}{
+    \draw (1.7*\i,0.14)--(1.7*\i,-0.14) node[below=1pt]{\small$\z$};
+    \fill (1.7*\i,0) circle (1.6pt);}
+  \foreach \s [count=\i] in {#2}{
+    \node[above=1pt,font=\large] at ({1.7*\i-0.85},0) {$\s$};}
+\end{tikzpicture}}
+
+\newcommand{\pt}[2]{\addplot[only marks,mark=*,mark size=1.8pt,FangBlue] coordinates {(#1,#2)};}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{FangBlue} Polynomial Key Features}\\[3pt]
+{\large Two problems for each skill}
+\end{center}
+Name: \rule{2.6in}{0.4pt}\hfill Date: \rule{1.4in}{0.4pt}
+
+\begin{tcolorbox}[colback=FangLight,colframe=FangBlue,boxrule=0.6pt,arc=2mm,left=6pt,right=6pt,top=3pt,bottom=3pt]
+\small
+\textbf{Remember.}
+\textbf{Relative max/min:} a peak or valley compared with nearby points. \
+\textbf{Absolute max/min:} the highest or lowest value on the \emph{whole} domain.\\
+\textbf{Increasing/decreasing} describes the graph going up or down (read left to right).
+\textbf{Positive/negative} describes the graph being above or below the $x$-axis.\\
+\textbf{Multiplicity:} an odd power factor \emph{crosses} the $x$-axis; an even power factor \emph{touches and turns}.
+Write intervals with $x$-values.
+\end{tcolorbox}
+
+% =====================================================================
+\begin{skill}{1. \ Identify Relative Extrema Graphically}
+Identify every relative maximum and relative minimum. Give each as a point and state the value.\\[4pt]
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{1.} \ $f(x)=x^3-3x$\\[2pt]
+\pgraph{-2.5}{2.5}{-4}{4}{x^3-3*x}{}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{2.} \ $g(x)=x^4-2x^2$\\[2pt]
+\pgraph{-2.2}{2.2}{-2}{4}{x^4-2*x^2}{}
+\end{minipage}
+\end{skill}
+
+\begin{skill}{2. \ Relative vs.\ Absolute Extrema}
+List the relative extrema. Then decide which ones (if any) are also absolute extrema. Explain.\\[4pt]
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{3.} \ $f(x)=x^2(x-2)^2$, \ domain: all real numbers\\[2pt]
+\pgraph{-1}{3}{-1}{4}{x^2*(x-2)^2}{}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{4.} \ $h(x)=x^3-3x$, \ domain: $-2\le x\le 3$\\[2pt]
+\pgraph[ytick distance=2,height=6.2cm,restrict x to domain=-2:3]{-2.5}{3.5}{-4}{19}{x^3-3*x}{\pt{-2}{-2}\pt{3}{18}}
+\end{minipage}
+\end{skill}
+
+\begin{skill}{3. \ Increasing vs.\ Positive Graphically}
+(a) Where is the function increasing? decreasing? \quad (b) Where is it positive? negative?\\[4pt]
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{5.} \ $f(x)=-x^3+3x+2$\\[2pt]
+\pgraph{-2.5}{3}{-4}{6}{-x^3+3*x+2}{}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{6.} \ $g(x)=x(x-3)^2$\\[2pt]
+\pgraph{-1}{4.6}{-4}{6}{x*(x-3)^2}{}
+\end{minipage}
+\end{skill}
+
+\begin{skill}{4. \ Write a Polynomial Function From a Graph}
+Write the function in factored form. Use the marked point to find the leading coefficient $a$.\\[4pt]
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{7.} \ A cubic\\[2pt]
+\pgraph[ytick distance=2]{-3}{4}{-6}{10}{(x+2)*(x-1)*(x-3)}{\pt{0}{6}\pt{-2}{0}\pt{1}{0}\pt{3}{0}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{8.} \ A cubic (it touches the $x$-axis at one zero)\\[2pt]
+\pgraph[ytick distance=2]{-2.5}{3}{-6}{10}{-2*(x+1)^2*(x-2)}{\pt{0}{4}\pt{-1}{0}\pt{2}{0}}
+\end{minipage}
+\end{skill}
+
+\begin{skill}{5. \ Polynomial Description / Table to Standard Form}
+Write the polynomial in standard form $ax^n+bx^{n-1}+\dots$\par\vspace{4pt}
+\textbf{9.} \ A cubic polynomial has zeros $-1$, $2$ and $4$, and leading coefficient $2$.
+\vspace{1.0in}
+
+\textbf{10.} \ A cubic polynomial $p$ has these values:\\[4pt]
+\hspace*{1.5em}{\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$\\ \hline
+$p(x)$ & $0$ & $0$ & $-4$ & $-6$ & $0$ & $20$\\ \hline
+\end{tabular}}
+\vspace{1.0in}
+\end{skill}
+
+% =====================================================================
+\begin{skill}{6. \ Graph a Factored Polynomial From Its Roots}
+Find the zeros, the $y$-intercept and the end behavior. Then sketch the graph.\\[4pt]
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{11.} \ $f(x)=(x+3)(x-1)(x-2)$\\[2pt]
+\blankgrid[ytick distance=2]{-4}{4}{-8}{14}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{12.} \ $g(x)=-x(x-2)(x+2)$\\[2pt]
+\blankgrid{-3}{3}{-5}{5}
+\end{minipage}
+\end{skill}
+
+\begin{skill}{7. \ Graph Polynomials and State the Factors}
+Factor (by grouping, or as a quadratic in $x^2$), state every factor, then sketch the graph.\\[4pt]
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{13.} \ $f(x)=x^3-x^2-4x+4$\\[2pt]
+\blankgrid[ytick distance=2]{-3}{3}{-6}{8}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{14.} \ $g(x)=x^4-5x^2+4$\\[2pt]
+\blankgrid{-3}{3}{-3}{5}
+\end{minipage}
+\end{skill}
+
+\begin{skill}{8. \ Sign Chart From a Factored Polynomial (Level 1)}
+Make a sign chart: mark the zeros on a number line and write $+$ or $-$ in each interval.\par\vspace{4pt}
+\textbf{15.} \ $f(x)=(x+2)(x-1)(x-4)$ \vspace{0.8in}
+
+\textbf{16.} \ $g(x)=-(x+3)(x-2)$ \vspace{0.8in}
+\end{skill}
+
+\begin{skill}{9. \ Sign Chart From a Factored Polynomial (Level 2)}
+Watch the repeated factors and the negative sign.\par\vspace{4pt}
+\textbf{17.} \ $f(x)=(x+1)^2(x-3)$ \vspace{0.8in}
+
+\textbf{18.} \ $g(x)=-x(x-2)^2(x+4)^3$ \vspace{0.8in}
+\end{skill}
+
+\begin{skill}{10. \ Sketching Graphs From a Sign Chart}
+Sketch a graph that matches the sign chart. Then write one possible equation.\\[4pt]
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{19.}\\[4pt]
+\signchart{-2,1,3}{-,+,-,+}\\[6pt]
+\blankgrid{-4}{5}{-6}{6}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{20.}\\[4pt]
+\signchart{-1,2}{+,+,-}\\[6pt]
+\blankgrid{-3}{4}{-6}{6}
+\end{minipage}
+\end{skill}
+
+\begin{skill}{11. \ Graph a Factored Polynomial From Roots and a Sign Chart (Level 1)}
+Make a sign chart, find the $y$-intercept, then sketch the graph.\\[4pt]
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{21.} \ $f(x)=(x+1)(x-2)(x-3)$\\[30pt]
+\blankgrid[ytick distance=2]{-2}{4}{-6}{8}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{22.} \ $g(x)=-(x+3)(x+1)(x-2)$\\[30pt]
+\blankgrid[ytick distance=2]{-4}{3}{-6}{10}
+\end{minipage}
+\end{skill}
+
+\begin{skill}{12. \ Graph a Factored Polynomial From Roots and a Sign Chart (Level 2)}
+Repeated factors: decide where the graph crosses and where it touches and turns.\\[4pt]
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{23.} \ $f(x)=(x+2)^2(x-1)$\\[30pt]
+\blankgrid{-3.5}{2.5}{-6}{4}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{24.} \ $g(x)=-x(x+1)(x-2)^2$\\[30pt]
+\blankgrid{-2}{3}{-5}{3}
+\end{minipage}
+\end{skill}
+
+% =====================================================================
+\newpage
+\begin{center}{\Large\bfseries\color{FangBlue} Answer Key}\end{center}
+\small
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=3pt]
+\item Relative max: $(-1,2)$, value $2$. \ Relative min: $(1,-2)$, value $-2$.
+\item Relative max: $(0,0)$, value $0$. \ Relative min: $(-1,-1)$ and $(1,-1)$, value $-1$.
+\item Relative min $(0,0)$ and $(2,0)$: also the \textbf{absolute} min (value $0$), since $f(x)=[x(x-2)]^2\ge0$.
+      Relative max $(1,1)$: \textbf{not} absolute, because the graph rises without bound. No absolute max.
+\item Relative max $(-1,2)$: not absolute. \ Relative min $(1,-2)$: also the absolute min, value $-2$
+      (reached again at the endpoint $x=-2$). \ Absolute max $18$ at the endpoint $x=3$.
+\item $f(x)=-(x+1)^2(x-2)$. \ (a) Increasing on $(-1,1)$; decreasing on $(-\infty,-1)$ and $(1,\infty)$.
+      (b) Positive on $(-\infty,-1)$ and $(-1,2)$; negative on $(2,\infty)$; zero at $x=-1$ and $x=2$.
+      Note: on $(-\infty,-1)$ the function is \emph{positive} but \emph{decreasing}.
+\item (a) Increasing on $(-\infty,1)$ and $(3,\infty)$; decreasing on $(1,3)$. \
+      (b) Positive on $(0,3)$ and $(3,\infty)$; negative on $(-\infty,0)$.
+\item Zeros $-2,1,3$: \ $f(x)=a(x+2)(x-1)(x-3)$. \ $f(0)=6a=6\Rightarrow a=1$. \
+      $f(x)=(x+2)(x-1)(x-3)=x^3-2x^2-5x+6$.
+\item Touches at $-1$ (double), crosses at $2$: \ $f(x)=a(x+1)^2(x-2)$. \ $f(0)=-2a=4\Rightarrow a=-2$. \
+      $f(x)=-2(x+1)^2(x-2)=-2x^3+6x+4$.
+\item $2(x+1)(x-2)(x-4)=2x^3-10x^2+4x+16$.
+\item Zeros from the table: $-2,-1,2$, so $p(x)=a(x+2)(x+1)(x-2)$. \ $p(0)=-4a=-4\Rightarrow a=1$. \
+      $p(x)=x^3+x^2-4x-4$. \ Check: $p(3)=5\cdot4\cdot1=20$ \checkmark
+\item Zeros $-3,1,2$ (all cross); $y$-intercept $6$; down on the left, up on the right. \ (Graph below.)
+\item Zeros $-2,0,2$ (all cross); $y$-intercept $0$; $-x^3+4x$: up on the left, down on the right. \ (Graph below.)
+\item $x^2(x-1)-4(x-1)=(x-1)(x^2-4)=(x-1)(x-2)(x+2)$. \ Zeros $-2,1,2$; $y$-intercept $4$.
+\item $(x^2-1)(x^2-4)=(x-1)(x+1)(x-2)(x+2)$. \ Zeros $\pm1,\pm2$; $y$-intercept $4$; both ends up.
+\item \signchart{-2,1,4}{-,+,-,+}
+\item \signchart{-3,2}{-,+,-}
+\item \signchart{-1,3}{-,-,+} \quad ($-1$ is a double zero: no sign change)
+\item \signchart{-4,0,2}{-,+,-,-} \quad (no sign change at the double zero $2$)
+\item Crosses at $-2,1,3$; one equation: $f(x)=(x+2)(x-1)(x-3)$.
+\item Touches at $-1$ (no sign change), crosses at $2$; one equation: $f(x)=-(x+1)^2(x-2)$.
+\item \signchart{-1,2,3}{-,+,-,+} \quad $y$-intercept $6$.
+\item \signchart{-3,-1,2}{+,-,+,-} \quad $y$-intercept $6$.
+\item \signchart{-2,1}{-,-,+} \quad touches at $-2$, crosses at $1$; $y$-intercept $-4$.
+\item \signchart{-1,0,2}{-,+,-,-} \quad crosses at $-1$ and $0$, touches at $2$; $y$-intercept $0$; both ends down.
+\end{enumerate}
+
+\needspace{10\baselineskip}
+\textbf{Answer graphs}\par\vspace{2pt}
+\renewcommand{\pgraph}[7][]{%
+\begin{tikzpicture}
+\begin{axis}[width=5.3cm,height=4.5cm,axis lines=middle,
+  xmin=#2,xmax=#3,ymin=#4,ymax=#5,
+  xtick distance=1,ytick distance=1,grid=both,grid style={gray!22},
+  tick label style={font=\tiny},clip=true,#1]
+  \addplot[very thick,FangBlue,domain=#2:#3,samples=300]{#6};
+  #7
+\end{axis}
+\end{tikzpicture}}
+\begin{tabular}{@{}c c c@{}}
+\textbf{11.} \pgraph[ytick distance=2]{-4}{4}{-8}{14}{(x+3)*(x-1)*(x-2)}{} &
+\textbf{12.} \pgraph{-3}{3}{-5}{5}{-x*(x-2)*(x+2)}{} &
+\textbf{13.} \pgraph[ytick distance=2]{-3}{3}{-6}{8}{x^3-x^2-4*x+4}{}\\[4pt]
+\textbf{14.} \pgraph{-3}{3}{-3}{5}{x^4-5*x^2+4}{} &
+\textbf{19.} \pgraph{-4}{5}{-6}{6}{0.6*(x+2)*(x-1)*(x-3)}{} &
+\textbf{20.} \pgraph{-3}{4}{-6}{6}{-(x+1)^2*(x-2)}{}\\[4pt]
+\textbf{21.} \pgraph[ytick distance=2]{-2}{4}{-6}{8}{(x+1)*(x-2)*(x-3)}{} &
+\textbf{22.} \pgraph[ytick distance=2]{-4}{3}{-6}{10}{-(x+3)*(x+1)*(x-2)}{} &
+\textbf{23.} \pgraph{-3.5}{2.5}{-6}{4}{(x+2)^2*(x-1)}{}\\[4pt]
+\textbf{24.} \pgraph{-2}{3}{-5}{3}{-x*(x+1)*(x-2)^2}{} & &
+\end{tabular}
+
+\smallskip
+{\footnotesize In 19 any graph with the same zeros and signs is correct (the answer graph is $0.6(x+2)(x-1)(x-3)$, scaled to fit).}
+
+\end{document}

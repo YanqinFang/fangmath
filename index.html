@@ -740,7 +740,7 @@ function pageHighSchool(v){
   const stop = c => c ? h("a", { class:"hs-stop", href:"#/course/" + c.id, style:"--c:" + c.color }, h("i", {}), c.title) : null;
   const arrow = () => h("span", { class:"hs-arr", "aria-hidden":"true" }, "→");
   const path = [];
-  core.filter(c => c.id !== "apstat").forEach(c => { path.push(stop(c), arrow()); });
+  core.filter(c => c.id !== "apstat" && c.id !== "em3").forEach(c => { path.push(stop(c), arrow()); });
   calc.forEach((c, i) => { path.push(stop(c)); path.push(i < calc.length - 1 ? h("span", { class:"hs-or" }, "or") : arrow()); });
   path.push(h("span", { class:"hs-college" }, h("span", { class:"hs-lab" }, "College"), college.map(stop)));
   const sec = (t, d, list) => list.length ? h("section", { class:"hs-sec" }, h("div", { class:"sec-head" }, h("div", {}, h("h2", {}, t), h("p", {}, d))), h("div", { class:"grid" }, list.map(courseCard))) : null;

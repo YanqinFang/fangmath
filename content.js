@@ -480,6 +480,15 @@ const COURSES = [
     ],
   },
   {
+    id: "em3", group: "High School", title: "Enhanced Math 3", short: "Enh. Math 3", color: "#00796B",
+    blurb: "Quadratic, exponential and logarithmic functions, equations, and inverse functions — with printable practice.",
+    units: [
+      { title: "1. Quadratic, Exponential & Logarithmic Functions; Inverses", lessons: [
+        { title: "Practice · Intercepts, Exponential & Log Graphs, Equations and Inverse Functions", worksheet: "materials/enhancedmath3/EM3_Quadratics_Exp_Log_Inverses_Worksheet.pdf", bw: true, summary: "45 problems: x- and y-intercepts of 10 quadratics; graphing 5 exponential and 5 logarithmic functions with domain, range, asymptote and intercepts; 5 calculator power equations such as $4(x+5)^{2.3}=8$; 5 exponential and 5 logarithmic equations; and 5 restricted functions with their graphs, domains, ranges and inverses. Graphing grids and a full answer key included." }
+      ] },
+    ],
+  },
+  {
     id: "precalc", group: "High School", title: "Precalculus", short: "Precalc", color: "#7B1FA2",
     blurb: "Functions of every kind, trigonometry, polar, vectors and matrices — follows the AP Precalculus units.",
     app: "practice/precalculus.html",

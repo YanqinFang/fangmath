@@ -31,6 +31,7 @@ const SITE = {
   email: "fangacademy@fangmath.com",
   youtube: "",            // your YouTube channel link, e.g. "https://www.youtube.com/@ProfFangMath"
   pma: "https://parentsmeetai.org",
+  coffee: "",             // your Buy Me a Coffee page, e.g. "https://buymeacoffee.com/yourname" -- leave "" to hide the button
 };
 
 /* ---------------- COURSE GROUPS (menu pages) ---------------- */

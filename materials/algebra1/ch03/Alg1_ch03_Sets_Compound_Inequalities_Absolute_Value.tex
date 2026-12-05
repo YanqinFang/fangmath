@@ -1,0 +1,666 @@
+% =====================================================================
+%  Sets and Compound Inequalities -- notes, examples, practice
+%  Black and white. Self-contained; compile with pdflatex.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in,headheight=14pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage{needspace}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{Fang Math}\quad Algebra 1}
+\fancyhead[R]{\small Sets, Compound Inequalities, Absolute Value}
+\fancyfoot[L]{\footnotesize\copyright\ 2026 Yanqin Fang (FangMath)}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---- black-and-white boxes ----
+\newtcolorbox{keybox}[1]{enhanced,colback=white,colframe=black,coltitle=black,
+  colbacktitle=white,fonttitle=\bfseries,title={#1},boxrule=0.8pt,arc=1.5mm,
+  titlerule=0.4pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{example}[1]{enhanced,breakable,colback=white,colframe=black,
+  boxrule=0.5pt,arc=1.5mm,left=6pt,right=6pt,top=3pt,bottom=3pt,
+  title={\bfseries #1},coltitle=black,colbacktitle=white,titlerule=0.3pt}
+
+\newcommand{\sect}[1]{\vspace{6pt}{\large\bfseries #1}\par\vspace{-4pt}\rule{\linewidth}{0.8pt}\par}
+
+% ---- number lines (black only) ----
+% \nline{min}{max}{body}: axis with integer ticks from min to max
+\newcommand{\nline}[3]{%
+  \begin{tikzpicture}[x=0.62cm,y=1cm,baseline=-3pt]
+    \draw[<->,thick] (#1-0.7,0)--(#2+0.7,0);
+    \foreach \t in {#1,...,#2}{\draw (\t,0.1)--(\t,-0.1) node[below=1pt]{\scriptsize$\t$};}
+    #3
+  \end{tikzpicture}}
+% closed / open endpoints
+\newcommand{\closedpt}[1]{\fill (#1,0) circle (3.2pt);}
+\newcommand{\openpt}[1]{\filldraw[fill=white,thick] (#1,0) circle (3.2pt);}
+\newcommand{\seg}[2]{\draw[line width=2.6pt] (#1,0)--(#2,0);}
+\newcommand{\rayleft}[2]{\draw[line width=2.6pt,->] (#1,0)--(#2-0.6,0);}   % from #1 toward #2 (left end)
+\newcommand{\rayright}[2]{\draw[line width=2.6pt,->] (#1,0)--(#2+0.6,0);}  % from #1 toward #2 (right end)
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Sets, Compound Inequalities,\\[2pt] Absolute Value Equations and Inequalities}\\[4pt]
+{\large Notes, Examples, and Practice}
+\end{center}
+Name: \rule{2.8in}{0.4pt}\hfill Date: \rule{1.4in}{0.4pt}
+
+% =====================================================================
+\sect{1. Sets: Intersection, Union, Empty Set}
+
+\begin{keybox}{Key ideas}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{1.25in} p{0.6in} p{4.0in}@{}}
+\textbf{Intersection} & $A\cap B$ & the elements in \textbf{both} $A$ \textbf{and} $B$ \quad (``and'')\\
+\textbf{Union} & $A\cup B$ & \textbf{collects all} the elements in $A$ \textbf{or} $B$ (or both) \quad (``or'')\\
+\textbf{Empty set} & $\varnothing$ & the set with \textbf{no} elements
+\end{tabular}
+
+\smallskip
+Memory aid: $\cap$ looks like an ``n'' for a\textbf{n}d; \ $\cup$ looks like a ``U'' for \textbf{U}nion.
+\end{keybox}
+
+\begin{example}{Example 1}
+Let $A=\{3,5,7\}$ and $B=\{1,3,4\}$.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item $A\cap B=\{3\}$, \ the \emph{intersection} of sets $A$ and $B$: \ $3$ is the only element in both.
+\item $A\cup B=\{1,3,4,5,7\}$, \ the \emph{union} of sets $A$ and $B$: \ it collects all the elements.
+      (List $3$ only once.)
+\end{itemize}
+\end{example}
+
+\begin{example}{Example 2 \ (empty set)}
+Let $C=\{2,8\}$. Then $A\cap C=\varnothing$, \ because $A=\{3,5,7\}$ and $C$ have no element in common.\\
+But $A\cup C=\{2,3,5,7,8\}$.
+\end{example}
+
+% =====================================================================
+\sect{2. Compound Inequalities with ``and''}
+
+\begin{keybox}{Key ideas}
+A compound inequality with \textbf{and} is true when \textbf{both} parts are true. Its solution is the
+\textbf{intersection} of the two solution sets.\\[3pt]
+$-2\le n-5<1$ \ means \ $-2\le n-5$ \ \textbf{and} \ $n-5<1$.\\[3pt]
+\textbf{One way:} do the same operation to all three parts at once.\\
+\textbf{2nd way:} split it into two inequalities, solve each, then keep the overlap.
+\end{keybox}
+
+\begin{example}{Example 3 \ (One way: all three parts at once)}
+\[
+\begin{array}{rcccl}
+-2 &\le& n-5 &<& 1\\
++5 && +5 && +5\\ \hline
+3 &\le& n &<& 6
+\end{array}
+\qquad\qquad
+\nline{1}{7}{\seg{3}{6}\closedpt{3}\openpt{6}}
+\]
+Closed dot at $3$ ($\le$ includes $3$), open dot at $6$ ($<$ excludes $6$).
+\end{example}
+
+\begin{example}{Example 4 \ (One way)}
+\[
+\begin{array}{rcccl}
+-3 &<& 4t-5 &<& 15\\
++5 && +5 && +5\\ \hline
+2 &<& 4t &<& 20\\
+\div4 && \div4 && \div4\\ \hline
+\tfrac12 &<& t &<& 5
+\end{array}
+\qquad\qquad
+\boxed{\ \tfrac12<t<5\ }
+\]
+\end{example}
+
+\begin{example}{Example 5 \ (2nd way: split into 2, then solve each)}
+\[
+-2\le n-5<1
+\quad\Longrightarrow\quad
+\underbrace{-2\le n-5}_{\textstyle n\ge 3}
+\quad\textbf{and}\quad
+\underbrace{n-5<1}_{\textstyle n<6}
+\]
+Both must be true, so keep the overlap (the intersection): \ $3\le n<6$, \ the same answer as Example 3.
+
+\medskip
+Same idea for Example 4:
+\[
+-3<4t-5<15
+\quad\Longrightarrow\quad
+\underbrace{-3<4t-5}_{\textstyle 2<4t,\ \ t>\frac12}
+\quad\textbf{and}\quad
+\underbrace{4t-5<15}_{\textstyle 4t<20,\ \ t<5}
+\quad\Longrightarrow\quad \tfrac12<t<5.
+\]
+\end{example}
+
+% =====================================================================
+\sect{3. Compound Inequalities with ``or''}
+
+\begin{keybox}{Key ideas}
+A compound inequality with \textbf{or} is true when \textbf{at least one} part is true.
+Its solution is the \textbf{union} of the two solution sets.
+Solve each part separately; the graph usually has two pieces pointing \emph{away} from each other.
+\end{keybox}
+
+\begin{example}{Example 6}
+Solve \ $x-3<-5$ \ \textbf{or} \ $x+1>4$.
+\[
+x<-2 \quad\textbf{or}\quad x>3
+\qquad\qquad
+\nline{-4}{5}{\rayleft{-2}{-4}\openpt{-2}\rayright{3}{5}\openpt{3}}
+\]
+\end{example}
+
+% =====================================================================
+\sect{4. Watch Out: Negative Coefficients and Special Cases}
+
+\begin{keybox}{Key ideas}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=1pt]
+\item Multiplying or dividing by a \textbf{negative} number \textbf{flips} every inequality sign.
+      Then rewrite the answer with the smaller number on the left.
+\item An ``and'' inequality whose two parts do not overlap has \textbf{no solution}: $\varnothing$.
+\item An ``or'' inequality whose two parts cover the whole number line has solution \textbf{all real numbers}.
+\end{itemize}
+\end{keybox}
+
+\begin{example}{Example 7 \ (negative coefficient)}
+\[
+\begin{array}{rcccl}
+-7 &\le& -3x+2 &<& 5\\
+-2 && -2 && -2\\ \hline
+-9 &\le& -3x &<& 3\\
+\div(-3) && \div(-3) && \div(-3)\quad\text{flip both signs!}\\ \hline
+3 &\ge& x &>& -1
+\end{array}
+\qquad\Longrightarrow\qquad
+\boxed{\,-1<x\le 3\,}
+\]
+\end{example}
+
+\begin{example}{Example 8 \ (special cases)}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item $x>4$ \ \textbf{and} \ $x<1$: \ no number is both bigger than $4$ and smaller than $1$. \ Solution: $\varnothing$.
+\item $x<5$ \ \textbf{or} \ $x>1$: \ every number is less than $5$ or greater than $1$ (or both). \ Solution: all real numbers.
+\end{itemize}
+\end{example}
+
+\vspace{4pt}
+\begin{keybox}{Summary}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+Word & Set operation & Solution keeps \dots & Typical graph\\
+\midrule
+\textbf{and} & intersection $\cap$ & values in \textbf{both} parts & one segment between two points\\
+\textbf{or}  & union $\cup$        & values in \textbf{either} part & two rays pointing apart\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+Closed dot $\bullet$ for $\le,\ \ge$ \qquad Open dot $\circ$ for $<,\ >$
+\end{keybox}
+
+\newpage
+% =====================================================================
+\sect{5. Absolute Value: Three Ways to Solve}
+
+\begin{keybox}{Three ways to solve absolute value equations and inequalities}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}p{0.75in} p{1.6in} p{1.05in} p{1.1in} p{1.15in}@{}}
+\toprule
+& Idea & $|x-a|=b$ & $|x-a|<b$ & $|x-a|>b$\\
+\midrule
+\textbf{Way 1}\newline Number line
+ & $|x-a|$ = the \textbf{distance} from $x$ to the \textbf{center} $a$
+ & the two points $b$ away: \ $a\pm b$
+ & \textbf{inside}: between $a-b$ and $a+b$
+ & \textbf{outside}: beyond $a-b$ and $a+b$\\
+\textbf{Way 2}\newline Function
+ & graph the V $y=|x-a|$ (tip at the center) and the line $y=b$
+ & where they \textbf{meet}
+ & where the V is \textbf{below} the line
+ & where the V is \textbf{above} the line\\
+\textbf{Way 3}\newline Algebra
+ & remove the bars
+ & $x-a=b$ \ \textbf{or} \ $x-a=-b$
+ & \textbf{In}: \ $-b<x-a<b$ \ (\textbf{and})
+ & \textbf{Out}: \ $x-a<-b$ \ \textbf{or} \ $x-a>b$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\textbf{Before any way:} \ isolate the absolute value. \
+(In an \emph{inequality}, flip the sign if you multiply or divide by a negative.)\\
+\textbf{Finding the center:} \ $|x+4|=|x-(-4)|$ has center $-4$. \
+With a coefficient, factor it out: \ $|2x-3|=2\,\bigl|x-\tfrac32\bigr|$, center $\tfrac32$.\\
+\textbf{Memory aid for Way 3:} \ less th\textbf{and}, \ great\textbf{or}. \
+All three ways must give the same answer, so one way can check another.
+\end{keybox}
+
+% ---------------------------------------------------------------------
+\begin{example}{Example 9 \ (one picture, three questions) \quad $|x-2|=3$, \ $|x-2|<3$, \ $|x-2|\ge3$}
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}
+\textbf{Way 2, function.} The V $y=|x-2|$ has its tip at the center $(2,0)$.
+It meets the line $y=3$ at $x=-1$ and $x=5$.\\[4pt]
+\begin{tikzpicture}[scale=0.5]
+  \draw[->] (-2.6,0)--(6.8,0) node[right]{\scriptsize$x$};
+  \draw[->] (0,-0.4)--(0,4.8) node[above]{\scriptsize$y$};
+  \foreach \t in {-2,-1,1,2,3,4,5,6}{\draw (\t,0.1)--(\t,-0.1);}
+  \foreach \t in {-1,2,5}{\node[below] at (\t,-0.1) {\scriptsize$\t$};}
+  \draw[thick] (-2.4,4.4)--(2,0)--(6.4,4.4) node[right]{\scriptsize$y=|x-2|$};
+  \draw[dashed] (-2.5,3)--(6.6,3);
+  \node[above,font=\scriptsize] at (3.6,3) {$y=3$};
+  \draw[dotted] (-1,3)--(-1,0) (5,3)--(5,0);
+  \fill (-1,3) circle (3pt) (5,3) circle (3pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+\textbf{Way 1, number line.} Center $2$, distance $3$.\\[2pt]
+\nline{-2}{6}{\fill (2,0) circle (1.6pt);
+  \draw[<->] (-1,0.45)--(2,0.45) node[midway,above]{\scriptsize$3$};
+  \draw[<->] (2,0.45)--(5,0.45) node[midway,above]{\scriptsize$3$};
+  \closedpt{-1}\closedpt{5}}\\[4pt]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l l@{}}
+$|x-2|=3$ & two points: \ $x=-1$ \textbf{or} $x=5$\\
+$|x-2|<3$ & inside: \ $-1<x<5$\\
+$|x-2|\ge3$ & outside: \ $x\le-1$ \textbf{or} $x\ge5$
+\end{tabular}
+\end{minipage}
+
+\medskip
+\textbf{Way 3, algebra.}\\[2pt]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}l l l@{}}
+$|x-2|=3$: & $x-2=3$ \ \textbf{or} \ $x-2=-3$ & $\Rightarrow\ x=5$ \ \textbf{or} \ $x=-1$\\
+$|x-2|<3$: & In: \ $-3<x-2<3$ & $\Rightarrow\ -1<x<5$\\
+$|x-2|\ge3$: & Out: \ $x-2\le-3$ \ \textbf{or} \ $x-2\ge3$ & $\Rightarrow\ x\le-1$ \ \textbf{or} \ $x\ge5$
+\end{tabular}
+
+\end{example}
+
+% =====================================================================
+\needspace{8\baselineskip}\textbf{\large 5A. \ Absolute Value Equations}
+
+\begin{example}{Example 10 \ (isolate first)}
+Solve $2|y+1|-4=6$.\\[2pt]
+\textbf{Isolate:} \ $2|y+1|=10$, \ so \ $|y+1|=5$, \ that is, \ $|y-(-1)|=5$.\\[2pt]
+\textbf{Way 1:} center $-1$, distance $5$: \ $y=-1-5=-6$ \ \textbf{or} \ $y=-1+5=4$.\\[2pt]
+\hspace*{1em}\nline{-7}{5}{\fill (-1,0) circle (1.6pt); \closedpt{-6}\closedpt{4}
+  \draw[<->] (-6,0.45)--(-1,0.45) node[midway,above]{\scriptsize$5$};
+  \draw[<->] (-1,0.45)--(4,0.45) node[midway,above]{\scriptsize$5$};}\\[4pt]
+\textbf{Way 3:} \ $y+1=5$ \ \textbf{or} \ $y+1=-5$ \ $\Rightarrow$ \ $y=4$ \ \textbf{or} \ $y=-6$. \ Same answer.\\[2pt]
+\textbf{Common mistake:} writing $2(y+1)-4=\pm6$ right away. Always isolate the absolute value first.
+\end{example}
+
+\begin{example}{Example 11 \ (one solution / no solution: see it with Way 2)}
+\begin{minipage}[t]{0.60\linewidth}
+\vspace{0pt}
+\textbf{(a)} $|3m-6|=0$. \ $|3m-6|=3|m-2|$: center $2$, distance $0$.\\
+The line $y=0$ only \textbf{touches the tip} of the V. \ One solution: $m=2$.\\[6pt]
+\textbf{(b)} $|n+4|+7=2 \ \Rightarrow\ |n+4|=-5$.\\
+The line $y=-5$ is \textbf{below the $x$-axis}, and the V is never below the $x$-axis
+(a distance can't be negative). They never meet: \ $\varnothing$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}
+\begin{tikzpicture}[scale=0.32]
+  \draw[->] (-9.5,0)--(1.5,0) node[right]{\scriptsize$n$};
+  \draw[->] (0,-6.2)--(0,4.5);
+  \draw[thick] (-8.3,4.3)--(-4,0)--(0.3,4.3);
+  \node[below] at (-4,0) {\scriptsize$-4$};
+  \draw[dashed] (-9.3,-5)--(1.3,-5) node[below left]{\scriptsize$y=-5$};
+  \node[font=\scriptsize,above] at (-8.3,4.3) {$y=|n+4|$};
+\end{tikzpicture}
+\end{minipage}
+\end{example}
+
+\begin{example}{Example 12 \ (variable on both sides: Way 2 shows why we check)}
+\begin{minipage}[t]{0.58\linewidth}
+\vspace{0pt}
+Solve $|x+2|=3x-6$.\\[2pt]
+Way 1 does not work directly, because the ``distance'' $3x-6$ changes with $x$.\\[4pt]
+\textbf{Way 3:}\\
+$x+2=3x-6 \Rightarrow x=4$ \ \textbf{or} \ $x+2=-(3x-6) \Rightarrow x=1$.\\[2pt]
+\textbf{Check:} \ $x=4$: \ $|6|=6=3(4)-6$ \ \checkmark\\
+\hspace*{3.2em}$x=1$: \ $|3|=3$ but $3(1)-6=-3$ \ \texttimes\ \ (\textbf{extraneous})\\[4pt]
+\textbf{Way 2:} the V $y=|x+2|$ and the line $y=3x-6$ meet \textbf{only once}, at $(4,6)$.
+At $x=1$ the line is at $-3$, far below the V. \ Solution: $x=4$ only.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{0pt}
+\begin{tikzpicture}[scale=0.33]
+  \draw[->] (-4,0)--(6.6,0) node[right]{\scriptsize$x$};
+  \draw[->] (0,-4.5)--(0,8.6) node[above]{\scriptsize$y$};
+  \foreach \t in {-2,1,4}{\draw (\t,0.15)--(\t,-0.15) node[below]{\scriptsize$\t$};}
+  \draw[thick] (-3.8,1.8)--(-2,0)--(6,8) node[right]{\scriptsize$y=|x+2|$};
+  \draw[dashed] (0.6,-4.2) node[right]{\scriptsize$y=3x-6$}--(4.7,8.1);
+  \fill (4,6) circle (5pt); \node[right] at (4,5.6) {\scriptsize$(4,6)$};
+  \fill (1,3) circle (3.5pt); \draw (1,-3) circle (5pt);
+  \draw[dotted] (1,3)--(1,-3);
+\end{tikzpicture}
+\end{minipage}
+\end{example}
+
+% =====================================================================
+\needspace{16\baselineskip}\textbf{\large 5B. \ Absolute Value Inequalities}
+
+\begin{example}{Example 13 \ (In) \quad $|x|\le1$}
+\begin{minipage}[t]{0.56\linewidth}
+\textbf{Way 1:} the distance between $x$ and $0$ is less than or equal to $1$,
+so $x$ has to be between $-1$ and $1$.\\[4pt]
+\nline{-2}{2}{\seg{-1}{1}\closedpt{-1}\closedpt{1}
+  \draw[<->] (0,0.45)--(1,0.45) node[midway,above]{\scriptsize$1$};
+  \draw[<->] (-1,0.45)--(0,0.45) node[midway,above]{\scriptsize$1$};}\\[4pt]
+\textbf{Way 3:} \ In: \ $-1\le x\le1$.\\[2pt]
+Check $x=-\tfrac23$: \ $\left|-\tfrac23\right|=\tfrac23<1$ \ \checkmark\\[2pt]
+\textbf{Answer:} \ $-1\le x\le1$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\linewidth}
+\vspace{0pt}
+\textbf{Way 2:} where is $y=|x|$ on or \emph{below} $y=1$?\\[2pt]
+\begin{tikzpicture}[scale=0.75]
+  \draw[->] (-2.6,0)--(2.7,0) node[right]{\scriptsize$x$};
+  \draw[->] (0,-0.3)--(0,2.6) node[above]{\scriptsize$y$};
+  \foreach \t in {-2,-1,1,2}{\draw (\t,0.07)--(\t,-0.07) node[below]{\scriptsize$\t$};}
+  \draw[thick] (-2.4,2.4)--(0,0)--(2.4,2.4) node[right]{\scriptsize$y=|x|$};
+  \draw[dashed] (-2.5,1) node[above right]{\scriptsize$y=1$}--(2.5,1);
+  \draw[dotted] (-1,1)--(-1,0) (1,1)--(1,0);
+  \draw[line width=2.4pt] (-1,0)--(1,0);
+  \fill (-1,0) circle (2.5pt) (1,0) circle (2.5pt);
+\end{tikzpicture}
+\end{minipage}
+\end{example}
+
+\begin{example}{Example 14 \ (Out) \quad $|x|\ge1$}
+\begin{minipage}[t]{0.56\linewidth}
+\textbf{Way 1:} the distance from $0$ is \emph{at least} $1$,
+so $x$ is outside the interval from $-1$ to $1$.\\[4pt]
+\nline{-3}{3}{\rayleft{-1}{-3}\closedpt{-1}\rayright{1}{3}\closedpt{1}}\\[4pt]
+\textbf{Way 3:} \ Out: \ $x\le-1$ \ \textbf{or} \ $x\ge1$.\\[2pt]
+\textbf{Answer:} \ $x\le-1$ \ \textbf{or} \ $x\ge1$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\linewidth}
+\vspace{0pt}
+\textbf{Way 2:} where is $y=|x|$ on or \emph{above} $y=1$?\\[2pt]
+\begin{tikzpicture}[scale=0.75]
+  \draw[->] (-2.6,0)--(2.7,0) node[right]{\scriptsize$x$};
+  \draw[->] (0,-0.3)--(0,2.6) node[above]{\scriptsize$y$};
+  \foreach \t in {-2,-1,1,2}{\draw (\t,0.07)--(\t,-0.07) node[below]{\scriptsize$\t$};}
+  \draw[thick] (-2.4,2.4)--(0,0)--(2.4,2.4) node[right]{\scriptsize$y=|x|$};
+  \draw[dashed] (-2.5,1) node[above right]{\scriptsize$y=1$}--(2.5,1);
+  \draw[dotted] (-1,1)--(-1,0) (1,1)--(1,0);
+  \draw[line width=2.4pt,->] (-1,0)--(-2.6,0);
+  \draw[line width=2.4pt,->] (1,0)--(2.6,0);
+  \fill (-1,0) circle (2.5pt) (1,0) circle (2.5pt);
+\end{tikzpicture}
+\end{minipage}
+\end{example}
+
+\begin{example}{Example 15 \ (In, with a coefficient)}
+Solve $|2x-3|<7$.\\[2pt]
+\textbf{Way 1:} \ $|2x-3|=2\,\bigl|x-\tfrac32\bigr|<7$, \ so \ $\bigl|x-\tfrac32\bigr|<\tfrac72$:
+center $\tfrac32$, distance $\tfrac72$, inside: \ $\tfrac32-\tfrac72<x<\tfrac32+\tfrac72$, \ so \ $-2<x<5$.\\[4pt]
+\hspace*{1em}\nline{-3}{6}{\seg{-2}{5}\openpt{-2}\openpt{5}\fill (1.5,0) circle (1.6pt);
+  \draw[<->] (-2,0.45)--(1.5,0.45) node[midway,above]{\scriptsize$\frac72$};
+  \draw[<->] (1.5,0.45)--(5,0.45) node[midway,above]{\scriptsize$\frac72$};}\\[4pt]
+\textbf{Way 3:} \ In: \ $-7<2x-3<7 \Rightarrow -4<2x<10 \Rightarrow -2<x<5$. \ Same answer. \
+Check $x=0$: $|{-3}|=3<7$ \checkmark
+\end{example}
+
+\begin{example}{Example 16 \ (Out, isolate first)}
+Solve $|x+4|-3\ge2$.\\[2pt]
+\textbf{Isolate:} \ $|x+4|\ge5$, \ that is, \ $|x-(-4)|\ge5$.\\[2pt]
+\textbf{Way 1:} center $-4$, distance at least $5$, outside: \ $x\le-9$ \ \textbf{or} \ $x\ge1$.\\[4pt]
+\hspace*{1em}\nline{-11}{3}{\rayleft{-9}{-11}\closedpt{-9}\rayright{1}{3}\closedpt{1}\fill (-4,0) circle (1.6pt);
+  \draw[<->] (-9,0.45)--(-4,0.45) node[midway,above]{\scriptsize$5$};
+  \draw[<->] (-4,0.45)--(1,0.45) node[midway,above]{\scriptsize$5$};}\\[4pt]
+\textbf{Way 3:} \ Out: \ $x+4\le-5$ \ \textbf{or} \ $x+4\ge5 \Rightarrow x\le-9$ \ \textbf{or} \ $x\ge1$. \
+Check $x=2$: $|6|-3=3\ge2$ \checkmark
+\end{example}
+
+\begin{example}{Example 17 \ (special cases: $b$ is negative, see it with Way 2)}
+The line $y=-3$ lies below the $x$-axis, and the V $y=|x-2|$ is never below the $x$-axis.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item $|x-2|<-3$: \ the V is never below the line. \ Solution: $\varnothing$.
+\item $|x-2|>-3$: \ the V is always above the line. \ Solution: all real numbers.
+\end{itemize}
+\end{example}
+
+\begin{keybox}{Summary: absolute value, three ways}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+ & Number line (Way 1) & Function (Way 2) & Algebra (Way 3)\\
+\midrule
+$|x-a|=b$ & two points, $b$ from $a$ & V meets line & $x-a=\pm b$\\
+$|x-a|<b$ & inside & V below line & In: \ $-b<x-a<b$\\
+$|x-a|>b$ & outside & V above line & Out: \ $x-a<-b$ \textbf{or} $x-a>b$\\
+$b=0$ & just the center & line touches the tip & $x-a=0$\\
+$b<0$ & impossible distance & line below the $x$-axis & $=$ or $<$: $\varnothing$; \ $>$: all reals\\
+\bottomrule
+\end{tabular}
+\end{keybox}
+
+\newpage
+% =====================================================================
+\sect{Practice}
+Show your work. Graph each solution on the number line.
+
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=6pt]
+\item Let $A=\{1,3,5,7,9\}$, $B=\{3,6,9\}$, and $C=\{2,4\}$. Find
+      \ (a) $A\cap B$ \quad (b) $A\cup B$ \quad (c) $A\cap C$.
+\vspace{0.9in}
+
+\item Solve and graph: \ $-5\le x+2<4$.
+\vspace{0.8in}
+
+\hspace*{1.2em}\nline{-8}{4}{}
+\vspace{0.3in}
+
+\item Solve $1<2k-5\le 9$ \textbf{two ways}: \ (a) all three parts at once; \ (b) split into two inequalities.
+      Do you get the same answer?
+\vspace{1.4in}
+
+\item Solve and graph: \ $-4<-2p+6\le 10$. \ (Careful with the sign!)
+\vspace{0.9in}
+
+\hspace*{1.2em}\nline{-4}{7}{}
+\vspace{0.3in}
+
+\item Solve and graph: \ $3n+1<-5$ \ \textbf{or} \ $2n-3\ge 7$.
+\vspace{0.9in}
+
+\hspace*{1.2em}\nline{-4}{7}{}
+\end{enumerate}
+
+\newpage
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=6pt,start=6]
+\item Solve and graph: \ $|x+4|=9$. \ (Try Way 1: center and distance.)
+\vspace{0.8in}
+
+\hspace*{1.2em}\nline{-14}{6}{}
+\vspace{0.3in}
+
+\item Solve: \ $3|2p-1|+2=17$.
+\vspace{1.2in}
+
+\item Solve each equation. Tell how many solutions it has.\\[2pt]
+      (a) $|5k+10|=0$ \qquad\qquad (b) $|w-6|+9=4$
+\vspace{1.2in}
+
+\item Solve $|2x-5|=x+1$ with Way 3. \ Check each answer in the original equation.
+\vspace{1.4in}
+\end{enumerate}
+
+\newpage
+{\bfseries More Absolute Value Equation Practice by Type}\par
+Use any way (number line, function, or algebra), then use a second way to check.\par\vspace{2pt}
+
+\textbf{Type A: two solutions} \ ($|A|=b$ with $b>0$)
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=4pt,start=10]
+\item $|m+6|=2$ \vspace{0.62in}
+\item $|3x-1|=8$ \vspace{0.62in}
+\end{enumerate}
+
+\textbf{Type B: isolate the absolute value first}
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=4pt,start=12]
+\item $|k-2|+5=11$ \vspace{0.62in}
+\item $-4|t+3|+1=-19$ \vspace{0.62in}
+\end{enumerate}
+
+\textbf{Type C: one solution or no solution}
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=4pt,start=14]
+\item $|2a-8|+3=3$ \vspace{0.62in}
+\item $5|r+1|+12=2$ \vspace{0.62in}
+\end{enumerate}
+
+\textbf{Type D: variable on both sides (check every answer!)}
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=4pt,start=16]
+\item $|x-4|=2x+1$ \vspace{0.9in}
+\item $|3y+2|=y+6$ \vspace{0.6in}
+\end{enumerate}
+
+\newpage
+{\bfseries Absolute Value Inequality Practice by Type}\par
+Solve each one with \textbf{Way 1} (number line: center and distance) or \textbf{Way 2} (function graph) first,
+then confirm with \textbf{Way 3} (algebra: In or Out).\par\vspace{2pt}
+
+\textbf{Type E: In-style} \ ($<$ or $\le$)
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=2pt,start=18]
+\item $|x-1|\le4$ \vspace{0.32in}\\ \nline{-5}{7}{}
+\item $|3p+2|<11$ \vspace{0.32in}\\ \nline{-6}{4}{}
+\end{enumerate}
+
+\textbf{Type F: Out-style} \ ($>$ or $\ge$)
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=2pt,start=20]
+\item $|y+2|>3$ \vspace{0.32in}\\ \nline{-7}{3}{}
+\item $|2k-5|\ge9$ \vspace{0.32in}\\ \nline{-4}{9}{}
+\end{enumerate}
+
+\textbf{Type G: isolate first} \ (watch for a negative!)
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=2pt,start=22]
+\item $2|m-3|+1<9$ \vspace{0.32in}\\ \nline{-3}{9}{}
+\item $-3|n+1|\le-12$ \vspace{0.32in}\\ \nline{-7}{5}{}
+\end{enumerate}
+
+\textbf{Type H: special cases}
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=2pt,start=24]
+\item $|w+6|<-1$ \vspace{0.22in}
+\item $|4r-3|\ge-2$ \vspace{0.22in}
+\end{enumerate}
+
+\newpage
+\textbf{Type I: one problem, three ways}
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=4pt,start=26]
+\item Solve $|x+1|\le2$ \ (a) with the number line, \ (b) with the function graph, \ (c) with algebra.\\[4pt]
+  (a)\ \nline{-5}{3}{}\\[8pt]
+  (b)\ \begin{tikzpicture}[scale=0.45,baseline=(o)]
+    \coordinate (o) at (0,2);
+    \draw[step=1,gray!50,very thin] (-5,0) grid (3,4);
+    \draw[->] (-5.3,0)--(3.4,0) node[right]{\scriptsize$x$};
+    \draw[->] (0,-0.3)--(0,4.4) node[above]{\scriptsize$y$};
+    \foreach \t in {-5,...,3}{\node[below] at (\t,0) {\tiny$\t$};}
+    \foreach \t in {1,...,4}{\node[left] at (0,\t) {\tiny$\t$};}
+  \end{tikzpicture}
+  \qquad (c)\vspace{0.9in}
+\item Solve $|x-3|>1$ \ (a) with the number line, \ (b) with the function graph, \ (c) with algebra.\\[4pt]
+  (a)\ \nline{-1}{7}{}\\[8pt]
+  (b)\ \begin{tikzpicture}[scale=0.45,baseline=(o)]
+    \coordinate (o) at (0,2);
+    \draw[step=1,gray!50,very thin] (-1,0) grid (7,4);
+    \draw[->] (-1.3,0)--(7.4,0) node[right]{\scriptsize$x$};
+    \draw[->] (0,-0.3)--(0,4.4) node[above]{\scriptsize$y$};
+    \foreach \t in {-1,...,7}{\node[below] at (\t,0) {\tiny$\t$};}
+    \foreach \t in {1,...,4}{\node[left] at (0,\t) {\tiny$\t$};}
+  \end{tikzpicture}
+  \qquad (c)\vspace{0.9in}
+\end{enumerate}
+
+\newpage
+% =====================================================================
+\sect{Answer Key}
+
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=6pt]
+\item (a) $A\cap B=\{3,9\}$ \quad (b) $A\cup B=\{1,3,5,6,7,9\}$ \quad (c) $A\cap C=\varnothing$
+
+\item $-5\le x+2<4 \ \Rightarrow\ -7\le x<2$ \qquad (subtract $2$ from all three parts)\\[4pt]
+      \nline{-8}{4}{\seg{-7}{2}\closedpt{-7}\openpt{2}}
+
+\item (a) $1<2k-5\le9 \ \Rightarrow\ 6<2k\le14 \ \Rightarrow\ 3<k\le7$\\[2pt]
+      (b) $1<2k-5\Rightarrow k>3$ \ \textbf{and} \ $2k-5\le9\Rightarrow k\le7$; \ overlap: $3<k\le7$. \ Same answer.\\[4pt]
+      \nline{1}{9}{\seg{3}{7}\openpt{3}\closedpt{7}}
+
+\item $-4<-2p+6\le10 \ \Rightarrow\ -10<-2p\le4 \ \Rightarrow\ 5>p\ge-2$ \ (divide by $-2$, flip), \ so $-2\le p<5$.\\[4pt]
+      \nline{-4}{7}{\seg{-2}{5}\closedpt{-2}\openpt{5}}
+
+\item $3n+1<-5\Rightarrow n<-2$ \quad \textbf{or} \quad $2n-3\ge7\Rightarrow n\ge5$.\\[4pt]
+      \nline{-4}{7}{\rayleft{-2}{-4}\openpt{-2}\rayright{5}{7}\closedpt{5}}
+
+\item $x+4=9$ \ \textbf{or} \ $x+4=-9$, \ so $x=5$ \ \textbf{or} \ $x=-13$.\\[4pt]
+      \nline{-14}{6}{\closedpt{-13}\closedpt{5}}
+
+\item $3|2p-1|=15 \Rightarrow |2p-1|=5 \Rightarrow 2p-1=\pm5$, \ so $p=3$ \ \textbf{or} \ $p=-2$.
+
+\item (a) $5k+10=0$, \ $k=-2$: \ one solution. \quad
+      (b) $|w-6|=-5$: \ no solution, $\varnothing$.
+
+\item $2x-5=x+1\Rightarrow x=6$ \ \textbf{or} \ $2x-5=-(x+1)\Rightarrow 3x=4\Rightarrow x=\tfrac43$.\\
+      Check: $x=6$: $|7|=7=6+1$ \checkmark; \ $x=\tfrac43$: $|\tfrac83-5|=\tfrac73=\tfrac43+1$ \checkmark. \ Both work.
+
+\item $m+6=\pm2$, \ so $m=-4$ \ \textbf{or} \ $m=-8$.
+\item $3x-1=8\Rightarrow x=3$ \ \textbf{or} \ $3x-1=-8\Rightarrow x=-\tfrac73$.
+\item $|k-2|=6$, \ so $k=8$ \ \textbf{or} \ $k=-4$.
+\item $-4|t+3|=-20\Rightarrow|t+3|=5$, \ so $t=2$ \ \textbf{or} \ $t=-8$. \ (Dividing by $-4$ here is fine: it's an equation, not an inequality.)
+\item $|2a-8|=0\Rightarrow a=4$: \ one solution.
+\item $5|r+1|=-10\Rightarrow|r+1|=-2$: \ no solution, $\varnothing$.
+\item $x-4=2x+1\Rightarrow x=-5$ \ \textbf{or} \ $x-4=-(2x+1)\Rightarrow x=1$.\\
+      Check: $x=-5$: $|-9|=9$ but $2(-5)+1=-9$ \ \texttimes\ (extraneous); \ $x=1$: $|-3|=3=2(1)+1$ \checkmark. \ Solution: $x=1$.
+\item $3y+2=y+6\Rightarrow y=2$ \ \textbf{or} \ $3y+2=-(y+6)\Rightarrow y=-2$.\\
+      Check: $y=2$: $|8|=8=2+6$ \checkmark; \ $y=-2$: $|-4|=4=-2+6$ \checkmark. \ Both work.
+
+\item Center $1$, distance $4$, In: \ $1-4\le x\le1+4$. \ Algebra: $-4\le x-1\le4 \Rightarrow -3\le x\le5$.\\[2pt]
+      \nline{-5}{7}{\seg{-3}{5}\closedpt{-3}\closedpt{5}}
+\item $|3p+2|=3\,|p+\tfrac23|<11 \Rightarrow |p-(-\tfrac23)|<\tfrac{11}{3}$: center $-\tfrac23$, distance $\tfrac{11}{3}$, In.\\
+      Algebra: $-11<3p+2<11 \Rightarrow -13<3p<9 \Rightarrow -\tfrac{13}{3}<p<3$.\\[2pt]
+      \nline{-6}{4}{\seg{-4.333}{3}\openpt{-4.333}\openpt{3}\node[above=3pt] at (-4.333,0) {\scriptsize$-\frac{13}{3}$};}
+\item Center $-2$, distance $3$, Out. \ Algebra: $y+2<-3$ \textbf{or} $y+2>3 \Rightarrow y<-5$ \textbf{or} $y>1$.\\[2pt]
+      \nline{-7}{3}{\rayleft{-5}{-7}\openpt{-5}\rayright{1}{3}\openpt{1}}
+\item $|2k-5|=2\,|k-\tfrac52|\ge9 \Rightarrow |k-\tfrac52|\ge\tfrac92$: center $\tfrac52$, distance $\tfrac92$, Out.\\
+      Algebra: $2k-5\le-9$ \textbf{or} $2k-5\ge9 \Rightarrow k\le-2$ \textbf{or} $k\ge7$.\\[2pt]
+      \nline{-4}{9}{\rayleft{-2}{-4}\closedpt{-2}\rayright{7}{9}\closedpt{7}}
+\item $2|m-3|<8 \Rightarrow |m-3|<4$: center $3$, distance $4$, In. \ Algebra: $-4<m-3<4 \Rightarrow -1<m<7$.\\[2pt]
+      \nline{-3}{9}{\seg{-1}{7}\openpt{-1}\openpt{7}}
+\item Divide by $-3$ and \textbf{flip}: $|n+1|\ge4$: center $-1$, distance $4$, Out.\\
+      Algebra: $n+1\le-4$ \textbf{or} $n+1\ge4 \Rightarrow n\le-5$ \textbf{or} $n\ge3$.\\[2pt]
+      \nline{-7}{5}{\rayleft{-5}{-7}\closedpt{-5}\rayright{3}{5}\closedpt{3}}
+\item No solution, $\varnothing$ \ (an absolute value is never less than $-1$).
+\item All real numbers \ (an absolute value is always $\ge0>-2$).
+
+\item (a) Center $-1$, distance $2$, In: \ $-1-2\le x\le-1+2$. \
+      (b) The V of $y=|x+1|$ (tip at $(-1,0)$) is on or below $y=2$ for $-3\le x\le1$. \
+      (c) $-2\le x+1\le2$. \ \textbf{Answer:} $-3\le x\le1$.\\[2pt]
+      \nline{-5}{3}{\seg{-3}{1}\closedpt{-3}\closedpt{1}}
+\item (a) Center $3$, distance $1$, Out. \
+      (b) The V of $y=|x-3|$ (tip at $(3,0)$) is above $y=1$ for $x<2$ or $x>4$. \
+      (c) $x-3<-1$ \textbf{or} $x-3>1$. \ \textbf{Answer:} $x<2$ \textbf{or} $x>4$.\\[2pt]
+      \nline{-1}{7}{\rayleft{2}{-1}\openpt{2}\rayright{4}{7}\openpt{4}}
+\end{enumerate}
+
+\end{document}

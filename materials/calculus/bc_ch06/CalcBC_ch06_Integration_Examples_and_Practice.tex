@@ -1,0 +1,588 @@
+% =====================================================================
+%  AP Calculus BC -- Chapters 5 & 7: Integration
+%  Summary, one worked example and one practice problem for every type.
+%  Fang Math house style. Self-contained; compile with pdflatex (twice).
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.8in,headheight=15pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage{needspace}
+
+\definecolor{FangBlue}{HTML}{1F4E79}
+\definecolor{FangLight}{HTML}{E8EEF5}
+\definecolor{FangGold}{HTML}{C9932B}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{FangBlue}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{FangBlue}\textbf{Fang Math}\quad AP Calculus BC}
+\fancyhead[R]{\small\color{FangBlue}Chapters 5 \& 7: Integration}
+\fancyfoot[L]{\footnotesize\color{gray}\copyright\ 2026 Yanqin Fang (FangMath)}
+\fancyfoot[R]{\footnotesize\color{gray}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% ---- section bar ----
+\newcommand{\sect}[2]{\needspace{12\baselineskip}\vspace{8pt}%
+  \begin{tcolorbox}[colback=FangBlue,colframe=FangBlue,coltext=white,arc=1.5mm,
+    left=6pt,right=6pt,top=3pt,bottom=3pt,boxsep=0pt]
+  {\large\bfseries #1}\hfill{\small #2}\end{tcolorbox}\vspace{-2pt}}
+% ---- summary ----
+\newtcolorbox{summary}{enhanced,breakable,colback=FangLight,colframe=FangBlue,
+  boxrule=0.6pt,arc=2mm,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={Summary},fonttitle=\bfseries\small,coltitle=FangBlue,colbacktitle=FangLight,
+  attach boxed title to top left={yshift=-2mm,xshift=4mm},boxed title style={boxrule=0.6pt,colframe=FangBlue}}
+% ---- problem type ----
+\newcommand{\ptype}[1]{\needspace{9\baselineskip}\par\vspace{6pt}%
+  {\bfseries\color{FangBlue}\large #1}\par\vspace{1pt}}
+% ---- example ----
+\newtcolorbox{ex}{enhanced,breakable,colback=white,colframe=FangBlue!60,boxrule=0.5pt,
+  arc=1.5mm,left=6pt,right=6pt,top=3pt,bottom=3pt,
+  borderline west={2.5pt}{0pt}{FangBlue}}
+\newcommand{\exlabel}{{\color{FangBlue}\textbf{Example.}}\ }
+% ---- practice ----
+\newcounter{pr}
+\newcommand{\prac}[2]{\refstepcounter{pr}\par\smallskip
+  {\color{FangGold}\textbf{Practice \thepr.}}\ #1\par\vspace{#2}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{FangBlue} AP Calculus BC: Integration}\\[3pt]
+{\large Chapters 5 \& 7 \quad Summary $\cdot$ Examples $\cdot$ Practice}
+\end{center}
+Name: \rule{2.6in}{0.4pt}\hfill Date: \rule{1.4in}{0.4pt}
+
+\smallskip
+{\small Each section starts with a summary. Every problem type has one worked \textbf{Example}
+and one \textbf{Practice} problem. Answers to all practice problems are at the end.}
+
+% =====================================================================
+\sect{1. Antiderivatives}{5-1, 4-9}
+\begin{summary}
+\begin{tabular}{@{}l l@{}}
+$\displaystyle\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\ (n\ne-1)$ &
+$\displaystyle\int \frac1x\,dx=\ln|x|+C$ \qquad $\displaystyle\int e^x\,dx=e^x+C$\\[8pt]
+$\displaystyle\int\cos x\,dx=\sin x+C$ \ \ $\displaystyle\int\sin x\,dx=-\cos x+C$ &
+$\displaystyle\int\sec^2x\,dx=\tan x+C$ \ \ $\displaystyle\int\sec x\tan x\,dx=\sec x$
+\end{tabular}
+
+\smallskip
+Rewrite roots and fractions as powers first ($\sqrt x=x^{1/2}$, \ $\frac{1}{x^3}=x^{-3}$).
+Always add $+C$. An \textbf{initial condition} such as $f(1)=4$ lets you find $C$.
+\end{summary}
+
+\ptype{Type 1.1 \ Power rule}
+\begin{ex}\exlabel $\displaystyle\int\Bigl(3x^2-\frac{4}{x^3}+\sqrt x\Bigr)dx
+=\int\bigl(3x^2-4x^{-3}+x^{1/2}\bigr)dx
+= x^3+2x^{-2}+\tfrac23x^{3/2}+C .$
+\end{ex}
+\prac{$\displaystyle\int\Bigl(6x^2-\frac{2}{x^2}+4\sqrt x\Bigr)dx$}{0.6in}
+
+\ptype{Type 1.2 \ Trig, exponential and $\ln$}
+\begin{ex}\exlabel $\displaystyle\int\Bigl(2\cos x-3e^x+\frac5x\Bigr)dx=2\sin x-3e^x+5\ln|x|+C .$
+\end{ex}
+\prac{$\displaystyle\int\Bigl(\sec^2x+4\sin x-\frac1x\Bigr)dx$}{0.6in}
+
+\ptype{Type 1.3 \ Initial value problem (find $C$)}
+\begin{ex}\exlabel $f'(x)=6x^2-2x$ and $f(1)=4$. Find $f(x)$.\\[2pt]
+$f(x)=2x^3-x^2+C$. \ Then $f(1)=2-1+C=4$, so $C=3$: \quad $\boxed{f(x)=2x^3-x^2+3}$.
+\end{ex}
+\prac{$f''(x)=12x$, \ $f'(0)=2$, \ $f(0)=-1$. Find $f(x)$.}{0.8in}
+
+% =====================================================================
+\sect{2. Riemann Sums: Left, Right, Midpoint, Trapezoid}{5-1}
+\begin{summary}
+Split $[a,b]$ into $n$ pieces of width $\Delta x=\dfrac{b-a}{n}$. Each rectangle's area is
+(width)$\times$(height).\\[3pt]
+\begin{tabular}{@{}l l@{}}
+\textbf{Left} $L_n$ & heights at the \emph{left} end of each piece: \ $\Delta x\,[f(x_0)+f(x_1)+\dots+f(x_{n-1})]$\\
+\textbf{Right} $R_n$ & heights at the \emph{right} end: \ $\Delta x\,[f(x_1)+f(x_2)+\dots+f(x_n)]$\\
+\textbf{Midpoint} $M_n$ & heights at the \emph{middle} of each piece\\
+\textbf{Trapezoid} $T_n$ & $\frac{\Delta x}{2}\,[f(x_0)+2f(x_1)+\dots+2f(x_{n-1})+f(x_n)]=\frac{L_n+R_n}{2}$
+\end{tabular}
+
+\smallskip
+\textbf{Over or under?} \ $f$ increasing: $L$ under, $R$ over (decreasing: reversed). \
+$f$ concave up: $M$ under, $T$ over (concave down: reversed).\\
+\textbf{Tables with unequal widths:} use each interval's own width. \textbf{Units:} (rate units)$\times$(time units).
+\end{summary}
+
+\ptype{Type 2.1 \ All four sums from a function}
+\begin{ex}\exlabel $f(x)=x^2+1$ on $[0,4]$ with $n=4$, so $\Delta x=1$ and $x=0,1,2,3,4$ give $f=1,2,5,10,17$.\\[3pt]
+\begin{tabular}{@{}l l@{}}
+Left: & $1(1+2+5+10)=18$\\
+Right: & $1(2+5+10+17)=34$\\
+Midpoint ($x=0.5,1.5,2.5,3.5$): & $1(1.25+3.25+7.25+13.25)=25$\\
+Trapezoid: & $\frac12(18+34)=26$
+\end{tabular}
+
+\smallskip
+Exact value: $\int_0^4(x^2+1)\,dx=\frac{76}{3}\approx25.33$. \ $f$ is increasing and concave up,
+so $L$ and $M$ are under; $R$ and $T$ are over. \checkmark
+\end{ex}
+\prac{$f(x)=4-x^2$ on $[0,2]$ with $n=4$. Find $L_4$, $R_4$, $M_4$ and $T_4$. Which are overestimates?}{1.2in}
+
+\ptype{Type 2.2 \ Sums from a table with unequal widths (state units)}
+\begin{ex}\exlabel Water flows into a tank at rate $r(t)$ gallons per minute.\\[3pt]
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline $t$ (min) & 0 & 2 & 5 & 9 & 10\\ \hline $r(t)$ (gal/min) & 4 & 7 & 10 & 6 & 5\\ \hline
+\end{tabular}
+\quad Widths: $2,\ 3,\ 4,\ 1$.\\[4pt]
+Left: $2(4)+3(7)+4(10)+1(6)=75$ gal. \quad Right: $2(7)+3(10)+4(6)+1(5)=73$ gal.\\
+Trapezoid: $2\cdot\frac{4+7}{2}+3\cdot\frac{7+10}{2}+4\cdot\frac{10+6}{2}+1\cdot\frac{6+5}{2}
+=11+25.5+32+5.5=74$ gallons.\\
+Meaning: about $74$ gallons flow in during the first $10$ minutes.
+\end{ex}
+\prac{A car's velocity $v(t)$ is given in miles per hour.
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline $t$ (hr) & 0 & 1 & 3 & 4 & 7\\ \hline $v(t)$ (mph) & 20 & 30 & 24 & 40 & 34\\ \hline
+\end{tabular}\\[2pt]
+Estimate $\int_0^7 v(t)\,dt$ with a left, a right and a trapezoidal sum. What do the units mean?}{1.0in}
+
+% =====================================================================
+\sect{3. Limit of a Riemann Sum and Properties of Integrals}{5-2}
+\begin{summary}
+\textbf{Definition:} \ $\displaystyle\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n} f(x_i)\,\Delta x$,
+\quad $\Delta x=\frac{b-a}{n}$, \quad $x_i=a+i\,\Delta x$ (right endpoints).\\[3pt]
+\textbf{Reading a limit:} find $\Delta x$ (the factor like $\frac{3}{n}$), then $a$ (the number added to $i\Delta x$),
+then $b=a+(b-a)$, then $f$.\\[3pt]
+\textbf{Properties:} \
+$\int_a^a f=0$; \quad $\int_b^a f=-\int_a^b f$; \quad $\int_a^b f+\int_b^c f=\int_a^c f$; \quad
+$\int_a^b [kf\pm g]=k\int_a^b f\pm\int_a^b g$.
+\end{summary}
+
+\ptype{Type 3.1 \ Limit of a sum $\to$ definite integral}
+\begin{ex}\exlabel $\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\Bigl(1+\frac{2i}{n}\Bigr)^2\frac{2}{n}$.
+\quad $\Delta x=\frac2n$, \ $a=1$, \ $b=1+2=3$, \ $f(x)=x^2$:
+\[
+=\int_1^3x^2\,dx=\frac{x^3}{3}\Big|_1^3=9-\frac13=\frac{26}{3}.
+\]
+\end{ex}
+\prac{Write as a definite integral and evaluate: \
+$\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\sqrt{\frac{4i}{n}}\cdot\frac{4}{n}$}{0.8in}
+
+\ptype{Type 3.2 \ Definite integral $\to$ limit of a sum}
+\begin{ex}\exlabel Write $\int_0^2x^3\,dx$ as a limit of right Riemann sums.
+\quad $\Delta x=\frac{2-0}{n}=\frac2n$, \ $x_i=\frac{2i}{n}$:
+\[
+\int_0^2x^3\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}\Bigl(\frac{2i}{n}\Bigr)^3\frac{2}{n}\qquad(=4).
+\]
+\end{ex}
+\prac{Write $\int_1^4(x^2+1)\,dx$ as a limit of right Riemann sums. Then evaluate the integral.}{0.8in}
+
+\ptype{Type 3.3 \ Using the properties}
+\begin{ex}\exlabel $\int_0^5f(x)\,dx=8$, \ $\int_0^2f(x)\,dx=3$, \ $\int_2^5g(x)\,dx=-2$.\\[2pt]
+$\int_2^5f=8-3=5$, \ so \ $\int_2^5\bigl[3f(x)-2g(x)\bigr]dx=3(5)-2(-2)=19$. \quad Also $\int_5^2f(x)\,dx=-5$.
+\end{ex}
+\prac{$\int_1^6f(x)\,dx=10$, \ $\int_4^6f(x)\,dx=7$, \ $\int_1^4g(x)\,dx=2$. \
+Find (a) $\int_1^4\bigl[2f(x)+g(x)\bigr]dx$ \ (b) $\int_4^4f(x)\,dx$ \ (c) $\int_6^1f(x)\,dx$.}{0.8in}
+
+% =====================================================================
+\sect{4. The Fundamental Theorem of Calculus}{5-3}
+\begin{summary}
+\textbf{FTC Part I} (derivative of an integral): \
+$\dfrac{d}{dx}\displaystyle\int_a^{x}f(t)\,dt=f(x)$. \quad
+With chain rule: \ $\dfrac{d}{dx}\displaystyle\int_a^{g(x)}f(t)\,dt=f\bigl(g(x)\bigr)\,g'(x)$.\\
+Variable on both ends: \ $\dfrac{d}{dx}\displaystyle\int_{h(x)}^{g(x)}f(t)\,dt=f(g(x))g'(x)-f(h(x))h'(x)$.\\[3pt]
+\textbf{FTC Part II} (evaluate): \ $\displaystyle\int_a^bf(x)\,dx=F(b)-F(a)$, \ where $F'=f$.\\[3pt]
+\textbf{Accumulation function} $g(x)=\int_a^xf(t)\,dt$: \ $g'=f$, so
+$g$ increases where $f>0$, has a max where $f$ changes $+\to-$, and is concave up where $f$ increases.
+Values of $g$ = signed areas under the graph of $f$.
+\end{summary}
+
+\ptype{Type 4.1 \ FTC Part I}
+\begin{ex}\exlabel $\dfrac{d}{dx}\displaystyle\int_2^x\sqrt{1+t^3}\,dt=\sqrt{1+x^3}$.
+\end{ex}
+\prac{$\dfrac{d}{dx}\displaystyle\int_x^5\cos(t^2)\,dt$ \quad (Hint: flip the limits first.)}{0.5in}
+
+\ptype{Type 4.2 \ FTC Part I with the chain rule}
+\begin{ex}\exlabel $\dfrac{d}{dx}\displaystyle\int_1^{x^2}\frac{\sin t}{t}\,dt=\frac{\sin(x^2)}{x^2}\cdot2x=\frac{2\sin(x^2)}{x}$.
+\end{ex}
+\prac{$\dfrac{d}{dx}\displaystyle\int_x^{3x}e^{t^2}\,dt$}{0.6in}
+
+\ptype{Type 4.3 \ FTC Part II: evaluate a definite integral}
+\begin{ex}\exlabel $\displaystyle\int_1^4\Bigl(3\sqrt x-\frac{2}{x^2}\Bigr)dx
+=\Bigl[2x^{3/2}+\frac2x\Bigr]_1^4=\Bigl(16+\frac12\Bigr)-(2+2)=\frac{25}{2}.$
+\end{ex}
+\prac{$\displaystyle\int_0^{\pi/3}\bigl(\sec^2x+\sin x\bigr)dx$}{0.6in}
+
+\ptype{Type 4.4 \ Accumulation function from a graph}
+\begin{ex}
+\begin{minipage}[t]{0.58\linewidth}
+\exlabel The graph of $f$ is shown. Let $g(x)=\int_0^xf(t)\,dt$.\\[2pt]
+$g(2)=2\cdot2=4$ (rectangle).\\
+$g(4)=4+1-1=4$ (triangles above and below cancel).\\
+$g(6)=4-\frac12(2)(2)=2$.\\
+$g'(5)=f(5)=-1$.\\
+$g$ increases on $(0,3)$, where $f>0$; \ its maximum is $g(3)=5$, since $f$ changes $+\to-$ at $x=3$.\\
+$g$ is concave down on $(2,4)$, where $f$ decreases.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{2pt}
+\begin{tikzpicture}
+\begin{axis}[width=5.6cm,height=4.4cm,axis lines=middle,xmin=-0.5,xmax=6.6,ymin=-2.6,ymax=2.8,
+  xtick={1,...,6},ytick={-2,-1,1,2},grid=both,grid style={gray!20},tick label style={font=\tiny},
+  xlabel={\scriptsize$t$},ylabel={\scriptsize$f$}]
+\addplot[very thick,FangBlue] coordinates {(0,2)(2,2)(4,-2)(6,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{ex}
+\needspace{12\baselineskip}
+\begin{minipage}[t]{0.58\linewidth}
+\prac{The graph of $f$ is shown. Let $g(x)=\int_0^xf(t)\,dt$.
+(a) Find $g(2)$, $g(4)$, $g(6)$. \ (b) Find $g'(3)$. \
+(c) On what intervals is $g$ increasing? \
+(d) Find the absolute maximum and minimum of $g$ on $[0,6]$.}{1.2in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{6pt}
+\begin{tikzpicture}
+\begin{axis}[width=5.6cm,height=4.4cm,axis lines=middle,xmin=-0.5,xmax=6.6,ymin=-2.6,ymax=2.8,
+  xtick={1,...,6},ytick={-2,-1,1,2},grid=both,grid style={gray!20},tick label style={font=\tiny},
+  xlabel={\scriptsize$t$},ylabel={\scriptsize$f$}]
+\addplot[very thick,FangBlue] coordinates {(0,-2)(2,2)(4,2)(6,-2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+% =====================================================================
+\sect{5. The Substitution Rule ($u$-substitution)}{5-5}
+\begin{summary}
+Choose $u$ = the ``inside'' part whose derivative also appears (up to a constant).
+Then replace \emph{everything}, including $dx$, using $du=u'(x)\,dx$.\\[3pt]
+\textbf{Definite integrals:} change the limits to $u$-values, so you never go back to $x$.\\
+\textbf{Leftover $x$:} solve $u=\dots$ for $x$ and substitute it (``back-substitution'').\\
+\textbf{$\ln$ forms:} $\displaystyle\int\frac{u'}{u}\,dx=\ln|u|+C$; \
+e.g.\ $\int\tan x\,dx=-\ln|\cos x|+C$, \ $\int\cot x\,dx=\ln|\sin x|+C$.
+\end{summary}
+
+\ptype{Type 5.1 \ Basic power substitution}
+\begin{ex}\exlabel $\displaystyle\int2x(x^2+1)^5\,dx$. \ $u=x^2+1$, $du=2x\,dx$:
+\ $\displaystyle\int u^5\,du=\frac{u^6}{6}+C=\frac{(x^2+1)^6}{6}+C$.
+\end{ex}
+\prac{$\displaystyle\int x^2\sqrt{x^3+4}\,dx$}{0.6in}
+
+\ptype{Type 5.2 \ Trig and exponential substitution}
+\begin{ex}\exlabel $\displaystyle\int\cos x\,e^{\sin x}\,dx$. \ $u=\sin x$, $du=\cos x\,dx$: \
+$\displaystyle\int e^u\,du=e^{\sin x}+C$.
+\end{ex}
+\prac{$\displaystyle\int\sin x\cos^4x\,dx$}{0.6in}
+
+\ptype{Type 5.3 \ Substitution that gives $\ln$}
+\begin{ex}\exlabel $\displaystyle\int\frac{x}{x^2+3}\,dx$. \ $u=x^2+3$, $du=2x\,dx$: \
+$\displaystyle\frac12\int\frac{du}{u}=\frac12\ln(x^2+3)+C$.
+\end{ex}
+\prac{$\displaystyle\int\cot x\,dx$ \quad (Hint: $\cot x=\frac{\cos x}{\sin x}$.)}{0.6in}
+
+\ptype{Type 5.4 \ Definite integral: change the limits}
+\begin{ex}\exlabel $\displaystyle\int_0^2\frac{x}{\sqrt{x^2+5}}\,dx$. \ $u=x^2+5$: \ $x=0\to u=5$, \ $x=2\to u=9$.
+\[
+\frac12\int_5^9u^{-1/2}\,du=\Bigl[\sqrt u\Bigr]_5^9=3-\sqrt5 .
+\]
+\end{ex}
+\prac{$\displaystyle\int_0^{\pi/2}\cos x\sqrt{1+\sin x}\,dx$}{0.7in}
+
+\ptype{Type 5.5 \ Back-substitution (leftover $x$)}
+\begin{ex}\exlabel $\displaystyle\int x\sqrt{x-1}\,dx$. \ $u=x-1$, so $x=u+1$ and $dx=du$:
+\[
+\int(u+1)u^{1/2}\,du=\int\bigl(u^{3/2}+u^{1/2}\bigr)du=\tfrac25(x-1)^{5/2}+\tfrac23(x-1)^{3/2}+C .
+\]
+\end{ex}
+\prac{$\displaystyle\int\frac{x}{\sqrt{x+2}}\,dx$}{0.7in}
+
+% =====================================================================
+\sect{6. Net Change and Particle Motion}{5-4}
+\begin{summary}
+\textbf{Net Change Theorem:} the integral of a rate is the total change: \
+$\displaystyle A(b)=A(a)+\int_a^bA'(t)\,dt$.\\[3pt]
+\textbf{Particle motion:} \ \textbf{displacement} $=\displaystyle\int_a^bv(t)\,dt$, \quad
+\textbf{total distance} $=\displaystyle\int_a^b|v(t)|\,dt$ (split where $v=0$), \quad
+\textbf{position} $x(b)=x(a)+\int_a^bv(t)\,dt$.\\[3pt]
+Speed increases when $v$ and $a$ have the \emph{same} sign. \
+On the calculator: use \texttt{fnInt} and $|v|$ directly; round to 3 decimals.
+\end{summary}
+
+\ptype{Type 6.1 \ Net change (amount from a rate)}
+\begin{ex}\exlabel A tank holds $50$ gal at $t=0$. Water flows in at $R(t)=4+2t$ gal/min for $0\le t\le5$.
+\[
+W(5)=50+\int_0^5(4+2t)\,dt=50+\bigl[4t+t^2\bigr]_0^5=50+45=95\text{ gallons}.
+\]
+\end{ex}
+\prac{A bacteria population has $P(0)=1000$ and grows at $P'(t)=60\sqrt t$ bacteria per hour.
+How many bacteria are there at $t=9$ hours?}{0.7in}
+
+\ptype{Type 6.2 \ Displacement vs.\ total distance (no calculator)}
+\begin{ex}\exlabel $v(t)=t^2-4t+3=(t-1)(t-3)$ on $[0,4]$, \ $x(0)=2$.\\[2pt]
+Displacement: $\bigl[\frac{t^3}{3}-2t^2+3t\bigr]_0^4=\frac43$. \quad Position: $x(4)=2+\frac43=\frac{10}{3}$.\\
+Distance: $v=0$ at $t=1,3$: \ $\bigl|\int_0^1v\bigr|+\bigl|\int_1^3v\bigr|+\bigl|\int_3^4v\bigr|=\frac43+\frac43+\frac43=4$.
+\end{ex}
+\prac{$v(t)=3t^2-12$ on $[0,3]$, \ $x(0)=5$. Find the displacement, the total distance traveled and $x(3)$.}{0.9in}
+
+\ptype{Type 6.3 \ Particle motion with a calculator}
+\begin{ex}\exlabel $v(t)=2\sin(t^2)$ for $0\le t\le3$.\\[2pt]
+Displacement: $\int_0^3v(t)\,dt\approx1.547$. \quad Total distance: $\int_0^3|v(t)|\,dt\approx3.405$.\\
+At $t=2$: $v(2)=2\sin4\approx-1.514$ and $a(2)=v'(2)=8\cos4\approx-5.229$. Same sign, so the speed is increasing.
+\end{ex}
+\prac{$v(t)=e^{0.5t}-3$ for $0\le t\le4$. When does the particle change direction?
+Find the displacement and the total distance traveled.}{0.8in}
+
+% =====================================================================
+\sect{7. Integration by Parts}{7-1}
+\begin{summary}
+$\displaystyle\int u\,dv=uv-\int v\,du$. \quad
+Choose $u$ by \textbf{LIATE}: \textbf{L}og, \textbf{I}nverse trig, \textbf{A}lgebraic, \textbf{T}rig, \textbf{E}xponential
+(the earlier one is $u$).\\[3pt]
+\textbf{Tabular method:} when $u$ is a polynomial, differentiate $u$ down to $0$, integrate $dv$ down the other column,
+multiply diagonally with signs $+,-,+,-,\dots$\\
+\textbf{Cyclic ($e^x\sin x$):} do parts twice; the original integral reappears; solve for it.\\
+\textbf{Only one function} ($\ln x$, $\arctan x$): take $dv=dx$.
+\end{summary}
+
+\ptype{Type 7.1 \ Basic by parts}
+\begin{ex}\exlabel $\displaystyle\int x\cos x\,dx$. \ $u=x$, $dv=\cos x\,dx$, \ $du=dx$, $v=\sin x$:
+\ $=x\sin x-\int\sin x\,dx=x\sin x+\cos x+C$.
+\end{ex}
+\prac{$\displaystyle\int xe^{3x}\,dx$}{0.6in}
+
+\ptype{Type 7.2 \ $\ln x$ (one function, or $\ln$ times a power)}
+\begin{ex}\exlabel $\displaystyle\int\ln x\,dx$. \ $u=\ln x$, $dv=dx$, \ $du=\frac1x\,dx$, $v=x$:
+\ $=x\ln x-\int1\,dx=x\ln x-x+C$.
+\end{ex}
+\prac{$\displaystyle\int x^2\ln x\,dx$}{0.6in}
+
+\ptype{Type 7.3 \ Tabular method}
+\begin{ex}
+\begin{minipage}[t]{0.55\linewidth}
+\exlabel $\displaystyle\int x^2e^x\,dx$\\[4pt]
+$=x^2e^x-2xe^x+2e^x+C=e^x(x^2-2x+2)+C$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{-2pt}
+{\renewcommand{\arraystretch}{1.15}\small
+\begin{tabular}{c|c|c}
+sign & $D$ ($u$) & $I$ ($dv$)\\ \hline
+$+$ & $x^2$ & $e^x$\\
+$-$ & $2x$ & $e^x$\\
+$+$ & $2$ & $e^x$\\
+ & $0$ & $e^x$
+\end{tabular}}
+\end{minipage}
+\end{ex}
+\prac{$\displaystyle\int x^3\sin x\,dx$}{0.8in}
+
+\ptype{Type 7.4 \ Cyclic integrals}
+\begin{ex}\exlabel $I=\displaystyle\int e^x\sin x\,dx$. \ Parts twice ($u=\sin x$, then $u=\cos x$):
+\[
+I=e^x\sin x-\Bigl(e^x\cos x+\int e^x\sin x\,dx\Bigr)
+\ \Longrightarrow\ 2I=e^x(\sin x-\cos x)
+\ \Longrightarrow\ I=\tfrac12e^x(\sin x-\cos x)+C .
+\]
+\end{ex}
+\prac{$\displaystyle\int e^{2x}\cos x\,dx$}{0.9in}
+
+\ptype{Type 7.5 \ Definite integral by parts}
+\begin{ex}\exlabel $\displaystyle\int_0^1xe^x\,dx=\bigl[xe^x-e^x\bigr]_0^1=(e-e)-(0-1)=1$.
+\end{ex}
+\prac{$\displaystyle\int_0^{\pi}x\sin x\,dx$}{0.6in}
+
+% =====================================================================
+\sect{8. Partial Fractions and Long Division}{7-4}
+\begin{summary}
+\textbf{Step 0:} if the degree on top $\ge$ degree on bottom, \textbf{long-divide first}.\\
+\textbf{Step 1:} factor the denominator. \
+\textbf{Step 2:} set up the pieces:\\[2pt]
+\hspace*{1em}distinct linear $\to\frac{A}{x-a}+\frac{B}{x-b}$; \quad
+repeated $(x-a)^2\to\frac{A}{x-a}+\frac{B}{(x-a)^2}$.\\[2pt]
+\textbf{Step 3:} find $A,B,\dots$ (plug in the roots, or match coefficients). \
+\textbf{Step 4:} integrate: $\int\frac{A}{x-a}dx=A\ln|x-a|$, \ $\int\frac{B}{(x-a)^2}dx=-\frac{B}{x-a}$.\\
+A substitution such as $u=e^x$ or $u=\sin x$ can turn a problem into partial fractions.
+\end{summary}
+
+\ptype{Type 8.1 \ Distinct linear factors}
+\begin{ex}\exlabel $\displaystyle\int\frac{5x}{(x+1)(x-4)}\,dx$. \
+$\frac{5x}{(x+1)(x-4)}=\frac{A}{x+1}+\frac{B}{x-4}$: \ $x=-1\Rightarrow A=1$; \ $x=4\Rightarrow B=4$.
+\[
+=\ln|x+1|+4\ln|x-4|+C .
+\]
+\end{ex}
+\prac{$\displaystyle\int\frac{x+7}{x^2-x-6}\,dx$}{0.7in}
+
+\ptype{Type 8.2 \ Repeated linear factors}
+\begin{ex}\exlabel $\displaystyle\int\frac{3x+5}{(x+1)^2}\,dx$. \
+$\frac{3x+5}{(x+1)^2}=\frac{3}{x+1}+\frac{2}{(x+1)^2}$, \ so \
+$=3\ln|x+1|-\frac{2}{x+1}+C$.
+\end{ex}
+\prac{$\displaystyle\int\frac{1}{x^2(x-1)}\,dx$}{0.8in}
+
+\ptype{Type 8.3 \ Long division first}
+\begin{ex}\exlabel $\displaystyle\int\frac{x^2+1}{x-1}\,dx$. \
+Divide: $\frac{x^2+1}{x-1}=x+1+\frac{2}{x-1}$, \ so \ $=\frac{x^2}{2}+x+2\ln|x-1|+C$.
+\end{ex}
+\prac{$\displaystyle\int\frac{x^3}{x^2-1}\,dx$}{0.8in}
+
+\ptype{Type 8.4 \ Substitution, then partial fractions}
+\begin{ex}\exlabel $\displaystyle\int\frac{e^x}{e^{2x}+3e^x+2}\,dx$. \ $u=e^x$, $du=e^x\,dx$:
+\[
+\int\frac{du}{(u+1)(u+2)}=\int\Bigl(\frac{1}{u+1}-\frac{1}{u+2}\Bigr)du=\ln\frac{e^x+1}{e^x+2}+C .
+\]
+\end{ex}
+\prac{$\displaystyle\int\frac{\cos x}{\sin^2x-4}\,dx$ \quad (Let $u=\sin x$.)}{0.8in}
+
+% =====================================================================
+\sect{9. Trig Integrals, Completing the Square, Trig Substitution}{7-2, 7-3}
+\begin{summary}
+\textbf{Power reduction:} \ $\sin^2x=\frac{1-\cos2x}{2}$, \ $\cos^2x=\frac{1+\cos2x}{2}$ \ (even powers).\\
+\textbf{Odd power of $\sin$ or $\cos$:} save one factor, convert the rest with $\sin^2x+\cos^2x=1$, then substitute.\\
+\textbf{$\tan$ and $\sec$:} \ $\tan^2x=\sec^2x-1$; \ save $\sec^2x$ for $u=\tan x$.\\
+\textbf{Completing the square:} \
+$\displaystyle\int\frac{du}{u^2+a^2}=\frac1a\arctan\frac ua+C$, \quad
+$\displaystyle\int\frac{du}{\sqrt{a^2-u^2}}=\arcsin\frac ua+C$.\\
+\textbf{Trig substitution:} \ $\sqrt{a^2-x^2}\to x=a\sin\theta$; \ $\sqrt{a^2+x^2}\to x=a\tan\theta$; \
+$\sqrt{x^2-a^2}\to x=a\sec\theta$. Draw the triangle to return to $x$.
+\end{summary}
+
+\ptype{Type 9.1 \ Power reduction (even powers)}
+\begin{ex}\exlabel $\displaystyle\int\sin^2x\,dx=\int\frac{1-\cos2x}{2}\,dx=\frac x2-\frac{\sin2x}{4}+C$.
+\end{ex}
+\prac{$\displaystyle\int\cos^2(3x)\,dx$}{0.6in}
+
+\ptype{Type 9.2 \ Odd powers of $\sin$ or $\cos$}
+\begin{ex}\exlabel $\displaystyle\int\sin^3x\,dx=\int(1-\cos^2x)\sin x\,dx$. \ $u=\cos x$, $du=-\sin x\,dx$:
+\ $=-\cos x+\frac{\cos^3x}{3}+C$.
+\end{ex}
+\prac{$\displaystyle\int\sin^2x\cos^3x\,dx$}{0.7in}
+
+\ptype{Type 9.3 \ Powers of $\tan$ and $\sec$}
+\begin{ex}\exlabel $\displaystyle\int\tan^2x\,dx=\int(\sec^2x-1)\,dx=\tan x-x+C$.
+\end{ex}
+\prac{$\displaystyle\int\sec^4x\,dx$ \quad (Hint: $\sec^4x=(1+\tan^2x)\sec^2x$.)}{0.7in}
+
+\ptype{Type 9.4 \ Completing the square}
+\begin{ex}\exlabel $\displaystyle\int\frac{dx}{x^2+4x+13}=\int\frac{dx}{(x+2)^2+9}=\frac13\arctan\frac{x+2}{3}+C$.
+\end{ex}
+\prac{$\displaystyle\int\frac{dx}{\sqrt{8+2x-x^2}}$}{0.7in}
+
+\ptype{Type 9.5 \ Trig substitution}
+\begin{ex}\exlabel $\displaystyle\int\frac{dx}{x^2\sqrt{4-x^2}}$. \
+$x=2\sin\theta$, $dx=2\cos\theta\,d\theta$, $\sqrt{4-x^2}=2\cos\theta$:
+\[
+\int\frac{2\cos\theta\,d\theta}{4\sin^2\theta\cdot2\cos\theta}=\frac14\int\csc^2\theta\,d\theta
+=-\frac14\cot\theta+C=-\frac{\sqrt{4-x^2}}{4x}+C .
+\]
+\end{ex}
+\prac{$\displaystyle\int\frac{dx}{(x^2+9)^{3/2}}$ \quad (Let $x=3\tan\theta$.)}{0.9in}
+
+% =====================================================================
+\sect{10. Applied Accumulation}{Rate in/out, average value, max/min}
+\begin{summary}
+\textbf{Rate in -- rate out:} \ $A(t)=A(0)+\displaystyle\int_0^t\bigl[\text{in}(s)-\text{out}(s)\bigr]ds$. \
+$A$ increases when in $>$ out.\\
+\textbf{Max/min of an amount (Candidates Test):} check the endpoints and the times where in $=$ out.\\[3pt]
+\textbf{Average value:} \ $f_{\text{avg}}=\dfrac{1}{b-a}\displaystyle\int_a^bf(x)\,dx$. \
+Mean Value Theorem for integrals: some $c$ in $[a,b]$ has $f(c)=f_{\text{avg}}$.
+\end{summary}
+
+\ptype{Type 10.1 \ Rate in -- rate out}
+\begin{ex}\exlabel A tank holds $100$ gal at $t=0$. Water enters at $E(t)=10+2t$ and leaves at $D(t)=3t^2$ gal/hr, $0\le t\le4$.\\[2pt]
+(a) $A(4)=100+\int_0^4(10+2t-3t^2)\,dt=100+\bigl[10t+t^2-t^3\bigr]_0^4=100+40+16-64=92$ gal.\\
+(b) At $t=3$: \ $E(3)-D(3)=16-27<0$, so the amount is decreasing.\\
+(c) Max: $E=D\Rightarrow3t^2-2t-10=0\Rightarrow t=\frac{1+\sqrt{31}}{3}\approx2.189$. \
+Candidates: $A(0)=100$, $A(2.189)\approx116.193$, $A(4)=92$. \ Max $\approx116.193$ gal.
+\end{ex}
+\prac{A pool holds $500$ gal at $t=0$. Water is pumped in at $P(t)=60$ gal/hr and leaks out at $L(t)=6t^2$ gal/hr,
+$0\le t\le5$. (a) Find the amount at $t=5$. (b) When is the amount greatest, and what is it?
+(c) What is the least amount on $[0,5]$?}{1.1in}
+
+\ptype{Type 10.2 \ Average value (and the MVT for integrals)}
+\begin{ex}\exlabel $f(x)=x^2$ on $[0,3]$: \ $f_{\text{avg}}=\frac13\int_0^3x^2\,dx=\frac13\cdot9=3$. \
+$f(c)=3\Rightarrow c=\sqrt3$.
+\end{ex}
+\prac{Find the average value of $f(x)=\sin x$ on $[0,\pi]$, and every $c$ in $[0,\pi]$ with $f(c)=f_{\text{avg}}$.}{0.8in}
+
+\ptype{Type 10.3 \ Absolute max/min of an accumulation function}
+\begin{ex}\exlabel $F(x)=\int_0^x(t^2-4)\,dt=\frac{x^3}{3}-4x$ on $[0,3]$. \
+$F'(x)=x^2-4=0\Rightarrow x=2$.\\
+Candidates: $F(0)=0$, $F(2)=-\frac{16}{3}$, $F(3)=-3$. \
+Absolute max $0$ at $x=0$; \ absolute min $-\frac{16}{3}$ at $x=2$.
+\end{ex}
+\prac{$G(x)=\int_1^x(4-2t)\,dt$ on $[0,4]$. Find the absolute maximum and minimum values of $G$.}{0.9in}
+
+% =====================================================================
+\newpage
+\begin{center}{\Large\bfseries\color{FangBlue} Answer Key}\end{center}
+\small
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=3pt]
+% 1
+\item $2x^3+\dfrac2x+\dfrac83x^{3/2}+C$
+\item $\tan x-4\cos x-\ln|x|+C$
+\item $f'(x)=6x^2+2$, \ $f(x)=2x^3+2x-1$
+% 2
+\item $\Delta x=0.5$; \ $f=4,\,3.75,\,3,\,1.75,\,0$. \ $L_4=6.25$, \ $R_4=4.25$, \ $M_4=5.375$, \ $T_4=5.25$.
+      Exact $=\frac{16}{3}\approx5.333$. \ $f$ decreasing $\Rightarrow L$ over; concave down $\Rightarrow M$ over.
+      So $L_4$ and $M_4$ are overestimates.
+\item Widths $1,2,1,3$. \ Left: $20+60+24+120=224$; \ Right: $30+48+40+102=220$; \
+      Trapezoid: $25+54+32+111=222$. \ Units: \textbf{miles} (about 222 miles traveled in 7 hours).
+% 3
+\item $\Delta x=\frac4n$, $a=0$, $b=4$: \ $\int_0^4\sqrt x\,dx=\frac{16}{3}$.
+\item $\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\Bigl[\Bigl(1+\frac{3i}{n}\Bigr)^2+1\Bigr]\frac3n$; \quad value $=24$.
+\item $\int_1^4f=10-7=3$. \ (a) $2(3)+2=8$ \ (b) $0$ \ (c) $-10$
+% 4
+\item $-\cos(x^2)$
+\item $3e^{9x^2}-e^{x^2}$
+\item $\bigl[\tan x-\cos x\bigr]_0^{\pi/3}=\sqrt3-\frac12+1=\sqrt3+\frac12$
+\item (a) $g(2)=-1+1=0$, \ $g(4)=0+4=4$, \ $g(6)=4+1-1=4$. \ (b) $g'(3)=f(3)=2$. \
+      (c) $g$ increases on $(1,5)$. \ (d) Candidates $g(0)=0$, $g(1)=-1$, $g(5)=5$, $g(6)=4$: \
+      absolute max $5$ at $x=5$; absolute min $-1$ at $x=1$.
+% 5
+\item $u=x^3+4$: \ $\frac29(x^3+4)^{3/2}+C$
+\item $u=\cos x$: \ $-\frac{\cos^5x}{5}+C$
+\item $u=\sin x$: \ $\ln|\sin x|+C$
+\item $u=1+\sin x$ from $1$ to $2$: \ $\frac23u^{3/2}\Big|_1^2=\frac23(2\sqrt2-1)=\frac{4\sqrt2-2}{3}$
+\item $u=x+2$, $x=u-2$: \ $\frac23(x+2)^{3/2}-4\sqrt{x+2}+C$
+% 6
+\item $1000+\int_0^960\sqrt t\,dt=1000+40t^{3/2}\Big|_0^9=1000+1080=2080$ bacteria
+\item $v=0$ at $t=2$. \ Displacement $\bigl[t^3-12t\bigr]_0^3=-9$. \
+      Distance $=|{-16}|+7=23$. \ $x(3)=5-9=-4$.
+\item Changes direction at $t=2\ln3\approx2.197$ (where $v$ goes $-\to+$). \
+      Displacement $=2e^2-14\approx0.778$. \ Total distance $\approx5.961$.
+% 7
+\item $\frac x3e^{3x}-\frac19e^{3x}+C$
+\item $\frac{x^3}{3}\ln x-\frac{x^3}{9}+C$
+\item $-x^3\cos x+3x^2\sin x+6x\cos x-6\sin x+C$
+\item $\frac15e^{2x}(2\cos x+\sin x)+C$
+\item $\bigl[-x\cos x+\sin x\bigr]_0^{\pi}=\pi$
+% 8
+\item $\frac{x+7}{(x-3)(x+2)}=\frac{2}{x-3}-\frac{1}{x+2}$: \ $2\ln|x-3|-\ln|x+2|+C$
+\item $\frac{1}{x^2(x-1)}=-\frac1x-\frac{1}{x^2}+\frac{1}{x-1}$: \ $-\ln|x|+\frac1x+\ln|x-1|+C$
+\item $\frac{x^3}{x^2-1}=x+\frac{x}{x^2-1}$: \ $\frac{x^2}{2}+\frac12\ln|x^2-1|+C$
+\item $\frac{1}{u^2-4}=\frac14\Bigl(\frac{1}{u-2}-\frac{1}{u+2}\Bigr)$: \ $\frac14\ln\Bigl|\frac{\sin x-2}{\sin x+2}\Bigr|+C$
+% 9
+\item $\frac x2+\frac{\sin6x}{12}+C$
+\item $u=\sin x$: \ $\int u^2(1-u^2)\,du=\frac{\sin^3x}{3}-\frac{\sin^5x}{5}+C$
+\item $u=\tan x$: \ $\tan x+\frac{\tan^3x}{3}+C$
+\item $8+2x-x^2=9-(x-1)^2$: \ $\arcsin\frac{x-1}{3}+C$
+\item $\frac19\int\cos\theta\,d\theta=\frac19\sin\theta$: \ $\dfrac{x}{9\sqrt{x^2+9}}+C$
+% 10
+\item (a) $500+\bigl[60t-2t^3\bigr]_0^5=500+300-250=550$ gal. \
+      (b) $60=6t^2\Rightarrow t=\sqrt{10}\approx3.162$ hr; \ amount $500+40\sqrt{10}\approx626.491$ gal. \
+      (c) Candidates $500$, $626.491$, $550$: least amount $500$ gal at $t=0$.
+\item $f_{\text{avg}}=\frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi\approx0.637$. \
+      $c=\arcsin\frac2\pi\approx0.690$ and $c=\pi-0.690\approx2.451$.
+\item $G'(x)=4-2x=0\Rightarrow x=2$. \ $G(0)=-3$, $G(2)=1$, $G(4)=-3$. \
+      Absolute max $1$ at $x=2$; absolute min $-3$ at $x=0$ and $x=4$.
+\end{enumerate}
+
+\end{document}

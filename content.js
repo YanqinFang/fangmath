@@ -540,7 +540,9 @@ const COURSES = [
       { title: "3. Differentiation: Composite, Implicit & Inverse Functions", app: "practice/calculus.html?chapter=c3", appTopics: 6, lessons: [] },
       { title: "4. Contextual Applications of Differentiation", app: "practice/calculus.html?chapter=c4", appTopics: 4, lessons: [] },
       { title: "5. Analytical Applications of Differentiation", app: "practice/calculus.html?chapter=c5", appTopics: 8, lessons: [] },
-      { title: "6. Integration & Accumulation of Change", app: "practice/calculus.html?chapter=c6", appTopics: 10, lessons: [] },
+      { title: "6. Integration & Accumulation of Change", app: "practice/calculus.html?chapter=c6", appTopics: 10, lessons: [
+        { title: "Study Guide · Integration: Summary, Example & Practice for Every Type", worksheet: "materials/calculus/bc_ch06/CalcBC_ch06_Integration_Examples_and_Practice.pdf", summary: "37 problem types in 10 sections, each section opening with a summary: antiderivatives; left, right, midpoint and trapezoidal Riemann sums (functions and tables); limits of Riemann sums and integral properties; the Fundamental Theorem of Calculus and accumulation functions from graphs; $u$-substitution; net change and particle motion; integration by parts (including tabular and cyclic); partial fractions and long division; trig integrals and trig substitution; rate in/out, average value and max/min. One worked example and one practice problem per type, with a full answer key." }
+      ] },
       { title: "7. Differential Equations", app: "practice/calculus.html?chapter=c7", appTopics: 6, lessons: [] },
       { title: "8. Applications of Integration", app: "practice/calculus.html?chapter=c8", appTopics: 6, lessons: [] },
       { title: "9. Parametric Equations, Polar Coordinates & Vector-Valued Functions", app: "practice/calculus.html?chapter=c9", appTopics: 4, lessons: [] },

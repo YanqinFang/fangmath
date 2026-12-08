@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Counting & Numbers Worksheets — Age 4 to Grade 2 | FangMath</title>
+<title>Printable Math Worksheets — Age 4 to Grade 3 | FangMath</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
   <button type="button" id="keyBtn">Show answer key</button>
   <button type="button" class="p" onclick="window.print()">🖨️ Print</button>
 </div>
-<p class="note">Free printable counting and number worksheets. Pick a level, then print (3 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
+<p class="note">Free printable math worksheets from Age 4 to Grade 3. Pick a level, then print (3 or 4 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
 <div id="out"></div>
 <script>
 /* ===== seeded random, so the same worksheet number always gives the same page ===== */
@@ -499,20 +499,70 @@ function grade3f(key){
   return [P1, P2, P3];
 }
 
+/* ===== GRADE 3: AREA & PERIMETER ===== */
+function cellShape(cells, x0, y0, u, fill = "#e8eef7"){   // cells = [[col,row]...] drawn as unit squares with a thick outline
+  const has = new Set(cells.map(c => c.join(","))); let s = "";
+  cells.forEach(([c, r]) => s += `<rect x="${x0 + c * u}" y="${y0 + r * u}" width="${u}" height="${u}" fill="${fill}" stroke="#777" stroke-width="1"/>`);
+  cells.forEach(([c, r]) => { const X = x0 + c * u, Y = y0 + r * u, e = (a, b, c2, d) => s += `<line x1="${a}" y1="${b}" x2="${c2}" y2="${d}" stroke="#000" stroke-width="3" stroke-linecap="square"/>`;
+    if (!has.has(`${c},${r - 1}`)) e(X, Y, X + u, Y); if (!has.has(`${c},${r + 1}`)) e(X, Y + u, X + u, Y + u);
+    if (!has.has(`${c - 1},${r}`)) e(X, Y, X, Y + u); if (!has.has(`${c + 1},${r}`)) e(X + u, Y, X + u, Y + u); });
+  return s;
+}
+function lCells(W, H, cw, ch){ const out = []; for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) if (!(c >= W - cw && r < ch)) out.push([c, r]); return out; }
+const lab = (x, y, t, anchor = "middle") => `<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor}" font-family="Inter,sans-serif" font-weight="600" font-size="17">${t}</text>`;
+function grade3a(key){
+  const UN = ["cm", "in", "ft", "m"][ri(0, 3)];
+  let cs = ""; [0, 1, 2, 3, 4, 5].forEach(i => { const x = (i % 3) * 245 + 20, y = Math.floor(i / 3) * 215 + 10, u = 24;
+    let cells; if (i % 2 === 0) { const W = ri(3, 7), H = ri(2, 5); cells = lCells(W, H, 0, 0); } else { const W = ri(4, 7), H = ri(3, 5); cells = lCells(W, H, ri(1, W - 2), ri(1, H - 2)); }
+    cs += cellShape(cells, x, y, u) + txt(x, y + 172, "Area =", 17) + box(x + 62, y + 140, 62, 48, cells.length, key).replace('font-size="36"', 'font-size="28"') + txt(x + 130, y + 172, "sq units", 15); });
+  let dg = ""; shuffle([6, 8, 10, 12, 14, 15, 16, 18]).slice(0, 2).forEach((A, i) => { const x0 = i * 370 + 20, u = 28; dg += txt(x0, 22, `Draw a rectangle. Area = ${A} square units.`, 17);
+    for (let r = 0; r <= 6; r++) for (let c = 0; c <= 11; c++) dg += `<circle cx="${x0 + c * u}" cy="${40 + r * u}" r="2.6" fill="#555"/>`;
+    if (key) { const h = [3, 2, 4, 5, 6].find(h => A % h === 0 && A / h <= 11), w = A / h; dg += `<rect x="${x0}" y="40" width="${w * u}" height="${h * u}" fill="#f2b8b0" stroke="#c0392b" stroke-width="3"/>`; } });
+  const P1 = sheet("Area: Counting Squares • Grade 3", "Area is how many unit squares cover a shape. Count every square inside.",
+    sec("Find the area. Count the square units.") + svg(430, cs) + sec("Draw on the dots. Each little square is 1 square unit.") + svg(220, dg) + `<div class="grow"></div>`);
+
+  let rc = ""; uniq(6, () => [ri(2, 9), ri(2, 6)]).forEach(([w, h], i) => { const cx = (i % 3) * 245 + 124, y = Math.floor(i / 3) * 200 + 14, sc = 17, W = w * sc, H = h * sc;
+    rc += `<rect x="${f(cx - W / 2)}" y="${y}" width="${W}" height="${H}" fill="#e8eef7" stroke="#000" stroke-width="3"/>` + lab(cx, y - 2 + H + 22, `${w} ${UN}`) + lab(cx - W / 2 - 8, y + H / 2 + 6, `${h} ${UN}`, "end") +
+      txt(cx - 105, y + 160, "Area =", 17) + box(cx - 44, y + 128, 70, 48, w * h, key).replace('font-size="36"', 'font-size="28"') + txt(cx + 32, y + 160, `sq ${UN}`, 15); });
+  let ls = ""; for (let i = 0; i < 2; i++) { const W = ri(5, 9), H = ri(4, 7), cw = ri(2, W - 2), ch = ri(1, H - 2), sc = 24, x = i * 370 + 70, y = 16;
+    const pts = [[0, 0], [W - cw, 0], [W - cw, ch], [W, ch], [W, H], [0, H]].map(([a, b]) => `${x + a * sc},${y + b * sc}`).join(" ");
+    ls += `<polygon points="${pts}" fill="#e8eef7" stroke="#000" stroke-width="3"/>` + lab(x + (W - cw) * sc / 2, y - 6, `${W - cw}`) + lab(x - 8, y + H * sc / 2 + 6, `${H}`, "end") +
+      lab(x + W * sc / 2, y + H * sc + 22, `${W}`) + lab(x + W * sc + 8, y + (ch + H) * sc / 2 + 6, `${H - ch}`, "start") +
+      (key ? `<line x1="${x}" y1="${y + ch * sc}" x2="${x + (W - cw) * sc}" y2="${y + ch * sc}" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6 4"/>` : "") +
+      txt(x - 50, y + H * sc + 74, `Area =`, 17) + box(x + 12, y + H * sc + 42, 80, 48, W * H - cw * ch, key).replace('font-size="36"', 'font-size="28"') + txt(x + 100, y + H * sc + 74, `sq ${UN}`, 15); }
+  const P2 = sheet("Area of Rectangles • Grade 3", `Area = length × width. Lengths are in ${UN}, so area is in square ${UN} (sq ${UN}).`,
+    sec("Find the area of each rectangle.") + svg(400, rc) + sec("Break each shape into two rectangles. Add the two areas.") + svg(280, ls) + `<div class="grow"></div>`);
+
+  let pr = ""; for (let i = 0; i < 3; i++) { const w = ri(3, 12), h = ri(2, 8), cx = i * 245 + 130, W = 140, H = 80, y = 14;
+    pr += `<rect x="${cx - W / 2}" y="${y}" width="${W}" height="${H}" fill="none" stroke="#000" stroke-width="3"/>` + lab(cx, y + H + 22, `${w} ${UN}`) + lab(cx - W / 2 - 8, y + H / 2 + 6, `${h} ${UN}`, "end") +
+      txt(cx - 105, y + 162, "P =", 17) + box(cx - 66, y + 128, 76, 50, 2 * (w + h), key).replace('font-size="36"', 'font-size="28"') + txt(cx + 16, y + 162, UN, 15); }
+  for (let i = 0; i < 3; i++) { const n = [3, 5, 6][i], cx = i * 245 + 112, cy = 300, r = 66, sides = [...Array(n)].map(() => ri(2, 12));
+    const pts = [...Array(n)].map((_, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+    pr += `<polygon points="${polyPts(pts)}" fill="none" stroke="#000" stroke-width="3"/>`;
+    pts.forEach((p, k) => { const q = pts[(k + 1) % n], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, d = Math.hypot(mx - cx, my - cy); pr += lab(mx + (mx - cx) / d * 20, my + (my - cy) / d * 20 + 6, sides[k]); });
+    pr += txt(cx - 105, cy + 132, "P =", 17) + box(cx - 66, cy + 98, 76, 50, sides.reduce((a, b) => a + b, 0), key).replace('font-size="36"', 'font-size="28"') + txt(cx + 16, cy + 132, UN, 15); }
+  let ms = ""; for (let i = 0; i < 2; i++) { const w = ri(3, 10), h = ri(2, 9), x = i * 370 + 40, y = 20;
+    ms += `<rect x="${x}" y="${y}" width="150" height="80" fill="none" stroke="#000" stroke-width="3"/>` + lab(x + 75, y + 102, `${w} ${UN}`) + lab(x - 8, y + 46, "?", "end") +
+      txt(x + 170, y + 34, `Perimeter = ${2 * (w + h)} ${UN}`, 17) + txt(x + 170, y + 66, "Missing side:", 17) + box(x + 170, y + 78, 76, 50, h, key).replace('font-size="36"', 'font-size="28"') + txt(x + 254, y + 112, UN, 15); }
+  const P3 = sheet("Perimeter • Grade 3", "Perimeter is the distance all the way around: add every side. A rectangle's opposite sides are equal. (Shapes are not drawn to scale.)",
+    sec("Find the perimeter (P).") + svg(470, pr) + sec("Find the missing side.") + svg(160, ms) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");
   document.querySelectorAll("#lv button").forEach(b => b.classList.toggle("on", b.dataset.l === level));
   document.querySelectorAll(".sheet:not(.key) h1 small").forEach(s => s.insertAdjacentHTML("beforeend", ` <span style="color:#aaa;font-size:11px">#${seed}</span>`));
-  document.title = `Counting & Numbers — ${L} | FangMath`;
+  document.title = `Printable Worksheets — ${L} | FangMath`;
   history.replaceState(null, "", `?level=${level}&n=${seed}`);
 }
 document.getElementById("lv").innerHTML = Object.entries(LEVELS).map(([k, v]) => `<button type="button" data-l="${k}">${v.label}</button>`).join(" ");

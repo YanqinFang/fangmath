@@ -155,8 +155,10 @@ const COURSES = [
       { title: "4. Measuring Length & Telling Time", lessons: [], tools: [
         { t: "Telling time & measuring · Grade 1 (hour and half hour, cubes, halves & fourths)", href: "practice/numbers.html?level=g1m", ic: "🕒", tag: "Printable" } ] },
       { title: "5. Shapes, Halves & Fourths", lessons: [], tools: [
-        { t: "Telling time & measuring · Grade 1 (hour and half hour, cubes, halves & fourths)", href: "practice/numbers.html?level=g1m", ic: "🕒", tag: "Printable" } ] },
-      { title: "6. Data: Sorting & Counting", lessons: [] },
+        { t: "Telling time & measuring · Grade 1 (hour and half hour, cubes, halves & fourths)", href: "practice/numbers.html?level=g1m", ic: "🕒", tag: "Printable" },
+        { t: "Flat shapes, tally charts, picture graphs · Grade 1", href: "practice/numbers.html?level=g1s", ic: "🔷", tag: "Printable" } ] },
+      { title: "6. Data: Sorting & Counting", lessons: [], tools: [
+        { t: "Flat shapes, tally charts, picture graphs · Grade 1", href: "practice/numbers.html?level=g1s", ic: "🔷", tag: "Printable" } ] },
     ],
   },
   {
@@ -173,7 +175,8 @@ const COURSES = [
         { t: "Time to 5 minutes, counting money, measuring with a ruler · Grade 2", href: "practice/numbers.html?level=g2m", ic: "🕒", tag: "Printable" } ] },
       { title: "5. Measuring Length", lessons: [], tools: [
         { t: "Time to 5 minutes, counting money, measuring with a ruler · Grade 2", href: "practice/numbers.html?level=g2m", ic: "🕒", tag: "Printable" } ] },
-      { title: "6. Shapes, Equal Parts & Data", lessons: [] },
+      { title: "6. Shapes, Equal Parts & Data", lessons: [], tools: [
+        { t: "Shapes, rows & columns, bar graphs, picture graphs · Grade 2", href: "practice/numbers.html?level=g2s", ic: "📊", tag: "Printable" } ] },
     ],
   },
   {

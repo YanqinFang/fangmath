@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Worksheets — Ages 4 to 7 | FangMath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FBF8F3;--ink:#16233B;--muted:#5B6474;--line:#E8E2D8;--navy:#1F3A68;--teal:#0F7C7C}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+  .bar{max-width:8.5in;margin:0 auto;padding:16px 16px 4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .bar a.home{font-weight:700;color:var(--navy);text-decoration:none;margin-right:auto}
+  .bar button,.bar a.b{font:600 14px Inter,sans-serif;border:1.5px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;padding:7px 14px;cursor:pointer;text-decoration:none}
+  .bar button.on,.bar button.p{background:var(--teal);color:#fff}
+  .note{max-width:8.5in;margin:0 auto;padding:0 16px 10px;color:var(--muted);font-size:14px}
+  .sheet{background:#fff;width:8.5in;max-width:100%;margin:12px auto;padding:.45in .6in .35in;box-shadow:0 6px 24px rgba(22,35,59,.08);border-radius:6px;display:flex;flex-direction:column;min-height:11in}
+  .sheet h1{font:700 26px Inter,sans-serif;margin:0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  .sheet h1 small{font:400 15px Inter,sans-serif}
+  .tip{font-style:italic;color:#333;margin:4px 0 8px;font-size:14px}
+  .sheet hr{border:0;border-top:1px solid #222;margin:0 0 12px}
+  .row{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-bottom:6px}
+  .row .q{font-size:14.5px;margin:0 0 6px}.row .q b{font-size:16px;margin-right:6px}
+  .row svg{width:100%;height:auto;display:block}
+  .foot{font-size:11px;color:#888;text-align:center;margin-top:auto;padding-top:8px}
+  .key .krow{display:flex;align-items:center;gap:8px;margin:2px 0}.key .krow b{width:22px;font-size:13px}
+  .key h2{font:700 17px Inter,sans-serif;margin:8px 0 2px}
+  .key .krow svg{width:62%;height:auto}
+  @media (max-width:8.6in){.sheet{min-height:0;padding:20px 14px}}
+  @media print{
+    @page{size:letter;margin:0}
+    body{background:#fff}.bar,.note{display:none}
+    .sheet{box-shadow:none;margin:0;border-radius:0;width:8.5in;height:11in;min-height:0;overflow:hidden;page-break-after:always;break-after:page}
+    body.nokey .key{display:none}
+  }
+  body.nokey .key{display:none}
+</style>
+</head>
+<body class="nokey">
+<div class="bar">
+  <a class="home" href="../index.html">← FangMath</a>
+  <span id="ages"></span>
+  <button type="button" id="keyBtn">Show answer key</button>
+  <button type="button" class="p" onclick="window.print()">🖨️ Print</button>
+</div>
+<p class="note">Free printable pattern worksheets. Pick an age, then print (2 pages, plus the answer key if it is shown). Shapes are big for small hands; nothing here needs adding or multiplying.</p>
+<div id="out"></div>
+<script>
+/* ===== shapes (units: 1 = 1/100 inch) ===== */
+const LW = { 4:3.3, 5:3.0, 6:2.8, 7:2.5 };
+const S = (k, o = {}) => Object.assign({ k }, o);
+const O = o => S("circle", o), SQ = o => S("square", o), TR = o => S("tri", o), ST = o => S("star", o), HT = o => S("heart", o);
+const f = n => +n.toFixed(2);
+function shape(it, x, y, s, lw){
+  const r = s / 2 * (it.size === "small" ? 0.55 : 1), fill = it.fill ? "#000" : "#fff";
+  const st = `stroke="#000" stroke-width="${lw}" stroke-linejoin="round" stroke-linecap="round" fill="${fill}"`;
+  const P = (a, b) => `${f(x + a)},${f(y - b)}`;      // b is "up"
+  switch (it.k) {
+    case "circle": return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(.82 * r)}" ${st}/>`;
+    case "square": { const q = .74 * r; return `<rect x="${f(x - q)}" y="${f(y - q)}" width="${f(2 * q)}" height="${f(2 * q)}" ${st}/>`; }
+    case "tri": return `<polygon points="${P(0, .86 * r)} ${P(-.9 * r, -.68 * r)} ${P(.9 * r, -.68 * r)}" ${st}/>`;
+    case "star": { const pts = []; for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? .38 * r : .9 * r; pts.push(P(rr * Math.cos(a), rr * Math.sin(a) - .06 * r)); } return `<polygon points="${pts.join(" ")}" ${st}/>`; }
+    case "heart": return `<path d="M${P(0, -.78 * r)} C${P(-1.05 * r, -.05 * r)} ${P(-.62 * r, .95 * r)} ${P(0, .42 * r)} C${P(.62 * r, .95 * r)} ${P(1.05 * r, -.05 * r)} ${P(0, -.78 * r)}Z" ${st}/>`;
+    case "vline": return `<line x1="${f(x)}" y1="${f(y - .8 * r)}" x2="${f(x)}" y2="${f(y + .8 * r)}" stroke="#000" stroke-width="${lw * 1.6}" stroke-linecap="round"/>`;
+    case "hline": return `<line x1="${f(x - .8 * r)}" y1="${f(y)}" x2="${f(x + .8 * r)}" y2="${f(y)}" stroke="#000" stroke-width="${lw * 1.6}" stroke-linecap="round"/>`;
+    case "arrow": { const a = { up:90, right:0, down:270, left:180 }[it.dir] * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a), L = .78 * r, hl = .42 * r, hw = .25 * r;
+      const tip = [x + dx * L, y - dy * L], base = [tip[0] - dx * hl, tip[1] + dy * hl], nx = -dy, ny = -dx;
+      return `<line x1="${f(x - dx * L)}" y1="${f(y + dy * L)}" x2="${f(base[0])}" y2="${f(base[1])}" stroke="#000" stroke-width="${lw * 1.5}" stroke-linecap="round"/>` +
+        `<polygon points="${f(tip[0])},${f(tip[1])} ${f(base[0] + nx * hw)},${f(base[1] + ny * hw)} ${f(base[0] - nx * hw)},${f(base[1] - ny * hw)}" fill="#000"/>`; }
+    case "half": { const R = .82 * r, a1 = { left:90, top:0, right:-90, bottom:180 }[it.dir] * Math.PI / 180, a2 = a1 + Math.PI;
+      return `<path d="M${f(x)},${f(y)} L${f(x + R * Math.cos(a1))},${f(y - R * Math.sin(a1))} A${f(R)},${f(R)} 0 0 0 ${f(x + R * Math.cos(a2))},${f(y - R * Math.sin(a2))}Z" fill="#000"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(R)}" fill="none" stroke="#000" stroke-width="${lw}"/>`; }
+    case "dice": { const q = .74 * r, d = .42 * r, dr = .13 * r, sp = { 1:[[0, 0]], 2:[[-d, d], [d, -d]], 3:[[-d, d], [0, 0], [d, -d]] }[it.n];
+      return `<rect x="${f(x - q)}" y="${f(y - q)}" width="${f(2 * q)}" height="${f(2 * q)}" rx="${f(.12 * r)}" ${st.replace(fill, "#fff")}/>` + sp.map(([a, b]) => `<circle cx="${f(x + a)}" cy="${f(y - b)}" r="${f(dr)}"/>`).join(""); }
+    case "corner": { const q = .74 * r, c = .84 * r, [sx, sy] = { tl:[-1, 1], tr:[1, 1], br:[1, -1], bl:[-1, -1] }[it.pos];
+      const x0 = sx < 0 ? x - q : x + q - c, y0 = sy > 0 ? y - q : y + q - c;
+      return `<rect x="${f(x - q)}" y="${f(y - q)}" width="${f(2 * q)}" height="${f(2 * q)}" ${st.replace(fill, "#fff")}/><rect x="${f(x0)}" y="${f(y0)}" width="${f(c)}" height="${f(c)}" fill="#000"/>`; }
+  }
+  return "";
+}
+const blank = (x, y, s, lw) => { const q = .47 * s; return `<rect x="${f(x - q)}" y="${f(y - q)}" width="${f(2 * q)}" height="${f(2 * q)}" rx="5" fill="none" stroke="#555" stroke-width="${f(lw * .7)}" stroke-dasharray="6 4"/>`; };
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/* ===== the patterns (same as the PDF version) ===== */
+const big = "big", small = "small";
+const T_CHOICE = "Say the pattern out loud. Circle what comes next, then draw it in the box.";
+const T_DRAW1 = "Say the pattern out loud. Draw what comes next in the box.";
+const T_DRAW = "Say the pattern out loud. Draw what comes next in the boxes.";
+const R = (instr, items, answers, choices = null, kind = "row", extra = {}) => Object.assign({ instr, items, answers, choices, kind }, extra);
+const rep = (a, n) => Array.from({ length:n }, () => a).flat();
+const a6 = i => [O, SQ, TR][i % 3]({ fill:i % 2 === 0 });
+const a7 = i => [O, SQ][i % 2]({ size:i % 3 !== 2 ? big : small, fill:i % 4 < 2 });
+const AGES = {
+  4:{ tip:"Point to each shape and say it out loud: circle, square, circle, square…", rows:[
+    R(T_CHOICE, rep([O(), SQ()], 3), [O()], [O(), SQ(), TR()]),
+    R(T_CHOICE, rep([O(), TR()], 3), [O()], [TR(), O()]),
+    R(T_CHOICE, rep([O({ fill:true }), O()], 3), [O({ fill:true })], [O(), O({ fill:true })]),
+    R(T_CHOICE, rep([O({ size:big }), O({ size:small })], 3), [O({ size:big })], [O({ size:small }), O({ size:big })]),
+    R(T_CHOICE, rep([S("vline"), S("hline")], 3), [S("vline")], [S("hline"), S("vline")]),
+    R(T_CHOICE, rep([ST(), HT()], 3), [ST()], [HT(), ST(), O()]),
+    R(T_CHOICE, rep([O(), O(), SQ()], 2), [O()], [SQ(), O(), TR()]),
+    R(T_CHOICE, rep([TR(), SQ(), SQ()], 2), [TR()], [SQ(), TR(), O()]) ] },
+  5:{ tip:"Say the pattern out loud. Some rows have choices; some rows you draw by yourself.", rows:[
+    R(T_CHOICE, rep([O(), SQ(), TR()], 2), [O()], [O(), SQ(), TR()]),
+    R(T_CHOICE, [O(), O(), SQ(), SQ(), O(), O(), SQ()], [SQ()], [O(), SQ(), TR()]),
+    R(T_DRAW, rep([O({ fill:true }), O(), O()], 2), [O({ fill:true }), O()]),
+    R(T_DRAW, rep([SQ({ size:big }), SQ({ size:small }), SQ({ size:small })], 2), [SQ({ size:big }), SQ({ size:small })]),
+    R(T_CHOICE, [O(), SQ(), TR(), ST(), O(), SQ(), TR()], [ST()], [TR(), ST(), O()]),
+    R(T_CHOICE, ["up", "right", "down", "left", "up", "right"].map(d => S("arrow", { dir:d })), [S("arrow", { dir:"down" })], ["up", "down", "left"].map(d => S("arrow", { dir:d }))),
+    R(T_DRAW, rep([S("dice", { n:1 }), S("dice", { n:2 })], 3), [S("dice", { n:1 }), S("dice", { n:2 })]),
+    R(T_DRAW, [SQ(), O(), O(), TR(), SQ(), O(), O()], [TR(), SQ()]) ] },
+  6:{ tip:"Look closely: sometimes two things change at the same time.", rows:[
+    R(T_CHOICE, [0, 1, 2, 3, 4, 5].map(a6), [a6(6)], [O({ fill:true }), O(), SQ({ fill:true })]),
+    R(T_DRAW, [O({ size:big }), SQ({ size:small }), O({ size:big }), SQ({ size:small }), O({ size:big })], [SQ({ size:small }), O({ size:big })]),
+    R(T_DRAW, [O(), O(), SQ(), TR(), TR(), O(), O(), SQ()], [TR(), TR()]),
+    R(T_DRAW, ["up", "right", "down", "left", "up", "right", "down"].map(d => S("arrow", { dir:d })), [S("arrow", { dir:"left" }), S("arrow", { dir:"up" })]),
+    R(T_CHOICE, ["left", "top", "right", "bottom", "left", "top"].map(d => S("half", { dir:d })), [S("half", { dir:"right" })], ["right", "left", "bottom"].map(d => S("half", { dir:d }))),
+    R(T_DRAW, [O(), SQ(), TR(), SQ(), O(), SQ(), TR()], [SQ(), O()]),
+    R("Keep both rows going. Draw what comes next in each row.", [O(), SQ(), O(), SQ(), O()], [SQ(), O()], null, "tworow", { items2:[SQ(), O(), SQ(), O(), SQ()], answers2:[O(), SQ()] }),
+    R("One more circle each time! Draw what comes next.", [ST(), O(), ST(), O(), O(), ST(), O(), O(), O()], [ST(), O(), O(), O(), O()]) ] },
+  7:{ tip:"Find the rule. Then use the rule to finish each pattern.", rows:[
+    R("The empty squares grow by one each time. Draw what comes next.", [SQ({ fill:true }), SQ(), SQ({ fill:true }), SQ(), SQ(), SQ({ fill:true }), SQ(), SQ(), SQ()], [SQ({ fill:true }), SQ(), SQ(), SQ(), SQ()]),
+    R("The black corner moves around the square. Draw the next two.", ["tl", "tr", "br", "bl", "tl", "tr"].map(p => S("corner", { pos:p })), [S("corner", { pos:"br" }), S("corner", { pos:"bl" })]),
+    R("Three things change: shape, size, and black or white. Draw the next two.", [0, 1, 2, 3, 4, 5, 6, 7].map(a7), [a7(8), a7(9)]),
+    R("One shape is wrong! Circle it, then draw the right shape in the box.", [O(), SQ(), TR(), O(), SQ(), TR(), O(), SQ(), SQ(), O(), SQ(), TR()], [TR()], null, "mistake", { wrong:8 }),
+    R("Some shapes are missing. Draw them in the empty boxes.", [O(), SQ(), null, O(), SQ(), TR(), O(), null, TR(), O(), SQ(), null], [TR(), SQ(), TR()], null, "gaps"),
+    R("Mirror! Draw the shapes on the other side so both sides match.", [O(), SQ(), TR(), ST()], [ST(), TR(), SQ(), O()], null, "mirror"),
+    R("Each row moves one place. Finish the grid.", null, [O(), SQ()], null, "grid", { grid:[[O(), SQ(), TR()], [SQ(), TR(), O()], [TR(), null, null]] }),
+    R("Make your own pattern with three shapes. Then write its rule, like ABC or AABB.", null, [], null, "own") ] },
+};
+
+/* ===== one row as SVG ===== */
+const W = 730;
+function rowSVG(age, Rw, key){
+  const lw = LW[age], parts = []; let H = 0, top = 0;
+  const kind = Rw.kind, items = Rw.items;
+  if (kind === "row" || kind === "mistake" || kind === "gaps") {
+    const nb = kind === "row" ? Rw.answers.length : kind === "mistake" ? 1 : 0, slots = items.length + nb;
+    const s = Math.min(age <= 5 ? 86 : 76, (W - 15) / slots), gap = Math.min(slots > 1 ? (W - slots * s) / (slots - 1) : 0, 12);
+    let x = s / 2, ai = 0; const y = s / 2 + 4; top = 0;
+    items.forEach((it, i) => {
+      if (it === null) { if (key) parts.push(shape(Rw.answers[ai], x, y, s * .82, lw)); parts.push(blank(x, y, s, lw)); ai++; }
+      else { parts.push(shape(it, x, y, s * .82, lw)); if (key && kind === "mistake" && i === Rw.wrong) parts.push(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(.55 * s)}" fill="none" stroke="#c0392b" stroke-width="3"/>`); }
+      x += s + gap; });
+    for (let j = 0; j < nb; j++) { if (kind === "mistake") x += 15; if (key) parts.push(shape(Rw.answers[j], x, y, s * .82, lw)); parts.push(blank(x, y, s, lw)); x += s + gap; }
+    H = s + 8;
+    if (Rw.choices && !key) {
+      const cs = age === 4 ? 52 : 48, y2 = H + 16 + cs / 2;
+      parts.push(`<text x="0" y="${f(y2 + 5)}" font-family="Inter,sans-serif" font-weight="700" font-size="14">Circle the one that comes next:</text>`);
+      let cx = 305; Rw.choices.forEach(c => { parts.push(`<rect x="${f(cx - cs / 2 - 5)}" y="${f(y2 - cs / 2 - 5)}" width="${cs + 10}" height="${cs + 10}" rx="6" fill="none" stroke="#999" stroke-width="1"/>`, shape(c, cx, y2, cs * .8, lw * .85)); cx += cs + 35; });
+      H = y2 + cs / 2 + 8;
+    }
+  } else if (kind === "tworow") {
+    const s = 72;
+    [[items, Rw.answers], [Rw.items2, Rw.answers2]].forEach(([its, ans], r) => { const y = s / 2 + 4 + r * (s + 12); let x = s / 2;
+      its.forEach(it => { parts.push(shape(it, x, y, s * .82, lw)); x += s + 10; });
+      ans.forEach(a => { if (key) parts.push(shape(a, x, y, s * .82, lw)); parts.push(blank(x, y, s, lw)); x += s + 10; }); });
+    H = 2 * s + 20;
+  } else if (kind === "mirror") {
+    const s = 78, y = s / 2 + 4; let x = s / 2;
+    items.forEach(it => { parts.push(shape(it, x, y, s * .82, lw)); x += s + 12; });
+    const mx = x - s / 2 + 6; parts.push(`<line x1="${f(mx)}" y1="0" x2="${f(mx)}" y2="${s + 8}" stroke="#000" stroke-width="2" stroke-dasharray="7 5"/>`);
+    x = mx + 18 + s / 2; Rw.answers.forEach(a => { if (key) parts.push(shape(a, x, y, s * .82, lw)); parts.push(blank(x, y, s, lw)); x += s + 12; });
+    H = s + 8;
+  } else if (kind === "grid") {
+    const s = 62; let ai = 0;
+    Rw.grid.forEach((line, r) => line.forEach((it, c) => { const x = s / 2 + c * (s + 8), y = s / 2 + 2 + r * (s + 8);
+      parts.push(`<rect x="${f(x - s / 2)}" y="${f(y - s / 2)}" width="${s}" height="${s}" fill="none" stroke="#999" stroke-width="1"/>`);
+      if (it === null) { if (key) parts.push(shape(Rw.answers[ai], x, y, s * .78, lw)); ai++; } else parts.push(shape(it, x, y, s * .78, lw)); }));
+    H = 3 * (s + 8);
+  } else if (kind === "own") {
+    const s = 66; let x = s / 2; for (let i = 0; i < 9; i++) { parts.push(blank(x, s / 2 + 4, s, lw)); x += s + 12; }
+    parts.push(`<text x="0" y="${s + 40}" font-family="Inter,sans-serif" font-weight="700" font-size="15">My rule: ____________________________</text>`);
+    H = s + 50;
+  }
+  return `<svg viewBox="0 0 ${W} ${f(H)}" xmlns="http://www.w3.org/2000/svg">${parts.join("")}</svg>`;
+}
+
+/* ===== pages ===== */
+const FOOT = `<div class="foot">Prof. Fang Math • fangmath.com • Free for home and classroom use</div>`;
+function render(age){
+  const A = AGES[age], label = { 4:"Age 4", 5:"Age 5 · Kindergarten", 6:"Age 6 · Grade 1", 7:"Age 7 · Grade 2" }[age];
+  let html = "";
+  for (let p = 0; p < 2; p++) {
+    html += `<section class="sheet"><h1><span>Patterns • ${label}</span><small>Name: ______________________</small></h1><p class="tip">${A.tip}</p><hr>`;
+    for (let i = 0; i < 4; i++) { const n = p * 4 + i + 1, Rw = A.rows[n - 1];
+      html += `<div class="row"><p class="q"><b>${n}.</b>${Rw.instr}</p>${rowSVG(age, Rw, false)}</div>`; }
+    html += FOOT + `</section>`;
+  }
+  html += `<section class="sheet key"><h1><span>Answer Key • ${label}</span></h1><p class="tip">Answers are drawn in the dashed boxes.${age == 7 ? " In No. 4 the wrong shape is circled in red." : ""}</p><hr>` +
+    A.rows.map((Rw, i) => `<div class="krow"><b>${i + 1}.</b>${Rw.kind === "own" ? "<i>Answers will vary. Check that the pattern repeats and the rule matches.</i>" : rowSVG(age, Rw, true)}</div>`).join("") + FOOT + `</section>`;
+  document.getElementById("out").innerHTML = html;
+  document.querySelectorAll("#ages button").forEach(b => b.classList.toggle("on", b.dataset.a == age));
+  document.title = `Pattern Worksheets — ${label} | FangMath`;
+}
+const params = new URLSearchParams(location.search);
+let age = [4, 5, 6, 7].includes(+params.get("age")) ? +params.get("age") : 4;
+document.getElementById("ages").innerHTML = [4, 5, 6, 7].map(a => `<button type="button" data-a="${a}">${{ 4:"Age 4", 5:"Age 5 · K", 6:"Age 6 · Gr 1", 7:"Age 7 · Gr 2" }[a]}</button>`).join(" ");
+document.querySelectorAll("#ages button").forEach(b => b.onclick = () => { age = +b.dataset.a; history.replaceState(null, "", "?age=" + age); render(age); });
+const keyBtn = document.getElementById("keyBtn");
+keyBtn.onclick = () => { const k = document.body.classList.toggle("nokey"); keyBtn.textContent = k ? "Show answer key" : "Hide answer key"; keyBtn.classList.toggle("on", !k); };
+if (params.get("key") === "1") keyBtn.click();
+render(age);
+</script>
+</body>
+</html>

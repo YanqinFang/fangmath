@@ -711,7 +711,8 @@ const COURSES = [
   if (pre) pre.units[2].tools = [{ href:P + "trig-graph.html", ic:"📈", t:"Trig Graph Discovery · read a sine or cosine graph, write its equation (4 levels)" }];
   if (pre) pre.extras = [{ href:P + "trig-graph.html", ic:"📈", t:"Trig Graph Discovery", d:"Read a sine or cosine graph and write its equation. Your graph appears on top of the target as you type." }];
   const alg1 = COURSES.find(c => c.id === "alg1");
-  if (alg1) alg1.extras = [{ href:P + "tutor.html", ic:"🧭", t:"Step-by-Step Tutor", d:"20 equations broken into small guided steps, with hints and choices." }];
+  if (alg1) alg1.extras = [{ href:P + "tutor.html", ic:"🧭", t:"Step-by-Step Tutor", d:"20 equations broken into small guided steps, with hints and choices." },
+    { href:P + "alg1-graph.html", ic:"📈", t:"Graph Discovery", d:"Read a graph and write its equation: lines, parabolas and exponentials. Your graph appears on top of the target as you type." }];
 })();
 
 /* ---------------- WEEKLY CHALLENGE (newest first) ----------------

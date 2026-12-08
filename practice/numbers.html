@@ -290,14 +290,143 @@ function grade2m(key){
   return [P1, P2, P3];
 }
 
+/* ===== SHAPES and DATA (Grade 1 and Grade 2) ===== */
+const txt = (x, y, t, size = 19, opt = "") => `<text x="${f(x)}" y="${f(y)}" font-family="Inter,sans-serif" font-size="${size}" ${opt}>${t}</text>`;
+const polyPts = pts => pts.map(([a, b]) => `${f(a)},${f(b)}`).join(" ");
+function shape2d(kind, cx, cy, r, rot = 0, red = false){   // flat shapes for Grade 1
+  const st = `fill="${red ? "#f2b8b0" : "#fff"}" stroke="#000" stroke-width="3" stroke-linejoin="round"`;
+  const turn = pts => pts.map(([a, b]) => [cx + a * Math.cos(rot) - b * Math.sin(rot), cy + a * Math.sin(rot) + b * Math.cos(rot)]);
+  const reg = (n, q = 1) => turn([...Array(n)].map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n + (n % 2 ? 0 : Math.PI / n); return [r * q * Math.cos(a), r * q * Math.sin(a)]; }));
+  if (kind === "circle") return `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r * .85)}" ${st}/>`;
+  if (kind === "triangle") return `<polygon points="${polyPts(reg(3, 1.05))}" ${st}/>`;
+  if (kind === "thin triangle") return `<polygon points="${polyPts(turn([[-r, r * .55], [r, r * .55], [r * .45, -r * .6]]))}" ${st}/>`;
+  if (kind === "square") return `<polygon points="${polyPts(reg(4, 1.05))}" ${st}/>`;
+  if (kind === "rectangle") return `<polygon points="${polyPts(turn([[-r * 1.1, -r * .55], [r * 1.1, -r * .55], [r * 1.1, r * .55], [-r * 1.1, r * .55]]))}" ${st}/>`;
+  if (kind === "trapezoid") return `<polygon points="${polyPts(turn([[-r * 1.05, r * .55], [r * 1.05, r * .55], [r * .5, -r * .55], [-r * .5, -r * .55]]))}" ${st}/>`;
+  if (kind === "rhombus") return `<polygon points="${polyPts(turn([[0, -r * .95], [r * .62, 0], [0, r * .95], [-r * .62, 0]]))}" ${st}/>`;
+  if (kind === "pentagon") return `<polygon points="${polyPts(reg(5))}" ${st}/>`;
+  if (kind === "hexagon") return `<polygon points="${polyPts(reg(6))}" ${st}/>`;
+  return "";
+}
+const SIDES = { circle:0, triangle:3, "thin triangle":3, square:4, rectangle:4, trapezoid:4, rhombus:4, pentagon:5, hexagon:6 };
+function oddPoly(n, cx, cy, r, red){   // an uneven (but not twisted) polygon with n sides
+  const pts = [...Array(n)].map((_, i) => { const a = -Math.PI / 2 + (i + (R() - .5) * .5) * 2 * Math.PI / n, q = .72 + R() * .28; return [cx + r * q * Math.cos(a), cy + r * q * Math.sin(a)]; });
+  return `<polygon points="${polyPts(pts)}" fill="${red ? "#f2b8b0" : "#fff"}" stroke="#000" stroke-width="3" stroke-linejoin="round"/>`;
+}
+function tally(n, x, y, red){   // groups of five: four sticks and one across
+  let s = ""; const c = red ? "#c0392b" : "#000";
+  for (let i = 0; i < n; i++) { const g = Math.floor(i / 5), k = i % 5, gx = x + g * 62;
+    s += k < 4 ? `<line x1="${gx + k * 11}" y1="${y}" x2="${gx + k * 11}" y2="${y + 36}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`
+               : `<line x1="${gx - 6}" y1="${y + 30}" x2="${gx + 40}" y2="${y + 6}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`; }
+  return s;
+}
+const THEMES = [["Favorite fruit", ["apple", "banana", "grape", "orange"]], ["Favorite pet", ["dog", "cat", "fish", "bird"]], ["Favorite color", ["red", "blue", "green", "yellow"]],
+  ["Weather this month", ["sunny", "rainy", "cloudy", "snowy"]], ["Favorite sport", ["soccer", "swim", "basketball", "running"]], ["Favorite snack", ["popcorn", "carrots", "crackers", "yogurt"]]];
+function distinctVals(n, a, b){ return pickDistinct(n, a, b); }
+function picGraph(title, cats, vals, per, icon, y0){   // rows of pictures; per = how many each picture stands for
+  let s = txt(10, y0 + 22, `<tspan font-weight="700">${title}</tspan>`, 21);
+  cats.forEach((c, i) => { const y = y0 + 40 + i * 62;
+    s += `<rect x="10" y="${y}" width="700" height="58" fill="none" stroke="#000" stroke-width="1.5"/><line x1="170" y1="${y}" x2="170" y2="${y + 58}" stroke="#000" stroke-width="1.5"/>` + txt(22, y + 37, c, 21);
+    for (let j = 0; j < vals[i] / per; j++) s += obj(icon, 205 + j * 50, y + 30, 22); });
+  return s + (per > 1 ? txt(420, y0 + 22, "Each ", 19) + obj(icon, 480, y0 + 15, 13) + txt(498, y0 + 22, `= ${per} votes`, 19) : "");
+}
+function barGraph(title, cats, vals, step, top, y0, fill, red){   // vertical bar graph; fill = draw the bars
+  const gx = 90, gw = 600, gh = 300, by = y0 + 40 + gh, bw = gw / cats.length;
+  let s = txt(10, y0 + 22, `<tspan font-weight="700">${title}</tspan>`, 21);
+  for (let v = 0; v <= top; v += step) { const y = by - v / top * gh; s += `<line x1="${gx}" y1="${f(y)}" x2="${gx + gw}" y2="${f(y)}" stroke="${v ? "#bbb" : "#000"}" stroke-width="${v ? 1 : 2.5}"/>` + txt(gx - 12, y + 6, v, 16, 'text-anchor="end"'); }
+  s += `<line x1="${gx}" y1="${by}" x2="${gx}" y2="${y0 + 32}" stroke="#000" stroke-width="2.5"/>`;
+  cats.forEach((c, i) => { const x = gx + i * bw + bw * .2, h = vals[i] / top * gh;
+    if (fill) s += `<rect x="${f(x)}" y="${f(by - h)}" width="${f(bw * .6)}" height="${f(h)}" fill="${red ? "#f2b8b0" : "#ccc"}" stroke="${red ? "#c0392b" : "#000"}" stroke-width="2"/>`;
+    s += num(x + bw * .3, by + 28, c, 18, 'font-weight="600"'); });
+  return s;
+}
+function questions(list, y0, key){   // [question, answer, boxWidth]; two columns
+  let s = ""; list.forEach(([q, a, w = 90], i) => { const y = y0 + i * 64; w = Math.max(w, 110); s += txt(6, y + 38, `${i + 1}.  ${q}`, 20) + box(720 - w, y + 4, w, 54, a, key).replace('font-size="36"', `font-size="${String(a).length > 3 ? 24 : 32}"`); });
+  return s;
+}
+
+function grade1s(key){
+  const kinds = shuffle(["triangle", "square", "rectangle", "circle", "hexagon", "trapezoid", "rhombus", "pentagon"]).slice(0, 6);
+  let a = ""; kinds.forEach((k, i) => { const x = (i % 3) * 245, y = Math.floor(i / 3) * 215;
+    a += shape2d(k, x + 122, y + 62, 52, k === "circle" ? 0 : (R() - .5) * .5) + (key ? num(x + 122, y + 140, k, 17, 'fill="#c0392b"') : "") +
+      txt(x + 14, y + 190, "sides", 18) + box(x + 64, y + 152, 54, 54, SIDES[k], key) + txt(x + 128, y + 190, "corners", 18) + box(x + 198, y + 152, 40, 54, SIDES[k], key).replace('font-size="36"', 'font-size="28"'); });
+  const target = ["triangle", "square", "rectangle"][ri(0, 2)], pool = { triangle:["triangle", "thin triangle"], square:["square"], rectangle:["rectangle"] }[target];
+  const others = ["circle", "hexagon", "trapezoid", "rhombus", "pentagon", ...["triangle", "square", "rectangle"].filter(t => t !== target)];
+  const field = shuffle([...Array(ri(3, 5))].map(() => pool[ri(0, pool.length - 1)]).concat([...Array(12)].map(() => others[ri(0, others.length - 1)])).slice(0, 12));
+  let b = ""; field.forEach((k, i) => { const x = (i % 6) * 120 + 62, y = Math.floor(i / 6) * 125 + 62, r = 30 + R() * 16, hit = SIDES[k] && pool.includes(k);
+    b += shape2d(k, x, y, r, k === "circle" ? 0 : R() * Math.PI) + (key && hit ? `<circle cx="${f(x)}" cy="${f(y)}" r="58" fill="none" stroke="#c0392b" stroke-width="3"/>` : ""); });
+  const P1 = sheet("Flat Shapes • Grade 1", "Count the straight sides. A corner is where two sides meet. A circle has no sides and no corners.",
+    sec("How many sides? How many corners?") + svg(430, a) + sec(`Circle every ${target}. (Big, small, or turned, it is still a ${target}!)`) + svg(250, b) + `<div class="grow"></div>`);
+
+  const ks = shuffle(["circle", "star", "heart", "square", "tri"]).slice(0, 3), cnt = distinctVals(3, 3, 9), items = [];
+  ks.forEach((k, i) => { for (let j = 0; j < cnt[i]; j++) items.push(k); }); shuffle(items);
+  const cells = shuffle([...Array(32)].map((_, i) => i)); let sc = `<rect x="4" y="4" width="722" height="272" rx="12" fill="none" stroke="#000" stroke-width="2"/>`;
+  items.forEach((k, i) => { const c = cells[i], x = (c % 8) * 89 + 50 + (R() - .5) * 26, y = Math.floor(c / 8) * 66 + 42 + (R() - .5) * 16; sc += obj(k, x, y, 22); });
+  let tb = ""; ks.forEach((k, i) => { const y = i * 78;
+    tb += `<rect x="10" y="${y}" width="710" height="74" fill="none" stroke="#000" stroke-width="1.5"/><line x1="110" y1="${y}" x2="110" y2="${y + 74}" stroke="#000" stroke-width="1.5"/><line x1="560" y1="${y}" x2="560" y2="${y + 74}" stroke="#000" stroke-width="1.5"/>` +
+      obj(k, 60, y + 37, 24) + (key ? tally(cnt[i], 140, y + 19, true) : "") + box(600, y + 9, 80, 56, cnt[i], key); });
+  const hi = cnt.indexOf(Math.max(...cnt)), lo = cnt.indexOf(Math.min(...cnt));
+  let qs = txt(6, 40, "Which shape has the most?", 18) + ks.map((k, i) => obj(k, 290 + i * 70, 33, 20) + (key && i === hi ? ring(290 + i * 70, 33, 30, 28) : "")).join("") +
+    txt(6, 110, "Which shape has the fewest?", 18) + ks.map((k, i) => obj(k, 290 + i * 70, 103, 20) + (key && i === lo ? ring(290 + i * 70, 103, 30, 28) : "")).join("") +
+    txt(6, 180, "How many more", 18) + obj(ks[hi], 165, 173, 16) + txt(188, 180, "than", 18) + obj(ks[lo], 245, 173, 16) + txt(266, 180, "?", 18) + box(290, 146, 80, 54, cnt[hi] - cnt[lo], key);
+  const P2 = sheet("Tally Charts • Grade 1", "Cross off each shape as you count it. Make a tally mark for each one: |||| with a line across is 5.",
+    sec("Count the shapes. Make tally marks, then write the number.") + svg(280, sc) + svg(240, tb) + sec("Use your chart.") + svg(210, qs) + `<div class="grow"></div>`);
+
+  const [title, names] = THEMES[ri(0, THEMES.length - 1)], cats = shuffle([...names]).slice(0, 3), v = distinctVals(3, 2, 8), icon = ["star", "heart", "circle"][ri(0, 2)];
+  const mx = v.indexOf(Math.max(...v)), mn = v.indexOf(Math.min(...v)), [p, q] = shuffle([0, 1, 2]);
+  const big = v[p] > v[q] ? p : q, small = big === p ? q : p;
+  const P3 = sheet("Picture Graphs • Grade 1", "Each picture stands for 1 vote. Count the pictures in each row.",
+    sec("Read the picture graph.") + svg(240, picGraph(title + " (our class)", cats, v, 1, icon, 0)) +
+    sec("Answer the questions.") + svg(390, questions([[`How many chose ${cats[p]}?`, v[p]], [`How many chose ${cats[q]}?`, v[q]],
+      ["Which one has the most?", cats[mx], 150], ["Which one has the fewest?", cats[mn], 150],
+      [`How many more chose ${cats[big]} than ${cats[small]}?`, v[big] - v[small], 70], ["How many votes in all?", v[0] + v[1] + v[2]]], 0, key)) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+function grade2s(key){
+  const NAMES = { 3:"triangle", 4:"quadrilateral", 5:"pentagon", 6:"hexagon" }, ns = shuffle([3, 4, 5, 6, 3 + ri(0, 3), 3 + ri(0, 3)]);
+  let a = ""; ns.forEach((n, i) => { const x = (i % 3) * 245, y = Math.floor(i / 3) * 215;
+    a += oddPoly(n, x + 122, y + 64, 58) + (key ? num(x + 122, y + 140, NAMES[n], 17, 'fill="#c0392b"') : "") +
+      txt(x + 14, y + 190, "sides", 18) + box(x + 64, y + 152, 54, 54, n, key) + txt(x + 128, y + 190, "angles", 18) + box(x + 190, y + 152, 48, 54, n, key).replace('font-size="36"', 'font-size="28"'); });
+  let ar = ""; for (let i = 0; i < 2; i++) { const r = ri(2, 4), c = ri(3, 6), u = 34, x0 = i * 365 + 8, y0 = 10;
+    for (let yy = 0; yy < r; yy++) for (let xx = 0; xx < c; xx++) ar += `<rect x="${x0 + xx * u}" y="${y0 + yy * u}" width="${u}" height="${u}" fill="#fff" stroke="#000" stroke-width="2"/>`;
+    ar += txt(x0, 190, "rows", 17) + box(x0 + 44, 156, 50, 50, r, key).replace('font-size="36"', 'font-size="28"') + txt(x0 + 104, 190, "columns", 17) + box(x0 + 176, 156, 50, 50, c, key).replace('font-size="36"', 'font-size="28"') +
+      txt(x0 + 234, 190, "squares", 17) + box(x0 + 298, 156, 50, 50, r * c, key).replace('font-size="36"', 'font-size="28"'); }
+  const P1 = sheet("Shapes & Their Parts • Grade 2", "Count the sides and the angles (corners). 3 sides = triangle, 4 = quadrilateral, 5 = pentagon, 6 = hexagon.",
+    sec("How many sides? How many angles? Write the shape's name under it.") + svg(430, a) + sec("Count the rows and columns. How many squares in all?") + svg(215, ar) + `<div class="grow"></div>`);
+
+  const [t1, n1] = THEMES[ri(0, THEMES.length - 1)], c1 = shuffle([...n1]), step = ri(0, 1) ? 1 : 2, top = step === 1 ? 10 : 20;
+  const v1 = pickDistinct(4, 1, top / step).map(x => x * step), [i1, j1] = shuffle([0, 1, 2, 3]), bg = v1[i1] > v1[j1] ? i1 : j1, sm = bg === i1 ? j1 : i1;
+  const P2 = sheet("Bar Graphs • Grade 2", step === 1 ? "Find the top of each bar, then look across to the numbers." : "The numbers on the side count by 2s: 0, 2, 4, 6, 8…",
+    sec("Read the bar graph.") + svg(390, barGraph(t1, c1, v1, step, top, 0, true)) +
+    sec("Answer the questions.") + svg(390, questions([[`How many chose ${c1[i1]}?`, v1[i1]], [`How many chose ${c1[j1]}?`, v1[j1]],
+      [`How many more chose ${c1[bg]} than ${c1[sm]}?`, v1[bg] - v1[sm], 70], [`${c1[i1]} and ${c1[j1]} together?`, v1[i1] + v1[j1]],
+      ["Which one has the most?", c1[v1.indexOf(Math.max(...v1))], 150], ["How many votes in all?", v1.reduce((x, y) => x + y, 0)]], 0, key)) + `<div class="grow"></div>`);
+
+  let [t2, n2] = THEMES[ri(0, THEMES.length - 1)]; const c2 = shuffle([...n2]), v2 = pickDistinct(4, 1, 6).map(x => x * 2), icon = ["star", "heart", "circle"][ri(0, 2)];
+  const [p, q] = shuffle([0, 1, 2, 3]);
+  const P3 = sheet("Picture Graphs • Grade 2", "Look at the key first! Here each picture stands for 2 votes, so count by 2s.",
+    sec("Read the picture graph.") + svg(300, picGraph(t2, c2, v2, 2, icon, 0)) +
+    sec("Answer the questions.") + svg(390, questions([[`How many chose ${c2[p]}?`, v2[p]], [`How many chose ${c2[q]}?`, v2[q]],
+      [`How many more chose ${c2[v2[p] > v2[q] ? p : q]} than ${c2[v2[p] > v2[q] ? q : p]}?`, Math.abs(v2[p] - v2[q]), 70], ["How many votes in all?", v2.reduce((x, y) => x + y, 0)],
+      ["Which one has the fewest?", c2[v2.indexOf(Math.min(...v2))], 150], ["How many pictures in all?", v2.reduce((x, y) => x + y, 0) / 2]], 0, key)) + `<div class="grow"></div>`);
+
+  const [t3, n3] = THEMES[ri(0, THEMES.length - 1)], c3 = shuffle([...n3]), v3 = pickDistinct(4, 1, 10);
+  let tbl = ""; c3.forEach((c, i) => { const x = 60 + i * 155; tbl += `<rect x="${x}" y="0" width="150" height="40" fill="#eee" stroke="#000" stroke-width="1.5"/><rect x="${x}" y="40" width="150" height="44" fill="none" stroke="#000" stroke-width="1.5"/>` + num(x + 75, 27, c, 18, 'font-weight="600"') + num(x + 75, 72, v3[i], 26); });
+  const P4 = sheet("Make a Bar Graph • Grade 2", "Use the table. Color each bar up to its number. Use a ruler to keep the top straight.",
+    sec(`${t3}: the table`) + svg(90, tbl) + sec("Color the bars to show the table.") + svg(390, barGraph(t3, c3, v3, 1, 10, 0, key, true)) +
+    sec("Answer the questions.") + svg(262, questions([["Which one has the most?", c3[v3.indexOf(Math.max(...v3))], 150], ["Which one has the fewest?", c3[v3.indexOf(Math.min(...v3))], 150],
+      ["How many votes in all?", v3.reduce((x, y) => x + y, 0)], [`How many more chose ${c3[v3.indexOf(Math.max(...v3))]} than ${c3[v3.indexOf(Math.min(...v3))]}?`, Math.max(...v3) - Math.min(...v3), 70]], 0, key)) + `<div class="grow"></div>`);
+  return [P1, P2, P3, P4];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

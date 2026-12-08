@@ -18,7 +18,12 @@
   const page = (location.pathname.match(/([\w-]+)\.html$/) || [])[1] || "";
   const [CID, CTITLE] = PAGES[page] || [page, page];
   const QKEY = "fm-gr-pending";          // runs waiting to be saved
-  const PER = 10;                        // save after this many problems
+  /* An assignment link adds ?n=<problems>&a=<assignment id>, e.g. alg2-graph.html?n=10&a=…#poly-2.
+     Then one run = the whole assignment: it is not cut short when the tab is hidden or reloaded. */
+  const QS = new URLSearchParams(location.search);
+  const ASSIGN = /^[0-9a-f-]{36}$/i.test(QS.get("a") || "") ? QS.get("a") : null;
+  const PER = Math.min(50, Math.max(5, parseInt(QS.get("n"), 10) || 10));   // save after this many problems
+  const OKEY = "fm-gr-open";             // an assignment run in progress (survives a reload)
 
   const getKid = () => { try { return JSON.parse(localStorage.getItem("fm-kid") || "null"); } catch (e) { return null; } };
   const loadQ = () => { try { return JSON.parse(localStorage.getItem(QKEY) || "[]"); } catch (e) { return []; } };
@@ -63,8 +68,10 @@
     flushing = true;
     try {
       for (const s of q) {
+        const detail = { firstTry: s.right, missed: s.missed, level: s.level, app: "graph" };
+        if (s.assignment) detail.assignment = s.assignment;
         const { error } = await c.rpc("fm_kid_record", { p_token: k.token, p_kind: "practice", p_item: s.item, p_title: s.title,
-          p_score: s.right, p_total: s.n, p_detail: { firstTry: s.right, missed: s.missed, level: s.level, app: "graph" }, p_seconds: s.sec });
+          p_score: s.right, p_total: s.n, p_detail: detail, p_seconds: s.sec });
         if (error) {
           if (/sign in again/i.test(error.message)) {
             try { localStorage.removeItem("fm-kid"); } catch (e) {}
@@ -80,7 +87,9 @@
   }
 
   let ses = null;
+  const keepOpen = () => { try { if (ASSIGN && ses && ses.n < PER) localStorage.setItem(OKEY, JSON.stringify(ses)); } catch (e) {} };
   function close() {
+    try { localStorage.removeItem(OKEY); } catch (e) {}
     if (!ses || !ses.n) { ses = null; return; }
     const k = getKid();
     if (k) { const q = loadQ(); q.push(Object.assign({ kid: k.token, sec: Math.round((Date.now() - ses.t0) / 1000) }, ses)); saveQ(q); }
@@ -95,22 +104,28 @@
     const item = `${CID}:graph:${r.topic}:L${r.level}`;
     if (ses && ses.item !== item) close();
     if (!ses) ses = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), item, label, level: r.level,
-      title: `${CTITLE} · ${label}`, n: 0, right: 0, missed: [], t0: Date.now() };
+      title: `${CTITLE} · ${label}`, n: 0, right: 0, missed: [], t0: Date.now(), assignment: ASSIGN || undefined };
     ses.n++;
     if (r.ok) ses.right++; else ses.missed.push(ses.n);
     const k = getKid();
     const run = `This run: ${ses.right} / ${ses.n} correct on the first try`;
-    status(k ? `${run} — saves to ${k.avatar || ""} ${k.nickname}'s record after ${PER} problems or when you change topic or level.` : `${run}. ${SIGNIN}`);
-    if (ses.n >= PER) close();
+    status(!k ? `${run}. ${SIGNIN}` : ASSIGN ? `📋 Assignment: problem ${ses.n} of ${PER} · ${ses.right} correct on the first try so far. It saves to ${k.avatar || ""} ${k.nickname}'s record after problem ${PER}.`
+      : `${run} — saves to ${k.avatar || ""} ${k.nickname}'s record after ${PER} problems or when you change topic or level.`);
+    if (ses.n >= PER) close(); else keepOpen();
   }
 
   window.fmGraph = { result, flush };
 
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") close(); });
-  window.addEventListener("pagehide", close);
+  const leave = () => { if (ASSIGN) keepOpen(); else close(); };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leave(); });
+  window.addEventListener("pagehide", leave);
   function start() {
     const k = getKid();
-    if (k) { status(`Signed in as ${k.avatar || ""} ${k.nickname} — your runs save to your record.`); flush(); }
+    if (ASSIGN) { try { const o = JSON.parse(localStorage.getItem(OKEY) || "null");
+      if (o && k && o.assignment === ASSIGN && Date.now() - o.t0 < 6 * 3600e3) ses = o; else localStorage.removeItem(OKEY); } catch (e) {} }
+    if (k && ASSIGN) { status(ses ? `📋 Assignment: welcome back! You are on problem ${ses.n + 1} of ${PER} (${ses.right} correct so far).`
+      : `📋 Assignment: ${PER} problems. Signed in as ${k.avatar || ""} ${k.nickname} — your score goes to your teacher when you finish.`); flush(); }
+    else if (k) { status(`Signed in as ${k.avatar || ""} ${k.nickname} — your runs save to your record.`); flush(); }
     else status(SIGNIN);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

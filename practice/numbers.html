@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Counting & Numbers Worksheets — Age 4 and Kindergarten | FangMath</title>
+<title>Counting & Numbers Worksheets — Age 4 to Grade 2 | FangMath</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -153,14 +153,75 @@ function kinder(key){
   return [P1, P2, P3];
 }
 
+/* ===== GRADE 1 and GRADE 2 helpers ===== */
+const hProb = (x, y, a, op, b, ans, key, bw = 90) => num(x + 60, y + 44, `${a} ${op} ${b} =`, 30, 'text-anchor="middle"').replace('text-anchor="middle" font-family', 'font-family') + box(x + 128, y + 6, bw, 58, ans, key);
+function vProb(x, y, a, op, b, ans, key){   // vertical (stacked) problem, right-aligned at x+130
+  const R = x + 130, t = (yy, v) => `<text x="${R}" y="${yy}" text-anchor="end" font-family="Inter,sans-serif" font-weight="700" font-size="34" letter-spacing="4">${v}</text>`;
+  return t(y + 36, a) + t(y + 78, b) + `<text x="${x + 22}" y="${y + 78}" font-family="Inter,sans-serif" font-weight="700" font-size="34">${op}</text>` +
+    `<line x1="${x + 14}" y1="${y + 90}" x2="${R + 6}" y2="${y + 90}" stroke="#000" stroke-width="3"/>` +
+    `<rect x="${x + 40}" y="${y + 98}" width="${R - x - 34}" height="52" rx="6" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="6 4"/>` +
+    (key ? `<text x="${R}" y="${y + 138}" text-anchor="end" font-family="Inter,sans-serif" font-weight="800" font-size="34" letter-spacing="4" fill="#c0392b">${ans}</text>` : "");
+}
+function numberLine(lo, hi, y){
+  let s = `<line x1="20" y1="${y}" x2="710" y2="${y}" stroke="#000" stroke-width="2"/>`; const dx = 690 / (hi - lo);
+  for (let v = lo; v <= hi; v++) { const x = 20 + (v - lo) * dx; s += `<line x1="${f(x)}" y1="${y - 8}" x2="${f(x)}" y2="${y + 8}" stroke="#000" stroke-width="${v % 5 ? 1.5 : 2.5}"/>` + num(x, y + 30, v, v % 5 ? 15 : 17); }
+  return s;
+}
+function baseTen(tens, ones, x0, y0){   // tall rods = tens, small squares = ones
+  let s = "";
+  for (let i = 0; i < tens; i++) { const x = x0 + i * 22; s += `<rect x="${x}" y="${y0}" width="14" height="100" fill="#fff" stroke="#000" stroke-width="1.6"/>`; for (let k = 1; k < 10; k++) s += `<line x1="${x}" y1="${y0 + k * 10}" x2="${x + 14}" y2="${y0 + k * 10}" stroke="#000" stroke-width=".8"/>`; }
+  for (let i = 0; i < ones; i++) { const x = x0 + tens * 22 + 14 + (i % 5) * 18, y = y0 + 64 + (i < 5 ? 0 : 18); s += `<rect x="${x}" y="${y - (i < 5 ? 18 : 0)}" width="14" height="14" fill="#fff" stroke="#000" stroke-width="1.6"/>`; }
+  return s;
+}
+const cmpBox = (x, y, a, b, key) => num(x + 45, y + 44, a, 32) + box(x + 92, y + 6, 60, 58, a > b ? "&gt;" : a < b ? "&lt;" : "=", key) + num(x + 200, y + 44, b, 32);
+
+/* n different problems from a generator that returns [a, b] */
+const uniq = (n, gen) => { const seen = new Set(), out = []; let tries = 0; while (out.length < n && tries++ < 500) { const p = gen(), k = p.join(","); if (!seen.has(k)) { seen.add(k); out.push(p); } } return out; };
+
+/* ===== GRADE 1 ===== */
+function grade1(key){
+  let a1 = numberLine(0, 20, 26);
+  uniq(15, () => { const a = ri(2, 12); return [a, ri(1, 20 - a)]; }).forEach(([a, b], i) => { const x = (i % 3) * 245, y = 66 + Math.floor(i / 3) * 82; a1 += hProb(x, y, a, "+", b, a + b, key); });
+  const P1 = sheet("Adding within 20 • Grade 1", "Count on from the bigger number. You can hop along the number line.", sec("Add.") + svg(482, a1) + `<div class="grow"></div>`);
+  let s1 = numberLine(0, 20, 26);
+  uniq(12, () => { const a = ri(6, 20); return [a, ri(1, Math.min(9, a))]; }).forEach(([a, b], i) => { const x = (i % 3) * 245, y = 66 + Math.floor(i / 3) * 82; s1 += hProb(x, y, a, "−", b, a - b, key); });
+  let m10 = ""; pickDistinct(4, 1, 9).forEach((a, i) => { const x = (i % 2) * 370, y = Math.floor(i / 2) * 82; m10 += num(x + 40, y + 44, `${a} +`, 30) + box(x + 90, y + 6, 80, 58, 10 - a, key) + num(x + 230, y + 44, "= 10", 30); });
+  const P2 = sheet("Subtracting within 20 • Grade 1", "Count back, or think: what do I add to get back?", sec("Subtract.") + svg(400, s1) + sec("Make 10. What number is missing?") + svg(164, m10) + `<div class="grow"></div>`);
+  let tn = "";
+  pickDistinct(3, 12, 59).forEach((n, i) => { const T = Math.floor(n / 10), O = n % 10, y = i * 128;
+    tn += baseTen(T, O, 0, y + 6) + box(330, y + 30, 64, 58, T, key) + num(450, y + 70, "tens", 24) + box(500, y + 30, 64, 58, O, key) + num(616, y + 70, "ones", 24) +
+      num(320, y + 118, "", 10) + `<text x="420" y="${y + 120}" font-family="Inter,sans-serif" font-size="18" fill="#555">The number is</text>` + box(560, y + 94, 90, 34, n, key).replace(/font-size="36"/, 'font-size="26"').replace(/y="([\d.]+)" text-anchor/, (m, v) => `y="${+v - 4}" text-anchor`); });
+  let cp = ""; for (let i = 0; i < 6; i++) { let a = ri(10, 99), b = R() < .2 ? a : ri(10, 99); const x = (i % 2) * 370, y = Math.floor(i / 2) * 78; cp += cmpBox(x, y, a, b, key); }
+  const P3 = sheet("Tens & Ones • Grade 1", "A tall bar is 10. A small square is 1.", sec("Count the tens and ones.") + svg(390, tn) + sec("Compare. Write &gt;, &lt; or =.") + svg(230, cp) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+
+/* ===== GRADE 2 ===== */
+function grade2(key){
+  let ad = ""; for (let i = 0; i < 12; i++) { const a = ri(11, 79), b = ri(11, 99 - a), x = (i % 4) * 182, y = Math.floor(i / 4) * 175; ad += vProb(x, y, a, "+", b, a + b, key); }
+  const P1 = sheet("Adding within 100 • Grade 2", "Add the ones first. If you get 10 or more ones, make a new ten.", sec("Add.") + svg(520, ad) + `<div class="grow"></div>`);
+  let sb = ""; for (let i = 0; i < 12; i++) { const a = ri(30, 99), b = ri(11, a - 5), x = (i % 4) * 182, y = Math.floor(i / 4) * 175; sb += vProb(x, y, a, "−", b, a - b, key); }
+  const P2 = sheet("Subtracting within 100 • Grade 2", "Subtract the ones first. If there are not enough ones, break a ten into 10 ones.", sec("Subtract.") + svg(520, sb) + `<div class="grow"></div>`);
+  let pv = ""; pickDistinct(3, 102, 989).forEach((n, i) => { const H = Math.floor(n / 100), T = Math.floor(n / 10) % 10, O = n % 10, y = i * 74;
+    pv += num(50, y + 44, n, 32) + num(110, y + 44, "=", 30) + box(135, y + 6, 64, 58, H, key) + num(262, y + 44, "hundreds", 20) + box(318, y + 6, 64, 58, T, key) + num(425, y + 44, "tens", 20) + box(460, y + 6, 64, 58, O, key) + num(570, y + 44, "ones", 20); });
+  let ex = ""; pickDistinct(2, 102, 989).forEach((n, i) => { const H = Math.floor(n / 100) * 100, T = Math.floor(n / 10) % 10 * 10, O = n % 10, y = i * 74;
+    ex += num(150, y + 44, `${H} + ${T} + ${O} =`, 30) + box(300, y + 6, 110, 58, n, key); });
+  let cp = ""; for (let i = 0; i < 4; i++) { const a = ri(100, 999), b = R() < .5 ? a + (R() < .5 ? 10 : 100) * (R() < .5 ? 1 : -1) : ri(100, 999); const x = (i % 2) * 370, y = Math.floor(i / 2) * 78; cp += cmpBox(x, y, a, Math.min(999, Math.max(100, b)), key); }
+  let sk = ""; [[10, ri(12, 60)], [100, ri(1, 4) * 100 + ri(0, 9) * 10]].forEach(([step, st], r) => { const gaps = shuffle([1, 2, 3, 4]).slice(0, 2), y = r * 82;
+    for (let j = 0; j < 6; j++) { const v = st + j * step, x = 10 + j * 120; sk += gaps.includes(j) ? box(x, y + 6, 100, 62, v, key) : `<rect x="${x}" y="${y + 6}" width="100" height="62" rx="6" fill="none" stroke="#bbb" stroke-width="1.5"/>` + num(x + 50, y + 50, v, 28); } });
+  const P3 = sheet("Place Value to 1000 • Grade 2", "Hundreds, tens and ones: each place is 10 times the place to its right.", sec("Write the hundreds, tens and ones.") + svg(226, pv) +
+    sec("Write the number.") + svg(150, ex) + sec("Compare. Write &gt;, &lt; or =.") + svg(156, cp) + sec("Count by 10s and by 100s. Fill in the missing numbers.") + svg(164, sk) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + (level === "k" ? 13 : 0)); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + (level === "k" ? 13 : 0)); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

@@ -887,7 +887,7 @@ function pageCourse(v, id){
       h("span", { class:"dl-btns" }, h("a", { class:"btn ghost", href:"#/calendar/" + c.cal }, "Online calendar"), d ? h("a", { class:"btn teal", href:d.file, target:"_blank", rel:"noopener" }, "Download PDF") : null))); }
   if (c.levels || c.app || c.cal) wrap.append(h("div", { style:"height:10px" }));
   /* units that only repeat the two buttons above (no lessons, no calendar weeks) are not listed */
-  const hasOwn = u => (u.lessons || []).length || u.cal;
+  const hasOwn = u => (u.lessons || []).length || u.cal || (u.tools || []).length;
   c.units.forEach((u, ui) => { if ((c.levels || c.app) && !hasOwn(u)) return;
     const learn = u.learn || [];
     const calRow = u.cal ? h("a", { class:"lesson-row", href:`#/calendar/${u.cal.id}/${u.cal.weeks[0]}` }, h("span", {}, "📅"), h("span", { style:"font-weight:500" }, `Daily practice · Calendar weeks ${u.cal.weeks[0]}–${u.cal.weeks[1]}`), h("span", { class:"tags" }, h("span", { class:"tag", style:"background:var(--teal-soft);color:var(--teal)" }, "10 a day"))) : null;
@@ -902,7 +902,7 @@ function pageCourse(v, id){
     const appRow = u.app ? h("a", { class:"lesson-row", href:`#/app/${c.id}/${ui}` }, h("span", {}, "🧩"), h("span", { style:"font-weight:500" }, (learn.length ? "More practice" : "Interactive practice") + (u.appTopics ? " · " + u.appTopics + " topics" : "")), h("span", { class:"tags" }, learn.length ? h("span", { class:"tag", style:"background:var(--gold-soft);color:#8A6415" }, "Score saved") : [h("span", { class:"tag", style:"background:var(--teal-soft);color:var(--teal)" }, "Learn"), h("span", { class:"tag", style:"background:var(--gold-soft);color:#8A6415" }, "Practice")])) : null;
     const det = h("details", { class:"card unit", open: u.lessons.length && !c.levels ? true : null },
       h("summary", {}, h("span", {}, u.title), h("span", { style:"display:flex;gap:10px;align-items:center" }, h("span", { class:"n" }, learn.length ? (learn.length > 1 ? learn.length + " lessons" : "Learn + practice") : u.lessons.length ? u.lessons.length + (u.lessons.length === 1 ? " lesson" : " lessons") : u.app ? "Practice app" : "Coming soon"), h("span", { class:"chev" }, "›"))),
-      h("div", { class:"lessons" }, calRow, lvRows, appRow, u.lessons.length ? u.lessons.map((l, li) => h("a", { class:"lesson-row", href:`#/lesson/${c.id}/${ui}/${li}` },
+      h("div", { class:"lessons" }, calRow, lvRows, (u.tools || []).map(x => h("a", { class:"lesson-row", href:x.href }, h("span", {}, x.ic || "📈"), h("span", { style:"font-weight:500" }, x.t), h("span", { class:"tags" }, h("span", { class:"tag" }, "Interactive")))), appRow, u.lessons.length ? u.lessons.map((l, li) => h("a", { class:"lesson-row", href:`#/lesson/${c.id}/${ui}/${li}` },
         h("span", {}, "📄"), h("span", { style:"font-weight:500" }, l.title),
         h("span", { class:"tags" }, l.video ? h("span", { class:"tag v" }, "▶ Video") : null, l.notes && l.notes !== l.worksheet ? h("span", { class:"tag" }, "Notes") : null, l.worksheet ? h("span", { class:"tag" }, "Worksheet") : null, l.answers ? h("span", { class:"tag" }, "Answers") : null)))
         : u.app || learn.length ? null : h("div", { class:"soon" }, "Lessons for this unit are on the way.")));

@@ -146,8 +146,10 @@ const COURSES = [
     id: "grade1", group: "K–8", title: "Grade 1", short: "1", color: "#4FA35E",
     blurb: "Adding and subtracting within 20, place value to 120, telling time, and patterns where two things change.",
     units: [
-      { title: "1. Adding & Subtracting within 20", lessons: [] },
-      { title: "2. Place Value: Tens & Ones", lessons: [] },
+      { title: "1. Adding & Subtracting within 20", lessons: [], tools: [
+        { t: "Adding & subtracting within 20 · Grade 1 (number line, make 10, tens & ones)", href: "practice/numbers.html?level=g1", ic: "🔢", tag: "Printable" } ] },
+      { title: "2. Place Value: Tens & Ones", lessons: [], tools: [
+        { t: "Adding & subtracting within 20 · Grade 1 (number line, make 10, tens & ones)", href: "practice/numbers.html?level=g1", ic: "🔢", tag: "Printable" } ] },
       { title: "3. Patterns", lessons: [], tools: [
         { t: "Pattern worksheets · Age 6 (two things change at once)", href: "practice/patterns.html?age=6", ic: "✏️", tag: "Printable" } ] },
       { title: "4. Measuring Length & Telling Time", lessons: [] },
@@ -159,8 +161,10 @@ const COURSES = [
     id: "grade2", group: "K–8", title: "Grade 2", short: "2", color: "#2F7FC1",
     blurb: "Adding and subtracting within 100, place value to 1000, money and time, and pattern rules.",
     units: [
-      { title: "1. Adding & Subtracting within 100", lessons: [] },
-      { title: "2. Place Value to 1000", lessons: [] },
+      { title: "1. Adding & Subtracting within 100", lessons: [], tools: [
+        { t: "Adding & subtracting within 100, place value to 1000 · Grade 2", href: "practice/numbers.html?level=g2", ic: "🔢", tag: "Printable" } ] },
+      { title: "2. Place Value to 1000", lessons: [], tools: [
+        { t: "Adding & subtracting within 100, place value to 1000 · Grade 2", href: "practice/numbers.html?level=g2", ic: "🔢", tag: "Printable" } ] },
       { title: "3. Patterns & Rules", lessons: [], tools: [
         { t: "Pattern worksheets · Age 7 (find the rule, fix the mistake, mirror)", href: "practice/patterns.html?age=7", ic: "✏️", tag: "Printable" } ] },
       { title: "4. Money & Time", lessons: [] },

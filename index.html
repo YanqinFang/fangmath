@@ -1393,7 +1393,7 @@ async function pageMe(v){
   if (error) { add(wrap, h("p", { class:"bad" }, error.message)); return; }
   if (!data.length && kid) { /* token might be stale */ }
   const sm = summarize(data || []);
-  add(wrap, h("div", { class:"card" }, statsBlock(sm), bestTable(sm.best)),
+  add(wrap, await kidAssignments(data || []), h("div", { class:"card", style:"margin-top:16px" }, statsBlock(sm), bestTable(sm.best)),
     h("div", { class:"card", style:"margin-top:16px" }, h("h3", { style:"font-size:20px;margin-bottom:8px" }, "Try something"),
       h("div", { style:"display:flex;gap:8px;flex-wrap:wrap" }, h("a", { class:"btn sm teal", href:"#/solve" }, "📸 Solve a problem"), h("a", { class:"btn sm teal", href:"#/worksheets" }, "🖨️ Worksheets & tests"), h("a", { class:"btn sm", href:"#/challenge" }, "🏆 Weekly Challenge"), h("a", { class:"btn sm ghost", href:"#/flashcards" }, "🃏 Flashcards"))),
     h("div", { class:"card", style:"margin-top:16px" }, h("h3", { style:"font-size:20px;margin-bottom:8px" }, "My history"), historyTable(data || [])),
@@ -1430,6 +1430,10 @@ async function pageDashboard(v){
   const { data: groups } = await sb.from("fm_groups").select("id,kind,name,code,created_at").order("created_at");
   const { data: students } = await sb.from("fm_students").select("id,group_id,nickname,grade,avatar,created_at").order("nickname");
   const { data: recent } = await sb.from("fm_attempts").select("student_id,created_at,kind,score,total").order("created_at", { ascending:false }).limit(1000);
+  let asgs = null, asgRows = [];
+  { const r = await sb.from("fm_assignments").select("id,group_id,title,href,item,need,total,due,created_at").order("created_at", { ascending:false }).limit(200);
+    if (!r.error) { asgs = r.data || []; const items = [...new Set(asgs.map(a => a.item))];
+      if (items.length) { const q = await sb.from("fm_attempts").select("student_id,item,score,total,created_at").in("item", items).order("created_at", { ascending:false }).limit(5000); asgRows = q.data || []; } } }
   const statsFor = id => { const r = (recent || []).filter(x => x.student_id === id); return { n: r.length, last: r[0] && r[0].created_at }; };
   const groupCard = g => {
     const kids = (students || []).filter(s => s.group_id === g.id);
@@ -1445,6 +1449,7 @@ async function pageDashboard(v){
         return h("div", { class:"kid" }, h("span", { class:"av" }, k.avatar), h("div", {}, h("div", { class:"nm" }, k.nickname), h("div", { class:"meta" }, (k.grade ? "Grade " + k.grade + " · " : "") + st.n + " activities" + (st.last ? " · last " + when(st.last) : ""))),
           h("div", { class:"acts" }, h("a", { class:"btn sm", href:"#/student/" + k.id }, "Progress"), h("button", { class:"btn sm ghost", onclick:() => pinModal(k) }, "Change PIN"), h("button", { class:"btn sm ghost", style:"color:var(--red)", onclick:() => removeKid(k) }, "Remove"))); })
         : h("p", { class:"muted", style:"margin:0" }, isClass ? "No students yet." : "No children yet — add one to get a sign-in PIN.")),
+      asgSection(g, kids, asgs, asgRows),
       h("details", { style:"margin-top:12px;font-size:14px;color:var(--muted)" }, h("summary", { style:"cursor:pointer" }, "How do students sign in?"),
         h("ol", {}, h("li", {}, "Go to fangmath.com and tap Sign in → I'm a student."), h("li", {}, "Type the code ", h("b", {}, g.code), "."), h("li", {}, "Tap their name and enter their 4-digit PIN."))));
   };
@@ -1461,6 +1466,82 @@ async function pageDashboard(v){
       classes.map(groupCard));
   }
   add(wrap, h("div", { style:"display:flex;gap:10px;margin-top:10px" }, h("button", { class:"btn ghost", onclick:async () => { await sb.auth.signOut(); adult = null; adultProfile = null; updateAcct(); location.hash = "#/"; } }, "Sign out"), h("a", { class:"btn ghost", href:"#/privacy" }, "Privacy for families")));
+}
+/* ---------------- assignments (Graph Discovery topic + level, N problems, pass mark) ---------------- */
+const GRAPH_APPS = {
+  alg1: { page:"alg1-graph", title:"Algebra 1", topics:{ line:["Lines", ["Integer slope", "Fraction slope", "Point-slope form"]], quad:["Parabolas", ["Vertex (a = 1)", "Vertex form", "Standard form"]], exp:["Exponentials", ["Growth & decay", "With a shift"]] } },
+  alg2: { page:"alg2-graph", title:"Algebra 2", topics:{ abs:["Absolute Value", ["Vertex (a = 1)", "Vertex + stretch"]], sqrt:["Square Root", ["Shifts", "Shifts + stretch"]], poly:["Polynomials", ["Three zeros", "Double zero"]], rat:["Rational", ["Asymptotes", "Asymptotes + stretch"]], explog:["Exponential & Log", ["Exponential shifts", "Logarithm shifts"]] } },
+  precalc: { page:"trig-graph", title:"Precalculus", topics:{ sincos:["Sine & Cosine", ["Amplitude", "Period", "Midline", "Phase shift"]] } },
+};
+const asgLink = a => { const [path, frag] = a.href.split("#"); return path + (path.includes("?") ? "&" : "?") + "a=" + a.id + (frag ? "#" + frag : ""); };
+const asgDue = a => a.due ? "due " + new Date(a.due + "T12:00:00").toLocaleDateString(undefined, { month:"short", day:"numeric" }) : "";
+function asgStatus(a, rows){   // rows: attempts of one student (item, score, total, created_at)
+  const t0 = new Date(a.created_at).getTime() - 60e3;
+  const runs = (rows || []).filter(r => r.item === a.item && r.total >= a.total && new Date(r.created_at).getTime() >= t0);
+  const best = runs.reduce((m, r) => Math.max(m, r.score), -1);
+  return { tries: runs.length, best, passed: best >= a.need, last: runs[0] && runs[0].created_at };
+}
+function asgBadge(st, a){
+  return st.passed ? h("span", { class:"good", style:"font-weight:700" }, `✓ Passed · ${st.best} / ${a.total}`)
+    : st.tries ? h("span", { style:"color:var(--muted)" }, `Best ${st.best} / ${a.total} · need ${a.need}`) : h("span", { style:"color:var(--muted)" }, "Not started");
+}
+async function kidAssignments(history){
+  const box = h("div", { class:"card", style:"margin-top:16px" }, h("h3", { style:"font-size:20px;margin-bottom:8px" }, "📋 My assignments"), h("p", { class:"muted", style:"margin:0" }, "Loading…"));
+  (async () => {
+    if (!kid || !kid.code) return box.remove();
+    const { data, error } = await sb.rpc("fm_class_assignments", { p_code: kid.code });
+    if (error || !data || !data.length) return box.remove();
+    put(box, h("h3", { style:"font-size:20px;margin-bottom:8px" }, "📋 My assignments"),
+      h("div", { class:"scroll" }, h("table", { class:"rec" }, h("tbody", {}, data.map(a => { const st = asgStatus(a, history);
+        return h("tr", {}, h("td", {}, h("b", {}, a.title), h("div", { class:"muted", style:"font-size:13px" }, `${a.total} problems · get ${a.need} right on the first try` + (a.due ? " · " + asgDue(a) : ""))),
+          h("td", { style:"white-space:nowrap" }, asgBadge(st, a)),
+          h("td", { style:"text-align:right" }, h("a", { class:"btn sm " + (st.passed ? "ghost" : "teal"), href: asgLink(a) }, st.passed ? "Practice again" : st.tries ? "Try again" : "Start"))); })))));
+  })();
+  return box;
+}
+function newAssignmentModal(g){
+  const err = h("div", { class:"err" });
+  const app = h("select", { class:"fin" }, Object.entries(GRAPH_APPS).map(([k, x]) => h("option", { value:k }, x.title + " — Graph Discovery")));
+  const topic = h("select", { class:"fin" }), level = h("select", { class:"fin" });
+  const total = h("input", { class:"fin", type:"number", min:"5", max:"30", value:"10", style:"max-width:110px" });
+  const need = h("input", { class:"fin", type:"number", min:"1", max:"30", value:"8", style:"max-width:110px" });
+  const due = h("input", { class:"fin", type:"date", style:"max-width:200px" });
+  const fillLevels = () => { const [, lv] = GRAPH_APPS[app.value].topics[topic.value]; level.replaceChildren(...lv.map((n, i) => h("option", { value:i + 1 }, `Level ${i + 1} · ${n}`))); };
+  const fillTopics = () => { topic.replaceChildren(...Object.entries(GRAPH_APPS[app.value].topics).map(([k, [n]]) => h("option", { value:k }, n))); fillLevels(); };
+  app.onchange = fillTopics; topic.onchange = fillLevels; fillTopics();
+  const m = modal([h("h2", { style:"font-size:22px" }, "New assignment · " + g.name),
+    h("p", { class:"muted", style:"font-size:14px" }, "Students see it on their page after they sign in. A problem counts when it is right on the first try."),
+    h("label", { class:"f" }, "Practice", app), h("label", { class:"f" }, "Topic", topic), h("label", { class:"f" }, "Level", level),
+    h("div", { style:"display:flex;gap:12px;flex-wrap:wrap" }, h("label", { class:"f" }, "Problems", total), h("label", { class:"f" }, "Right to pass", need), h("label", { class:"f" }, "Due (optional)", due)), err,
+    h("div", { style:"display:flex;gap:8px;justify-content:flex-end" }, h("button", { class:"btn ghost", onclick:() => m.remove() }, "Cancel"),
+      h("button", { class:"btn teal", onclick:async e => {
+        const A = GRAPH_APPS[app.value], [tName, lv] = A.topics[topic.value], L = +level.value, T = +total.value, N = +need.value;
+        if (!(T >= 5 && T <= 30)) return err.textContent = "Problems: 5 to 30."; if (!(N >= 1 && N <= T)) return err.textContent = "Right to pass must be between 1 and the number of problems.";
+        const frag = app.value === "precalc" ? "L" + L : topic.value + "-" + L;
+        const row = { group_id: g.id, title: `${A.title} · ${tName} · Level ${L} (${lv[L - 1]})`, href: `practice/${A.page}.html?n=${T}#${frag}`,
+          item: `${app.value}:graph:${topic.value}:L${L}`, need: N, total: T, due: due.value || null };
+        e.currentTarget.disabled = true; const { error } = await sb.from("fm_assignments").insert(row); e.currentTarget.disabled = false;
+        if (error) return err.textContent = /fm_assignments|relation|schema cache/.test(error.message) ? "Assignments are not switched on in the database yet." : error.message;
+        m.remove(); route();
+      } }, "Assign"))]);
+}
+function asgSection(g, kids, list, attempts){
+  if (!list || !kids.length) return null;
+  const mine = list.filter(a => a.group_id === g.id);
+  const rowsFor = id => (attempts || []).filter(r => r.student_id === id);
+  return h("div", { style:"margin-top:16px;border-top:1px solid var(--line, #e5e7eb);padding-top:12px" },
+    h("div", { style:"display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap" }, h("b", {}, "📋 Assignments"),
+      h("button", { class:"btn sm", onclick:() => newAssignmentModal(g) }, "＋ New assignment")),
+    mine.length ? mine.map(a => { const sts = kids.map(k => [k, asgStatus(a, rowsFor(k.id))]); const np = sts.filter(([, s]) => s.passed).length;
+      return h("details", { style:"margin-top:10px" },
+        h("summary", { style:"cursor:pointer" }, h("b", {}, a.title), h("span", { class:"muted", style:"font-size:14px" }, ` · ${a.need}/${a.total} to pass` + (a.due ? " · " + asgDue(a) : "") + ` · ${np} of ${kids.length} passed`)),
+        h("div", { class:"scroll", style:"margin-top:6px" }, h("table", { class:"rec" }, h("tbody", {}, sts.map(([k, st]) => h("tr", {}, h("td", {}, k.avatar + " " + k.nickname), h("td", {}, asgBadge(st, a)),
+          h("td", { style:"font-size:13px;color:var(--muted)" }, st.tries ? st.tries + (st.tries === 1 ? " try" : " tries") + " · last " + when(st.last) : "")))))),
+        h("div", { style:"display:flex;gap:8px;margin-top:8px;flex-wrap:wrap" },
+          h("a", { class:"btn sm ghost", href: a.href, target:"_blank" }, "Preview"),
+          h("button", { class:"btn sm ghost", onclick:() => { navigator.clipboard && navigator.clipboard.writeText(location.origin + location.pathname.replace(/index\.html$/, "") + a.href); alertBox("Link copied. Students should sign in first, then open the assignment from their page."); } }, "Copy link"),
+          h("button", { class:"btn sm ghost", style:"color:var(--red)", onclick:async () => { if (!confirm("Delete this assignment? Students' scores stay in their records.")) return; const { error } = await sb.from("fm_assignments").delete().eq("id", a.id); if (error) return alertBox(error.message); route(); } }, "Delete"))); })
+      : h("p", { class:"muted", style:"margin:8px 0 0;font-size:14px" }, "No assignments yet. Pick a Graph Discovery topic and level, and how many problems they must get right."));
 }
 function alertBox(msg){ const m = modal([h("p", {}, msg), h("button", { class:"btn sm", onclick:() => m.remove() }, "OK")]); }
 function addKidModal(g){

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trig Graph Discovery: Sine &amp; Cosine — FangMath</title>
+<meta name="description" content="Read a sine or cosine graph and write its equation. Type your answer and watch your graph appear on top of the target graph.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F3; --surface:#FFFFFF; --ink:#16233B; --muted:#5B6474; --faint:#8C93A0; --line:#E8E2D8;
+  --navy:#1F3A68; --teal:#0F7C7C; --teal-soft:#DDF0EE; --gold:#C9962B; --gold-soft:#FBF1DC;
+  --red:#B3261E; --red-soft:#FBE7E5; --green:#1E7A45; --green-soft:#DDF4E6;
+  --radius:18px; --shadow:0 8px 26px rgba(22,35,59,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.15}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+header.top .in{max-width:980px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:24px}
+.brand{font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--teal)}
+.back{margin-left:auto;font-size:15px;text-decoration:none;color:var(--muted);font-weight:500}
+.wrap{max-width:980px;margin:0 auto;padding:24px 20px 48px;display:flex;flex-direction:column;gap:18px}
+.intro h1{font-size:clamp(26px,4vw,38px)}
+.intro p{color:var(--muted);margin:6px 0 0;max-width:680px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.lv{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
+.lv.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.lv small{font-weight:500;opacity:.8}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:600;border:1px solid transparent;cursor:pointer;background:var(--navy);color:#fff;font-size:15px}
+.btn.teal{background:var(--teal)} .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.task{font-size:17px;margin:0 0 6px}
+.eq{font-family:"Times New Roman",Georgia,serif;font-size:28px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;margin:10px 0 4px}
+.eq i{font-style:italic}
+.eq .fn{font-style:normal;margin:0 2px}
+.box{width:3.6em;height:1.45em;font:22px Inter,system-ui,sans-serif;text-align:center;border:2px solid #9AA3B2;border-radius:6px;background:#fff;padding:0 2px}
+.box:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.box.bad{border-color:var(--red);background:var(--red-soft)}
+.box.good{border-color:var(--green);background:var(--green-soft)}
+.typed{text-align:center;color:var(--faint);font-size:14px;min-height:1.4em}
+.graph{width:100%;max-width:700px;display:block;margin:6px auto 0}
+.legend{display:flex;gap:18px;justify-content:center;font-size:13px;color:var(--muted);margin-top:2px}
+.legend span::before{content:"";display:inline-block;width:26px;height:0;border-top:3px solid var(--navy);vertical-align:middle;margin-right:6px}
+.legend span.you::before{border-top:3px dashed var(--gold)}
+.fb{border-radius:12px;padding:12px 16px;margin-top:12px}
+.fb.ok{background:var(--green-soft);color:var(--green)}
+.fb.no{background:var(--red-soft);color:var(--ink)}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.fb li.y{color:var(--green)} .fb li.n{color:var(--red)}
+.hint{background:var(--gold-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.sol{background:var(--teal-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.sol ol{margin:6px 0 0;padding-left:22px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--line);display:inline-block}
+.dots i.c{background:var(--green)} .dots i.w{background:var(--red)}
+.mast{color:var(--green);font-weight:700}
+.tip{font-size:13px;color:var(--faint);margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../index.html">Fang<span>Math</span></a>
+  <a class="back" href="precalculus-levels.html">← Precalculus</a>
+</div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Trig Graph Discovery: Sine &amp; Cosine</h1>
+    <p>Read the graph and fill in the boxes. As you type, your graph appears as a dashed gold curve on top of the target, so you can see what each number does.</p>
+  </section>
+
+  <section class="card">
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section class="card" id="prob">
+    <p class="task">Write the equation of the trigonometric function shown in the graph.</p>
+    <div class="eq" id="eq"></div>
+    <div class="typed" id="typed"></div>
+    <svg class="graph" id="svg" viewBox="0 0 700 430" role="img" aria-label="Graph of a sine or cosine function"></svg>
+    <div class="legend"><span>target graph</span><span class="you">your graph</span></div>
+    <div class="row" style="justify-content:center;margin-top:14px">
+      <button class="btn" id="check">Check answer</button>
+      <button class="btn ghost" id="hintBtn">Hint</button>
+      <button class="btn ghost" id="solBtn">Show solution</button>
+      <button class="btn teal" id="next">New problem →</button>
+    </div>
+    <div id="fb"></div>
+    <div class="hint" id="hint" hidden></div>
+    <div class="sol" id="sol" hidden></div>
+    <p class="tip">You can type <b>pi</b> for π, and fractions like <b>1/2</b> or <b>3pi/2</b>.</p>
+  </section>
+
+  <section class="card">
+    <div class="stats" id="stats"></div>
+  </section>
+</main>
+
+<script>
+/* ---------------- levels ---------------- */
+const LEVELS = [
+  {n:1, name:"Amplitude",            tpl:"A"},
+  {n:2, name:"+ Period",             tpl:"AB"},
+  {n:3, name:"+ Midline",            tpl:"ABD"},
+  {n:4, name:"+ Phase shift",        tpl:"ABCD"},
+];
+const HINTS = {
+  A:"<b>Amplitude</b> = (max − min) ÷ 2. Then the sign: <b>sin</b> starts on the midline going <b>up</b> when the coefficient is positive and <b>down</b> when it is negative. <b>cos</b> starts at a <b>maximum</b> when positive and at a <b>minimum</b> when negative.",
+  B:"<b>Period</b> = the distance from one peak to the next. Then <b>B = 2π ÷ period</b>. A bigger B squeezes the graph.",
+  D:"<b>Midline</b> = (max + min) ÷ 2. That number is the vertical shift D.",
+  C:"<b>Phase shift</b>: find where one cycle starts. For sin, that is a midline point going up (if A > 0). For cos, it is a peak (if A > 0). That x-value is C.",
+};
+
+/* ---------------- helpers ---------------- */
+const $ = id => document.getElementById(id);
+const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const gcd = (a,b) => { a=Math.abs(a); b=Math.abs(b); while(b){[a,b]=[b,a%b]} return a||1; };
+function piFrac(num,den){            // (num/den)·π as text
+  if(num===0) return "0";
+  const g=gcd(num,den); num/=g; den/=g; if(den<0){num=-num;den=-den;}
+  const s=num<0?"−":"", n=Math.abs(num);
+  const top=(n===1?"":n)+"π";
+  return s+(den===1?top:top+"/"+den);
+}
+function numFrac(p,q){                // p/q as text
+  const g=gcd(p,q); p/=g; q/=g; if(q<0){p=-p;q=-q;}
+  return (p<0?"−":"")+(q===1?Math.abs(p):Math.abs(p)+"/"+q);
+}
+function perText(k){                 // k·π as a nice fraction if possible
+  for(let d=1;d<=12;d++){ const n=Math.round(k*d); if(Math.abs(n/d-k)<1e-9) return piFrac(n,d); }
+  return (+k.toFixed(3))+"π";
+}
+function parseVal(s){                 // "3pi/2", "-1/2", "2π" → number, or null
+  if(s==null) return null;
+  s=String(s).trim().toLowerCase().replace(/−/g,"-").replace(/π|pi/g,"P").replace(/\s+/g,"");
+  if(!s) return null;
+  if(!/^[0-9.+\-*/()P]*$/.test(s)) return null;
+  s=s.replace(/(\d|\))P/g,"$1*P").replace(/P(\d|\()/g,"P*$1").replace(/\)(\d|\()/g,")*$1").replace(/P/g,"(Math.PI)");
+  try{ const v=Function('"use strict";return ('+s+')')(); return (typeof v==="number"&&isFinite(v))?v:null; }catch(e){ return null; }
+}
+
+/* ---------------- state ---------------- */
+const KEY="fm_trig_graph_v1";
+let store={}; try{ store=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
+let lvl = +(store.lvl||1), P = null, firstTry = true, solved = false;
+
+/* ---------------- problem generator ---------------- */
+function makeProblem(level){
+  const L=LEVELS[level-1], has=k=>L.tpl.includes(k);
+  const fn=pick(["sin","cos"]);
+  let A, Bp=1, Bq=1, D=0, k=0;
+  if(has("B")) [Bp,Bq]=pick([[1,2],[2,1],[3,1],[4,1],[1,3],[2,3]]);
+  if(has("D")) D=rnd(-3,3);
+  const maxA=Math.min(4,5-Math.abs(D));
+  do{ A=rnd(-maxA,maxA); }while(A===0 || (level===1 && Math.abs(A)===1 && Math.random()<.6));
+  if(has("C")) k=pick([-2,-1,1,2]);            // C = k · (period/4)
+  const B=Bp/Bq, per=2*Math.PI/B, C=k*per/4;
+  return {level, fn, A, B, Bp, Bq, C, Ck:k, D, per,
+    f:x=>A*Math[fn](B*(x-C))+D};
+}
+
+/* ---------------- equation template ---------------- */
+function boxHTML(id){ return `<input class="box" id="${id}" inputmode="text" autocomplete="off" spellcheck="false" aria-label="${id}">`; }
+function renderEq(){
+  const t=LEVELS[P.level-1].tpl;
+  let h=`<i>y</i> = ${boxHTML("bA")} <span class="fn">${P.fn}</span>`;
+  if(!t.includes("B")) h+=`(<i>x</i>)`;
+  else if(!t.includes("C")) h+=`(${boxHTML("bB")}<i>x</i>)`;
+  else h+=`(${boxHTML("bB")}(<i>x</i> − ${boxHTML("bC")}))`;
+  if(t.includes("D")) h+=` + ${boxHTML("bD")}`;
+  $("eq").innerHTML=h;
+  $("eq").querySelectorAll(".box").forEach(b=>{
+    b.addEventListener("input",()=>{ b.classList.remove("bad","good"); live(); });
+    b.addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
+  });
+}
+function readInputs(){
+  const t=LEVELS[P.level-1].tpl, g=id=>$(id)?parseVal($(id).value):null;
+  const v={A:g("bA"), B:t.includes("B")?g("bB"):1, C:t.includes("C")?g("bC"):0, D:t.includes("D")?g("bD"):0};
+  const raw={A:$("bA").value, B:$("bB")?$("bB").value:"", C:$("bC")?$("bC").value:"", D:$("bD")?$("bD").value:""};
+  const ok=v.A!=null&&v.B!=null&&v.C!=null&&v.D!=null&&v.B!==0;
+  return {v,raw,ok};
+}
+
+/* ---------------- graph ---------------- */
+const W=700,H=430,ML=34,MR=14,MT=14,MB=40, YMIN=-6, YMAX=6;
+let X0,X1;
+const sx=x=>ML+(x-X0)/(X1-X0)*(W-ML-MR);
+const sy=y=>MT+(YMAX-y)/(YMAX-YMIN)*(H-MT-MB);
+function curvePath(f){
+  let d="", pen=false;
+  for(let i=0;i<=700;i++){
+    const x=X0+(X1-X0)*i/700, y=f(x);
+    if(!isFinite(y)||y<YMIN-1||y>YMAX+1){pen=false;continue;}
+    d+=(pen?"L":"M")+sx(x).toFixed(2)+","+sy(Math.max(YMIN-.5,Math.min(YMAX+.5,y))).toFixed(2); pen=true;
+  }
+  return d;
+}
+function drawGraph(student, showSol){
+  const q=P.per/4, kMin=-2, kMax=8;           // ticks every quarter period
+  X0=kMin*q-q*0.35; X1=kMax*q+q*0.35;
+  let s=`<defs><clipPath id="clip"><rect x="${ML}" y="${MT}" width="${W-ML-MR}" height="${H-MT-MB}"/></clipPath>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#16233B"/></marker></defs>`;
+  for(let y=YMIN;y<=YMAX;y++) s+=`<line x1="${ML}" x2="${W-MR}" y1="${sy(y)}" y2="${sy(y)}" stroke="#ECE7DF"/>`;
+  for(let k=kMin;k<=kMax;k++) s+=`<line y1="${MT}" y2="${H-MB}" x1="${sx(k*q)}" x2="${sx(k*q)}" stroke="#ECE7DF"/>`;
+  // axes
+  s+=`<line x1="${ML}" x2="${W-MR}" y1="${sy(0)}" y2="${sy(0)}" stroke="#16233B" stroke-width="1.4" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+  s+=`<line y1="${MT}" y2="${H-MB}" x1="${sx(0)}" x2="${sx(0)}" stroke="#16233B" stroke-width="1.4" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+  s+=`<text x="${W-MR-2}" y="${sy(0)-8}" font-size="14" font-style="italic" text-anchor="end" font-family="Times New Roman">x</text>`;
+  s+=`<text x="${sx(0)+8}" y="${MT+12}" font-size="14" font-style="italic" font-family="Times New Roman">y</text>`;
+  for(let y=YMIN+1;y<YMAX;y++) if(y) s+=`<text x="${sx(0)-6}" y="${sy(y)+4}" font-size="11" text-anchor="end" fill="#5B6474">${y}</text>`;
+  // x labels in multiples of π: tick k = k·q, q = π·Bq/(2·Bp)
+  for(let k=kMin;k<=kMax;k++){ if(!k) continue;
+    s+=`<text x="${sx(k*q)}" y="${H-MB+18}" font-size="11.5" text-anchor="middle" fill="#5B6474">${piFrac(k*P.Bq,2*P.Bp)}</text>`;
+    s+=`<line x1="${sx(k*q)}" x2="${sx(k*q)}" y1="${sy(0)-4}" y2="${sy(0)+4}" stroke="#16233B"/>`;
+  }
+  s+=`<g clip-path="url(#clip)">`;
+  if(showSol){
+    s+=`<line x1="${ML}" x2="${W-MR}" y1="${sy(P.D)}" y2="${sy(P.D)}" stroke="#0F7C7C" stroke-dasharray="6 5" stroke-width="1.6"/>`;
+    s+=`<text x="${W-MR-4}" y="${sy(P.D)-6}" font-size="12" text-anchor="end" fill="#0F7C7C">midline y = ${P.D}</text>`;
+  }
+  s+=`<path d="${curvePath(P.f)}" fill="none" stroke="#1F3A68" stroke-width="3"/>`;
+  if(showSol){
+    for(let k=kMin;k<=kMax;k++){ const x=k*q+P.C; if(x<X0||x>X1) continue;
+      s+=`<circle cx="${sx(x)}" cy="${sy(P.f(x))}" r="4.5" fill="#0F7C7C"/>`; }
+  }
+  if(student) s+=`<path d="${curvePath(student)}" fill="none" stroke="#C9962B" stroke-width="2.6" stroke-dasharray="9 6"/>`;
+  s+=`</g>`;
+  $("svg").innerHTML=s;
+}
+
+/* ---------------- live preview ---------------- */
+function studentFn(v){ const f=P.fn; return x=>v.A*Math[f](v.B*(x-v.C))+v.D; }
+function live(){
+  const r=readInputs();
+  const anyTyped=Object.values(r.raw).some(x=>x.trim());
+  $("typed").textContent = anyTyped && !r.ok ? "Fill every box with a number (you can use pi)." : "";
+  drawGraph(r.ok?studentFn(r.v):null, !$("sol").hidden);
+}
+
+/* ---------------- checking ---------------- */
+function same(f,g){
+  for(let i=0;i<=240;i++){ const x=-13+i*0.11; if(Math.abs(f(x)-g(x))>1e-6) return false; }
+  return true;
+}
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function check(){
+  if(solved) return;
+  const r=readInputs();
+  if(!r.ok){ $("fb").innerHTML=`<div class="fb no">Fill in every box with a number first. You can type <b>pi</b> for π.</div>`; return; }
+  const v=r.v, t=LEVELS[P.level-1].tpl;
+  if(same(studentFn(v),P.f)){
+    $("eq").querySelectorAll(".box").forEach(b=>b.classList.add("good"));
+    $("fb").innerHTML=`<div class="fb ok"><b>Correct!</b> Your dashed graph lies exactly on the target. ${firstTry?"First try ⭐":""}</div>`;
+    record(firstTry); solved=true; $("check").disabled=true; drawGraph(studentFn(v),false);
+    return;
+  }
+  // diagnose by graph features (not by the exact numbers, since many answers are equivalent)
+  const items=[];
+  const ampOK=near(Math.abs(v.A),Math.abs(P.A)), midOK=near(v.D,P.D), perOK=near(Math.abs(v.B),P.B);
+  items.push([ampOK, ampOK?"Amplitude is right.":`Amplitude: your graph's height from the midline is ${+Math.abs(v.A).toFixed(3)}. Measure (max − min) ÷ 2 on the target.`]);
+  if(t.includes("D")) items.push([midOK, midOK?"Midline is right.":`Midline: your graph is centered at y = ${+v.D.toFixed(3)}. Find (max + min) ÷ 2 on the target.`]);
+  if(t.includes("B")) items.push([perOK, perOK?"Period is right.":`Period: yours is ${perText(2/Math.abs(v.B))}. Measure peak to peak on the target, then B = 2π ÷ period.`]);
+  if(ampOK&&midOK&&perOK) items.push([false, t.includes("C")
+     ? "Shape and size match, but the graph is shifted. Check the phase shift C (and the sign of the coefficient)."
+     : "Shape and size match, but your graph is flipped upside down. Check the sign of the first box."]);
+  // mark boxes
+  const mark=(id,ok)=>{ if($(id)) $(id).classList.add(ok?"good":"bad"); };
+  mark("bA", ampOK&&(!(ampOK&&midOK&&perOK)||t.includes("C"))); mark("bD",midOK); mark("bB",perOK);
+  if($("bC")&&ampOK&&midOK&&perOK) mark("bC",false);
+  $("fb").innerHTML=`<div class="fb no"><b>Not yet.</b> Compare the dashed gold curve with the target.<ul>${items.map(([ok,m])=>`<li class="${ok?"y":"n"}">${ok?"✓":"✗"} ${m}</li>`).join("")}</ul></div>`;
+  if(firstTry){ record(false); firstTry=false; }
+}
+
+/* ---------------- hint & solution ---------------- */
+function showHint(){
+  const t=LEVELS[P.level-1].tpl;
+  $("hint").innerHTML="<b>Hint</b><br>"+[..."DABC"].filter(k=>t.includes(k)).map(k=>HINTS[k]).join("<br>");
+  $("hint").hidden=false;
+}
+function showSol(){
+  const t=LEVELS[P.level-1].tpl, A=P.A, D=P.D, mx=D+Math.abs(A), mn=D-Math.abs(A);
+  const steps=[];
+  steps.push(`Max = ${mx}, min = ${mn}.`);
+  if(t.includes("D")) steps.push(`Midline: D = (${mx} + ${mn}) ÷ 2 = <b>${D}</b>.`);
+  steps.push(`Amplitude: (${mx} − ${mn}) ÷ 2 = ${Math.abs(A)}.`);
+  if(t.includes("B")) steps.push(`Period: one full cycle is ${piFrac(4*P.Bq,2*P.Bp)} wide, so B = 2π ÷ ${piFrac(4*P.Bq,2*P.Bp)} = <b>${numFrac(P.Bp,P.Bq)}</b>.`);
+  if(t.includes("C")) steps.push(`Phase shift: a cycle of the ${P.fn} graph starts at x = ${piFrac(P.Ck*P.Bq,2*P.Bp)}, so C = <b>${piFrac(P.Ck*P.Bq,2*P.Bp)}</b>.`);
+  const startWord = P.fn==="sin" ? (A>0?"crosses the midline going up":"crosses the midline going down")
+                                 : (A>0?"is at a maximum":"is at a minimum");
+  steps.push(`At the start of the cycle${t.includes("C")?"":" (x = 0)"} the graph ${startWord}, so the coefficient is <b>${A}</b>.`);
+  let eq=`y = ${A===1?"":A===-1?"−":A} ${P.fn}(`;
+  const Bt=numFrac(P.Bp,P.Bq), Bs=(P.Bp===P.Bq)?"":Bt;
+  eq+= t.includes("C") ? `${Bs}(x − ${piFrac(P.Ck*P.Bq,2*P.Bp)}))` : `${Bs}x)`;
+  if(t.includes("D")&&D) eq+= D>0?` + ${D}`:` − ${-D}`;
+  steps.push(`Answer: <b>${eq.replace("−−","+").replace("− −","+ ")}</b>. Other equivalent answers are also accepted.`);
+  $("sol").innerHTML="<b>Solution</b><ol>"+steps.map(s=>`<li>${s}</li>`).join("")+"</ol>";
+  $("sol").hidden=false;
+  if(firstTry && !solved){ record(false); firstTry=false; }
+  live();
+}
+
+/* ---------------- progress ---------------- */
+function rec(l){ return store["L"+l] || (store["L"+l]={last:[],done:0}); }
+function record(ok){ const r=rec(P.level); r.last.push(ok?1:0); r.last=r.last.slice(-10); r.done++; save(); stats(); levelsUI(); }
+function mastered(l){ const r=rec(l); return r.last.length>=10 && r.last.reduce((a,b)=>a+b,0)>=8; }
+function stats(){
+  const r=rec(lvl), c=r.last.reduce((a,b)=>a+b,0);
+  $("stats").innerHTML=`<span><b>Level ${lvl}</b> · last ${r.last.length||0} problems (first try):</span>
+    <span class="dots">${Array.from({length:10},(_,i)=>`<i class="${r.last[i]==null?"":r.last[i]?"c":"w"}"></i>`).join("")}</span>
+    <span>${c} / ${r.last.length} correct</span>
+    <span>${mastered(lvl)?'<span class="mast">✓ Mastered: 8 of the last 10 correct</span>':"Goal: 8 of 10 correct on the first try"}</span>`;
+}
+function levelsUI(){
+  $("levels").innerHTML=LEVELS.map(L=>`<button class="lv ${L.n===lvl?"on":""}" data-l="${L.n}">L${L.n} ${L.name} ${mastered(L.n)?"✓":""}</button>`).join("");
+  $("levels").querySelectorAll(".lv").forEach(b=>b.onclick=()=>{ lvl=+b.dataset.l; store.lvl=lvl; save(); levelsUI(); next(); });
+}
+
+/* ---------------- flow ---------------- */
+function next(){
+  P=makeProblem(lvl); firstTry=true; solved=false;
+  $("fb").innerHTML=""; $("hint").hidden=true; $("sol").hidden=true; $("check").disabled=false;
+  renderEq(); live(); stats();
+  const b=$("bA"); if(b && matchMedia("(pointer:fine)").matches) b.focus();
+}
+$("check").onclick=check;
+$("next").onclick=next;
+$("hintBtn").onclick=showHint;
+$("solBtn").onclick=showSol;
+levelsUI(); next();
+</script>
+</body>
+</html>

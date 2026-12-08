@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting & Numbers Worksheets — Age 4 and Kindergarten | FangMath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FBF8F3;--ink:#16233B;--muted:#5B6474;--navy:#1F3A68;--teal:#0F7C7C}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+  .bar{max-width:8.5in;margin:0 auto;padding:16px 16px 4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .bar a.home{font-weight:700;color:var(--navy);text-decoration:none;margin-right:auto}
+  .bar button{font:600 14px Inter,sans-serif;border:1.5px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;padding:7px 14px;cursor:pointer}
+  .bar button.on,.bar button.p{background:var(--teal);color:#fff}
+  .note{max-width:8.5in;margin:0 auto;padding:0 16px 10px;color:var(--muted);font-size:14px}
+  .sheet{background:#fff;width:8.5in;max-width:100%;margin:12px auto;padding:.45in .6in .35in;box-shadow:0 6px 24px rgba(22,35,59,.08);border-radius:6px;display:flex;flex-direction:column;min-height:11in}
+  .sheet h1{font:700 26px Inter,sans-serif;margin:0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  .sheet h1 small{font:400 15px Inter,sans-serif}
+  .tip{font-style:italic;color:#333;margin:4px 0 8px;font-size:14px}
+  .sheet hr{border:0;border-top:1px solid #222;margin:0 0 10px}
+  .sec{font:700 17px Inter,sans-serif;margin:8px 0 4px}
+  .sheet svg{width:100%;height:auto;display:block}
+  .grow{flex:1}
+  .foot{font-size:11px;color:#888;text-align:center;margin-top:auto;padding-top:8px}
+  @media (max-width:8.6in){.sheet{min-height:0;padding:20px 14px}}
+  @media print{
+    @page{size:letter;margin:0}
+    body{background:#fff}.bar,.note{display:none}
+    .sheet{box-shadow:none;margin:0;border-radius:0;width:8.5in;height:11in;min-height:0;overflow:hidden;page-break-after:always;break-after:page}
+  }
+  body.nokey .key{display:none}
+</style>
+</head>
+<body class="nokey">
+<div class="bar">
+  <a class="home" href="../index.html">← FangMath</a>
+  <span id="lv"></span>
+  <button type="button" id="newBtn">🔄 New worksheet</button>
+  <button type="button" id="keyBtn">Show answer key</button>
+  <button type="button" class="p" onclick="window.print()">🖨️ Print</button>
+</div>
+<p class="note">Free printable counting and number worksheets. Pick a level, then print (3 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
+<div id="out"></div>
+<script>
+/* ===== seeded random, so the same worksheet number always gives the same page ===== */
+function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let R; const ri = (a, b) => a + Math.floor(R() * (b - a + 1));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pickDistinct = (n, a, b, avoid = []) => { const s = new Set(avoid), out = []; while (out.length < n) { const v = ri(a, b); if (!s.has(v)) { s.add(v); out.push(v); } } return out; };
+
+/* ===== drawing ===== */
+const f = n => +n.toFixed(2), W = 730, LW = 3;
+function obj(kind, x, y, r){
+  const st = `stroke="#000" stroke-width="${LW}" stroke-linejoin="round" fill="#fff"`;
+  if (kind === "circle") return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * .8)}" ${st}/>`;
+  if (kind === "dot") return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * .55)}" fill="#000"/>`;
+  if (kind === "square") return `<rect x="${f(x - r * .72)}" y="${f(y - r * .72)}" width="${f(r * 1.44)}" height="${f(r * 1.44)}" ${st}/>`;
+  if (kind === "star") { const p = []; for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? .38 * r : .92 * r; p.push(`${f(x + rr * Math.cos(a))},${f(y - rr * Math.sin(a) + .06 * r)}`); } return `<polygon points="${p.join(" ")}" ${st}/>`; }
+  if (kind === "heart") { const P = (a, b) => `${f(x + a * r)},${f(y - b * r)}`; return `<path d="M${P(0, -.78)} C${P(-1.05, -.05)} ${P(-.62, .95)} ${P(0, .42)} C${P(.62, .95)} ${P(1.05, -.05)} ${P(0, -.78)}Z" ${st}/>`; }
+  if (kind === "tri") return `<polygon points="${f(x)},${f(y - .82 * r)} ${f(x - .88 * r)},${f(y + .66 * r)} ${f(x + .88 * r)},${f(y + .66 * r)}" ${st}/>`;
+  return "";
+}
+const KINDS = ["circle", "star", "heart", "square", "tri"];
+/* n objects in rows of 5, inside a box at (x0,y0) of width w */
+function group(kind, n, x0, y0, w, r, crossed = 0){
+  let s = ""; const per = 5, gap = Math.min(w / per, r * 2.6);
+  for (let i = 0; i < n; i++) { const x = x0 + gap / 2 + (i % per) * gap, y = y0 + r + 4 + Math.floor(i / per) * (r * 2.4);
+    s += obj(kind, x, y, r);
+    if (i >= n - crossed) s += `<line x1="${f(x - r)}" y1="${f(y + r)}" x2="${f(x + r)}" y2="${f(y - r)}" stroke="#000" stroke-width="${LW + .5}" stroke-linecap="round"/>`; }
+  return s;
+}
+function tenFrame(n, x0, y0, c){   // 2 x 5 frame, cell c; returns svg
+  let s = "";
+  for (let i = 0; i < 10; i++) { const x = x0 + (i % 5) * c, y = y0 + Math.floor(i / 5) * c;
+    s += `<rect x="${f(x)}" y="${f(y)}" width="${c}" height="${c}" fill="none" stroke="#000" stroke-width="2"/>`;
+    if (i < n) s += `<circle cx="${f(x + c / 2)}" cy="${f(y + c / 2)}" r="${f(c * .32)}" fill="#000"/>`; }
+  return s;
+}
+const box = (x, y, w, h, ans, key) => `<rect x="${f(x)}" y="${f(y)}" width="${w}" height="${h}" rx="6" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="6 4"/>` +
+  (key && ans !== undefined ? `<text x="${f(x + w / 2)}" y="${f(y + h / 2 + 13)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="36" fill="#c0392b">${ans}</text>` : "");
+const num = (x, y, t, size = 34, opt = "") => `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="${size}" ${opt}>${t}</text>`;
+const ring = (x, y, rx, ry) => `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}" fill="none" stroke="#c0392b" stroke-width="3"/>`;
+const svg = (h, body) => `<svg viewBox="0 0 ${W} ${f(h)}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const sheet = (title, tip, inner, cls = "") => `<section class="sheet ${cls}"><h1><span>${title}</span><small>Name: ______________________</small></h1><p class="tip">${tip}</p><hr>${inner}<div class="foot">Prof. Fang Math • fangmath.com • Free for home and classroom use</div></section>`;
+const sec = t => `<p class="sec">${t}</p>`;
+
+/* ===== AGE 4 ===== */
+function age4(key){
+  // page 1: count and circle the number (6 rows)
+  const ns = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, 6);
+  let p1 = "";
+  ns.forEach((n, i) => { const k = KINDS[i % KINDS.length], ch = shuffle([n, ...pickDistinct(2, 1, 10, [n])]);
+    let b = `<rect x="0" y="2" width="420" height="116" rx="10" fill="none" stroke="#bbb" stroke-width="1.5"/>` + group(k, n, 18, 12, 390, 21);
+    ch.forEach((c, j) => { const x = 500 + j * 85; b += `<rect x="${x - 32}" y="28" width="64" height="64" rx="10" fill="none" stroke="#999" stroke-width="1.5"/>` + num(x, 73, c, 38) + (key && c === n ? ring(x, 60, 40, 40) : ""); });
+    p1 += svg(124, b); });
+  const P1 = sheet("Counting • Age 4", "Point to each one and count out loud. Then circle the number.", sec("Count. Circle the number.") + `<div class="grow">${p1}</div>`);
+  // page 2: trace numbers 1-10, then draw
+  let tr = "";
+  [[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]].forEach(row => { let b = ""; row.forEach((n, j) => { const x = 73 + j * 146;
+    b += num(x, 105, n, 110, `fill="none" stroke="#9aa" stroke-width="2.5" stroke-dasharray="7 5"`) + num(x, 140, "", 10); });
+    tr += svg(130, b); });
+  const dn = pickDistinct(3, 2, 6), dk = shuffle(["circles", "dots", "lines", "stars"]).slice(0, 3);
+  let dr = ""; dn.forEach((n, j) => { const x = j * 248; dr += `<rect x="${x}" y="48" width="230" height="200" rx="10" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="6 4"/>` + num(x + 115, 34, `Draw ${n} ${dk[j]}`, 21);
+    if (key) { const kind = { circles:"circle", dots:"dot", lines:"line", stars:"star" }[dk[j]]; for (let i = 0; i < n; i++) { const cx = x + 40 + (i % 3) * 75, cy = 95 + Math.floor(i / 3) * 80;
+      dr += kind === "line" ? `<line x1="${cx}" y1="${cy - 25}" x2="${cx}" y2="${cy + 25}" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>` : obj(kind, cx, cy, 22).replace(/stroke="#000"/, 'stroke="#c0392b"').replace('fill="#000"', 'fill="#c0392b"'); } } });
+  const P2 = sheet("Numbers 1 to 10 • Age 4", "Trace each number with your finger first, then with a crayon.", sec("Trace the numbers.") + tr + sec("Draw the right number of things.") + svg(256, dr) + `<div class="grow"></div>`);
+  // page 3: which has more? / which is bigger?
+  let mo = "";
+  for (let i = 0; i < 4; i++) { const [a, b] = pickDistinct(2, 1, 9); const k = KINDS[(i + 2) % 5], more = Math.max(a, b);
+    let s = `<rect x="0" y="2" width="350" height="116" rx="10" fill="none" stroke="#bbb" stroke-width="1.5"/><rect x="380" y="2" width="350" height="116" rx="10" fill="none" stroke="#bbb" stroke-width="1.5"/>` +
+      group(k, a, 12, 12, 330, 20) + group(k, b, 392, 12, 330, 20);
+    if (key) s += ring(a === more ? 175 : 555, 60, 180, 62);
+    mo += svg(124, s); }
+  let bg = ""; for (let i = 0; i < 2; i++) { const k = KINDS[i], bigFirst = R() < .5; let s = "";
+    [bigFirst ? 1 : .5, bigFirst ? .5 : 1].forEach((sc, j) => { const x = 180 + j * 370; s += obj(k, x, 62, 52 * sc); if (key && sc === 1) s += ring(x, 62, 70, 64); });
+    bg += svg(128, s); }
+  const P3 = sheet("More & Bigger • Age 4", "Count both groups. Which group has more?", sec("Circle the group with more.") + mo + sec("Circle the bigger one.") + bg + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+
+/* ===== KINDERGARTEN ===== */
+function kinder(key){
+  // page 1: count with ten-frames and write the number (6 rows; 3 within 10, 3 from 11-20)
+  const ns = shuffle([...pickDistinct(3, 3, 10), ...pickDistinct(3, 11, 20)]);
+  let p1 = "";
+  ns.forEach(n => { let b = tenFrame(Math.min(n, 10), 0, 6, 46); if (n > 10) b += tenFrame(n - 10, 250, 6, 46);
+    b += num(540, 64, "=", 34) + box(580, 12, 110, 82, n, key); p1 += svg(108, b); });
+  const P1 = sheet("Counting to 20 • Kindergarten", "Count the dots. A full frame is 10. Write the number in the box.", sec("Count. Write how many.") + `<div class="grow">${p1}</div>`);
+  // page 2: missing numbers + bigger number
+  let mi = "";
+  for (let i = 0; i < 4; i++) { const start = i < 2 ? ri(1, 5) : ri(10, 14), seq = [0, 1, 2, 3, 4, 5].map(d => start + d), gaps = shuffle([1, 2, 3, 4, 5]).slice(0, 2);
+    let s = ""; seq.forEach((v, j) => { const x = 10 + j * 120; s += gaps.includes(j) ? box(x, 6, 96, 72, v, key) : `<rect x="${x}" y="6" width="96" height="72" rx="6" fill="none" stroke="#bbb" stroke-width="1.5"/>` + num(x + 48, 56, v, 34); });
+    mi += svg(86, s); }
+  let bn = "";
+  for (let r = 0; r < 2; r++) { let s = ""; for (let c = 0; c < 2; c++) { const [a, b] = pickDistinct(2, 1, 20), x0 = c * 380;
+      [a, b].forEach((v, j) => { const x = x0 + 80 + j * 160; s += `<rect x="${x - 52}" y="8" width="104" height="80" rx="10" fill="none" stroke="#999" stroke-width="1.5"/>` + num(x, 62, v, 40) + (key && v === Math.max(a, b) ? ring(x, 48, 62, 48) : ""); }); }
+    bn += svg(96, s); }
+  const P2 = sheet("Numbers in Order • Kindergarten", "Say the numbers out loud as you go.", sec("Write the missing numbers.") + mi + sec("Circle the bigger number.") + bn + `<div class="grow"></div>`);
+  // page 3: add and take away within 10 (pictures)
+  let ad = "";
+  for (let i = 0; i < 4; i++) { const a = ri(1, 5), b = ri(1, Math.min(5, 10 - a)), k = KINDS[i % 5];
+    let s = `<rect x="0" y="2" width="250" height="104" rx="10" fill="none" stroke="#bbb" stroke-width="1.5"/>` + group(k, a, 8, 12, 236, 19) + num(282, 66, "+", 40) +
+      `<rect x="315" y="2" width="250" height="104" rx="10" fill="none" stroke="#bbb" stroke-width="1.5"/>` + group(k, b, 323, 12, 236, 19) + num(598, 66, "=", 40) + box(625, 14, 100, 80, a + b, key);
+    ad += svg(114, s); }
+  let ta = "";
+  for (let i = 0; i < 3; i++) { const n = ri(4, 10), k2 = ri(1, n - 1), kind = KINDS[(i + 1) % 5];
+    let s = `<rect x="0" y="2" width="420" height="116" rx="10" fill="none" stroke="#bbb" stroke-width="1.5"/>` + group(kind, n, 12, 12, 400, 20, k2) +
+      num(510, 72, `${n} − ${k2} =`, 34) + box(610, 22, 100, 80, n - k2, key); ta += svg(124, s); }
+  const P3 = sheet("Adding & Taking Away • Kindergarten", "Count all of them to add. Crossed-out ones are taken away.", sec("Add. How many in all?") + ad + sec("Take away. How many are left?") + ta + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+
+/* ===== page ===== */
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder } };
+const params = new URLSearchParams(location.search);
+let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
+let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
+function render(){
+  R = rng(seed * 7919 + (level === "k" ? 13 : 0)); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + (level === "k" ? 13 : 0)); const keys = LEVELS[level].fn(true);
+  const L = LEVELS[level].label;
+  document.getElementById("out").innerHTML = pages.join("") +
+    keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");
+  document.querySelectorAll("#lv button").forEach(b => b.classList.toggle("on", b.dataset.l === level));
+  document.querySelectorAll(".sheet:not(.key) h1 small").forEach(s => s.insertAdjacentHTML("beforeend", ` <span style="color:#aaa;font-size:11px">#${seed}</span>`));
+  document.title = `Counting & Numbers — ${L} | FangMath`;
+  history.replaceState(null, "", `?level=${level}&n=${seed}`);
+}
+document.getElementById("lv").innerHTML = Object.entries(LEVELS).map(([k, v]) => `<button type="button" data-l="${k}">${v.label}</button>`).join(" ");
+document.querySelectorAll("#lv button").forEach(b => b.onclick = () => { level = b.dataset.l; render(); });
+document.getElementById("newBtn").onclick = () => { seed++; render(); };
+const keyBtn = document.getElementById("keyBtn");
+keyBtn.onclick = () => { const k = document.body.classList.toggle("nokey"); keyBtn.textContent = k ? "Show answer key" : "Hide answer key"; keyBtn.classList.toggle("on", !k); };
+if (params.get("key") === "1") keyBtn.click();
+render();
+</script>
+</body>
+</html>

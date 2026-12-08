@@ -1,0 +1,199 @@
+% Review Slides #9 and #12: integration by parts -- detailed solutions
+% Fang Math house style. Compile with pdflatex.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.75in,top=0.7in,bottom=0.7in,headheight=15pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array,booktabs}
+
+\definecolor{FangBlue}{HTML}{1F4E79}
+\definecolor{FangLight}{HTML}{E8EEF5}
+\definecolor{FangGold}{HTML}{C9932B}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{FangBlue}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{FangBlue}\textbf{Fang Math}\quad AP Calculus BC}
+\fancyhead[R]{\small\color{FangBlue}Integration by Parts}
+\fancyfoot[L]{\footnotesize\color{gray}\copyright\ 2026 Yanqin Fang (FangMath)}
+\fancyfoot[R]{\footnotesize\color{gray}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\newtcolorbox{step}[1]{enhanced,colback=white,colframe=FangBlue!60,boxrule=0.5pt,arc=1.5mm,
+  left=8pt,right=8pt,top=4pt,bottom=4pt,borderline west={2.5pt}{0pt}{FangBlue},
+  title={#1},fonttitle=\bfseries,coltitle=FangBlue,colbacktitle=white,
+  attach boxed title to top left={yshift=-2mm,xshift=4mm},boxed title style={boxrule=0pt,colframe=white}}
+\newtcolorbox{note}[1]{enhanced,colback=FangLight,colframe=FangBlue,boxrule=0.6pt,arc=2mm,
+  left=8pt,right=8pt,top=4pt,bottom=4pt,title={#1},fonttitle=\bfseries\small,coltitle=white,colbacktitle=FangBlue}
+\newtcolorbox{warn}{enhanced,colback=FangGold!10,colframe=FangGold,boxrule=0.6pt,arc=2mm,left=8pt,right=8pt,top=3pt,bottom=3pt}
+
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\tcbset{before skip=5pt,after skip=5pt}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{FangBlue} Review Slide \#9}\\[6pt]
+{\Large $\displaystyle\int x e^{-x}\,dx$}
+\end{center}
+
+\begin{note}{Method: Integration by Parts}
+The integrand is a product of a polynomial and an exponential, so use
+\[
+\int u\,dv = uv-\int v\,du .
+\]
+\end{note}
+
+\begin{step}{Step 1. Choose $u$ and $dv$ (LIATE)}
+The \textbf{A}lgebraic factor $x$ comes before the \textbf{E}xponential factor, so let $u=x$.
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{ll}
+u = x & dv = e^{-x}\,dx\\
+du = dx \qquad\qquad & v = -e^{-x}
+\end{array}
+\]
+To find $v$: \ $\int e^{-x}\,dx=-e^{-x}$, because the chain rule gives a factor of $-1$.\\
+{\color{FangGold}\textbf{Watch the sign!}} Writing $v=e^{-x}$ instead of $-e^{-x}$ is the most common mistake.
+\end{step}
+
+\begin{step}{Step 2. Apply the formula}
+\[
+\int x e^{-x}\,dx
+= x\bigl(-e^{-x}\bigr)-\int\bigl(-e^{-x}\bigr)\,dx
+= -xe^{-x}+\int e^{-x}\,dx .
+\]
+\end{step}
+
+\begin{step}{Step 3. Integrate what is left}
+\[
+= -xe^{-x}+\bigl(-e^{-x}\bigr)+C
+= -xe^{-x}-e^{-x}+C .
+\]
+\end{step}
+
+\begin{tcolorbox}[colback=FangLight,colframe=FangBlue,boxrule=1pt,arc=2mm,halign=center]
+\textbf{Answer:}\qquad
+$\displaystyle\int x e^{-x}\,dx = -e^{-x}(x+1)+C$
+\end{tcolorbox}
+
+\begin{step}{Check: differentiate the answer}
+By the product rule,
+\[
+\frac{d}{dx}\Bigl[-e^{-x}(x+1)\Bigr]
+= e^{-x}(x+1)+\bigl(-e^{-x}\bigr)(1)
+= xe^{-x}+e^{-x}-e^{-x}
+= xe^{-x}\ \checkmark
+\]
+\end{step}
+
+\begin{step}{Another way: the tabular method}
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c|c|c}
+sign & $D$ (differentiate) & $I$ (integrate)\\ \hline
+$+$ & $x$ & $e^{-x}$\\
+$-$ & $1$ & $-e^{-x}$\\
+    & $0$ & $e^{-x}$
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\linewidth}
+Multiply along the diagonals, using the signs:
+\[
+(+)\,x\cdot\bigl(-e^{-x}\bigr)+(-)\,1\cdot e^{-x}
+= -xe^{-x}-e^{-x}+C .
+\]
+Same answer.
+\end{minipage}
+\end{step}
+
+\begin{note}{Follow-up (BC): an improper integral}
+The same antiderivative gives
+\[
+\int_0^{\infty} x e^{-x}\,dx
+=\lim_{b\to\infty}\Bigl[-e^{-x}(x+1)\Bigr]_0^{b}
+=\lim_{b\to\infty}\Bigl(-\frac{b+1}{e^{b}}\Bigr)-\bigl(-1\bigr)
+=0+1=1 .
+\]
+(The limit is $0$ by L'H\^opital's Rule: $\displaystyle\lim_{b\to\infty}\frac{b+1}{e^{b}}=\lim_{b\to\infty}\frac{1}{e^{b}}=0$.)
+\end{note}
+
+
+\newpage
+\begin{center}
+{\LARGE\bfseries\color{FangBlue} Review Slide \#12}\\[6pt]
+{\Large $\displaystyle\int x \sec^2 x\,dx = \ ?$}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{ll@{\qquad\qquad}ll}
+(A) & $x\tan x+C$ & (D) & $x\tan x-\ln|\cos x|+C$\\
+(B) & $\dfrac{x^2}{2}\tan x+C$ & (E) & $x\tan x+\ln|\cos x|+C$\\
+(C) & $\sec^2x+2\sec^2x\tan x+C$ & &
+\end{tabular}
+\end{center}
+
+\begin{note}{Method: Integration by Parts}
+Again a product: an algebraic factor $x$ times a trig factor $\sec^2x$. \
+Use $\displaystyle\int u\,dv = uv-\int v\,du$.
+\end{note}
+
+\begin{step}{Step 1. Choose $u$ and $dv$ (LIATE)}
+\textbf{A}lgebraic comes before \textbf{T}rig, so let $u=x$. \ Also, $\sec^2x$ is easy to integrate.
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{ll}
+u = x & dv = \sec^2 x\,dx\\
+du = dx \qquad\qquad & v = \tan x
+\end{array}
+\]
+\end{step}
+
+\begin{step}{Step 2. Apply the formula}
+\[
+\int x\sec^2x\,dx = x\tan x-\int \tan x\,dx .
+\]
+\end{step}
+
+\begin{step}{Step 3. Integrate $\tan x$ (a $u$-substitution)}
+Write $\tan x=\dfrac{\sin x}{\cos x}$ and let $w=\cos x$, so $dw=-\sin x\,dx$:
+\[
+\int\tan x\,dx=\int\frac{\sin x}{\cos x}\,dx=-\int\frac{dw}{w}=-\ln|w|+C=-\ln|\cos x|+C .
+\]
+\end{step}
+
+\begin{step}{Step 4. Put it together}
+\[
+\int x\sec^2x\,dx = x\tan x-\bigl(-\ln|\cos x|\bigr)+C = x\tan x+\ln|\cos x|+C .
+\]
+\end{step}
+
+\begin{tcolorbox}[colback=FangLight,colframe=FangBlue,boxrule=1pt,arc=2mm,halign=center]
+\textbf{Answer: (E)}\qquad
+$\displaystyle\int x\sec^2 x\,dx = x\tan x+\ln|\cos x|+C$
+\end{tcolorbox}
+
+\begin{step}{Check: differentiate the answer}
+\[
+\frac{d}{dx}\Bigl[x\tan x+\ln|\cos x|\Bigr]
+=\underbrace{\tan x+x\sec^2x}_{\text{product rule}}+\underbrace{\frac{-\sin x}{\cos x}}_{\text{chain rule}}
+=\tan x+x\sec^2x-\tan x=x\sec^2x\ \checkmark
+\]
+\end{step}
+
+\begin{warn}
+\textbf{Why the other choices are wrong.}
+(A) forgets the $-\int v\,du$ term. \
+(B) integrates each factor separately, but $\int fg\ne\int f\cdot\int g$. \
+(C) differentiates instead of integrating. \
+(D) has the sign of the $\ln$ term flipped: it uses $\int\tan x\,dx=+\ln|\cos x|$, but the correct result is $-\ln|\cos x|$ (equivalently $\ln|\sec x|$).
+\end{warn}
+
+\end{document}

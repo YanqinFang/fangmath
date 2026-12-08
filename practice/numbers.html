@@ -214,14 +214,90 @@ function grade2(key){
   return [P1, P2, P3];
 }
 
+/* ===== TIME, MEASURING, MONEY (Grade 1 and Grade 2) ===== */
+function clock(cx, cy, r, h, m, hands = true, red = false){
+  let s = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#000" stroke-width="3"/>`;
+  for (let i = 0; i < 60; i++) { const a = i * 6 * Math.PI / 180, big = i % 5 === 0, r1 = r * (big ? .86 : .92);
+    s += `<line x1="${f(cx + r1 * Math.sin(a))}" y1="${f(cy - r1 * Math.cos(a))}" x2="${f(cx + r * .97 * Math.sin(a))}" y2="${f(cy - r * .97 * Math.cos(a))}" stroke="#000" stroke-width="${big ? 2 : .8}"/>`; }
+  for (let n = 1; n <= 12; n++) { const a = n * 30 * Math.PI / 180; s += num(cx + r * .7 * Math.sin(a), cy - r * .7 * Math.cos(a) + r * .09, n, r * .22); }
+  if (hands) { const c = red ? "#c0392b" : "#000", ha = ((h % 12) * 30 + m * .5) * Math.PI / 180, ma = m * 6 * Math.PI / 180;
+    s += `<line x1="${cx}" y1="${cy}" x2="${f(cx + r * .48 * Math.sin(ha))}" y2="${f(cy - r * .48 * Math.cos(ha))}" stroke="${c}" stroke-width="${r * .085}" stroke-linecap="round"/>` +
+      `<line x1="${cx}" y1="${cy}" x2="${f(cx + r * .76 * Math.sin(ma))}" y2="${f(cy - r * .76 * Math.cos(ma))}" stroke="${c}" stroke-width="${r * .045}" stroke-linecap="round"/>`; }
+  return s + `<circle cx="${cx}" cy="${cy}" r="${r * .05}" fill="#000"/>`;
+}
+const tstr = (h, m) => `${h}:${String(m).padStart(2, "0")}`;
+const timeBox = (x, y, h, m, key) => box(x, y, 66, 52, h, key).replace('font-size="36"', 'font-size="30"') + num(x + 76, y + 38, ":", 30) + box(x + 88, y + 0, 66, 52, String(m).padStart(2, "0"), key).replace('font-size="36"', 'font-size="30"');
+function readClocks(n, minutes, key){   // n clocks in rows of 3, write the time
+  let s = ""; uniq(n, () => [ri(1, 12), minutes[ri(0, minutes.length - 1)]]).forEach(([h, m], i) => { const x = (i % 3) * 245, y = Math.floor(i / 3) * 250;
+    s += clock(x + 115, y + 95, 88, h, m) + timeBox(x + 38, y + 196, h, m, key); });
+  return svg(Math.ceil(n / 3) * 250, s);
+}
+function partShape(kind, parts, equal, shaded, x, y, red){   // a shape cut into parts; shaded = how many parts are shaded
+  const S = 90; let s = "", fill = red ? "#f2b8b0" : "#ccc";
+  if (kind === "rect") {
+    const cuts = equal ? [...Array(parts - 1)].map((_, i) => (i + 1) / parts) : parts === 2 ? [.32] : [.18, .45, .7];
+    const xs = [0, ...cuts, 1];
+    for (let i = 0; i < shaded; i++) s += `<rect x="${f(x + xs[i] * 2 * S)}" y="${y}" width="${f((xs[i + 1] - xs[i]) * 2 * S)}" height="${S}" fill="${fill}"/>`;
+    s += `<rect x="${x}" y="${y}" width="${2 * S}" height="${S}" fill="none" stroke="#000" stroke-width="3"/>`;
+    cuts.forEach(c => s += `<line x1="${f(x + c * 2 * S)}" y1="${y}" x2="${f(x + c * 2 * S)}" y2="${y + S}" stroke="#000" stroke-width="3"/>`);
+  } else {
+    const cx = x + S, cy = y + S / 2 + 4, r = S * .55;
+    for (let i = 0; i < shaded; i++) { const a1 = i * 2 * Math.PI / parts, a2 = (i + 1) * 2 * Math.PI / parts;
+      s += `<path d="M${cx},${cy} L${f(cx + r * Math.sin(a1))},${f(cy - r * Math.cos(a1))} A${r},${r} 0 0 1 ${f(cx + r * Math.sin(a2))},${f(cy - r * Math.cos(a2))}Z" fill="${fill}"/>`; }
+    s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#000" stroke-width="3"/>`;
+    for (let i = 0; i < parts; i++) { const a = i * 2 * Math.PI / parts; s += `<line x1="${cx}" y1="${cy}" x2="${f(cx + r * Math.sin(a))}" y2="${f(cy - r * Math.cos(a))}" stroke="#000" stroke-width="3"/>`; }
+  }
+  return s;
+}
+function ruler(x, y, units, unitW, label){   // a ruler with numbered marks
+  let s = `<rect x="${x}" y="${y}" width="${units * unitW + 20}" height="42" fill="#fff" stroke="#000" stroke-width="2"/>`;
+  for (let i = 0; i <= units; i++) { const xx = x + 10 + i * unitW; s += `<line x1="${xx}" y1="${y}" x2="${xx}" y2="${y + 18}" stroke="#000" stroke-width="2"/>` + num(xx, y + 36, i, 15);
+    if (i < units) s += `<line x1="${xx + unitW / 2}" y1="${y}" x2="${xx + unitW / 2}" y2="${y + 10}" stroke="#000" stroke-width="1"/>`; }
+  return s + `<text x="${x + units * unitW + 28}" y="${y + 30}" font-family="Inter,sans-serif" font-size="15">${label}</text>`;
+}
+const COINS = { 1:{ r:22, t:"1¢" }, 5:{ r:25, t:"5¢" }, 10:{ r:20, t:"10¢" }, 25:{ r:29, t:"25¢" } };
+function coinRow(list, x0, y){ let s = "", x = x0; list.forEach(v => { const c = COINS[v]; x += c.r; s += `<circle cx="${x}" cy="${y}" r="${c.r}" fill="#fff" stroke="#000" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="${c.r - 4}" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="2 2"/>` + num(x, y + 6, c.t, 15); x += c.r + 8; }); return s; }
+
+function grade1m(key){
+  const P1 = sheet("Telling Time • Grade 1", "The short hand shows the hour. The long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past.",
+    sec("What time is it? Write the time.") + readClocks(6, [0, 30], key) + `<div class="grow"></div>`);
+  let dh = ""; uniq(3, () => [ri(1, 12), [0, 30][ri(0, 1)]]).forEach(([h, m], i) => { const x = i * 245; dh += num(x + 115, 30, tstr(h, m), 30) + clock(x + 115, 140, 88, h, m, key, true); });
+  let ms = ""; for (let i = 0; i < 3; i++) { const n = ri(3, 9), k = KINDS[i];
+    ms += `<rect x="20" y="${i * 120 + 10}" width="${n * 44}" height="34" rx="17" fill="#fff" stroke="#000" stroke-width="3"/>`;
+    for (let j = 0; j < n; j++) ms += `<rect x="${20 + j * 44}" y="${i * 120 + 54}" width="44" height="44" fill="#fff" stroke="#000" stroke-width="2"/>`;
+    ms += box(560, i * 120 + 30, 80, 58, n, key) + num(690, i * 120 + 68, "cubes", 18); }
+  const P2 = sheet("Clocks & Measuring • Grade 1", "Draw the short hour hand and the long minute hand.", sec("Draw the hands to show the time.") + svg(240, dh) +
+    sec("How many cubes long is each bar?") + svg(360, ms) + `<div class="grow"></div>`);
+  let eq = ""; const sets = shuffle([["rect", 2, true], ["circle", 4, true], ["rect", 4, false], ["circle", 2, true], ["rect", 2, false], ["rect", 4, true]]);
+  sets.forEach(([k, p, e], i) => { const x = (i % 3) * 245 + 30, y = Math.floor(i / 3) * 130 + 10; eq += partShape(k, p, e, 0, x, y) + (key && e ? ring(x + 90, y + 48, 108, 62) : ""); });
+  let sh = ""; [["rect", 2, "one half"], ["circle", 4, "one fourth"], ["circle", 2, "one half"], ["rect", 4, "one fourth"]].forEach(([k, p, t], i) => { const x = (i % 2) * 370 + 70, y = Math.floor(i / 2) * 150 + 30;
+    sh += num(x + 90, y - 8, `Color ${t}.`, 20) + partShape(k, p, true, key ? 1 : 0, x, y + 6, true); });
+  const P3 = sheet("Halves & Fourths • Grade 1", "Equal parts are the same size.", sec("Circle the shapes that show equal parts.") + svg(270, eq) + sec("Color the part.") + svg(310, sh) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+function grade2m(key){
+  const five = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+  const P1 = sheet("Time to 5 Minutes • Grade 2", "The long hand: count by 5s from the 12 — 5, 10, 15, 20…",
+    sec("What time is it? Write the time.") + readClocks(6, five, key) + `<div class="grow"></div>`);
+  let mo = ""; for (let i = 0; i < 6; i++) { const n = ri(3, 6), list = []; for (let j = 0; j < n; j++) list.push([25, 10, 5, 1][Math.min(3, Math.floor(R() * 4 + j * .4))]); list.sort((a, b) => b - a);
+    const tot = list.reduce((a, b) => a + b, 0), y = i * 80; mo += coinRow(list, 10, y + 40) + num(520, y + 50, "=", 30) + box(550, y + 10, 110, 60, tot, key) + num(690, y + 50, "¢", 28); }
+  const P2 = sheet("Counting Money • Grade 2", "Start with the coin worth the most, then count on.  25¢ = quarter, 10¢ = dime, 5¢ = nickel, 1¢ = penny.",
+    sec("How much money? Write the total in cents.") + svg(480, mo) + `<div class="grow"></div>`);
+  let ln = ""; for (let i = 0; i < 4; i++) { const inch = i < 2, n = inch ? ri(2, 6) : ri(4, 12), uw = inch ? 86 : 40, y = i * 112;
+    ln += `<rect x="${10 + 10}" y="${y + 8}" width="${n * uw}" height="26" rx="4" fill="#ddd" stroke="#000" stroke-width="2"/>` + ruler(10, y + 40, inch ? 6 : 13, uw, inch ? "in" : "cm") +
+      box(620, y + 18, 70, 58, n, key) + num(708, y + 56, inch ? "in" : "cm", 18); }
+  const P3 = sheet("Measuring Length • Grade 2", "Line up the end of the bar with 0. Read the number at the other end.", sec("How long is each bar?") + svg(450, ln) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

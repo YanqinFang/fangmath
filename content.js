@@ -190,8 +190,10 @@ const COURSES = [
         { t: "Arrays, multiplication & division facts, fact families, word problems · Grade 3", href: "practice/numbers.html?level=g3x", ic: "✖️", tag: "Printable" } ] },
       { title: "4. Fractions", cal: { id: "grade3", weeks: [16, 20] }, lessons: [], tools: [
         { t: "Naming fractions, fractions on a number line, comparing fractions · Grade 3", href: "practice/numbers.html?level=g3f", ic: "🍕", tag: "Printable" } ] },
-      { title: "5. Time, Measurement, Data & Area", cal: { id: "grade3", weeks: [21, 26] }, lessons: [] },
-      { title: "6. Perimeter, Shapes & Problem Solving", cal: { id: "grade3", weeks: [27, 31] }, lessons: [] },
+      { title: "5. Time, Measurement, Data & Area", cal: { id: "grade3", weeks: [21, 26] }, lessons: [], tools: [
+        { t: "Area by counting squares, area of rectangles, perimeter, missing sides · Grade 3", href: "practice/numbers.html?level=g3a", ic: "📐", tag: "Printable" } ] },
+      { title: "6. Perimeter, Shapes & Problem Solving", cal: { id: "grade3", weeks: [27, 31] }, lessons: [], tools: [
+        { t: "Area by counting squares, area of rectangles, perimeter, missing sides · Grade 3", href: "practice/numbers.html?level=g3a", ic: "📐", tag: "Printable" } ] },
     ],
   },
   {

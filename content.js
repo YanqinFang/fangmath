@@ -113,12 +113,14 @@ const COURSES = [
     id: "age4", group: "K–8", title: "Age 4 (Pre-K)", short: "Age 4", color: "#E8743B",
     blurb: "Counting to 10, shapes, big and small, and first patterns — through play, picture books and drawing.",
     units: [
-      { title: "1. Counting to 10", lessons: [] },
+      { title: "1. Counting to 10", lessons: [], tools: [
+        { t: "Counting & numbers 1 to 10 · Age 4 (count and circle, trace, draw, which has more)", href: "practice/numbers.html?level=age4", ic: "🔢", tag: "Printable" } ] },
       { title: "2. Shapes All Around", lessons: [], tools: [
         { t: "Gugu and Kiki's Giant Circle · free coloring pages", href: "circle/", ic: "🖍️", tag: "Printable" } ] },
       { title: "3. Patterns", lessons: [], tools: [
         { t: "Pattern worksheets · Age 4 (circle the next one, then draw it)", href: "practice/patterns.html?age=4", ic: "✏️", tag: "Printable" } ] },
-      { title: "4. Big & Small, More & Less", lessons: [] },
+      { title: "4. Big & Small, More & Less", lessons: [], tools: [
+        { t: "Counting & numbers 1 to 10 · Age 4 (count and circle, trace, draw, which has more)", href: "practice/numbers.html?level=age4", ic: "🔢", tag: "Printable" } ] },
       { title: "5. Math Picture Books", lessons: [], tools: [
         { t: "Picture books and free pages", href: "books/", ic: "📚", tag: "Books" } ] },
     ],
@@ -127,9 +129,12 @@ const COURSES = [
     id: "kinder", group: "K–8", title: "Kindergarten", short: "K", color: "#E9A912",
     blurb: "Counting to 100, numbers to 20, adding and taking away within 10, shapes, and patterns.",
     units: [
-      { title: "1. Counting & Numbers to 20", lessons: [] },
-      { title: "2. Comparing Numbers", lessons: [] },
-      { title: "3. Adding & Taking Away within 10", lessons: [] },
+      { title: "1. Counting & Numbers to 20", lessons: [], tools: [
+        { t: "Counting & numbers to 20 · Kindergarten (ten-frames, missing numbers, add & take away)", href: "practice/numbers.html?level=k", ic: "🔢", tag: "Printable" } ] },
+      { title: "2. Comparing Numbers", lessons: [], tools: [
+        { t: "Counting & numbers to 20 · Kindergarten (ten-frames, missing numbers, add & take away)", href: "practice/numbers.html?level=k", ic: "🔢", tag: "Printable" } ] },
+      { title: "3. Adding & Taking Away within 10", lessons: [], tools: [
+        { t: "Counting & numbers to 20 · Kindergarten (ten-frames, missing numbers, add & take away)", href: "practice/numbers.html?level=k", ic: "🔢", tag: "Printable" } ] },
       { title: "4. Patterns", lessons: [], tools: [
         { t: "Pattern worksheets · Age 5 (ABC, AABB and more)", href: "practice/patterns.html?age=5", ic: "✏️", tag: "Printable" } ] },
       { title: "5. Shapes & Positions", lessons: [], tools: [

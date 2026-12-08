@@ -184,9 +184,12 @@ const COURSES = [
     blurb: "Place value, multiplication and division facts, first fractions, area and perimeter.",
     units: [
       { title: "1. Place Value, Addition & Subtraction", cal: { id: "grade3", weeks: [1, 4] }, lessons: [] },
-      { title: "2. Multiplication & Division Facts", cal: { id: "grade3", weeks: [5, 10] }, lessons: [] },
-      { title: "3. Multiplication Strategies & Word Problems", cal: { id: "grade3", weeks: [11, 15] }, lessons: [] },
-      { title: "4. Fractions", cal: { id: "grade3", weeks: [16, 20] }, lessons: [] },
+      { title: "2. Multiplication & Division Facts", cal: { id: "grade3", weeks: [5, 10] }, lessons: [], tools: [
+        { t: "Arrays, multiplication & division facts, fact families, word problems · Grade 3", href: "practice/numbers.html?level=g3x", ic: "✖️", tag: "Printable" } ] },
+      { title: "3. Multiplication Strategies & Word Problems", cal: { id: "grade3", weeks: [11, 15] }, lessons: [], tools: [
+        { t: "Arrays, multiplication & division facts, fact families, word problems · Grade 3", href: "practice/numbers.html?level=g3x", ic: "✖️", tag: "Printable" } ] },
+      { title: "4. Fractions", cal: { id: "grade3", weeks: [16, 20] }, lessons: [], tools: [
+        { t: "Naming fractions, fractions on a number line, comparing fractions · Grade 3", href: "practice/numbers.html?level=g3f", ic: "🍕", tag: "Printable" } ] },
       { title: "5. Time, Measurement, Data & Area", cal: { id: "grade3", weeks: [21, 26] }, lessons: [] },
       { title: "6. Perimeter, Shapes & Problem Solving", cal: { id: "grade3", weeks: [27, 31] }, lessons: [] },
     ],

@@ -36,7 +36,7 @@ const SITE = {
 
 /* ---------------- COURSE GROUPS (menu pages) ---------------- */
 const GROUPS = {
-  "K–8":               { key:"k8",         title:"Grades 3–8",        intro:"Elementary and middle school math — every idea starts with something you can see, touch or draw.",
+  "K–8":               { key:"k8",         title:"Age 4 – Grade 8",   intro:"From a 4-year-old's first patterns to Grade 8 — every idea starts with something you can see, touch or draw.",
     /* FREE DOWNLOADS: shown at the top of this page. Add more { title, text, file } items to list more PDFs. */
     downloads: [
       { title:"Grade 3 Math — Daily Practice Calendar (2027–28)",
@@ -107,6 +107,62 @@ const GROUPS = {
 
 /* ---------------- COURSES ---------------- */
 const COURSES = [
+  /* ---------- EARLY MATH: Age 4, Kindergarten, Grade 1, Grade 2 ----------
+     Printable activities go in a unit's  tools: [ { t:"Title", href:"practice/....html", ic:"✏️", tag:"Printable" } ]  */
+  {
+    id: "age4", group: "K–8", title: "Age 4 (Pre-K)", short: "Age 4", color: "#E8743B",
+    blurb: "Counting to 10, shapes, big and small, and first patterns — through play, picture books and drawing.",
+    units: [
+      { title: "1. Counting to 10", lessons: [] },
+      { title: "2. Shapes All Around", lessons: [], tools: [
+        { t: "Gugu and Kiki's Giant Circle · free coloring pages", href: "circle/", ic: "🖍️", tag: "Printable" } ] },
+      { title: "3. Patterns", lessons: [], tools: [
+        { t: "Pattern worksheets · Age 4 (circle the next one, then draw it)", href: "practice/patterns.html?age=4", ic: "✏️", tag: "Printable" } ] },
+      { title: "4. Big & Small, More & Less", lessons: [] },
+      { title: "5. Math Picture Books", lessons: [], tools: [
+        { t: "Picture books and free pages", href: "books/", ic: "📚", tag: "Books" } ] },
+    ],
+  },
+  {
+    id: "kinder", group: "K–8", title: "Kindergarten", short: "K", color: "#E9A912",
+    blurb: "Counting to 100, numbers to 20, adding and taking away within 10, shapes, and patterns.",
+    units: [
+      { title: "1. Counting & Numbers to 20", lessons: [] },
+      { title: "2. Comparing Numbers", lessons: [] },
+      { title: "3. Adding & Taking Away within 10", lessons: [] },
+      { title: "4. Patterns", lessons: [], tools: [
+        { t: "Pattern worksheets · Age 5 (ABC, AABB and more)", href: "practice/patterns.html?age=5", ic: "✏️", tag: "Printable" } ] },
+      { title: "5. Shapes & Positions", lessons: [], tools: [
+        { t: "Gugu and Kiki's Giant Circle · free coloring pages", href: "circle/", ic: "🖍️", tag: "Printable" } ] },
+      { title: "6. Measuring & Sorting", lessons: [] },
+    ],
+  },
+  {
+    id: "grade1", group: "K–8", title: "Grade 1", short: "1", color: "#4FA35E",
+    blurb: "Adding and subtracting within 20, place value to 120, telling time, and patterns where two things change.",
+    units: [
+      { title: "1. Adding & Subtracting within 20", lessons: [] },
+      { title: "2. Place Value: Tens & Ones", lessons: [] },
+      { title: "3. Patterns", lessons: [], tools: [
+        { t: "Pattern worksheets · Age 6 (two things change at once)", href: "practice/patterns.html?age=6", ic: "✏️", tag: "Printable" } ] },
+      { title: "4. Measuring Length & Telling Time", lessons: [] },
+      { title: "5. Shapes, Halves & Fourths", lessons: [] },
+      { title: "6. Data: Sorting & Counting", lessons: [] },
+    ],
+  },
+  {
+    id: "grade2", group: "K–8", title: "Grade 2", short: "2", color: "#2F7FC1",
+    blurb: "Adding and subtracting within 100, place value to 1000, money and time, and pattern rules.",
+    units: [
+      { title: "1. Adding & Subtracting within 100", lessons: [] },
+      { title: "2. Place Value to 1000", lessons: [] },
+      { title: "3. Patterns & Rules", lessons: [], tools: [
+        { t: "Pattern worksheets · Age 7 (find the rule, fix the mistake, mirror)", href: "practice/patterns.html?age=7", ic: "✏️", tag: "Printable" } ] },
+      { title: "4. Money & Time", lessons: [] },
+      { title: "5. Measuring Length", lessons: [] },
+      { title: "6. Shapes, Equal Parts & Data", lessons: [] },
+    ],
+  },
   {
     id: "grade3", group: "K–8", title: "Grade 3", short: "3", color: "#0F7C7C", cal: "grade3",
     blurb: "Place value, multiplication and division facts, first fractions, area and perimeter.",

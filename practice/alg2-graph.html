@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Algebra 2 Graph Discovery — FangMath</title>
+<meta name="description" content="Algebra 2: read a graph and write its equation. Absolute value, square root, polynomial, rational, exponential and logarithmic functions. Your graph appears on top of the target as you type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F3; --surface:#FFFFFF; --ink:#16233B; --muted:#5B6474; --faint:#8C93A0; --line:#E8E2D8;
+  --navy:#1F3A68; --teal:#0F7C7C; --teal-soft:#DDF0EE; --gold:#C9962B; --gold-soft:#FBF1DC;
+  --red:#B3261E; --red-soft:#FBE7E5; --green:#1E7A45; --green-soft:#DDF4E6;
+  --radius:18px; --shadow:0 8px 26px rgba(22,35,59,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.15}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+header.top .in{max-width:980px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:24px}
+.brand{font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--teal)}
+.back{margin-left:auto;font-size:15px;text-decoration:none;color:var(--muted);font-weight:500}
+.wrap{max-width:980px;margin:0 auto;padding:24px 20px 48px;display:flex;flex-direction:column;gap:18px}
+.intro h1{font-size:clamp(26px,4vw,38px)}
+.intro p{color:var(--muted);margin:6px 0 0;max-width:680px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.fams{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.fam{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:700;font-size:15px;color:var(--muted)}
+.fam.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.lv{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
+.lv.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:600;border:1px solid transparent;cursor:pointer;background:var(--navy);color:#fff;font-size:15px}
+.btn.teal{background:var(--teal)} .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.task{font-size:17px;margin:0 0 6px}
+.eq{font-family:"Times New Roman",Georgia,serif;font-size:28px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin:10px 0 4px}
+.eq i{font-style:italic}
+.eq sup{font-size:.6em;line-height:0;vertical-align:.9em}
+.box.sm{width:2.4em;height:1.3em;font-size:15px;vertical-align:baseline}
+.eq sub{font-size:.6em}
+.box{width:3.6em;height:1.45em;font:22px Inter,system-ui,sans-serif;text-align:center;border:2px solid #9AA3B2;border-radius:6px;background:#fff;padding:0 2px}
+.box:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.box.bad{border-color:var(--red);background:var(--red-soft)}
+.box.good{border-color:var(--green);background:var(--green-soft)}
+.typed{text-align:center;color:var(--faint);font-size:14px;min-height:1.4em}
+.graph{width:100%;max-width:540px;display:block;margin:6px auto 0}
+.legend{display:flex;gap:18px;justify-content:center;font-size:13px;color:var(--muted);margin-top:2px}
+.legend span::before{content:"";display:inline-block;width:26px;height:0;border-top:3px solid var(--navy);vertical-align:middle;margin-right:6px}
+.legend span.you::before{border-top:3px dashed var(--gold)}
+.fb{border-radius:12px;padding:12px 16px;margin-top:12px}
+.fb.ok{background:var(--green-soft);color:var(--green)}
+.fb.no{background:var(--red-soft);color:var(--ink)}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.fb li.y{color:var(--green)} .fb li.n{color:var(--red)}
+.hint{background:var(--gold-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.sol{background:var(--teal-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.sol ol{margin:6px 0 0;padding-left:22px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--line);display:inline-block}
+.dots i.c{background:var(--green)} .dots i.w{background:var(--red)}
+.mast{color:var(--green);font-weight:700}
+.tip{font-size:13px;color:var(--faint);margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../index.html">Fang<span>Math</span></a>
+  <a class="back" href="../index.html#/course/alg2">← Algebra 2</a>
+</div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Algebra 2 Graph Discovery</h1>
+    <p>Read the graph and fill in the boxes. As you type, your graph appears as a dashed gold curve on top of the target, so you can see what each number does.</p>
+  </section>
+
+  <section class="card">
+    <div class="fams" id="fams"></div>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section class="card">
+    <p class="task" id="task">Write the equation of the function shown in the graph.</p>
+    <div class="eq" id="eq"></div>
+    <div class="typed" id="typed"></div>
+    <svg class="graph" id="svg" viewBox="0 0 540 540" role="img" aria-label="Graph on a coordinate grid"></svg>
+    <div class="legend"><span>target graph</span><span class="you">your graph</span></div>
+    <div class="row" style="justify-content:center;margin-top:14px">
+      <button class="btn" id="check">Check answer</button>
+      <button class="btn ghost" id="hintBtn">Hint</button>
+      <button class="btn ghost" id="solBtn">Show solution</button>
+      <button class="btn teal" id="next">New problem →</button>
+    </div>
+    <div id="fb"></div>
+    <div class="hint" id="hint" hidden></div>
+    <div class="sol" id="sol" hidden></div>
+    <p class="tip">You can type fractions like <b>2/3</b> or <b>-1/2</b>, and decimals like <b>0.5</b>.</p>
+  </section>
+
+  <section class="card"><div class="stats" id="stats"></div></section>
+</main>
+
+<script>
+/* ================= helpers ================= */
+const $ = id => document.getElementById(id);
+const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const gcd = (a,b) => { a=Math.abs(a); b=Math.abs(b); while(b){[a,b]=[b,a%b]} return a||1; };
+function fr(x){                                  // number → "−3/2", "4", or decimal
+  if(!isFinite(x)) return "?";
+  for(let d=1;d<=12;d++){ const n=Math.round(x*d); if(Math.abs(n/d-x)<1e-9){ const g=gcd(n,d), N=n/g, D=d/g;
+    return (N<0?"−":"")+(D===1?Math.abs(N):Math.abs(N)+"/"+D); } }
+  return (+x.toFixed(3)).toString().replace("-","−");
+}
+const sgnTerm = (x, first) => x<0 ? (first?"−":" − ")+fr(-x) : (first?"":" + ")+fr(x);   // for "+ k"
+function parseVal(s){
+  if(s==null) return null;
+  s=String(s).trim().replace(/−/g,"-").replace(/\s+/g,"");
+  if(!s || !/^[0-9.+\-*/()]*$/.test(s)) return null;
+  s=s.replace(/\)(\d|\()/g,")*$1").replace(/(\d)\(/g,"$1*(");
+  try{ const v=Function('"use strict";return ('+s+')')(); return (typeof v==="number"&&isFinite(v))?v:null; }catch(e){ return null; }
+}
+const near=(a,b)=>Math.abs(a-b)<1e-6*Math.max(1,Math.abs(a),Math.abs(b));
+const fitQuad = g => { const y0=g(0), y1=g(1), ym=g(-1); const A=(y1+ym-2*y0)/2, B=(y1-ym)/2; return {A, B, C:y0, h:A?-B/(2*A):NaN, k:A?y0-B*B/(4*A):NaN}; };
+
+/* ================= families ================= */
+/* tpl: array of strings (math text) and {box:"id"}                                    */
+/* gen(L): target values v.  fn(v,L): function of x.  feats(v,L): features to compare   */
+const B = id => ({box:id});
+const XM = id => ["(<i>x</i> −",B(id),")"];
+const lattice = (f, xs) => xs.map(x=>[x,f(x)]);
+const FAM = {
+ abs: { name:"Absolute Value", levels:[
+   { name:"Vertex (a = 1)", tpl:["<i>y</i> = |<i>x</i> −",B("h"),"| +",B("k")] },
+   { name:"Vertex + stretch", tpl:["<i>y</i> =",B("a"),"|<i>x</i> −",B("h"),"| +",B("k")] } ],
+   gen(L){ const a = L===1 ? 1 : pick([-3,-2,-1,-1/2,1/2,2,3]); const h=rnd(-5,5), k = a>0?rnd(-7,3):rnd(-3,7); return {a,h,k}; },
+   fn(v,L){ const a=L===1?(v.a??1):v.a; return x=>a*Math.abs(x-v.h)+v.k; },
+   feats(v,L){ return [["vertex",[v.h,v.k]],["slope of the right side (a)", L===1?(v.a??1):v.a]]; },
+   tips:{ "vertex":"the vertex is the corner point of the V", "slope of the right side (a)":"from the vertex, move 1 right: how far up or down does the graph go?" },
+   hint(L){ return "In <i>y</i> = <i>a</i>|<i>x</i> − <i>h</i>| + <i>k</i> the vertex (corner) is (<i>h</i>, <i>k</i>). "+(L===1?"Watch the sign of <i>h</i>: a vertex at <i>x</i> = −3 gives |<i>x</i> − (−3)|.":"From the vertex move 1 right: the change in <i>y</i> is <i>a</i>. If the V opens down, <i>a</i> is negative."); },
+   sol(v,L){ const a=L===1?1:v.a; return [`The corner of the V is <b>(${fr(v.h)}, ${fr(v.k)})</b>.`,
+     ...(L===2?[`From the vertex, move ${Math.abs(a)<1?2:1} right: the graph goes ${a>0?"up":"down"} ${fr(Math.abs(a)*(Math.abs(a)<1?2:1))}, so <b>a = ${fr(a)}</b>.`]:[]),
+     `Answer: <b>y = ${a===1?"":a===-1?"−":fr(a)}|x ${v.h<0?"+ "+fr(-v.h):"− "+fr(v.h)}|${sgnTerm(v.k)}</b>.`]; },
+   keyPts(v,L){ const f=this.fn(v,L); return lattice(f,[-4,-2,-1,0,1,2,4].map(t=>v.h+t)); } },
+
+ sqrt: { name:"Square Root", levels:[
+   { name:"Shifts", tpl:["<i>y</i> = √(<i>x</i> −",B("h"),") +",B("k")] },
+   { name:"Shifts + stretch", tpl:["<i>y</i> =",B("a"),"√(<i>x</i> −",B("h"),") +",B("k")] } ],
+   gen(L){ const a = L===1 ? 1 : pick([-3,-2,-1,-1/2,1/2,2,3]); const h=rnd(-8,1), k = a>0?rnd(-6,2):rnd(-2,6); return {a,h,k}; },
+   fn(v,L){ const a=L===1?1:v.a; return x=>x<v.h-1e-12?NaN:a*Math.sqrt(Math.max(0,x-v.h))+v.k; },
+   feats(v,L){ return [["starting point",[v.h,v.k]],["stretch (a)", L===1?1:v.a]]; },
+   tips:{ "starting point":"the curve starts at the endpoint (h, k)", "stretch (a)":"from the starting point, move 1 right (or 4 right): how far up or down does the curve go?" },
+   hint(L){ return "In <i>y</i> = <i>a</i>√(<i>x</i> − <i>h</i>) + <i>k</i> the curve starts at (<i>h</i>, <i>k</i>). Use the perfect squares: moving 1, 4, 9 right from the start changes <i>y</i> by <i>a</i>, 2<i>a</i>, 3<i>a</i>."; },
+   sol(v,L){ const a=L===1?1:v.a; return [`The curve starts at <b>(${fr(v.h)}, ${fr(v.k)})</b>.`,
+     ...(L===2?[`Move 4 right from the start: the curve goes ${a>0?"up":"down"} ${fr(Math.abs(2*a))} = 2·|a|, so <b>a = ${fr(a)}</b>.`]:[]),
+     `Answer: <b>y = ${a===1?"":a===-1?"−":fr(a)}√(x ${v.h<0?"+ "+fr(-v.h):"− "+fr(v.h)})${sgnTerm(v.k)}</b>.`]; },
+   keyPts(v,L){ return lattice(this.fn(v,L),[0,1,4,9,16].map(t=>v.h+t)); } },
+
+ poly: { name:"Polynomials", levels:[
+   { name:"Three zeros", tpl:["<i>y</i> =",B("a"),...XM("r1"),...XM("r2"),...XM("r3")] },
+   { name:"Double zero", tpl:["<i>y</i> =",B("a"),"(<i>x</i> −",B("r1"),")<sup>2</sup>",...XM("r2")] } ],
+   gen(L){
+     for(let tries=0;tries<500;tries++){
+       let rs; if(L===1){ const s=new Set(); while(s.size<3) s.add(rnd(-5,5)); rs=[...s].sort((a,b)=>a-b); }
+       else { let d,s; do{ d=rnd(-4,4); s=rnd(-5,5); }while(d===s); rs=[d,d,s]; }
+       const p=x=>(x-rs[0])*(x-rs[1])*(x-rs[2]);
+       let M=0; for(let x=-10;x<=10;x+=0.05){ if(x>=Math.min(...rs)-0.01&&x<=Math.max(...rs)+0.01) M=Math.max(M,Math.abs(p(x))); }
+       const sgn=pick([1,-1]);
+       for(const m of [2,1,1/2,1/4,1/8]){ const a=sgn*m; if(M*m>9||M*m<2) continue;
+         const f=x=>a*p(x);
+         const lp=[]; for(let x=-9;x<=9;x++){ const y=f(x); if(!rs.includes(x)&&Math.abs(y)<=9&&Math.abs(y-Math.round(y))<1e-9) lp.push(x); }
+         if(!lp.length) continue;
+         return L===1 ? {a,r1:rs[0],r2:rs[1],r3:rs[2],lp} : {a,r1:rs[0],r2:rs[2],lp};
+       } }
+     return L===1?{a:1/2,r1:-2,r2:0,r3:2,lp:[1]}:{a:1/2,r1:0,r2:3,lp:[1]}; },
+   fn(v,L){ return L===1 ? x=>v.a*(x-v.r1)*(x-v.r2)*(x-v.r3) : x=>v.a*(x-v.r1)**2*(x-v.r2); },
+   feats(v,L){ const z=L===1?[v.r1,v.r2,v.r3]:[v.r1,v.r1,v.r2]; z.sort((a,b)=>a-b);
+     return [["zeros",z],["leading coefficient a",v.a]]; },
+   tips:{ "zeros":"the zeros are where the graph touches or crosses the x-axis"+" (a double zero only touches)", "leading coefficient a":"after the zeros are right, use one more grid point (x, y) on the graph and solve for a" },
+   hint(L){ return (L===2?"A zero where the graph <b>touches</b> the x-axis and turns around is a <b>double</b> zero: it goes in the squared factor. A zero where the graph <b>crosses</b> is single. ":"Each x-intercept <i>r</i> gives a factor (<i>x</i> − <i>r</i>). ")+"Then find <i>a</i>: plug in one more grid point the graph passes through (the y-intercept is often easiest) and solve."; },
+   sol(v,L){ const zs=L===1?[v.r1,v.r2,v.r3]:[v.r1,v.r2]; const f=this.fn(v,L); const x0=v.lp.includes(0)?0:v.lp[0], y0=f(x0);
+     const fac=r=>r===0?"x":`(x ${r<0?"+ "+fr(-r):"− "+fr(r)})`;
+     const prod = L===1 ? zs.map(fac).join("") : `${fac(v.r1)}²${fac(v.r2)}`;
+     const prodAt = L===1 ? zs.map(r=>`(${fr(x0)} ${r<0?"+ "+fr(-r):"− "+fr(r)})`).join("") : `(${fr(x0)} ${v.r1<0?"+ "+fr(-v.r1):"− "+fr(v.r1)})²(${fr(x0)} ${v.r2<0?"+ "+fr(-v.r2):"− "+fr(v.r2)})`;
+     const val = L===1 ? zs.reduce((s,r)=>s*(x0-r),1) : (x0-v.r1)**2*(x0-v.r2);
+     return [ L===1?`The graph crosses the x-axis at x = ${zs.map(fr).join(", ")}: factors <b>${prod}</b>.`
+                   :`The graph touches the x-axis at x = ${fr(v.r1)} (double zero) and crosses at x = ${fr(v.r2)}: factors <b>${prod}</b>.`,
+       `The graph passes through (${fr(x0)}, ${fr(y0)}). So ${fr(y0)} = a·${prodAt} = a·(${fr(val)}), and <b>a = ${fr(v.a)}</b>.`,
+       `Answer: <b>y = ${v.a===1?"":v.a===-1?"−":fr(v.a)}${prod}</b>. The factors can be in any order.`]; },
+   keyPts(v,L){ const f=this.fn(v,L); const zs=L===1?[v.r1,v.r2,v.r3]:[v.r1,v.r2]; return zs.map(r=>[r,0]).concat(v.lp.map(x=>[x,f(x)])); } },
+
+ rat: { name:"Rational", levels:[
+   { name:"Asymptotes", tpl:["<i>y</i> =",B("a"),"/ (<i>x</i> −",B("h"),") +",B("k")] },
+   { name:"Asymptotes + stretch", tpl:["<i>y</i> =",B("a"),"/ (<i>x</i> −",B("h"),") +",B("k")] } ],
+   gen(L){ const a = L===1 ? pick([1,-1]) : pick([-6,-4,-3,-2,2,3,4,6]); return {a,h:rnd(-5,5),k:rnd(-5,5)}; },
+   fn(v){ return x=>Math.abs(x-v.h)<1e-9?NaN:v.a/(x-v.h)+v.k; },
+   feats(v){ return [["vertical asymptote",v.h],["horizontal asymptote",v.k],["numerator a",v.a]]; },
+   tips:{ "vertical asymptote":"the vertical line the graph never touches", "horizontal asymptote":"the horizontal line the graph levels off toward", "numerator a":"from the center (h, k), move 1 right: the graph is a units above (or below) the horizontal asymptote" },
+   hint(){ return "In <i>y</i> = <i>a</i>/(<i>x</i> − <i>h</i>) + <i>k</i>: the vertical asymptote is <i>x</i> = <i>h</i> and the horizontal asymptote is <i>y</i> = <i>k</i>. One unit to the right of <i>x</i> = <i>h</i>, the graph is <i>a</i> units above <i>y</i> = <i>k</i> (below if <i>a</i> &lt; 0)."; },
+   sol(v){ return [`Vertical asymptote <b>x = ${fr(v.h)}</b>, horizontal asymptote <b>y = ${fr(v.k)}</b>.`,
+     `At x = ${fr(v.h+1)} (one unit right of x = ${fr(v.h)}), the graph is at y = ${fr(v.a+v.k)}, which is ${fr(Math.abs(v.a))} ${v.a>0?"above":"below"} y = ${fr(v.k)}. So <b>a = ${fr(v.a)}</b>.`,
+     `Answer: <b>y = ${fr(v.a)}/(x ${v.h<0?"+ "+fr(-v.h):"− "+fr(v.h)})${sgnTerm(v.k)}</b>.`]; },
+   keyPts(v){ const f=this.fn(v); return lattice(f,[-6,-4,-3,-2,-1,1,2,3,4,6].map(t=>v.h+t)); },
+   guide(v){ return [{x:v.h},{y:v.k}]; } },
+
+ explog: { name:"Exponential & Log", levels:[
+   { name:"Exponential shifts", tpl:["<i>y</i> = (",B("b"),")<sup><i>x</i> − <input class='box sm' id='b_h' autocomplete='off' aria-label='h'></sup> +",B("k")] },
+   { name:"Logarithm shifts", tpl:["<i>y</i> = log<sub><input class='box sm' id='b_b' autocomplete='off' aria-label='base'></sub>(<i>x</i> −",B("h"),") +",B("k")] } ],
+   gen(L){ const b = L===1 ? pick([2,3,1/2,1/3]) : pick([2,3]); return {b,h:rnd(-5,4),k:rnd(-5,4)}; },
+   fn(v,L){ return L===1 ? x=>Math.pow(v.b,x-v.h)+v.k : x=>(x<=v.h||v.b<=0||v.b===1)?NaN:Math.log(x-v.h)/Math.log(v.b)+v.k; },
+   feats(v,L){ return L===1 ? [["horizontal asymptote",v.k],["horizontal shift h",v.h],["base b",v.b]] : [["vertical asymptote",v.h],["vertical shift k",v.k],["base b",v.b]]; },
+   tips:{ "horizontal asymptote":"the horizontal line the curve levels off toward", "horizontal shift h":"the point (h, k + 1) is where the curve is exactly 1 above the asymptote",
+          "base b":"take one step of 1 in the input: what does the distance from the asymptote get multiplied by?", "vertical asymptote":"the vertical line the curve never touches", "vertical shift k":"the point (h + 1, k) is where log equals 0" },
+   hint(L){ return L===1 ? "For <i>y</i> = <i>b</i><sup><i>x</i>−<i>h</i></sup> + <i>k</i>: the asymptote is <i>y</i> = <i>k</i>. The point where the curve is exactly 1 above the asymptote is (<i>h</i>, <i>k</i> + 1). One step right multiplies the height above the asymptote by <i>b</i>."
+                         : "For <i>y</i> = log<sub><i>b</i></sub>(<i>x</i> − <i>h</i>) + <i>k</i>: the vertical asymptote is <i>x</i> = <i>h</i>. Key points: (<i>h</i> + 1, <i>k</i>) and (<i>h</i> + <i>b</i>, <i>k</i> + 1), because log<sub><i>b</i></sub>1 = 0 and log<sub><i>b</i></sub><i>b</i> = 1."; },
+   sol(v,L){ if(L===1) return [`Horizontal asymptote <b>y = ${fr(v.k)}</b>.`,
+       `The curve is exactly 1 above the asymptote at (${fr(v.h)}, ${fr(v.k+1)}), so <b>h = ${fr(v.h)}</b>.`,
+       `One step right, at x = ${fr(v.h+1)}, the height above the asymptote is ${fr(v.b)}. So <b>b = ${fr(v.b)}</b> (${v.b>1?"growth":"decay"}).`,
+       `Answer: <b>y = (${fr(v.b)})<sup>x ${v.h<0?"+ "+fr(-v.h):"− "+fr(v.h)}</sup>${sgnTerm(v.k)}</b>.`];
+     return [`Vertical asymptote <b>x = ${fr(v.h)}</b>, so h = ${fr(v.h)}.`,
+       `One unit right of the asymptote, at x = ${fr(v.h+1)}, the curve is at y = ${fr(v.k)} (because log 1 = 0). So <b>k = ${fr(v.k)}</b>.`,
+       `The curve reaches y = ${fr(v.k+1)} at x = ${fr(v.h+v.b)}, which is ${fr(v.b)} units right of the asymptote. So <b>b = ${fr(v.b)}</b>.`,
+       `Answer: <b>y = log<sub>${fr(v.b)}</sub>(x ${v.h<0?"+ "+fr(-v.h):"− "+fr(v.h)})${sgnTerm(v.k)}</b>.`]; },
+   keyPts(v,L){ const f=this.fn(v,L); return L===1 ? lattice(f,[-3,-2,-1,0,1,2,3].map(t=>v.h+t)) : lattice(f,[1,v.b,v.b*v.b,v.b**3].map(t=>v.h+t)).concat([[v.h+1/v.b, v.k-1]]); },
+   guide(v,L){ return L===1 ? [{y:v.k}] : [{x:v.h}]; } },
+};
+const FAMS=["abs","sqrt","poly","rat","explog"];
+
+/* ================= state ================= */
+const KEY="fm_alg2_graph_v1";
+let store={}; try{ store=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} };
+let fam = FAM[store.fam] ? store.fam : "abs";
+let lvl = Math.min(+(store["lvl_"+fam]||1), FAM[fam].levels.length);
+let P=null, firstTry=true, solved=false;
+
+/* ================= template ================= */
+function renderEq(){
+  const tpl=FAM[fam].levels[lvl-1].tpl;
+  $("eq").innerHTML=tpl.map(t=>typeof t==="string"?`<span>${t}</span>`:`<input class="box" id="b_${t.box}" autocomplete="off" spellcheck="false" aria-label="${t.box}">`).join("");
+  $("eq").querySelectorAll(".box").forEach(b=>{
+    b.addEventListener("input",()=>{ b.classList.remove("bad","good"); live(); });
+    b.addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
+  });
+}
+function readInputs(){
+  const ids=[...$("eq").querySelectorAll(".box")].map(b=>b.id.slice(2));
+  const v={}, raw=[]; let ok=true;
+  ids.forEach(id=>{ const r=$("b_"+id).value; raw.push(r); const x=parseVal(r); if(x==null) ok=false; v[id]=x; });
+  return {v,ok,any:raw.some(r=>r.trim())};
+}
+
+/* ================= graph ================= */
+const S=540, M=24, R=10, step=(S-2*M)/(2*R);
+const sx=x=>M+(x+R)*step, sy=y=>M+(R-y)*step;
+function curvePath(f){
+  let d="", pen=false, prev=null;
+  for(let i=0;i<=1600;i++){ const x=-R-.5+(2*R+1)*i/1600, y=f(x);
+    if(!isFinite(y)||Math.abs(y)>R+3){ pen=false; prev=null; continue; }
+    if(prev!=null && Math.abs(y-prev)>6) pen=false; prev=y;
+    d+=(pen?"L":"M")+sx(x).toFixed(2)+","+sy(y).toFixed(2); pen=true; }
+  return d;
+}
+function drawGraph(student, showSol){
+  let s=`<defs><clipPath id="clip"><rect x="${M}" y="${M}" width="${S-2*M}" height="${S-2*M}"/></clipPath>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#16233B"/></marker></defs>`;
+  for(let i=-R;i<=R;i++){
+    s+=`<line x1="${M}" x2="${S-M}" y1="${sy(i)}" y2="${sy(i)}" stroke="${i%5?"#EEE9E1":"#DCD5CA"}"/>`;
+    s+=`<line y1="${M}" y2="${S-M}" x1="${sx(i)}" x2="${sx(i)}" stroke="${i%5?"#EEE9E1":"#DCD5CA"}"/>`;
+  }
+  s+=`<line x1="${M-8}" x2="${S-M+8}" y1="${sy(0)}" y2="${sy(0)}" stroke="#16233B" stroke-width="1.4" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+  s+=`<line y1="${M-8}" y2="${S-M+8}" x1="${sx(0)}" x2="${sx(0)}" stroke="#16233B" stroke-width="1.4" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+  s+=`<text x="${S-M+4}" y="${sy(0)-8}" font-size="14" font-style="italic" font-family="Times New Roman">x</text>`;
+  s+=`<text x="${sx(0)+8}" y="${M-2}" font-size="14" font-style="italic" font-family="Times New Roman">y</text>`;
+  for(let i=-R+2;i<R;i+=2){ if(!i) continue;
+    s+=`<text x="${sx(i)}" y="${sy(0)+15}" font-size="10.5" text-anchor="middle" fill="#5B6474">${i}</text>`;
+    s+=`<text x="${sx(0)-5}" y="${sy(i)+4}" font-size="10.5" text-anchor="end" fill="#5B6474">${i}</text>`; }
+  s+=`<g clip-path="url(#clip)">`;
+  const F=FAM[fam];
+  if(showSol && F.guide){ (F.guide(P.v,lvl)||[]).forEach(gd=>{
+    if(gd.y!=null){ s+=`<line x1="${M}" x2="${S-M}" y1="${sy(gd.y)}" y2="${sy(gd.y)}" stroke="#0F7C7C" stroke-dasharray="6 5" stroke-width="1.6"/><text x="${S-M-4}" y="${sy(gd.y)-6}" font-size="12" text-anchor="end" fill="#0F7C7C">y = ${fr(gd.y)}</text>`; }
+    else { s+=`<line y1="${M}" y2="${S-M}" x1="${sx(gd.x)}" x2="${sx(gd.x)}" stroke="#0F7C7C" stroke-dasharray="6 5" stroke-width="1.6"/><text x="${sx(gd.x)+5}" y="${M+14}" font-size="12" fill="#0F7C7C">x = ${fr(gd.x)}</text>`; } }); }
+  s+=`<path d="${curvePath(P.f)}" fill="none" stroke="#1F3A68" stroke-width="3"/>`;
+  // lattice points on the target help students read it
+  F.keyPts(P.v,lvl).forEach(([x,y])=>{ if(Math.abs(x)<=R&&Math.abs(y)<=R&&near(x,Math.round(x))&&near(y,Math.round(y)))
+    s+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="${showSol?5:3.6}" fill="${showSol?"#0F7C7C":"#1F3A68"}"/>`; });
+  if(student) s+=`<path d="${curvePath(student)}" fill="none" stroke="#C9962B" stroke-width="2.6" stroke-dasharray="9 6"/>`;
+  s+=`</g>`;
+  $("svg").innerHTML=s;
+}
+
+/* ================= flow ================= */
+function live(){
+  const r=readInputs();
+  $("typed").textContent = r.any && !r.ok ? "Fill every box with a number." : "";
+  drawGraph(r.ok ? FAM[fam].fn(r.v,lvl) : null, !$("sol").hidden);
+}
+function same(f,g){ let n=0; for(let i=0;i<=400;i++){ const x=-10.013+i*0.05, a=f(x), b=g(x);
+    const fa=isFinite(a), fb=isFinite(b); if(fa!==fb) return false; if(!fa) continue; if(Math.abs(a)>1e5) continue; if(!near(a,b)) return false; n++; }
+  return n>20; }
+function check(){
+  if(solved) return;
+  const r=readInputs(), F=FAM[fam];
+  if(!r.ok){ $("fb").innerHTML=`<div class="fb no">Fill in every box with a number first.</div>`; return; }
+  const g=F.fn(r.v,lvl);
+  if(same(g,P.f)){
+    $("eq").querySelectorAll(".box").forEach(b=>b.classList.add("good"));
+    $("fb").innerHTML=`<div class="fb ok"><b>Correct!</b> Your dashed graph lies exactly on the target. ${firstTry?"First try ⭐":""}</div>`;
+    record(firstTry); solved=true; $("check").disabled=true; drawGraph(g,false); return;
+  }
+  const mine=F.feats(r.v,lvl), goal=F.feats(P.v,lvl);
+  const items=mine.map(([name,val],i)=>{
+    const want=goal[i][1], ok=Array.isArray(val)?val.every((x,j)=>near(x,want[j])):near(val,want);
+    const shown=Array.isArray(val)?`(${val.map(fr).join(", ")})`:fr(val);
+    return [ok, ok?`${name[0].toUpperCase()+name.slice(1)} is right.`:`${name[0].toUpperCase()+name.slice(1)}: yours ${Array.isArray(val)&&name==="zeros"?"are":"is"} ${shown}. Hint: ${F.tips[name]}${/[?.]$/.test(F.tips[name])?"":"."}`];
+  });
+  if(items.every(x=>x[0])) items.push([false,"Close! Check the signs in your equation."]);
+  $("fb").innerHTML=`<div class="fb no"><b>Not yet.</b> Compare the dashed gold curve with the target.<ul>${items.map(([ok,m])=>`<li class="${ok?"y":"n"}">${ok?"✓":"✗"} ${m}</li>`).join("")}</ul></div>`;
+  if(firstTry){ record(false); firstTry=false; }
+}
+function showHint(){ $("hint").innerHTML="<b>Hint</b><br>"+FAM[fam].hint(lvl); $("hint").hidden=false; }
+function showSol(){
+  $("sol").innerHTML="<b>Solution</b><ol>"+FAM[fam].sol(P.v,lvl).map(s=>`<li>${s}</li>`).join("")+"</ol>"
+    +"<div style='font-size:14px;margin-top:4px'>Equivalent answers are also accepted.</div>";
+  $("sol").hidden=false;
+  if(firstTry && !solved){ record(false); firstTry=false; }
+  live();
+}
+
+/* ================= progress ================= */
+const recKey=()=>fam+"_L"+lvl;
+function rec(k){ return store[k] || (store[k]={last:[],done:0}); }
+function record(ok){ const r=rec(recKey()); r.last.push(ok?1:0); r.last=r.last.slice(-10); r.done++; save(); stats(); levelsUI(); }
+function mastered(k){ const r=rec(k); return r.last.length>=10 && r.last.reduce((a,b)=>a+b,0)>=8; }
+function stats(){
+  const r=rec(recKey()), c=r.last.reduce((a,b)=>a+b,0);
+  $("stats").innerHTML=`<span><b>${FAM[fam].name} · Level ${lvl}</b> · last ${r.last.length} problems (first try):</span>
+    <span class="dots">${Array.from({length:10},(_,i)=>`<i class="${r.last[i]==null?"":r.last[i]?"c":"w"}"></i>`).join("")}</span>
+    <span>${c} / ${r.last.length} correct</span>
+    <span>${mastered(recKey())?'<span class="mast">✓ Mastered: 8 of the last 10 correct</span>':"Goal: 8 of 10 correct on the first try"}</span>`;
+}
+function levelsUI(){
+  $("fams").innerHTML=FAMS.map(k=>`<button class="fam ${k===fam?"on":""}" data-f="${k}">${FAM[k].name}</button>`).join("");
+  $("fams").querySelectorAll(".fam").forEach(b=>b.onclick=()=>{ fam=b.dataset.f; store.fam=fam; lvl=Math.min(+(store["lvl_"+fam]||1),FAM[fam].levels.length); save(); levelsUI(); next(); });
+  $("levels").innerHTML=FAM[fam].levels.map((L,i)=>`<button class="lv ${i+1===lvl?"on":""}" data-l="${i+1}">L${i+1} ${L.name} ${mastered(fam+"_L"+(i+1))?"✓":""}</button>`).join("");
+  $("levels").querySelectorAll(".lv").forEach(b=>b.onclick=()=>{ lvl=+b.dataset.l; store["lvl_"+fam]=lvl; save(); levelsUI(); next(); });
+}
+function next(){
+  const F=FAM[fam]; const v=F.gen(lvl); P={v, f:F.fn(v,lvl)};
+  firstTry=true; solved=false;
+  $("fb").innerHTML=""; $("hint").hidden=true; $("sol").hidden=true; $("check").disabled=false;
+  renderEq(); live(); stats();
+  const b=$("eq").querySelector(".box"); if(b && matchMedia("(pointer:fine)").matches) b.focus();
+}
+/* deep link: #line-2, #quad-3, #exp-1 */
+const m=new RegExp("^#("+FAMS.join("|")+")(?:-(\\d))?$").exec(location.hash);
+if(m){ fam=m[1]; if(m[2]) lvl=Math.min(+m[2],FAM[fam].levels.length); }
+$("check").onclick=check; $("next").onclick=next; $("hintBtn").onclick=showHint; $("solBtn").onclick=showSol;
+levelsUI(); next();
+</script>
+</body>
+</html>

@@ -286,7 +286,7 @@ function check(){
   const items=mine.map(([name,val],i)=>{
     const want=goal[i][1], ok=Array.isArray(val)?val.every((x,j)=>near(x,want[j])):near(val,want);
     const shown=Array.isArray(val)?`(${val.map(fr).join(", ")})`:fr(val);
-    return [ok, ok?`${name[0].toUpperCase()+name.slice(1)} is right.`:`${name[0].toUpperCase()+name.slice(1)}: yours is ${shown}. Hint: ${F.tips[name]}.`];
+    return [ok, ok?`${name[0].toUpperCase()+name.slice(1)} is right.`:`${name[0].toUpperCase()+name.slice(1)}: yours is ${shown}. Hint: ${F.tips[name]}${/[?.]$/.test(F.tips[name])?"":"."}`];
   });
   if(items.every(x=>x[0])) items.push([false,"Close! Check the signs in your equation."]);
   $("fb").innerHTML=`<div class="fb no"><b>Not yet.</b> Compare the dashed gold curve with the target.<ul>${items.map(([ok,m])=>`<li class="${ok?"y":"n"}">${ok?"✓":"✗"} ${m}</li>`).join("")}</ul></div>`;

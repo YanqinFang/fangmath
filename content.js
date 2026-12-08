@@ -152,8 +152,10 @@ const COURSES = [
         { t: "Adding & subtracting within 20 · Grade 1 (number line, make 10, tens & ones)", href: "practice/numbers.html?level=g1", ic: "🔢", tag: "Printable" } ] },
       { title: "3. Patterns", lessons: [], tools: [
         { t: "Pattern worksheets · Age 6 (two things change at once)", href: "practice/patterns.html?age=6", ic: "✏️", tag: "Printable" } ] },
-      { title: "4. Measuring Length & Telling Time", lessons: [] },
-      { title: "5. Shapes, Halves & Fourths", lessons: [] },
+      { title: "4. Measuring Length & Telling Time", lessons: [], tools: [
+        { t: "Telling time & measuring · Grade 1 (hour and half hour, cubes, halves & fourths)", href: "practice/numbers.html?level=g1m", ic: "🕒", tag: "Printable" } ] },
+      { title: "5. Shapes, Halves & Fourths", lessons: [], tools: [
+        { t: "Telling time & measuring · Grade 1 (hour and half hour, cubes, halves & fourths)", href: "practice/numbers.html?level=g1m", ic: "🕒", tag: "Printable" } ] },
       { title: "6. Data: Sorting & Counting", lessons: [] },
     ],
   },
@@ -167,8 +169,10 @@ const COURSES = [
         { t: "Adding & subtracting within 100, place value to 1000 · Grade 2", href: "practice/numbers.html?level=g2", ic: "🔢", tag: "Printable" } ] },
       { title: "3. Patterns & Rules", lessons: [], tools: [
         { t: "Pattern worksheets · Age 7 (find the rule, fix the mistake, mirror)", href: "practice/patterns.html?age=7", ic: "✏️", tag: "Printable" } ] },
-      { title: "4. Money & Time", lessons: [] },
-      { title: "5. Measuring Length", lessons: [] },
+      { title: "4. Money & Time", lessons: [], tools: [
+        { t: "Time to 5 minutes, counting money, measuring with a ruler · Grade 2", href: "practice/numbers.html?level=g2m", ic: "🕒", tag: "Printable" } ] },
+      { title: "5. Measuring Length", lessons: [], tools: [
+        { t: "Time to 5 minutes, counting money, measuring with a ruler · Grade 2", href: "practice/numbers.html?level=g2m", ic: "🕒", tag: "Printable" } ] },
       { title: "6. Shapes, Equal Parts & Data", lessons: [] },
     ],
   },

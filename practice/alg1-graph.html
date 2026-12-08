@@ -107,6 +107,7 @@ header.top .in{max-width:980px;margin:0 auto;padding:0 20px;height:64px;display:
   <section class="card"><div class="stats" id="stats"></div></section>
 </main>
 
+<script src="fm-graph-bridge.js?v=20261207"></script>
 <script>
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -304,7 +305,8 @@ function showSol(){
 /* ================= progress ================= */
 const recKey=()=>fam+"_L"+lvl;
 function rec(k){ return store[k] || (store[k]={last:[],done:0}); }
-function record(ok){ const r=rec(recKey()); r.last.push(ok?1:0); r.last=r.last.slice(-10); r.done++; save(); stats(); levelsUI(); }
+function record(ok){ const r=rec(recKey()); r.last.push(ok?1:0); r.last=r.last.slice(-10); r.done++; save(); stats(); levelsUI();
+  if(window.fmGraph) fmGraph.result({topic:fam, topicName:FAM[fam].name, level:lvl, levelName:FAM[fam].levels[lvl-1].name, ok}); }
 function mastered(k){ const r=rec(k); return r.last.length>=10 && r.last.reduce((a,b)=>a+b,0)>=8; }
 function stats(){
   const r=rec(recKey()), c=r.last.reduce((a,b)=>a+b,0);

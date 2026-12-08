@@ -106,6 +106,7 @@ header.top .in{max-width:980px;margin:0 auto;padding:0 20px;height:64px;display:
   </section>
 </main>
 
+<script src="fm-graph-bridge.js?v=20261207"></script>
 <script>
 /* ---------------- levels ---------------- */
 const LEVELS = [
@@ -314,7 +315,8 @@ function showSol(){
 
 /* ---------------- progress ---------------- */
 function rec(l){ return store["L"+l] || (store["L"+l]={last:[],done:0}); }
-function record(ok){ const r=rec(P.level); r.last.push(ok?1:0); r.last=r.last.slice(-10); r.done++; save(); stats(); levelsUI(); }
+function record(ok){ const r=rec(P.level); r.last.push(ok?1:0); r.last=r.last.slice(-10); r.done++; save(); stats(); levelsUI();
+  if(window.fmGraph) fmGraph.result({topic:"sincos", topicName:"Sine & Cosine", level:P.level, levelName:LEVELS[P.level-1].name, ok}); }
 function mastered(l){ const r=rec(l); return r.last.length>=10 && r.last.reduce((a,b)=>a+b,0)>=8; }
 function stats(){
   const r=rec(lvl), c=r.last.reduce((a,b)=>a+b,0);

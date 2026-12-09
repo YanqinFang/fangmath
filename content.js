@@ -258,8 +258,10 @@ const COURSES = [
         { t: "Adding & subtracting unlike fractions, multiplying fractions, dividing unit fractions · Grade 5", href: "practice/numbers.html?level=g5f", ic: "🍕", tag: "Printable" } ] },
       { title: "4. Multiplying & Dividing Fractions", cal: { id: "grade5", weeks: [16, 20] }, lessons: [], tools: [
         { t: "Adding & subtracting unlike fractions, multiplying fractions, dividing unit fractions · Grade 5", href: "practice/numbers.html?level=g5f", ic: "🍕", tag: "Printable" } ] },
-      { title: "5. Measurement, Data & Volume", cal: { id: "grade5", weeks: [21, 26] }, lessons: [] },
-      { title: "6. Expressions, Patterns & Geometry", cal: { id: "grade5", weeks: [27, 31] }, lessons: [] },
+      { title: "5. Measurement, Data & Volume", cal: { id: "grade5", weeks: [21, 26] }, lessons: [], tools: [
+        { t: "Volume with cubes and V = l × w × h, two-box solids, converting units · Grade 5", href: "practice/numbers.html?level=g5v", ic: "🧊", tag: "Printable" } ] },
+      { title: "6. Expressions, Patterns & Geometry", cal: { id: "grade5", weeks: [27, 31] }, lessons: [], tools: [
+        { t: "Coordinate plane, order of operations, writing expressions, two-rule patterns · Grade 5", href: "practice/numbers.html?level=g5g", ic: "📍", tag: "Printable" } ] },
     ],
   },
   {

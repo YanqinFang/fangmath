@@ -268,9 +268,13 @@ const COURSES = [
     id: "grade6", group: "K–8", title: "Grade 6", short: "6", color: "#6A4BD8", cal: "grade6",
     blurb: "Ratios and rates, rational numbers, expressions and equations, area and volume, statistics.",
     units: [
-      { title: "1. Number Operations", cal: { id: "grade6", weeks: [1, 4] }, lessons: [] },
-      { title: "2. Fraction Division, Ratios & Rates", cal: { id: "grade6", weeks: [5, 10] }, lessons: [] },
-      { title: "3. Rational Numbers & the Coordinate Plane", cal: { id: "grade6", weeks: [11, 15] }, lessons: [] },
+      { title: "1. Number Operations", cal: { id: "grade6", weeks: [1, 4] }, lessons: [], tools: [
+        { t: "GCF, LCM, distributive property, dividing fractions, multi-digit & decimal division · Grade 6", href: "practice/numbers.html?level=g6n", ic: "➗", tag: "Printable" } ] },
+      { title: "2. Fraction Division, Ratios & Rates", cal: { id: "grade6", weeks: [5, 10] }, lessons: [], tools: [
+        { t: "GCF, LCM, distributive property, dividing fractions, multi-digit & decimal division · Grade 6", href: "practice/numbers.html?level=g6n", ic: "➗", tag: "Printable" },
+        { t: "Ratios, ratio tables, unit rates, percents · Grade 6", href: "practice/numbers.html?level=g6r", ic: "⚖️", tag: "Printable" } ] },
+      { title: "3. Rational Numbers & the Coordinate Plane", cal: { id: "grade6", weeks: [11, 15] }, lessons: [], tools: [
+        { t: "Integers, absolute value, four-quadrant coordinate plane · Grade 6", href: "practice/numbers.html?level=g6i", ic: "🧭", tag: "Printable" } ] },
       { title: "4. Expressions, Equations & Inequalities", cal: { id: "grade6", weeks: [16, 21] }, lessons: [] },
       { title: "5. Area, Surface Area & Volume", cal: { id: "grade6", weeks: [22, 26] }, lessons: [] },
       { title: "6. Statistics & Data", cal: { id: "grade6", weeks: [27, 31] }, lessons: [] },

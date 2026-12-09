@@ -1091,7 +1091,7 @@ function grade7e(key){
 }
 
 /* ===== GRADE 7: GEOMETRY, SOLIDS, PROBABILITY ===== */
-const r2 = v => (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, "");
+const r2 = v => (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1");
 function grade7g(key){
   const SC = [() => { const k = [10, 20, 25, 50][ri(0, 3)], d = ri(2, 12); return [`Map scale 1 cm : ${k} km. Two towns are ${d} cm apart on the map.|Actual distance?`, `${d * k} km`]; },
     () => { const k = ri(2, 8), a = ri(3, 12); return [`Scale 1 in : ${k} ft. A room is ${a * k} ft long.|How long is it in the drawing?`, `${a} in`]; },
@@ -1247,14 +1247,93 @@ function grade8f(key){
   return [P1, P2];
 }
 
+/* ===== GRADE 8: TRANSFORMATIONS, PYTHAGOREAN THEOREM & VOLUME, DATA ===== */
+const pt2 = (x, y) => `(${sg(x)}, ${sg(y)})`;
+function grade8t(key){
+  const TR = [["translate", null], ["reflect over the x-axis", ([x, y]) => [x, -y]], ["reflect over the y-axis", ([x, y]) => [-x, y]], ["rotate 90° counterclockwise about the origin", ([x, y]) => [-y, x]],
+    ["rotate 90° clockwise about the origin", ([x, y]) => [y, -x]], ["rotate 180° about the origin", ([x, y]) => [-x, -y]], ["dilate by scale factor k", null]];
+  let tr = ""; TR.forEach(([n, fn], i) => { const P = [nz(-7, 7), nz(-7, 7)]; let desc = n, img;
+    if (n === "translate") { const a = nz(-5, 5), b = nz(-5, 5); desc = `translate ${Math.abs(a)} ${a > 0 ? "right" : "left"}, ${Math.abs(b)} ${b > 0 ? "up" : "down"}`; img = [P[0] + a, P[1] + b]; }
+    else if (fn) img = fn(P); else { const k = ri(2, 3); desc = `dilate by scale factor ${k}`; img = [P[0] * k, P[1] * k]; }
+    tr += txt(6, i * 54 + 34, `${i + 1}.  A${pt2(...P)}:  ${desc}`, 18) + txt(500, i * 54 + 34, "A′ =", 18) + box(546, i * 54 + 6, 170, 42, pt2(...img), key).replace('font-size="36"', 'font-size="20"'); });
+  const U = 22, X0 = 20, Y0 = 8; let T; do { T = [[ri(1, 5), ri(1, 5)], [ri(1, 5), ri(1, 5)], [ri(1, 5), ri(1, 5)]]; } while (Math.abs((T[1][0] - T[0][0]) * (T[2][1] - T[0][1]) - (T[2][0] - T[0][0]) * (T[1][1] - T[0][1])) < 4);
+  const mode = ri(0, 2), F = [([x, y]) => [-x, y], ([x, y]) => [x, -y], ([x, y]) => [-y, x]][mode], tname = ["Reflect over the y-axis.", "Reflect over the x-axis.", "Rotate 90° counterclockwise about the origin."][mode];
+  const toS = ([x, y]) => [X0 + (x + 6) * U, Y0 + (6 - y) * U];
+  let gtri = gridSvg(X0, Y0, U) + `<polygon points="${polyPts(T.map(toS))}" fill="#c3d3ea" fill-opacity=".7" stroke="#000" stroke-width="2.5"/>` + T.map((p, j) => { const [a, b] = toS(p); return `<text x="${a + 5}" y="${b - 5}" font-family="Inter,sans-serif" font-weight="700" font-size="13">${"ABC"[j]}</text>`; }).join("") +
+    txt(330, 40, tname, 18) + txt(330, 80, "Draw the image and label A′, B′, C′.", 16) + txt(330, 130, "Image coordinates:", 16) + T.map((p, j) => txt(330, 170 + j * 44, `${"ABC"[j]}′ =`, 17) + box(380, 146 + j * 44, 130, 38, pt2(...F(p)), key).replace('font-size="36"', 'font-size="18"')).join("");
+  if (key) gtri += `<polygon points="${polyPts(T.map(F).map(toS))}" fill="${RD}" fill-opacity=".25" stroke="${RD}" stroke-width="2.5"/>`;
+  const P1 = sheet("Transformations • Grade 8", "Reflect over x-axis: (x, y) → (x, −y). Over y-axis: (−x, y). Rotate 90° counterclockwise: (−y, x). 90° clockwise: (y, −x). 180°: (−x, −y). Dilate by k: (kx, ky).",
+    sec("Find the image of point A.") + svg(384, tr) + sec("Transform the triangle.") + svg(290, gtri) + `<div class="grow"></div>`);
+  let si = ""; for (let i = 0; i < 2; i++) { const a = ri(3, 6), b = ri(3, 6), k = [1.5, 2, 2.5][ri(0, 2)], x0 = i * 370 + 30, base = 170, s1 = 10, s2 = 10 * k;
+    const tri = (x, sc, la, lb) => `<polygon points="${polyPts([[x, base], [x + a * sc, base], [x, base - b * sc]])}" fill="#e8eef7" stroke="#000" stroke-width="2.5"/>` + lab(x + a * sc / 2, base + 18, la) + lab(x - 6, base - b * sc / 2 + 5, lb, "end");
+    si += tri(x0 + 20, s1, `${a}`, `${b}`) + tri(x0 + 30 + a * s1 + 40, s2, `${r2(a * k)}`, "x") + txt(x0 + 240, 60, "x =", 18) + wbox(x0 + 240, 70, 80, r2(b * k), key, 22); }
+  let pa = ""; const g = ri(35, 75), tg = Math.tan(g * Math.PI / 180), L1 = 34, L2 = 116, xa = 230, xb = xa - (L2 - L1) / tg;
+  pa += `<line x1="20" y1="${L1}" x2="340" y2="${L1}" stroke="#000" stroke-width="2.5"/><line x1="20" y1="${L2}" x2="340" y2="${L2}" stroke="#000" stroke-width="2.5"/><line x1="${f(xa + 30 / tg)}" y1="${L1 - 30}" x2="${f(xb - 30 / tg)}" y2="${L2 + 30}" stroke="#000" stroke-width="2.5"/>`;
+  const lbl = (x, y, t) => `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13">${t}</text>`;
+  [[xa, L1, 1], [xb, L2, 5]].forEach(([x, y, n]) => pa += lbl(x + 22, y - 6, n) + lbl(x - 18, y - 6, n + 1) + lbl(x - 22, y + 16, n + 2) + lbl(x + 18, y + 16, n + 3));
+  const ang = n => [1, 3, 5, 7].includes(n) ? g : 180 - g, asked = shuffle([2, 3, 4, 5, 6, 7, 8]).slice(0, 4);
+  pa += txt(380, 30, `∠1 = ${g}°. The two lines are parallel.`, 17) + asked.map((n, j) => txt(380 + (j % 2) * 175, 74 + Math.floor(j / 2) * 52, `∠${n} =`, 18) + box(436 + (j % 2) * 175, 48 + Math.floor(j / 2) * 52, 90, 40, `${ang(n)}°`, key).replace('font-size="36"', 'font-size="20"')).join("");
+  let ts = ""; for (let i = 0; i < 2; i++) { const a = ri(30, 80), b = ri(30, 150 - a), y = i * 56; ts += txt(6, y + 34, i ? `A triangle has angles of ${a}°, ${b}° and x°.` : `An exterior angle x° has remote interior angles of ${a}° and ${b}°.`, 17) + txt(560, y + 34, "x =", 18) + wbox(600, y + 6, 90, `${i ? 180 - a - b : a + b}°`, key, 20); }
+  const P2 = sheet("Similarity & Angles • Grade 8", "Similar figures: corresponding sides are proportional. Parallel lines cut by a transversal: corresponding and alternate angles are equal; neighboring angles add to 180°. A triangle's angles add to 180°.",
+    sec("The triangles are similar. Find x.") + svg(200, si) + sec("Parallel lines and a transversal.") + svg(170, pa) + sec("Triangle angles.") + svg(118, ts) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+function grade8p(key){
+  const TRI = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [7, 24, 25], [12, 16, 20], [20, 21, 29]];
+  let py = ""; for (let i = 0; i < 6; i++) { let [a, b, c] = TRI[ri(0, TRI.length - 1)]; const raw = i >= 4; if (raw) { a = ri(3, 12); b = ri(3, 12); c = Math.sqrt(a * a + b * b); } const findC = i % 2 === 0 || raw;
+    const x = (i % 3) * 245 + 20, y = Math.floor(i / 3) * 190 + 10, W = 120, H = 90;
+    py += `<polygon points="${polyPts([[x, y + H], [x + W, y + H], [x, y]])}" fill="#e8eef7" stroke="#000" stroke-width="2.5"/><path d="M${x},${y + H - 12} h12 v12" fill="none" stroke="#000" stroke-width="1.5"/>` +
+      lab(x + W / 2, y + H + 18, findC ? b : b) + lab(x - 6, y + H / 2 + 5, findC ? a : "x", "end") + lab(x + W / 2 + 10, y + H / 2 - 4, findC ? "x" : c, "start") +
+      txt(x, y + H + 58, "x =", 18) + wbox(x + 36, y + H + 28, 90, findC ? (raw ? `≈ ${(Math.round(c * 10) / 10).toFixed(1)}` : c) : a, key, raw ? 18 : 22); }
+  let cv = ""; for (let i = 0; i < 3; i++) { const right = i !== 1, [a, b, c] = TRI[ri(0, TRI.length - 1)], cc = right ? c : c + ri(1, 2) * (ri(0, 1) ? 1 : -1); cv += txt(6, i * 52 + 34, `Sides ${a}, ${b}, ${cc}: a right triangle?`, 18) + box(400, i * 52 + 6, 80, 42, right ? "yes" : "no", key).replace('font-size="36"', 'font-size="20"'); }
+  let ds = ""; for (let i = 0; i < 2; i++) { const [a, b, c] = TRI[ri(0, 4)], x1 = ri(-6, 3), y1 = ri(-6, 3); ds += hq18(i * 370, 0, `${pt2(x1, y1)} to ${pt2(x1 + a, y1 + b)}:  d =`, c, key, 70); }
+  const P1 = sheet("The Pythagorean Theorem • Grade 8", "In a right triangle, a² + b² = c², where c is the hypotenuse (across from the right angle). Distance between points: make a right triangle with the grid. (Round to the nearest tenth.)",
+    sec("Find x.") + svg(380, py) + sec("Use the converse: does a² + b² = c²?") + svg(160, cv) + sec("Find the distance between the points.") + svg(64, ds) + `<div class="grow"></div>`);
+  const draw = (k, x, y) => k === "cyl" ? `<ellipse cx="${x + 50}" cy="${y + 90}" rx="50" ry="14" fill="#e8eef7" stroke="#000" stroke-width="2"/><rect x="${x}" y="${y + 10}" width="100" height="80" fill="#e8eef7"/><line x1="${x}" y1="${y + 10}" x2="${x}" y2="${y + 90}" stroke="#000" stroke-width="2"/><line x1="${x + 100}" y1="${y + 10}" x2="${x + 100}" y2="${y + 90}" stroke="#000" stroke-width="2"/><ellipse cx="${x + 50}" cy="${y + 10}" rx="50" ry="14" fill="#dfe8f5" stroke="#000" stroke-width="2"/>`
+    : k === "cone" ? `<ellipse cx="${x + 50}" cy="${y + 90}" rx="50" ry="14" fill="#e8eef7" stroke="#000" stroke-width="2"/><polygon points="${x},${y + 90} ${x + 50},${y} ${x + 100},${y + 90}" fill="#e8eef7" stroke="#000" stroke-width="2"/><line x1="${x + 50}" y1="${y}" x2="${x + 50}" y2="${y + 90}" stroke="#555" stroke-dasharray="4 3"/>`
+    : `<circle cx="${x + 50}" cy="${y + 50}" r="48" fill="#e8eef7" stroke="#000" stroke-width="2"/><ellipse cx="${x + 50}" cy="${y + 50}" rx="48" ry="12" fill="none" stroke="#555" stroke-dasharray="4 3"/>`;
+  let vo = ""; ["cyl", "cone", "sph", "cyl", "cone", "sph"].forEach((k, i) => { const r = ri(2, 9), h = ri(3, 12), x = (i % 3) * 245 + 20, y = Math.floor(i / 3) * 220 + 20;
+    const V = k === "cyl" ? 3.14 * r * r * h : k === "cone" ? 3.14 * r * r * h / 3 : 4 / 3 * 3.14 * r ** 3, Vpi = k === "cyl" ? `${r * r * h}π` : k === "cone" ? `${fracStr(r * r * h, 3)}π` : `${fracStr(4 * r ** 3, 3)}π`;
+    vo += draw(k, x, y) + `<line x1="${x + 50}" y1="${y + (k === "sph" ? 50 : 90)}" x2="${x + 100}" y2="${y + (k === "sph" ? 50 : 90)}" stroke="#000" stroke-width="2"/>` + lab(x + 75, y + (k === "sph" ? 44 : 84), `r = ${r}`) + (k !== "sph" ? lab(x + 106, y + 54, `h = ${h}`, "start") : "") +
+      txt(x, y + 134, "V ≈", 17) + wbox(x + 36, y + 106, 110, r2(V), key, 18) + txt(x, y + 182, "V =", 17) + wbox(x + 36, y + 154, 110, Vpi, key, 18); });
+  const P2 = sheet("Volume of Cylinders, Cones & Spheres • Grade 8", "Cylinder V = πr²h. Cone V = ⅓πr²h. Sphere V = ⁴⁄₃πr³. Give each answer two ways: with π ≈ 3.14 (to the nearest hundredth), and in terms of π.",
+    sec("Find the volume.") + svg(450, vo) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+function grade8d(key){
+  const pos = ri(0, 2), m = [1.6, -1.4, 0][pos], b0 = [10, 90, 50][pos], pts = uniq(10, () => { const x = ri(1, 10) * 5; return [x, Math.max(2, Math.min(98, Math.round(b0 + m * x + (pos === 2 ? ri(-40, 40) : ri(-8, 8)))))]; });
+  const names = [["Hours studied ×5", "Test score"], ["Price ($)", "Units sold"], ["Shoe size ×5", "Quiz score"]][pos];
+  let tb = ""; pts.forEach(([x, y], j) => { tb += `<rect x="${60 + j * 64}" y="0" width="64" height="30" fill="none" stroke="#000"/><rect x="${60 + j * 64}" y="30" width="64" height="30" fill="none" stroke="#000"/>` + num(92 + j * 64, 22, x, 15) + num(92 + j * 64, 52, y, 15); });
+  tb += txt(4, 22, "x", 16, 'font-weight="700"') + txt(4, 52, "y", 16, 'font-weight="700"');
+  const GX = 60, GY = 90, GW = 400, GH = 260; let sc = `<rect x="${GX}" y="${GY}" width="${GW}" height="${GH}" fill="none" stroke="#000" stroke-width="1.5"/>`;
+  for (let t = 0; t <= 50; t += 5) sc += `<line x1="${GX + t * 8}" y1="${GY}" x2="${GX + t * 8}" y2="${GY + GH}" stroke="#ddd"/>` + num(GX + t * 8, GY + GH + 16, t, 11);
+  for (let t = 0; t <= 100; t += 10) sc += `<line x1="${GX}" y1="${GY + GH - t * 2.6}" x2="${GX + GW}" y2="${GY + GH - t * 2.6}" stroke="#ddd"/>` + txt(GX - 26, GY + GH - t * 2.6 + 4, t, 11);
+  if (key) sc += pts.map(([x, y]) => `<circle cx="${GX + x * 8}" cy="${GY + GH - y * 2.6}" r="5" fill="${RD}"/>`).join("");
+  const assoc = ["positive", "negative", "no association"][pos], xp = 55;
+  sc += txt(490, GY + 30, "Association:", 16) + box(490, GY + 40, 220, 42, assoc, key).replace('font-size="36"', 'font-size="18"');
+  if (pos < 2) sc += txt(490, GY + 120, `Line of fit: y = ${m < 0 ? "−" : ""}${Math.abs(m)}x + ${b0}`, 15) + txt(490, GY + 160, `Predict y when x = ${xp}:`, 15) + box(490, GY + 172, 120, 42, r2(b0 + m * xp), key).replace('font-size="36"', 'font-size="18"');
+  const P1 = sheet("Scatter Plots • Grade 8", "Plot each (x, y) pair. Positive association: y tends to go up as x goes up. Negative: y goes down. A line of fit can be used to predict.",
+    sec("Make a scatter plot of the data.") + svg(380, tb + sc) + `<div class="grow"></div>`);
+  const a = ri(8, 30), b2 = ri(8, 30), c = ri(8, 30), d = ri(8, 30), R1 = a + b2, R2 = c + d, C1 = a + c, C2 = b2 + d, T = R1 + R2;
+  const [rn, cn] = shuffle([[["Grade 7", "Grade 8"], ["Has a pet", "No pet"]], [["Boys", "Girls"], ["Plays sport", "No sport"]], [["Morning", "Evening"], ["Reads", "Doesn't read"]]])[0];
+  const cells = [[a, b2, R1], [c, d, R2], [C1, C2, T]], perm = shuffle([0, 1, 2]), hide = new Set(perm.map((k, r) => r * 3 + k));
+  let tw = ""; ["", cn[0], cn[1], "Total"].forEach((h, j) => tw += `<rect x="${j * 150}" y="0" width="150" height="40" fill="#eee" stroke="#000"/>` + num(j * 150 + 75, 26, h, 15));
+  [rn[0], rn[1], "Total"].forEach((h, r) => { tw += `<rect x="0" y="${40 + r * 46}" width="150" height="46" fill="#eee" stroke="#000"/>` + num(75, 68 + r * 46, h, 15);
+    cells[r].forEach((v, k) => { const id = r * 3 + k, X = 150 + k * 150, Y = 40 + r * 46; tw += hide.has(id) ? `<rect x="${X}" y="${Y}" width="150" height="46" fill="none" stroke="#000"/>` + (key ? num(X + 75, Y + 30, v, 18, `fill="${RD}"`) : "") : `<rect x="${X}" y="${Y}" width="150" height="46" fill="none" stroke="#000"/>` + num(X + 75, Y + 30, v, 18); }); });
+  const qs = [[`What fraction of ${rn[0]} are "${cn[0]}"?`, fracStr(a, R1)], [`What fraction of all students are ${rn[1]}?`, fracStr(R2, T)], [`Of the "${cn[1]}" group, what fraction are ${rn[0]}?`, fracStr(b2, C2)]];
+  const P2 = sheet("Two-Way Tables • Grade 8", "Rows and columns each add to their totals. A relative frequency compares a part to a whole — divide by the row total, the column total, or the grand total.",
+    sec("Fill in the missing numbers.") + svg(190, tw) + sec("Answer as fractions in simplest form.") + svg(200, questions(qs.map(([q, a]) => [q, a, 110]), 0, key)) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g }, g6n:{ label:"Gr 6 · Numbers & Fraction Division", fn:grade6n }, g6r:{ label:"Gr 6 · Ratios, Rates & Percents", fn:grade6r }, g6i:{ label:"Gr 6 · Integers & Coordinates", fn:grade6i }, g6e:{ label:"Gr 6 · Expressions & Equations", fn:grade6e }, g6a:{ label:"Gr 6 · Area & Surface Area", fn:grade6a }, g6s:{ label:"Gr 6 · Statistics", fn:grade6s }, g7n:{ label:"Gr 7 · Rational Numbers", fn:grade7n }, g7p:{ label:"Gr 7 · Proportions & Percents", fn:grade7p }, g7e:{ label:"Gr 7 · Equations & Inequalities", fn:grade7e }, g7g:{ label:"Gr 7 · Scale, Angles & Circles", fn:grade7g }, g7v:{ label:"Gr 7 · Area & Volume", fn:grade7v }, g7s:{ label:"Gr 7 · Probability", fn:grade7s }, g8x:{ label:"Gr 8 · Exponents & Real Numbers", fn:grade8x }, g8l:{ label:"Gr 8 · Linear Equations & Slope", fn:grade8l }, g8f:{ label:"Gr 8 · Functions & Systems", fn:grade8f } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g }, g6n:{ label:"Gr 6 · Numbers & Fraction Division", fn:grade6n }, g6r:{ label:"Gr 6 · Ratios, Rates & Percents", fn:grade6r }, g6i:{ label:"Gr 6 · Integers & Coordinates", fn:grade6i }, g6e:{ label:"Gr 6 · Expressions & Equations", fn:grade6e }, g6a:{ label:"Gr 6 · Area & Surface Area", fn:grade6a }, g6s:{ label:"Gr 6 · Statistics", fn:grade6s }, g7n:{ label:"Gr 7 · Rational Numbers", fn:grade7n }, g7p:{ label:"Gr 7 · Proportions & Percents", fn:grade7p }, g7e:{ label:"Gr 7 · Equations & Inequalities", fn:grade7e }, g7g:{ label:"Gr 7 · Scale, Angles & Circles", fn:grade7g }, g7v:{ label:"Gr 7 · Area & Volume", fn:grade7v }, g7s:{ label:"Gr 7 · Probability", fn:grade7s }, g8x:{ label:"Gr 8 · Exponents & Real Numbers", fn:grade8x }, g8l:{ label:"Gr 8 · Linear Equations & Slope", fn:grade8l }, g8f:{ label:"Gr 8 · Functions & Systems", fn:grade8f }, g8t:{ label:"Gr 8 · Transformations & Similarity", fn:grade8t }, g8p:{ label:"Gr 8 · Pythagorean Theorem & Volume", fn:grade8p }, g8d:{ label:"Gr 8 · Scatter Plots & Data", fn:grade8d } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251, g8x:257, g8l:263, g8f:269 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251, g8x:257, g8l:263, g8f:269 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251, g8x:257, g8l:263, g8f:269, g8t:271, g8p:277, g8d:281 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251, g8x:257, g8l:263, g8f:269, g8t:271, g8p:277, g8d:281 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

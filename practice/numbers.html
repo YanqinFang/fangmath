@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Printable Math Worksheets — Age 4 to Grade 7 | FangMath</title>
+<title>Printable Math Worksheets — Age 4 to Grade 8 | FangMath</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@
   <button type="button" id="keyBtn">Show answer key</button>
   <button type="button" class="p" onclick="window.print()">🖨️ Print</button>
 </div>
-<p class="note">Free printable math worksheets from Age 4 to Grade 7. Pick a level, then print (3 or 4 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
+<p class="note">Free printable math worksheets from Age 4 to Grade 8. Pick a level, then print (3 or 4 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
 <div id="out"></div>
 <script>
 /* ===== seeded random, so the same worksheet number always gives the same page ===== */
@@ -1168,14 +1168,93 @@ function grade7s(key){
   return [P1, P2];
 }
 
+/* ===== GRADE 8: EXPONENTS, LINEAR EQUATIONS, FUNCTIONS & SYSTEMS ===== */
+const fim = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gcd(Math.abs(n), d) || 1; n /= g; d /= g; return d === 1 ? sg(n) : `${n < 0 ? "−" : ""}${Math.abs(n)}/${d}`; };
+const hq18 = (x, y, q, a, key, w = 90) => txt(x + 6, y + 38, q, 18) + wbox(x + 360 - w - 14, y + 4, w, a, key, 20);
+const SP = v => String(v).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)] || (c === "-" ? "⁻" : c)).join("");
+const lin = (a, b, c, vx = "x", vy = "y") => { const t1 = a === 0 ? "" : (a === 1 ? "" : a === -1 ? "−" : sg(a)) + vx; const bb = Math.abs(b), t2 = b === 0 ? "" : (t1 ? (b < 0 ? " − " : " + ") : (b < 0 ? "−" : "")) + (bb === 1 ? "" : bb) + vy; return `${t1}${t2} = ${sg(c)}`; };
+const slopeInt = (m, b) => `y = ${m === 0 ? "" : (m === 1 ? "" : m === -1 ? "−" : (typeof m === "string" ? m : sg(m))) + "x"}${b === 0 ? (m === 0 ? "0" : "") : (m === 0 ? sg(b) : (b < 0 ? " − " + -b : " + " + b))}`;
+function gridSvg(x0, y0, U, n = 6){ let s = ""; for (let i = -n; i <= n; i++) { const X = x0 + (i + n) * U, Y = y0 + (n - i) * U;
+  s += `<line x1="${X}" y1="${y0}" x2="${X}" y2="${y0 + 2 * n * U}" stroke="${i ? "#ccc" : "#000"}" stroke-width="${i ? 1 : 2}"/><line x1="${x0}" y1="${Y}" x2="${x0 + 2 * n * U}" y2="${Y}" stroke="${i ? "#ccc" : "#000"}" stroke-width="${i ? 1 : 2}"/>`;
+  if (i && i % 2 === 0) s += `<text x="${X}" y="${y0 + n * U + 14}" text-anchor="middle" font-family="Inter,sans-serif" font-size="10">${sg(i)}</text><text x="${x0 + n * U - 4}" y="${Y + 4}" text-anchor="end" font-family="Inter,sans-serif" font-size="10">${sg(i)}</text>`; } return s; }
+function gridLine(x0, y0, U, m, b, n = 6, col = "#000"){ const P = []; for (let x = -n; x <= n; x += .05) { const y = m * x + b; if (Math.abs(y) <= n) P.push([x0 + (x + n) * U, y0 + (n - y) * U]); } return P.length > 1 ? `<line x1="${f(P[0][0])}" y1="${f(P[0][1])}" x2="${f(P[P.length - 1][0])}" y2="${f(P[P.length - 1][1])}" stroke="${col}" stroke-width="2.5"/>` : ""; }
+function grade8x(key){
+  const B = () => ["x", "y", "a", "2", "3", "5"][ri(0, 5)];
+  const EX = [() => { const b = B(), m = ri(2, 6), n = ri(2, 6); return [`${b}${SP(m)} · ${b}${SP(n)}`, `${b}${SP(m + n)}`]; }, () => { const b = B(), n = ri(2, 5), m = n + ri(1, 6); return [`${b}${SP(m)} ÷ ${b}${SP(n)}`, `${b}${SP(m - n)}`]; },
+    () => { const b = B(), m = ri(2, 5), n = ri(2, 4); return [`(${b}${SP(m)})${SP(n)}`, `${b}${SP(m * n)}`]; }, () => { const k = ri(2, 99); return [`${k}⁰`, "1"]; },
+    () => { const a = ri(2, 5), n = ri(1, a > 3 ? 2 : 3); return [`${a}${SP(-n)}`, `1/${a ** n}`]; }, () => { const a = ri(2, 5), m = ri(2, 4), b = ri(2, 6), n = ri(2, 6); return [`(${a}x${SP(m)})(${b}x${SP(n)})`, `${a * b}x${SP(m + n)}`]; },
+    () => { const m = ri(2, 6), n = ri(1, m + 3); return [`x${SP(m)} · x${SP(-n)}`, m - n === 0 ? "1" : m - n > 0 ? `x${SP(m - n)}` : `1/x${SP(n - m)}`]; }, () => { const a = ri(2, 4), n = ri(2, 4); return [`(${a}x)${SP(n)}`, `${a ** n}x${SP(n)}`]; },
+    () => { const a = ri(2, 3), n = ri(2, 4); return [`(−${a})${SP(n)}`, sg((-a) ** n)]; }, () => { const a = ri(2, 3), n = ri(2, 4); return [`−${a}${SP(n)}`, sg(-(a ** n))]; },
+    () => { const k = ri(2, 6), m = ri(5, 9), n = ri(2, m - 1), c = k * ri(2, 5); return [`${c}x${SP(m)} ÷ ${k}x${SP(n)}`, `${c / k}x${SP(m - n)}`]; }, () => { const m = ri(2, 4), n = ri(2, 3), p = ri(2, 3); return [`(x${SP(m)}y${SP(n)})${SP(p)}`, `x${SP(m * p)}y${SP(n * p)}`]; }];
+  let ex = ""; EX.forEach((g, i) => { const [q, a] = g(); ex += hq((i % 2) * 370, Math.floor(i / 2) * 60, `${q} =`, a.replace(/([a-z])¹(?![⁰-⁹])/g, "$1"), key, 120, 22); });
+  const P1 = sheet("Exponent Rules • Grade 8", "Same base: multiply → add exponents; divide → subtract exponents; power of a power → multiply exponents. a⁰ = 1. a⁻ⁿ = 1/aⁿ.",
+    sec("Simplify. Use exponents in your answer.") + svg(366, ex) + `<div class="lines" style="flex:1;background:repeating-linear-gradient(#fff 0 34px,#ddd 34px 35px)"></div>`);
+  const sci = () => { const dp = ri(1, 2); let M; do M = ri(10 ** dp + 1, 10 ** (dp + 1) - 1); while (M % 10 === 0); const e = ri(0, 1) ? ri(3, 8) : -ri(3, 6); const std = e >= dp ? String(M) + "0".repeat(e - dp) : e < 0 ? "0." + "0".repeat(-e - 1) + String(M) : dstr(M * 10 ** e, dp); return [std, `${dstr(M, dp)} × 10${SP(e)}`]; };
+  let s1 = ""; for (let i = 0; i < 6; i++) { const [a, b] = sci(); s1 += txt((i % 2) * 370 + 6, Math.floor(i / 2) * 58 + 36, a, 20) + box((i % 2) * 370 + 170, Math.floor(i / 2) * 58 + 6, 180, 46, b, key).replace('font-size="36"', 'font-size="20"'); }
+  let s2 = ""; for (let i = 0; i < 4; i++) { const [a, b] = sci(); s2 += txt((i % 2) * 370 + 6, Math.floor(i / 2) * 58 + 36, b, 20) + box((i % 2) * 370 + 170, Math.floor(i / 2) * 58 + 6, 180, 46, a, key).replace('font-size="36"', 'font-size="18"'); }
+  let s3 = ""; for (let i = 0; i < 4; i++) { const a = ri(1, 3), b = ri(2, 3), p = ri(-5, 8), q = ri(-5, 8), mul = i % 2 === 0;
+    s3 += hq((i % 2) * 370, Math.floor(i / 2) * 58, mul ? `(${a} × 10${SP(p)})(${b} × 10${SP(q)}) =` : `(${a * b} × 10${SP(p)}) ÷ (${b} × 10${SP(q)}) =`, mul ? `${a * b} × 10${SP(p + q)}` : `${a} × 10${SP(p - q)}`, key, 120, 18); }
+  const P2 = sheet("Scientific Notation • Grade 8", "Scientific notation: a × 10ⁿ with 1 ≤ a < 10. Big numbers have positive n; small numbers (less than 1) have negative n. To multiply, multiply the a's and add the exponents.",
+    sec("Write in scientific notation.") + svg(176, s1) + sec("Write in standard form.") + svg(118, s2) + sec("Multiply or divide. Answer in scientific notation.") + svg(118, s3) + `<div class="grow"></div>`);
+  let rt = ""; for (let i = 0; i < 8; i++) { const k = ri(2, i < 4 ? 15 : 5), sq = i < 4; rt += hq((i % 2) * 370, Math.floor(i / 2) * 58, sq ? `√${k * k} =` : `∛${k * k * k} =`, k, key, 80); }
+  let es = ""; for (let i = 0; i < 4; i++) { let n; do n = ri(5, 140); while (Number.isInteger(Math.sqrt(n))); const a = Math.floor(Math.sqrt(n)), x = (i % 2) * 370, y = Math.floor(i / 2) * 58;
+    es += box(x + 6, y + 6, 60, 46, a, key).replace('font-size="36"', 'font-size="22"') + txt(x + 76, y + 38, `&lt; √${n} &lt;`, 20) + box(x + 180, y + 6, 60, 46, a + 1, key).replace('font-size="36"', 'font-size="22"'); }
+  const RI = shuffle([["√49", "rational"], ["√20", "irrational"], ["0.75", "rational"], ["π", "irrational"], ["−3", "rational"], ["2/3", "rational"], ["√2", "irrational"], ["0.333…", "rational"], [`√${[3, 5, 7, 11][ri(0, 3)]}`, "irrational"], [`√${[16, 25, 36, 81][ri(0, 3)]}`, "rational"]]).slice(0, 6);
+  let rc = ""; RI.forEach(([q, a], i) => { const x = (i % 3) * 245, y = Math.floor(i / 3) * 58; rc += txt(x + 6, y + 36, q, 22) + box(x + 90, y + 6, 140, 46, a, key).replace('font-size="36"', 'font-size="18"'); });
+  const P3 = sheet("Roots & Real Numbers • Grade 8", "√ asks: what number times itself gives this? ∛: what number used 3 times? Rational numbers can be written as a fraction of integers (their decimals end or repeat); irrational ones cannot.",
+    sec("Evaluate.") + svg(236, rt) + sec("Between which two whole numbers?") + svg(118, es) + sec("Rational or irrational?") + svg(118, rc) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+function grade8l(key){
+  const term = a => (a === 1 ? "" : a === -1 ? "−" : sg(a)) + "x", cst = b => b < 0 ? ` − ${-b}` : b ? ` + ${b}` : "";
+  let me = ""; for (let i = 0; i < 8; i++) { let a, c; do { a = nz(-9, 9); c = nz(-9, 9); } while (a === c || (i >= 6 && Math.abs(a) < 2)); const x = ri(-9, 9), b = ri(-15, 15), d = (a - c) * x + b;
+    me += hq18((i % 2) * 370, Math.floor(i / 2) * 58, i < 6 ? `${term(a)}${cst(b)} = ${term(c)}${cst(d)}  →  x =` : `${a}(x${cst(b)}) = ${term(c)}${cst(a * b + (a - c) * x)}  →  x =`.replace(/^(-?\d)/, m => sg(+m)), sg(x), key, 64); }
+  let ns = ""; shuffle(["one", "none", "infinite", ri(0, 1) ? "none" : "infinite"]).forEach((t, i) => { const a = ri(2, 6), b = ri(1, 9), c = t === "one" ? a + ri(1, 3) : a, d = t === "infinite" ? b : t === "none" ? b + ri(1, 6) : ri(1, 20);
+    ns += txt(6, i * 58 + 36, `${i + 1}.  ${term(a)} + ${b} = ${term(c)} + ${d}`, 20) + box(400, i * 58 + 6, 220, 46, t === "one" ? `one: x = ${fim(d - b, a - c)}` : t === "none" ? "no solution" : "infinitely many", key).replace('font-size="36"', 'font-size="18"'); });
+  const P1 = sheet("Multi-Step Equations • Grade 8", "Collect the variable terms on one side and the numbers on the other. If the x's cancel: a true statement means infinitely many solutions; a false one means no solution.",
+    sec("Solve.") + svg(236, me) + sec("One solution, no solution, or infinitely many?") + svg(236, ns) + `<div class="lines" style="flex:1;background:repeating-linear-gradient(#fff 0 34px,#ddd 34px 35px)"></div>`);
+  let sp = ""; for (let i = 0; i < 6; i++) { let x1, y1, x2, y2; do { x1 = ri(-8, 8); y1 = ri(-8, 8); x2 = ri(-8, 8); y2 = ri(-8, 8); } while (x1 === x2); const n = y2 - y1, d = x2 - x1;
+    sp += hq18((i % 2) * 370, Math.floor(i / 2) * 58, `(${x1}, ${y1}) and (${x2}, ${y2})`.replace(/-/g, "−") + ":  m =", fim(n, d), key, 80); }
+  const MS = [1, -1, 2, -2, 3, -3, 1 / 2, -1 / 2, 1 / 3, 2 / 3, -2 / 3, 3 / 2]; let gr = ""; for (let i = 0; i < 2; i++) { const m = MS[ri(0, MS.length - 1)], b = ri(-3, 3), x0 = i * 370 + 20, y0 = 8, U = 20;
+    gr += gridSvg(x0, y0, U) + gridLine(x0, y0, U, m, b) + `<circle cx="${x0 + 6 * U}" cy="${y0 + (6 - b) * U}" r="4"/>` + txt(x0 + 258, y0 + 60, "slope =", 16) + box(x0 + 258, y0 + 70, 66, 42, fim(Math.round(m * 6), 6), key).replace('font-size="36"', 'font-size="20"') +
+      txt(x0 + 258, y0 + 150, "y-int =", 16) + box(x0 + 258, y0 + 160, 66, 42, sg(b), key).replace('font-size="36"', 'font-size="20"'); }
+  let si = ""; uniq(4, () => [nz(-6, 6), ri(-9, 9)]).forEach(([m, b], i) => { const std = i >= 2, x = (i % 2) * 370, y = Math.floor(i / 2) * 58, A = ri(1, 3);
+    const q = std ? `${term(-m * A).replace(/^x/, "x")}${"" } + ${A === 1 ? "" : A}y = ${sg(b * A)}`.replace("+ -", "− ") : slopeInt(m, b);
+    si += txt(x + 6, y + 36, std ? lin(-m * A, A, b * A) : q, 20) + txt(x + 190, y + 36, "m =", 16) + box(x + 222, y + 8, 50, 40, sg(m), key).replace('font-size="36"', 'font-size="20"') + txt(x + 280, y + 36, "b =", 16) + box(x + 310, y + 8, 50, 40, sg(b), key).replace('font-size="36"', 'font-size="20"'); });
+  const P2 = sheet("Slope & Slope-Intercept Form • Grade 8", "Slope m = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁). In y = mx + b, m is the slope and b is the y-intercept. Rearrange Ax + By = C to y = … first.",
+    sec("Find the slope of the line through the two points.") + svg(176, sp) + sec("Read the slope and y-intercept from the graph.") + svg(290, gr) + sec("Find the slope (m) and y-intercept (b).") + svg(118, si) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+function grade8f(key){
+  let fn = ""; for (let i = 0; i < 4; i++) { const xs = pickDistinct(4, -5, 8), isF = i % 2 === 0, ys = xs.map(() => ri(-6, 9)); if (!isF) { xs[3] = xs[ri(0, 2)]; while (ys[3] === ys[xs.indexOf(xs[3])]) ys[3]++; }
+    const ord = shuffle(xs.map((x, j) => `(${sg(x)}, ${sg(ys[j])})`)), x = (i % 2) * 370, y = Math.floor(i / 2) * 58; fn += txt(x + 6, y + 36, `{${ord.join(", ")}}`, 17) + box(x + 270, y + 6, 76, 46, isF ? "yes" : "no", key).replace('font-size="36"', 'font-size="20"'); }
+  let ev = ""; for (let i = 0; i < 4; i++) { const m = nz(-6, 6), b = ri(-9, 9), x = ri(-5, 5), sq = i === 3; ev += hq((i % 2) * 370, Math.floor(i / 2) * 58, sq ? `f(x) = x² ${b < 0 ? "−" : "+"} ${Math.abs(b)};  f(${sg(x)}) =` : `f(x) = ${slopeInt(m, b).slice(4)};  f(${sg(x)}) =`, sg(sq ? x * x + b : m * x + b), key, 70); }
+  let tb = ""; for (let i = 0; i < 3; i++) { const m = nz(-5, 5), b = ri(-6, 8), lin1 = i < 2, x0 = ri(-2, 1), y = i * 72;
+    for (let k = 0; k < 4; k++) { const x = x0 + k, v = lin1 ? m * x + b : x * x + b; tb += `<rect x="${40 + k * 60}" y="${y}" width="60" height="30" fill="none" stroke="#000"/><rect x="${40 + k * 60}" y="${y + 30}" width="60" height="30" fill="none" stroke="#000"/>` + num(70 + k * 60, y + 22, sg(x), 16) + num(70 + k * 60, y + 52, sg(v), 16); }
+    tb += txt(6, y + 22, "x", 16, 'font-weight="700"') + txt(6, y + 52, "y", 16, 'font-weight="700"') + txt(300, y + 38, "Linear? Equation:", 16) + box(450, y + 12, 260, 42, lin1 ? slopeInt(m, b) : "not linear", key).replace('font-size="36"', 'font-size="18"'); }
+  const P1 = sheet("Functions • Grade 8", "A function gives exactly one output for each input (no x repeats with a different y). A linear function changes by the same amount each step: y = mx + b.",
+    sec("Is the relation a function?") + svg(118, fn) + sec("Evaluate.") + svg(118, ev) + sec("Is the table linear? If so, write its equation.") + svg(210, tb) + `<div class="grow"></div>`);
+  let sy = ""; for (let i = 0; i < 6; i++) { const x = ri(-6, 6), y = ri(-6, 6); let a1, b1, a2, b2; do { a1 = nz(-5, 5); b1 = nz(-5, 5); a2 = nz(-5, 5); b2 = nz(-5, 5); } while (a1 * b2 - a2 * b1 === 0);
+    if (i < 2) { a1 = -ri(1, 4); b1 = 1; } const X = (i % 2) * 370, Y = Math.floor(i / 2) * 84;
+    sy += txt(X + 6, Y + 26, i < 2 ? `y = ${slopeInt(-a1, x * a1 + y).slice(4)}` : lin(a1, b1, a1 * x + b1 * y), 19) + txt(X + 6, Y + 56, lin(a2, b2, a2 * x + b2 * y), 19) + box(X + 200, Y + 14, 150, 46, `(${sg(x)}, ${sg(y)})`, key).replace('font-size="36"', 'font-size="20"'); }
+  const xi = ri(-3, 3), yi = ri(-3, 3); let m1, m2; do { m1 = nz(-3, 3); m2 = nz(-3, 3); } while (m1 === m2 || Math.abs(yi - m1 * xi) > 6 || Math.abs(yi - m2 * xi) > 6);
+  let gs = gridSvg(20, 8, 22) + txt(330, 50, `y = ${slopeInt(m1, yi - m1 * xi).slice(4)}`, 20) + txt(330, 90, `y = ${slopeInt(m2, yi - m2 * xi).slice(4)}`, 20) + txt(330, 140, "Solution:", 17) + box(330, 152, 150, 46, `(${sg(xi)}, ${sg(yi)})`, key).replace('font-size="36"', 'font-size="20"');
+  if (key) gs += gridLine(20, 8, 22, m1, yi - m1 * xi, 6, RD) + gridLine(20, 8, 22, m2, yi - m2 * xi, 6, RD) + `<circle cx="${20 + (xi + 6) * 22}" cy="${8 + (6 - yi) * 22}" r="6" fill="${RD}"/>`;
+  const A = ri(8, 15), C = ri(4, A - 2), na = ri(3, 12), nc = ri(3, 12);
+  let wp = num(16, 26, "1.", 20) + lines2(40, 26, `Adult tickets: $${A}. Child tickets: $${C}. ${na + nc} tickets sold for $${A * na + C * nc}.|How many adult tickets were sold?`, 18) + box(590, 22, 130, 52, na, key).replace('font-size="36"', 'font-size="24"');
+  const P2 = sheet("Systems of Equations • Grade 8", "The solution of a system is the point that makes both equations true — where the two lines cross. Solve by graphing, substitution, or elimination.",
+    sec("Solve each system. Write the solution as (x, y).") + svg(254, sy) + sec("Solve by graphing.") + svg(284, gs) + sec("Write a system and solve.") + svg(90, wp) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g }, g6n:{ label:"Gr 6 · Numbers & Fraction Division", fn:grade6n }, g6r:{ label:"Gr 6 · Ratios, Rates & Percents", fn:grade6r }, g6i:{ label:"Gr 6 · Integers & Coordinates", fn:grade6i }, g6e:{ label:"Gr 6 · Expressions & Equations", fn:grade6e }, g6a:{ label:"Gr 6 · Area & Surface Area", fn:grade6a }, g6s:{ label:"Gr 6 · Statistics", fn:grade6s }, g7n:{ label:"Gr 7 · Rational Numbers", fn:grade7n }, g7p:{ label:"Gr 7 · Proportions & Percents", fn:grade7p }, g7e:{ label:"Gr 7 · Equations & Inequalities", fn:grade7e }, g7g:{ label:"Gr 7 · Scale, Angles & Circles", fn:grade7g }, g7v:{ label:"Gr 7 · Area & Volume", fn:grade7v }, g7s:{ label:"Gr 7 · Probability", fn:grade7s } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g }, g6n:{ label:"Gr 6 · Numbers & Fraction Division", fn:grade6n }, g6r:{ label:"Gr 6 · Ratios, Rates & Percents", fn:grade6r }, g6i:{ label:"Gr 6 · Integers & Coordinates", fn:grade6i }, g6e:{ label:"Gr 6 · Expressions & Equations", fn:grade6e }, g6a:{ label:"Gr 6 · Area & Surface Area", fn:grade6a }, g6s:{ label:"Gr 6 · Statistics", fn:grade6s }, g7n:{ label:"Gr 7 · Rational Numbers", fn:grade7n }, g7p:{ label:"Gr 7 · Proportions & Percents", fn:grade7p }, g7e:{ label:"Gr 7 · Equations & Inequalities", fn:grade7e }, g7g:{ label:"Gr 7 · Scale, Angles & Circles", fn:grade7g }, g7v:{ label:"Gr 7 · Area & Volume", fn:grade7v }, g7s:{ label:"Gr 7 · Probability", fn:grade7s }, g8x:{ label:"Gr 8 · Exponents & Real Numbers", fn:grade8x }, g8l:{ label:"Gr 8 · Linear Equations & Slope", fn:grade8l }, g8f:{ label:"Gr 8 · Functions & Systems", fn:grade8f } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251, g8x:257, g8l:263, g8f:269 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251, g8x:257, g8l:263, g8f:269 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

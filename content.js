@@ -217,7 +217,8 @@ const COURSES = [
             { q: "Find $84 \\div 4$.", answer: "21", simpler: "Split $84$ into $80 + 4$. What is $80 \\div 4$? $4 \\div 4$?" },
             { q: "What is $96 \\div 7$?", choices: ["$13$ R $5$", "$13$ R $4$", "$12$ R $12$", "$14$ R $2$"], answer: 0, simpler: "What is $7 \\times 13$? How far is that from $96$? (A remainder must be less than $7$.)" },
           ] },
-      ]  },
+      ], tools: [
+        { t: "Multiplying by 1 digit and 2 digits, long division, word problems · Grade 4", href: "practice/numbers.html?level=g4m", ic: "➗", tag: "Printable" } ] },
       { title: "3. Factors, Patterns & Equivalent Fractions", cal: { id: "grade4", weeks: [11, 15] }, lessons: [] },
       { title: "4. Fraction Operations & Decimals", cal: { id: "grade4", weeks: [16, 21] }, lessons: [] },
       { title: "5. Measurement & Data", cal: { id: "grade4", weeks: [22, 25] }, lessons: [] },

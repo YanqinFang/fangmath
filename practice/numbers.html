@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Printable Math Worksheets — Age 4 to Grade 5 | FangMath</title>
+<title>Printable Math Worksheets — Age 4 to Grade 6 | FangMath</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@
   <button type="button" id="keyBtn">Show answer key</button>
   <button type="button" class="p" onclick="window.print()">🖨️ Print</button>
 </div>
-<p class="note">Free printable math worksheets from Age 4 to Grade 5. Pick a level, then print (3 or 4 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
+<p class="note">Free printable math worksheets from Age 4 to Grade 6. Pick a level, then print (3 or 4 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
 <div id="out"></div>
 <script>
 /* ===== seeded random, so the same worksheet number always gives the same page ===== */
@@ -887,14 +887,87 @@ function grade5g(key){
   return [P1, P2];
 }
 
+/* ===== GRADE 6: NUMBER SYSTEM, RATIOS, INTEGERS ===== */
+const mixedT = (x, y, w, a, b) => num(x, y + 18, w, 30) + fracT(x + 30, y, a, b, 22);
+function grade6n(key){
+  const co = b => { let a; do a = ri(1, b - 1); while (gcd(a, b) !== 1); return a; };
+  let gl = ""; for (let i = 0; i < 6; i++) { let m, n; do { m = ri(2, 7); n = ri(2, 7); } while (m === n || gcd(m, n) !== 1); const g = ri(2, 12), x = (i % 2) * 370, y = Math.floor(i / 2) * 62;
+    gl += hq(x, y, `GCF(${g * m}, ${g * n}) =`, g, key, 80); }
+  let lc = ""; for (let i = 0; i < 6; i++) { let a, b; do { a = ri(3, 15); b = ri(3, 15); } while (a === b); const x = (i % 2) * 370, y = Math.floor(i / 2) * 62; lc += hq(x, y, `LCM(${a}, ${b}) =`, a * b / gcd(a, b), key, 80); }
+  let ds = ""; for (let i = 0; i < 4; i++) { let m, n; do { m = ri(2, 9); n = ri(2, 9); } while (m === n || gcd(m, n) !== 1); const g = ri(2, 12), y = i * 64;
+    ds += txt(6, y + 38, `${g * m} + ${g * n} =`, 22) + box(150, y + 6, 70, 48, g, key).replace('font-size="36"', 'font-size="24"') + txt(226, y + 40, "(", 26) + box(244, y + 6, 60, 48, m, key).replace('font-size="36"', 'font-size="24"') + txt(312, y + 40, "+", 22) + box(334, y + 6, 60, 48, n, key).replace('font-size="36"', 'font-size="24"') + txt(400, y + 40, ")", 26); }
+  const P1 = sheet("GCF, LCM & the Distributive Property • Grade 6", "GCF: the greatest factor both numbers share. LCM: the smallest number both divide into. Factor out the GCF: 36 + 48 = 12(3 + 4).",
+    sec("Greatest common factor.") + svg(186, gl) + sec("Least common multiple.") + svg(186, lc) + sec("Use the GCF to rewrite the sum.") + svg(256, ds) + `<div class="grow"></div>`);
+  const D = [2, 3, 4, 5, 6, 8, 10, 12];
+  let fd = ""; for (let i = 0; i < 10; i++) { const x = (i % 2) * 370, y = Math.floor(i / 2) * 104, d = D[ri(0, 6)], c = co(d);
+    if (i < 6) { const b = D[ri(0, 7)], a = co(b); fd += fracT(x + 30, y + 30, a, b) + num(x + 68, y + 48, "÷", 28) + fracT(x + 106, y + 30, c, d) + num(x + 146, y + 48, "=", 28) + wbox(x + 172, y + 12, 150, fracStr(a * d, b * c), key, 24); }
+    else { const b = [2, 3, 4][ri(0, 2)], a = co(b), w = ri(1, 4); fd += mixedT(x + 10, y + 30, w, a, b) + num(x + 82, y + 48, "÷", 28) + fracT(x + 118, y + 30, c, d) + num(x + 156, y + 48, "=", 28) + wbox(x + 180, y + 12, 150, fracStr((w * b + a) * d, b * c), key, 24); } }
+  const F6 = [() => { const b = [2, 3, 4][ri(0, 2)], n = ri(2, 6), d = [4, 6, 8][ri(0, 2)]; return [`You have ${n} cups of flour. A batch uses 1/${b > 2 ? b : 3} cup.|How many batches can you make?`, n * (b > 2 ? b : 3)]; },
+    () => { const d = [3, 4][ri(0, 1)], c = co(d), q = ri(2, 6); return [`A ribbon is ${fracStr(c * q, d)} yards long. It is cut into pieces ${c}/${d} yard long.|How many pieces?`, q]; }];
+  let fw = ""; F6.map(g => g()).forEach(([q, a], i) => { const y = i * 96; fw += num(16, y + 26, `${i + 1}.`, 20) + lines2(40, y + 26, q, 18) + box(590, y + 22, 130, 54, a, key).replace('font-size="36"', 'font-size="26"'); });
+  const P2 = sheet("Dividing Fractions • Grade 6", "Keep, change, flip: keep the first fraction, change ÷ to ×, flip the second fraction. Change mixed numbers to improper fractions first.",
+    sec("Divide. Write the answer in simplest form.") + svg(520, fd) + sec("Word problems.") + svg(200, fw) + `<div class="grow"></div>`);
+  let ld = ""; for (let i = 0; i < 6; i++) { const d = ri(12, 48), q = ri(21, 199), x = (i % 3) * 245, y = Math.floor(i / 3) * 210 + 4; ld += longDiv(x, y, d * q, d, key); }
+  let dd = ""; for (let i = 0; i < 6; i++) { const qv = ri(12, 99), dq = 1, dv = ri(2, 9), x = (i % 2) * 370, y = Math.floor(i / 2) * 62;
+    dd += hq(x, y, `${dstr(qv * dv, dq + 1)} ÷ ${dstr(dv, 1)} =`, dstr(qv, dq), key, 90); }
+  const P3 = sheet("Multi-Digit & Decimal Division • Grade 6", "Dividing by a decimal: move the decimal point in both numbers the same number of places until the divisor is a whole number.",
+    sec("Divide.") + svg(420, ld) + sec("Divide the decimals.") + svg(186, dd) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+function grade6r(key){
+  const K = ["star", "heart", "circle", "square", "tri"];
+  let rp = ""; for (let i = 0; i < 2; i++) { const [k1, k2] = shuffle(K.slice()).slice(0, 2), a = ri(2, 7), b = ri(2, 7), y = i * 190, items = shuffle([...Array(a).fill(k1), ...Array(b).fill(k2)]);
+    items.forEach((k, j) => rp += obj(k, 30 + j * 50, y + 30, 18));
+    [[`${k1 === "tri" ? "triangles" : k1 + "s"} to ${k2 === "tri" ? "triangles" : k2 + "s"}`, `${a} : ${b}`], [`${k2 === "tri" ? "triangles" : k2 + "s"} to ${k1 === "tri" ? "triangles" : k1 + "s"}`, `${b} : ${a}`], [`${k1 === "tri" ? "triangles" : k1 + "s"} to all shapes`, `${a} : ${a + b}`]]
+      .forEach(([q, ans], m) => rp += txt(30 + m * 236, y + 92, q, 16) + box(30 + m * 236, y + 102, 120, 46, ans, key).replace('font-size="36"', 'font-size="22"')); }
+  let rt = ""; for (let i = 0; i < 4; i++) { let a, b; do { a = ri(2, 6); b = ri(2, 9); } while (gcd(a, b) !== 1); const labs = [["cups of juice", "cups of water"], ["boys", "girls"], ["miles", "minutes"], ["red beads", "blue beads"]][i], ks = [1, ...pickDistinct(4, 2, 10).sort((p, q) => p - q)], x = (i % 2) * 370, y = Math.floor(i / 2) * 140, hide = new Set([1, 2, 3, 4].map(j => j * 2 + ri(0, 1)));
+    rt += txt(x + 6, y + 30, labs[0], 15) + txt(x + 6, y + 76, labs[1], 15);
+    ks.forEach((k, j) => { const cx = x + 112 + j * 47; [k * a, k * b].forEach((v, r) => { rt += j && hide.has(j * 2 + r) ? box(cx, y + 6 + r * 46, 44, 40, v, key).replace('font-size="36"', 'font-size="20"') : `<rect x="${cx}" y="${y + 6 + r * 46}" width="44" height="40" fill="none" stroke="#999"/>` + num(cx + 22, y + 33 + r * 46, v, 18); }); }); }
+  const P1 = sheet("Ratios & Ratio Tables • Grade 6", "A ratio a : b compares two amounts. Equivalent ratios: multiply (or divide) both numbers by the same number.",
+    sec("Write each ratio.") + svg(360, rp) + sec("Complete the ratio tables.") + svg(280, rt) + `<div class="grow"></div>`);
+  const UR = [() => { const p = ri(2, 9), n = ri(3, 8); return [`$${p * n} for ${n} notebooks. Cost per notebook?`, `$${p}`]; }, () => { const s = ri(40, 65), h = ri(2, 6); return [`A car goes ${s * h} miles in ${h} hours. Miles per hour?`, s]; },
+    () => { const r = ri(3, 12), m = ri(4, 9); return [`${r * m} words typed in ${m} minutes. Words per minute?`, r]; }, () => { const c = ri(2, 6), p = ri(3, 8); return [`${c * p} cookies for ${p} kids, shared equally. Cookies each?`, c]; },
+    () => { const u = ri(2, 5), n = ri(6, 12); return [`Apples cost $${u} each. Cost of ${n} apples?`, `$${u * n}`]; }, () => { const pa = ri(2, 5); let pb; do pb = ri(2, 5); while (pb === pa); const a = ri(3, 8), b = ri(9, 15); return [`Store A: ${a} pens for $${a * pa}. Store B: ${b} pens for $${b * pb}. Better buy?`, pa < pb ? "Store A" : "Store B"]; }];
+  let ur = ""; UR.forEach((g, i) => { const [q, a] = g(); ur += txt(6, i * 58 + 36, `${i + 1}.  ${q}`, 18) + box(590, i * 58 + 6, 130, 46, a, key).replace('font-size="36"', 'font-size="22"'); });
+  let pc = ""; for (let i = 0; i < 6; i++) { const p = [10, 20, 25, 30, 40, 50, 60, 75][ri(0, 7)], n = 20 * ri(1, 10), x = (i % 2) * 370, y = Math.floor(i / 2) * 60; pc += hq(x, y, `${p}% of ${n} =`, p * n / 100, key, 90); }
+  let pw = ""; for (let i = 0; i < 2; i++) { const p = [10, 20, 25, 50][ri(0, 3)], W = 20 * ri(2, 10); pw += hq(i * 370, 0, `${p * W / 100} is ${p}% of`, W, key, 90); }
+  const P2 = sheet("Rates & Percents • Grade 6", "Unit rate: how much for 1 (divide). Percent means per 100: 25% of 80 = 25/100 × 80 = 20.",
+    sec("Find the unit rate or the cost.") + svg(352, ur) + sec("Find the percent of the number.") + svg(184, pc) + sec("Find the whole.") + svg(64, pw) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+function grade6i(key){
+  const sgn = v => v < 0 ? `−${-v}` : `${v}`;
+  let cm = ""; for (let i = 0; i < 8; i++) { const a = ri(-20, 20), b = ri(-20, 20), x = (i % 4) * 182, y = Math.floor(i / 4) * 70;
+    cm += num(x + 34, y + 44, sgn(a), 24) + wbox(x + 66, y + 8, 46, a > b ? "&gt;" : a < b ? "&lt;" : "=", key, 26) + num(x + 146, y + 44, sgn(b), 24); }
+  let av = ""; for (let i = 0; i < 6; i++) { const a = ri(-30, 30), x = (i % 3) * 245, y = Math.floor(i / 3) * 62; av += txt(x + 6, y + 38, `|${sgn(a)}| =`, 22) + wbox(x + 90, y + 4, 70, Math.abs(a), key, 24) + (i < 3 ? "" : ""); }
+  let op = ""; for (let i = 0; i < 3; i++) { const a = ri(-15, 15) || 4, y = i * 60; op += txt(6, y + 36, `The opposite of ${sgn(a)} is`, 20) + wbox(250, y + 4, 70, sgn(-a), key, 24); }
+  let ord = ""; for (let i = 0; i < 3; i++) { const v = uniq(5, () => [ri(-12, 12)]).map(q => q[0]), y = i * 64; ord += txt(6, y + 38, v.map(sgn).join(",  "), 21) + box(260, y + 4, 460, 50, v.slice().sort((p, q) => p - q).map(sgn).join(",  "), key).replace('font-size="36"', 'font-size="22"'); }
+  const P1 = sheet("Integers & Absolute Value • Grade 6", "On a number line, numbers get bigger to the right. Absolute value |a| is the distance from 0, so it is never negative. Opposites are the same distance from 0 on opposite sides.",
+    sec("Compare. Write &gt;, &lt; or =.") + svg(144, cm) + sec("Absolute value.") + svg(126, av) + sec("Opposites.") + svg(180, op) + sec("Order from least to greatest.") + svg(194, ord) + `<div class="grow"></div>`);
+  const U = 24, G4 = (x0, y0) => { let s = ""; for (let i = -6; i <= 6; i++) { const X = x0 + (i + 6) * U, Y = y0 + (6 - i) * U;
+      s += `<line x1="${X}" y1="${y0}" x2="${X}" y2="${y0 + 12 * U}" stroke="${i ? "#ccc" : "#000"}" stroke-width="${i ? 1 : 2.5}"/><line x1="${x0}" y1="${Y}" x2="${x0 + 12 * U}" y2="${Y}" stroke="${i ? "#ccc" : "#000"}" stroke-width="${i ? 1 : 2.5}"/>`;
+      if (i && i % 2 === 0) s += `<text x="${X}" y="${y0 + 6 * U + 16}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11">${sgn(i)}</text><text x="${x0 + 6 * U - 5}" y="${Y + 4}" text-anchor="end" font-family="Inter,sans-serif" font-size="11">${sgn(i)}</text>`; } return s; };
+  const pt4 = (x0, y0, [a, b], L, c = "#000") => `<circle cx="${x0 + (a + 6) * U}" cy="${y0 + (6 - b) * U}" r="5" fill="${c}"/><text x="${x0 + (a + 6) * U + 6}" y="${y0 + (6 - b) * U - 6}" font-family="Inter,sans-serif" font-weight="700" font-size="14" fill="${c}">${L}</text>`;
+  const qp = () => uniq(5, () => { let a, b; do { a = ri(-6, 6); b = ri(-6, 6); } while (!a || !b); return [a, b]; });
+  const A = qp(), B = qp();
+  let g = G4(20, 10) + A.map((p, i) => pt4(20, 10, p, "ABCDE"[i])).join("") + G4(400, 10) + (key ? B.map((p, i) => pt4(400, 10, p, "PQRST"[i], RD)).join("") : "");
+  A.forEach((p, i) => g += txt(20, 340 + i * 46, `${"ABCDE"[i]} = (`, 18) + box(70, 314 + i * 46, 92, 38, `${sgn(p[0])}, ${sgn(p[1])}`, key).replace('font-size="36"', 'font-size="20"') + txt(168, 340 + i * 46, ")", 18));
+  g += txt(400, 340, "Plot and label:", 16); B.forEach((p, i) => g += txt(400 + (i % 2) * 150, 374 + Math.floor(i / 2) * 36, `${"PQRST"[i]} (${sgn(p[0])}, ${sgn(p[1])})`, 18));
+  let dst = ""; for (let i = 0; i < 4; i++) { const same = ri(-8, 8), a = ri(-9, -1), b = ri(1, 9), hor = i % 2 === 0, x = (i % 2) * 370, y = Math.floor(i / 2) * 60;
+    const p1 = hor ? `(${sgn(a)}, ${sgn(same)})` : `(${sgn(same)}, ${sgn(a)})`, p2 = hor ? `(${sgn(b)}, ${sgn(same)})` : `(${sgn(same)}, ${sgn(b)})`; dst += hq(x, y, `${p1} to ${p2}:`, b - a, key, 70); }
+  const P2 = sheet("The Four-Quadrant Plane • Grade 6", "(x, y): x tells right (+) or left (−); y tells up (+) or down (−). Same x or same y? Distance = add the absolute values if the signs differ.",
+    sec("Write the coordinates (left). Plot and label the points (right).") + svg(560, g) + sec("Find the distance between the points.") + svg(124, dst) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g }, g6n:{ label:"Gr 6 · Numbers & Fraction Division", fn:grade6n }, g6r:{ label:"Gr 6 · Ratios, Rates & Percents", fn:grade6r }, g6i:{ label:"Gr 6 · Integers & Coordinates", fn:grade6i } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

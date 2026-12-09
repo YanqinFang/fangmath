@@ -627,14 +627,75 @@ function grade4m(key){
   return [P1, P2, P3, P4];
 }
 
+/* ===== GRADE 4: FRACTIONS & DECIMALS, FACTORS & PATTERNS ===== */
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+function grade4f(key){
+  const D = [2, 3, 4, 5, 6, 8, 10, 12];
+  let eq = ""; uniq(3, () => { const b = [2, 3, 4][ri(0, 2)], k = ri(2, Math.floor(12 / b)); return [ri(1, b - 1), b, k]; }).forEach(([a, b, k], i) => { const y = i * 96;
+    eq += fstrip(20, y + 6, 260, a, b) + fstrip(20, y + 48, 260, a * k, b * k, key) + fracT(340, y + 32, a, b) + num(390, y + 48, "=", 28) + fbox(420, y + 2, a * k, b * k, key); });
+  let en = ""; uniq(6, () => { const b = D[ri(0, 5)], k = ri(2, 5); return [ri(1, b - 1), b, k]; }).forEach(([a, b, k], i) => { const x = (i % 3) * 245, y = Math.floor(i / 3) * 118, t = i % 2;
+    en += fracT(x + 40, y + 40, a, b) + num(x + 84, y + 56, "=", 28) + (t ? box(x + 110, y + 6, 54, 42, a * k, key).replace('font-size="36"', 'font-size="26"') + `<line x1="${x + 104}" y1="${y + 56}" x2="${x + 170}" y2="${y + 56}" stroke="#000" stroke-width="3"/>` + num(x + 137, y + 92, b * k, 26)
+      : num(x + 137, y + 40, a * k, 26) + `<line x1="${x + 104}" y1="${y + 56}" x2="${x + 170}" y2="${y + 56}" stroke="#000" stroke-width="3"/>` + box(x + 110, y + 64, 54, 42, b * k, key).replace('font-size="36"', 'font-size="26"')); });
+  const sym = (a, b, c, d) => a * d > c * b ? "&gt;" : a * d < c * b ? "&lt;" : "=";
+  let cp = ""; uniq(6, () => { const b = D[ri(0, 6)]; let d; do d = D[ri(0, 6)]; while (d === b); return [ri(1, b - 1), b, ri(1, d - 1), d]; }).forEach(([a, b, c, d], i) => { const x = (i % 3) * 245, y = Math.floor(i / 3) * 100;
+    cp += fracT(x + 40, y + 36, a, b) + box(x + 80, y + 18, 60, 54, sym(a, b, c, d), key) + fracT(x + 180, y + 36, c, d); });
+  const P1 = sheet("Equivalent Fractions • Grade 4", "Multiply the top and the bottom by the same number to get an equal fraction. To compare, rename one fraction so the bottoms match.",
+    sec("The bars show the same amount. Write the equal fraction.") + svg(290, eq) + sec("Fill in the missing number.") + svg(236, en) + sec("Compare. Write &gt;, &lt; or =.") + svg(200, cp) + `<div class="grow"></div>`);
+
+  let as = ""; for (let i = 0; i < 9; i++) { const b = D[ri(1, 7)], add = i % 3 !== 2; let a = ri(1, b - 1), c = ri(1, b - 1); if (!add && c > a) [a, c] = [c, a]; if (!add && a === c) a = Math.min(b, a + 1);
+    const x = (i % 3) * 245, y = Math.floor(i / 3) * 118; as += fracT(x + 30, y + 36, a, b) + num(x + 66, y + 54, add ? "+" : "−", 28) + fracT(x + 102, y + 36, c, b) + num(x + 138, y + 54, "=", 28) + fbox(x + 162, y + 4, add ? a + c : a - c, b, key); }
+  let mx = ""; for (let i = 0; i < 4; i++) { const b = [3, 4, 5, 6, 8][ri(0, 4)], w1 = ri(1, 5), w2 = ri(1, 4), a = ri(1, b - 1), c = ri(1, b - 1);
+    const tot = (w1 + w2) * b + a + c, W = Math.floor(tot / b), r = tot % b, x = (i % 2) * 370, y = Math.floor(i / 2) * 100;
+    mx += num(x + 20, y + 54, w1, 30) + fracT(x + 48, y + 36, a, b, 22) + num(x + 82, y + 54, "+", 28) + num(x + 108, y + 54, w2, 30) + fracT(x + 136, y + 36, c, b, 22) + num(x + 168, y + 54, "=", 28) +
+      box(x + 190, y + 16, 140, 58, r ? `${W} ${r}/${b}` : W, key).replace('font-size="36"', 'font-size="28"'); }
+  let mw = ""; for (let i = 0; i < 4; i++) { const b = [3, 4, 5, 6, 8, 10][ri(0, 5)], a = ri(1, b - 1), n = ri(2, 6), x = (i % 2) * 370, y = Math.floor(i / 2) * 118;
+    mw += num(x + 24, y + 54, n, 30) + num(x + 56, y + 54, "×", 28) + fracT(x + 90, y + 36, a, b) + num(x + 126, y + 54, "=", 28) + fbox(x + 150, y + 4, n * a, b, key); }
+  const P2 = sheet("Adding & Subtracting Fractions • Grade 4", "Same bottom number: add or subtract the tops and keep the bottom. Mixed numbers: add the wholes, add the fractions, then regroup if the fraction is 1 or more.",
+    sec("Add or subtract. (An answer can be more than 1.)") + svg(350, as) + sec("Add the mixed numbers. Write the answer as a mixed number.") + svg(190, mx) + sec("Multiply a fraction by a whole number.") + svg(226, mw) + `<div class="grow"></div>`);
+
+  const grid = (x, y, n, u = 9) => { let s = ""; for (let k = 0; k < 100; k++) { const c = k % 10, r = Math.floor(k / 10); s += `<rect x="${x + c * u}" y="${y + r * u}" width="${u}" height="${u}" fill="${k < n ? "#bbb" : "#fff"}" stroke="#666" stroke-width=".8"/>`; } return s; };
+  const dec = n => (n / 100).toFixed(2).replace(/^0/, "0");
+  let gd = ""; pickDistinct(4, 7, 93).forEach((n, i) => { const x = i * 182 + 20; gd += grid(x, 4, n) + box(x - 4, 104, 98, 50, dec(n), key).replace('font-size="36"', 'font-size="28"'); });
+  let fd = ""; for (let i = 0; i < 6; i++) { const ten = i % 2 === 0, a = ten ? ri(1, 9) : ri(11, 99), b = ten ? 10 : 100, x = (i % 3) * 245, y = Math.floor(i / 3) * 104;
+    fd += fracT(x + 40, y + 36, a, b) + num(x + 90, y + 54, "=", 28) + box(x + 114, y + 18, 100, 54, ten ? `0.${a}` : dec(a), key).replace('font-size="36"', 'font-size="28"'); }
+  let cd = ""; for (let i = 0; i < 6; i++) { let a = i % 2 ? ri(1, 9) / 10 : ri(1, 99) / 100, b = ri(1, 99) / 100; const fa = i % 2 ? a.toFixed(1) : a.toFixed(2), fb = b.toFixed(2), x = (i % 3) * 245, y = Math.floor(i / 3) * 80;
+    cd += num(x + 44, y + 44, fa, 28) + box(x + 92, y + 8, 56, 52, a > b ? "&gt;" : a < b ? "&lt;" : "=", key) + num(x + 196, y + 44, fb, 28); }
+  let td = ""; for (let i = 0; i < 2; i++) { const a = ri(1, 8), c = ri(11, 99 - a * 10), x = i * 370; td += fracT(x + 36, 36, a, 10) + num(x + 72, 54, "+", 28) + fracT(x + 112, 36, c, 100) + num(x + 156, 54, "=", 28) + fbox(x + 184, 4, a * 10 + c, 100, key); }
+  const P3 = sheet("Tenths & Hundredths • Grade 4", "1 tenth = 10 hundredths, so 0.3 = 0.30. To compare decimals, line up the decimal points and compare place by place.",
+    sec("What decimal is shaded? (100 squares = 1 whole)") + svg(160, gd) + sec("Write each fraction as a decimal.") + svg(200, fd) + sec("Compare. Write &gt;, &lt; or =.") + svg(156, cd) +
+    sec("Add. Change tenths to hundredths first.") + svg(112, td) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+function grade4k(key){
+  const factors = n => [...Array(n)].map((_, i) => i + 1).filter(d => n % d === 0);
+  let fa = ""; uniq(4, () => [[12, 16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 45, 48][ri(0, 12)]]).forEach(([n], i) => { const y = i * 66;
+    fa += txt(6, y + 38, `Factors of <tspan font-weight="700">${n}</tspan>:`, 20) + box(170, y + 4, 540, 52, factors(n).join(", "), key).replace('font-size="36"', 'font-size="24"'); });
+  const isP = n => n > 1 && factors(n).length === 2;
+  const PR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97], CO = [...Array(98)].map((_, i) => i + 2).filter(n => !PR.includes(n));
+  let pc = ""; shuffle(shuffle(PR.slice()).slice(0, 5).concat(shuffle(CO.slice()).slice(0, 7))).forEach((n, i) => { const x = (i % 6) * 121, y = Math.floor(i / 6) * 78, p = isP(n);
+    pc += num(x + 34, y + 40, n, 28) + num(x + 78, y + 26, "P", 18) + num(x + 78, y + 56, "C", 18) + (key ? ring(x + 78, y + (p ? 20 : 50), 13, 13) : ""); });
+  let mu = ""; pickDistinct(3, 3, 12).forEach((n, i) => { const y = i * 66;
+    mu += txt(6, y + 38, `First 6 multiples of <tspan font-weight="700">${n}</tspan>:`, 20) + box(250, y + 4, 460, 52, [1, 2, 3, 4, 5, 6].map(k => k * n).join(", "), key).replace('font-size="36"', 'font-size="24"'); });
+  const P1 = sheet("Factors & Multiples • Grade 4", "Factors divide a number with no remainder (find them in pairs: 1 × 12, 2 × 6, 3 × 4). Prime (P): exactly 2 factors. Composite (C): more than 2.",
+    sec("List all the factors.") + svg(264, fa) + sec("Is it prime or composite? Circle P or C.") + svg(156, pc) + sec("List the multiples.") + svg(198, mu) + `<div class="grow"></div>`);
+  let ex = ""; for (let i = 0; i < 6; i++) { const op = i < 4 ? "+" : "×", k = op === "+" ? ri(3, 12) : (i === 4 ? 2 : 3), st = op === "+" ? ri(1, 30) : ri(1, k === 2 ? 6 : 3), seq = [st]; for (let j = 1; j < 6; j++) seq.push(op === "+" ? seq[j - 1] + k : seq[j - 1] * k);
+    const y = i * 76; ex += txt(6, y + 26, `Start at ${st}. Rule: ${op === "+" ? "add" : "multiply by"} ${k}.`, 17);
+    seq.forEach((v, j) => { const x = 270 + j * 76; ex += j < 2 ? num(x + 30, y + 46, v, 24) : box(x, y + 16, 64, 46, v, key).replace('font-size="36"', 'font-size="22"'); }); }
+  let rl = ""; for (let i = 0; i < 4; i++) { const st = ri(2, 40), k = ri(2, 15), sub = i === 3, seq = [...Array(5)].map((_, j) => sub ? st + 5 * k - j * k : st + j * k), x = (i % 2) * 370, y = Math.floor(i / 2) * 96;
+    rl += txt(x + 6, y + 30, seq.join(", ") + ", …", 20) + txt(x + 6, y + 74, "Rule:", 18) + box(x + 62, y + 44, 160, 46, `${sub ? "subtract" : "add"} ${k}`, key).replace('font-size="36"', 'font-size="22"') + txt(x + 232, y + 74, "Next:", 18) + box(x + 284, y + 44, 70, 46, sub ? seq[4] - k : seq[4] + k, key).replace('font-size="36"', 'font-size="22"'); }
+  const P2 = sheet("Number Patterns • Grade 4", "Use the rule to keep the pattern going. To find a rule, look at how each number changes to the next.",
+    sec("Follow the rule. Fill in the next numbers.") + svg(456, ex) + sec("Find the rule and the next number.") + svg(192, rl) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

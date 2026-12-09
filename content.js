@@ -379,9 +379,12 @@ const COURSES = [
         { t: "Multi-step equations, number of solutions, slope, slope-intercept form · Grade 8", href: "practice/numbers.html?level=g8l", ic: "📈", tag: "Printable" } ] },
       { title: "3. Functions & Systems", cal: { id: "grade8", weeks: [11, 15] }, lessons: [], tools: [
         { t: "Functions, linear tables, systems of equations · Grade 8", href: "practice/numbers.html?level=g8f", ic: "📉", tag: "Printable" } ] },
-      { title: "4. Transformations, Congruence & Similarity", cal: { id: "grade8", weeks: [16, 21] }, lessons: [] },
-      { title: "5. The Pythagorean Theorem & Volume", cal: { id: "grade8", weeks: [22, 26] }, lessons: [] },
-      { title: "6. Data & Statistics", cal: { id: "grade8", weeks: [27, 31] }, lessons: [] },
+      { title: "4. Transformations, Congruence & Similarity", cal: { id: "grade8", weeks: [16, 21] }, lessons: [], tools: [
+        { t: "Transformations on the coordinate plane, similar triangles, parallel lines & angles · Grade 8", href: "practice/numbers.html?level=g8t", ic: "🔄", tag: "Printable" } ] },
+      { title: "5. The Pythagorean Theorem & Volume", cal: { id: "grade8", weeks: [22, 26] }, lessons: [], tools: [
+        { t: "Pythagorean theorem, distance, volume of cylinders, cones & spheres · Grade 8", href: "practice/numbers.html?level=g8p", ic: "📐", tag: "Printable" } ] },
+      { title: "6. Data & Statistics", cal: { id: "grade8", weeks: [27, 31] }, lessons: [], tools: [
+        { t: "Scatter plots, lines of fit, two-way tables · Grade 8", href: "practice/numbers.html?level=g8d", ic: "📊", tag: "Printable" } ] },
     ],
   },
   {

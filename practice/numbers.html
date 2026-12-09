@@ -1090,14 +1090,92 @@ function grade7e(key){
   return [P1, P2];
 }
 
+/* ===== GRADE 7: GEOMETRY, SOLIDS, PROBABILITY ===== */
+const r2 = v => (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, "");
+function grade7g(key){
+  const SC = [() => { const k = [10, 20, 25, 50][ri(0, 3)], d = ri(2, 12); return [`Map scale 1 cm : ${k} km. Two towns are ${d} cm apart on the map.|Actual distance?`, `${d * k} km`]; },
+    () => { const k = ri(2, 8), a = ri(3, 12); return [`Scale 1 in : ${k} ft. A room is ${a * k} ft long.|How long is it in the drawing?`, `${a} in`]; },
+    () => { const k = ri(2, 5), a = ri(2, 9), b = ri(2, 9); return [`A ${a} cm by ${b} cm photo is enlarged by a scale factor of ${k}.|New dimensions?`, `${a * k} × ${b * k} cm`]; },
+    () => { const k = [50, 100, 200][ri(0, 2)], d = ri(2, 15) / 2; return [`Blueprint scale 1 in : ${k} in. A wall is ${d} in on the blueprint.|Actual length in feet?`, `${r2(d * k / 12)} ft`]; }];
+  let sc = ""; SC.forEach((g, i) => { const [q, a] = g(); sc += num(16, i * 90 + 26, `${i + 1}.`, 20) + lines2(40, i * 90 + 26, q, 17) + box(590, i * 90 + 18, 130, 50, a, key).replace('font-size="36"', 'font-size="20"'); });
+  const lab2 = (x, y, t) => `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16">${t}</text>`, P = (cx, cy, r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)];
+  let an = ""; const AN = [() => { const x = ri(10, 35), b = ri(1, 15), c = 180 - (2 * x + b); return ["sup", c, `(2x + ${b})°`, x]; }, () => { const x = ri(12, 25), b = ri(1, 10); return ["comp", 90 - (x + b) - x, `(x + ${b})°`, x]; },
+    () => { const x = ri(12, 30), b = ri(2, 20), v = 3 * x - b; return ["vert", v, `(3x − ${b})°`, x]; }, () => { const x = ri(15, 40), c = 180 - 4 * x; return ["sup", c, "4x°", x]; }];
+  AN.forEach((g, i) => { const [t, c, ex, x] = g(), cx = (i % 2) * 370 + 220, cy = Math.floor(i / 2) * 200 + 130;
+    if (t === "sup") { an += angleRays(cx, cy, 130, 0, 180, 1) + angleRays(cx, cy, 130, 0, c, 30); const [p1, q1] = P(cx, cy, 60, c / 2), [p2, q2] = P(cx, cy, 60, (180 + c) / 2); an += lab2(p1, q1 + 5, `${c}°`) + lab2(p2, q2 + 5, ex); }
+    else if (t === "comp") { an += angleRays(cx - 60, cy, 140, 0, 90, 1) + angleRays(cx - 60, cy, 140, 0, c, 34); const [p1, q1] = P(cx - 60, cy, 70, c / 2), [p2, q2] = P(cx - 60, cy, 80, (90 + c) / 2); an += lab2(p1 + 10, q1 + 5, `${c}°`) + lab2(p2 + 18, q2 + 5, ex); }
+    else { const t0 = 15; [[t0, 1], [t0 + c, 1]].forEach(([a]) => { const [x1, y1] = P(cx, cy, 100, a), [x2, y2] = P(cx, cy, 100, a + 180); an += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="#000" stroke-width="3"/>`; });
+      const [p1, q1] = P(cx, cy, 52, t0 + c / 2), [p2, q2] = P(cx, cy, 58, t0 + 180 + c / 2); an += lab2(p1, q1 + 5, `${c}°`) + lab2(p2, q2 + 5, ex); }
+    an += txt(cx - 214, cy - 84, "x =", 18) + wbox(cx - 178, cy - 112, 70, x, key, 22); });
+  const P1 = sheet("Scale Drawings & Angles • Grade 7", "Scale: set up a proportion (drawing : actual). Complementary angles add to 90°, supplementary to 180°, vertical angles are equal. (Figures not drawn to scale.)",
+    sec("Scale drawings.") + svg(360, sc) + sec("Write an equation and find x.") + svg(400, an) + `<div class="grow"></div>`);
+  let ci = ""; for (let i = 0; i < 6; i++) { const r = ri(2, 15), useD = i % 2 === 1, x = (i % 3) * 245, y = Math.floor(i / 3) * 230, cx = x + 70, cy = y + 70;
+    ci += `<circle cx="${cx}" cy="${cy}" r="56" fill="#e8eef7" stroke="#000" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="#000"/>` +
+      (useD ? `<line x1="${cx - 56}" y1="${cy}" x2="${cx + 56}" y2="${cy}" stroke="#000" stroke-width="2"/>` + lab(cx, cy - 8, `d = ${2 * r}`) : `<line x1="${cx}" y1="${cy}" x2="${cx + 56}" y2="${cy}" stroke="#000" stroke-width="2"/>` + lab(cx + 28, cy - 8, `r = ${r}`)) +
+      txt(x + 136, y + 56, "C ≈", 16) + wbox(x + 166, y + 26, 74, r2(2 * 3.14 * r), key, 18) + txt(x + 136, y + 116, "A ≈", 16) + wbox(x + 166, y + 86, 74, r2(3.14 * r * r), key, 18); }
+  let cw = ""; [() => { const r = ri(2, 9); return [`A circle has radius ${r} cm. Find its area in terms of π.`, `${r * r}π cm²`]; }, () => { const d = ri(4, 20); return [`A wheel has diameter ${d} in. Circumference in terms of π?`, `${d}π in`]; },
+    () => { const r = ri(3, 12); return [`A circle's circumference is ${2 * r}π m. What is its radius?`, `${r} m`]; }].forEach((g, i) => { const [q, a] = g(); cw += txt(6, i * 60 + 36, `${i + 1}.  ${q}`, 18) + box(570, i * 60 + 6, 150, 46, a, key).replace('font-size="36"', 'font-size="20"'); });
+  const P2 = sheet("Circles • Grade 7", "Circumference C = 2πr = πd. Area A = πr². Use π ≈ 3.14 and round to the nearest hundredth. Radius = half the diameter.",
+    sec("Find the circumference (C) and area (A).") + svg(450, ci) + sec("Answer in terms of π.") + svg(184, cw) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+function grade7v(key){
+  const UN = ["cm", "in", "ft", "m"][ri(0, 3)];
+  let rp = ""; uniq(3, () => [ri(2, 12), ri(2, 8), ri(2, 9)]).forEach(([l, w, h], i) => { const x = i * 245 + 40, y = 60;
+    rp += cuboid(x, y, 5, 3, 3, 22, false) + lab(x + 55, y + 90, `${l} ${UN}`) + lab(x + 147, y + 40, `${h} ${UN}`, "start") + lab(x + 10, y - 12, `${w} ${UN}`, "end") +
+      txt(x - 30, y + 140, "V =", 17) + wbox(x + 8, y + 110, 90, l * w * h, key, 22) + txt(x + 104, y + 140, `${UN}³`, 15) + txt(x - 30, y + 196, "SA =", 17) + wbox(x + 8, y + 166, 90, 2 * (l * w + l * h + w * h), key, 22) + txt(x + 104, y + 196, `${UN}²`, 15); });
+  let tp = ""; for (let i = 0; i < 3; i++) { const b = ri(2, 10) * 2, h = ri(2, 9), L = ri(3, 15), x = i * 245 + 16, y = 40, A = [x, y + 90], B = [x + 70, y + 90], C = [x + 35, y + 25], o = ([p, q]) => [p + 110, q - 35];
+    tp += `<polygon points="${polyPts([B, o(B), o(C), C])}" fill="#c3d3ea" stroke="#000" stroke-width="2.5"/><polygon points="${polyPts([A, B, C])}" fill="#e8eef7" stroke="#000" stroke-width="2.5"/>` +
+      `<polyline points="${polyPts([A, o(A), o(B)])}" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="${o(A)[0]}" y1="${o(A)[1]}" x2="${o(C)[0]}" y2="${o(C)[1]}" stroke="#000" stroke-width="1.5" stroke-dasharray="5 4"/>` +
+      `<line x1="${C[0]}" y1="${C[1]}" x2="${C[0]}" y2="${A[1]}" stroke="#555" stroke-width="1.5" stroke-dasharray="3 3"/>` +
+      lab(x + 35, y + 112, `b = ${b}`) + lab(C[0] + 4, y + 70, `h = ${h}`, "start").replace('font-size="17"', 'font-size="14"') + lab(x + 140, y + 92, `L = ${L}`, "start") +
+      txt(x + 10, y + 160, "V =", 17) + wbox(x + 48, y + 130, 90, b * h * L / 2, key, 22) + txt(x + 144, y + 160, `${UN}³`, 15); }
+  const P1 = sheet("Prisms: Volume & Surface Area • Grade 7", "Volume of any prism: V = (area of the base) × (length). Triangular base area = ½ × b × h. Surface area: add the areas of every face.",
+    sec("Rectangular prisms: find V and SA.") + svg(280, rp) + sec("Triangular prisms: find the volume.") + svg(210, tp) + `<div class="grow"></div>`);
+  let cf = ""; for (let i = 0; i < 4; i++) { const x = (i % 2) * 370 + 30, y = Math.floor(i / 2) * 230 + 40, w = ri(4, 12) * 2, h = ri(3, 10), t = i % 2, sc = 140 / w, W = 140, H = Math.min(100, h * sc);
+    if (t === 0) { const th = ri(2, 8); cf += `<polygon points="${polyPts([[x, y + 50 + H], [x + W, y + 50 + H], [x + W, y + 50], [x + W / 2, y], [x, y + 50]])}" fill="#e8eef7" stroke="#000" stroke-width="2.5"/><line x1="${x}" y1="${y + 50}" x2="${x + W}" y2="${y + 50}" stroke="#555" stroke-dasharray="5 4"/><line x1="${x + W / 2}" y1="${y}" x2="${x + W / 2}" y2="${y + 50}" stroke="#555" stroke-dasharray="3 3"/>` +
+      lab(x + W / 2, y + 74 + H, `${w}`) + lab(x - 6, y + 56 + H / 2, `${h}`, "end") + lab(x + W / 2 + 6, y + 30, `${th}`, "start") + txt(x + W + 20, y + 60, "A =", 17) + wbox(x + W + 56, y + 30, 100, fracStr(w * h * 2 + w * th, 2), key, 22) + txt(x + W + 20, y + 100, "sq units", 14); }
+    else { const R = w / 2; cf += `<path d="M${x},${y + 70} A${W / 2},${W / 2} 0 0 1 ${x + W},${y + 70} L${x + W},${y + 70 + H} L${x},${y + 70 + H} Z" fill="#e8eef7" stroke="#000" stroke-width="2.5"/><line x1="${x}" y1="${y + 70}" x2="${x + W}" y2="${y + 70}" stroke="#555" stroke-dasharray="5 4"/>` +
+      lab(x + W / 2, y + 94 + H, `${w}`) + lab(x - 6, y + 76 + H / 2, `${h}`, "end") + txt(x + W + 20, y + 60, "A ≈", 17) + wbox(x + W + 56, y + 30, 100, r2(w * h + 3.14 * R * R / 2), key, 20) + txt(x + W + 20, y + 100, "sq units", 14); } }
+  const P2 = sheet("Composite Area • Grade 7", "Break the figure into shapes you know: rectangle + triangle, or rectangle + half circle. Find each area, then add. Use π ≈ 3.14. (Not drawn to scale.)",
+    sec("Find the area of each figure.") + svg(470, cf) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+function grade7s(key){
+  const COL = [["R", "#e66"], ["B", "#69c"], ["G", "#6b6"], ["Y", "#ec4"]];
+  let sp = ""; for (let i = 0; i < 2; i++) { const n = [6, 8][i], lab3 = [...Array(n)].map(() => COL[ri(0, 3)]), cx = 100 + i * 370, cy = 100, r = 80, cnt = c => lab3.filter(l => l[0] === c).length;
+    lab3.forEach(([t, c], j) => { const a1 = j * 2 * Math.PI / n, a2 = (j + 1) * 2 * Math.PI / n, am = (a1 + a2) / 2;
+      sp += `<path d="M${cx},${cy} L${f(cx + r * Math.sin(a1))},${f(cy - r * Math.cos(a1))} A${r},${r} 0 0 1 ${f(cx + r * Math.sin(a2))},${f(cy - r * Math.cos(a2))}Z" fill="${c}" fill-opacity=".35" stroke="#000" stroke-width="2"/>` + num(cx + r * .62 * Math.sin(am), cy - r * .62 * Math.cos(am) + 7, t, 20); });
+    sp += `<line x1="${cx}" y1="${cy}" x2="${cx + 30}" y2="${cy - 50}" stroke="#000" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="5"/>`;
+    const a = lab3[0][0], b = lab3.find(l => l[0] !== a)?.[0] || a;
+    [[`P(${a})`, fracStr(cnt(a), n)], [`P(not ${a})`, fracStr(n - cnt(a), n)], [`P(${a} or ${b})`, fracStr(cnt(a) + (b !== a ? cnt(b) : 0), n)]].forEach(([q, ans], m) => sp += txt(cx + 96, cy - 50 + m * 56, `${q} =`, 17) + box(cx + 176, cy - 76 + m * 56, 74, 44, ans, key).replace('font-size="36"', 'font-size="20"')); }
+  const r = ri(3, 8), bl = ri(2, 7), gr = ri(1, 6), T = r + bl + gr;
+  let bg = txt(6, 30, `A bag has ${r} red, ${bl} blue and ${gr} green marbles. You pick one without looking.`, 18);
+  [["P(red)", fracStr(r, T)], ["P(blue or green)", fracStr(bl + gr, T)], ["P(yellow)", "0"], ["P(not green)", fracStr(T - gr, T)]].forEach(([q, a], i) => bg += txt(6 + (i % 2) * 370, 82 + Math.floor(i / 2) * 58, `${q} =`, 18) + box(190 + (i % 2) * 370, 54 + Math.floor(i / 2) * 58, 90, 44, a, key).replace('font-size="36"', 'font-size="20"'));
+  const N = 6 * ri(5, 15), f4 = ri(Math.round(N / 6) - 5, Math.round(N / 6) + 5), face = ri(1, 6);
+  let ex = txt(6, 30, `A number cube is rolled ${N} times. It lands on ${face} a total of ${f4} times.`, 18);
+  [["Experimental P(" + face + ")", fracStr(f4, N)], ["Theoretical P(" + face + ")", "1/6"], [`Expected number of ${face}s in ${N} rolls`, N / 6]].forEach(([q, a], i) => ex += txt(6, 80 + i * 54, `${q} =`, 18) + box(420, 52 + i * 54, 100, 44, a, key).replace('font-size="36"', 'font-size="20"'));
+  const P1 = sheet("Probability • Grade 7", "P(event) = favorable outcomes ÷ total outcomes, from 0 (impossible) to 1 (certain). P(not A) = 1 − P(A). Experimental probability comes from what actually happened.",
+    sec("Spinners (equal sections).") + svg(210, sp) + sec("Marbles.") + svg(170, bg) + sec("Experiments.") + svg(210, ex) + `<div class="grow"></div>`);
+  const sec2 = ri(3, 5), sides = 6;
+  let cp = txt(6, 30, `You flip a coin and spin a spinner with ${sec2} equal sections numbered 1 to ${sec2}.`, 18);
+  [["How many outcomes are in the sample space?", 2 * sec2], [`P(heads and ${sec2})`, `1/${2 * sec2}`], ["P(tails and an even number)", fracStr(Math.floor(sec2 / 2), 2 * sec2)]].forEach(([q, a], i) => cp += txt(6, 80 + i * 54, `${q}`, 18) + box(560, 52 + i * 54, 100, 44, a, key).replace('font-size="36"', 'font-size="20"'));
+  let dc = txt(6, 30, "You roll two number cubes.", 18); [["How many outcomes are possible?", 36], ["P(sum is 7)", "1/6"], ["P(both show the same number)", "1/6"], ["P(sum is 12)", "1/36"]].forEach(([q, a], i) => dc += txt(6, 80 + i * 54, q, 18) + box(560, 52 + i * 54, 100, 44, a, key).replace('font-size="36"', 'font-size="20"'));
+  const S = 10 * ri(4, 8), k = ri(Math.round(S * .15), Math.round(S * .6)), Pop = S * ri(10, 30);
+  let sm = txt(6, 30, `In a random sample of ${S} students, ${k} said pizza is their favorite lunch.`, 18) + txt(6, 80, `The school has ${Pop} students. Estimate how many prefer pizza.`, 18) + box(600, 52, 100, 44, Math.round(k * Pop / S), key).replace('font-size="36"', 'font-size="20"');
+  const P2 = sheet("Compound Events & Sampling • Grade 7", "Independent events: P(A and B) = P(A) × P(B). Count the sample space with a table, a list or a tree. A random sample can predict a whole population with a proportion.",
+    sec("Coin and spinner.") + svg(210, cp) + sec("Two number cubes.") + svg(264, dc) + sec("Use a sample to predict.") + svg(110, sm) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g }, g6n:{ label:"Gr 6 · Numbers & Fraction Division", fn:grade6n }, g6r:{ label:"Gr 6 · Ratios, Rates & Percents", fn:grade6r }, g6i:{ label:"Gr 6 · Integers & Coordinates", fn:grade6i }, g6e:{ label:"Gr 6 · Expressions & Equations", fn:grade6e }, g6a:{ label:"Gr 6 · Area & Surface Area", fn:grade6a }, g6s:{ label:"Gr 6 · Statistics", fn:grade6s }, g7n:{ label:"Gr 7 · Rational Numbers", fn:grade7n }, g7p:{ label:"Gr 7 · Proportions & Percents", fn:grade7p }, g7e:{ label:"Gr 7 · Equations & Inequalities", fn:grade7e } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g }, g6n:{ label:"Gr 6 · Numbers & Fraction Division", fn:grade6n }, g6r:{ label:"Gr 6 · Ratios, Rates & Percents", fn:grade6r }, g6i:{ label:"Gr 6 · Integers & Coordinates", fn:grade6i }, g6e:{ label:"Gr 6 · Expressions & Equations", fn:grade6e }, g6a:{ label:"Gr 6 · Area & Surface Area", fn:grade6a }, g6s:{ label:"Gr 6 · Statistics", fn:grade6s }, g7n:{ label:"Gr 7 · Rational Numbers", fn:grade7n }, g7p:{ label:"Gr 7 · Proportions & Percents", fn:grade7p }, g7e:{ label:"Gr 7 · Equations & Inequalities", fn:grade7e }, g7g:{ label:"Gr 7 · Scale, Angles & Circles", fn:grade7g }, g7v:{ label:"Gr 7 · Area & Volume", fn:grade7v }, g7s:{ label:"Gr 7 · Probability", fn:grade7s } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

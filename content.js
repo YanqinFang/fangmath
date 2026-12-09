@@ -373,9 +373,12 @@ const COURSES = [
     id: "grade8", group: "K–8", title: "Grade 8", short: "8", color: "#C77C02", cal: "grade8",
     blurb: "Exponents, linear equations and slope, functions and systems, transformations, Pythagorean theorem.",
     units: [
-      { title: "1. Exponents & Real Numbers", cal: { id: "grade8", weeks: [1, 4] }, lessons: [] },
-      { title: "2. Linear Equations & Slope", cal: { id: "grade8", weeks: [5, 10] }, lessons: [] },
-      { title: "3. Functions & Systems", cal: { id: "grade8", weeks: [11, 15] }, lessons: [] },
+      { title: "1. Exponents & Real Numbers", cal: { id: "grade8", weeks: [1, 4] }, lessons: [], tools: [
+        { t: "Exponent rules, scientific notation, square & cube roots, rational vs irrational · Grade 8", href: "practice/numbers.html?level=g8x", ic: "🔢", tag: "Printable" } ] },
+      { title: "2. Linear Equations & Slope", cal: { id: "grade8", weeks: [5, 10] }, lessons: [], tools: [
+        { t: "Multi-step equations, number of solutions, slope, slope-intercept form · Grade 8", href: "practice/numbers.html?level=g8l", ic: "📈", tag: "Printable" } ] },
+      { title: "3. Functions & Systems", cal: { id: "grade8", weeks: [11, 15] }, lessons: [], tools: [
+        { t: "Functions, linear tables, systems of equations · Grade 8", href: "practice/numbers.html?level=g8f", ic: "📉", tag: "Printable" } ] },
       { title: "4. Transformations, Congruence & Similarity", cal: { id: "grade8", weeks: [16, 21] }, lessons: [] },
       { title: "5. The Pythagorean Theorem & Volume", cal: { id: "grade8", weeks: [22, 26] }, lessons: [] },
       { title: "6. Data & Statistics", cal: { id: "grade8", weeks: [27, 31] }, lessons: [] },

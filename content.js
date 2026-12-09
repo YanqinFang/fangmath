@@ -275,9 +275,12 @@ const COURSES = [
         { t: "Ratios, ratio tables, unit rates, percents · Grade 6", href: "practice/numbers.html?level=g6r", ic: "⚖️", tag: "Printable" } ] },
       { title: "3. Rational Numbers & the Coordinate Plane", cal: { id: "grade6", weeks: [11, 15] }, lessons: [], tools: [
         { t: "Integers, absolute value, four-quadrant coordinate plane · Grade 6", href: "practice/numbers.html?level=g6i", ic: "🧭", tag: "Printable" } ] },
-      { title: "4. Expressions, Equations & Inequalities", cal: { id: "grade6", weeks: [16, 21] }, lessons: [] },
-      { title: "5. Area, Surface Area & Volume", cal: { id: "grade6", weeks: [22, 26] }, lessons: [] },
-      { title: "6. Statistics & Data", cal: { id: "grade6", weeks: [27, 31] }, lessons: [] },
+      { title: "4. Expressions, Equations & Inequalities", cal: { id: "grade6", weeks: [16, 21] }, lessons: [], tools: [
+        { t: "Evaluating & writing expressions, solving equations, inequalities · Grade 6", href: "practice/numbers.html?level=g6e", ic: "🔤", tag: "Printable" } ] },
+      { title: "5. Area, Surface Area & Volume", cal: { id: "grade6", weeks: [22, 26] }, lessons: [], tools: [
+        { t: "Area of triangles & quadrilaterals, surface area, volume with fractions · Grade 6", href: "practice/numbers.html?level=g6a", ic: "📐", tag: "Printable" } ] },
+      { title: "6. Statistics & Data", cal: { id: "grade6", weeks: [27, 31] }, lessons: [], tools: [
+        { t: "Mean, median, mode, range, box plots · Grade 6", href: "practice/numbers.html?level=g6s", ic: "📊", tag: "Printable" } ] },
     ],
   },
   {

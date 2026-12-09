@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Printable Math Worksheets — Age 4 to Grade 4 | FangMath</title>
+<title>Printable Math Worksheets — Age 4 to Grade 5 | FangMath</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,6 +15,10 @@
   .bar a.home{font-weight:700;color:var(--navy);text-decoration:none;margin-right:auto}
   .bar button{font:600 14px Inter,sans-serif;border:1.5px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;padding:7px 14px;cursor:pointer}
   .bar button.on,.bar button.p{background:var(--teal);color:#fff}
+  #lv{order:9;flex-basis:100%;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;padding:6px 0 2px}
+  #lv .lvg{font:700 13px Inter,sans-serif;color:var(--navy);white-space:nowrap}
+  #lv .lvb{display:flex;flex-wrap:wrap;gap:6px}
+  #lv button{padding:5px 12px;font-size:13px}
   .note{max-width:8.5in;margin:0 auto;padding:0 16px 10px;color:var(--muted);font-size:14px}
   .sheet{background:#fff;width:8.5in;max-width:100%;margin:12px auto;padding:.45in .6in .35in;box-shadow:0 6px 24px rgba(22,35,59,.08);border-radius:6px;display:flex;flex-direction:column;min-height:11in}
   .sheet h1{font:700 26px Inter,sans-serif;margin:0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
@@ -42,7 +46,7 @@
   <button type="button" id="keyBtn">Show answer key</button>
   <button type="button" class="p" onclick="window.print()">🖨️ Print</button>
 </div>
-<p class="note">Free printable math worksheets from Age 4 to Grade 4. Pick a level, then print (3 or 4 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
+<p class="note">Free printable math worksheets from Age 4 to Grade 5. Pick a level, then print (3 or 4 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
 <div id="out"></div>
 <script>
 /* ===== seeded random, so the same worksheet number always gives the same page ===== */
@@ -770,14 +774,70 @@ function grade4a(key){
   return [P1, P2, P3];
 }
 
+/* ===== GRADE 5: FRACTIONS, DECIMALS ===== */
+const fracStr = (n, d) => { const g = gcd(n, d); n /= g; d /= g; if (d === 1) return `${n}`; const w = Math.floor(n / d); return w ? `${w} ${n % d}/${d}` : `${n}/${d}`; };
+const dstr = (n, dp) => { const neg = n < 0; let s = String(Math.abs(n)).padStart(dp + 1, "0"); if (dp) s = s.slice(0, -dp) + "." + s.slice(-dp); if (dp) s = s.replace(/0+$/, "").replace(/\.$/, ""); return (neg ? "−" : "") + s; };
+const hq = (x, y, q, a, key, w = 120, fs = 24) => txt(x + 6, y + 38, q, 22) + wbox(x + 360 - w - 14, y + 4, w, a, key, fs);
+function grade5f(key){
+  const co = b => { let a; do a = ri(1, b - 1); while (gcd(a, b) !== 1); return a; };
+  const D = [2, 3, 4, 5, 6, 8, 10, 12];
+  const fq = (x, y, a, b, op, c, d, ans, key) => fracT(x + 30, y + 36, a, b) + num(x + 68, y + 54, op, 28) + fracT(x + 106, y + 36, c, d) + num(x + 146, y + 54, "=", 28) + wbox(x + 172, y + 18, 150, ans, key, 24);
+  let as = ""; uniq(12, () => { const b = D[ri(0, 7)]; let d; do d = D[ri(0, 7)]; while (d === b); return [co(b), b, co(d), d, ri(0, 2) ? "+" : "−"]; }).forEach(([a, b, c, d, op], i) => {
+    if (op === "−" && a * d < c * b) [a, b, c, d] = [c, d, a, b]; const n = op === "+" ? a * d + c * b : a * d - c * b; as += fq((i % 2) * 370, Math.floor(i / 2) * 110, a, b, op, c, d, n ? fracStr(n, b * d) : "0", key); });
+  const P1 = sheet("Adding & Subtracting Fractions • Grade 5", "Different bottoms? Find a common denominator first (multiply to make equal fractions), then add or subtract the tops. Write answers in simplest form.",
+    sec("Add or subtract. Simplify your answer.") + svg(660, as) + `<div class="grow"></div>`);
+  let mu = ""; for (let i = 0; i < 8; i++) { const b = D[ri(0, 7)], d = D[ri(0, 7)], a = co(b), c = co(d); mu += fq((i % 2) * 370, Math.floor(i / 2) * 110, a, b, "×", c, d, fracStr(a * c, b * d), key); }
+  let mw = ""; for (let i = 0; i < 4; i++) { const b = D[ri(1, 7)], a = co(b), n = ri(2, 12), x = (i % 2) * 370, y = Math.floor(i / 2) * 110;
+    mw += num(x + 26, y + 54, n, 30) + num(x + 62, y + 54, "×", 28) + fracT(x + 100, y + 36, a, b) + num(x + 140, y + 54, "=", 28) + wbox(x + 166, y + 18, 150, fracStr(n * a, b), key, 24); }
+  const P2 = sheet("Multiplying Fractions • Grade 5", "Multiply the tops, multiply the bottoms, then simplify. A whole number n is the fraction n/1.",
+    sec("Multiply. Simplify your answer.") + svg(440, mu) + sec("Multiply a whole number by a fraction.") + svg(220, mw) + `<div class="grow"></div>`);
+  let dv = ""; for (let i = 0; i < 8; i++) { const u = ri(2, 9), n = ri(2, 9), x = (i % 2) * 370, y = Math.floor(i / 2) * 110;
+    dv += i % 2 === 0 ? fracT(x + 30, y + 36, 1, u) + num(x + 68, y + 54, "÷", 28) + num(x + 104, y + 54, n, 30) + num(x + 146, y + 54, "=", 28) + wbox(x + 172, y + 18, 150, `1/${u * n}`, key, 24)
+      : num(x + 30, y + 54, n, 30) + num(x + 68, y + 54, "÷", 28) + fracT(x + 104, y + 36, 1, u) + num(x + 146, y + 54, "=", 28) + wbox(x + 172, y + 18, 150, n * u, key, 24); }
+  const W5 = [() => { const n = ri(2, 6), u = ri(2, 5); return [`${n} pizzas are cut into pieces that are 1/${u} of a pizza each.|How many pieces are there?`, n * u]; },
+    () => { const u = ri(2, 4), n = ri(2, 4); return [`1/${u} of a pan of brownies is shared equally by ${n} friends.|What fraction of the whole pan does each friend get?`, `1/${u * n}`]; },
+    () => { const b = [3, 4, 5, 6, 8][ri(0, 4)], a = co(b), d = [2, 3, 4][ri(0, 2)], c = co(d); return [`A garden is ${a}/${b} of an acre. ${c}/${d} of the garden is corn.|What part of an acre is corn?`, fracStr(a * c, b * d)]; },
+    () => { const b = [4, 6, 8][ri(0, 2)], a = co(b), d = [2, 3][ri(0, 1)], c = co(d); return [`Sam ran ${a}/${b} of a mile and then ${c}/${d} of a mile.|How far did he run in all?`, fracStr(a * d + c * b, b * d) + " mi"]; }];
+  let wp = ""; W5.map(g => g()).forEach(([q, a], i) => { const y = i * 100; wp += num(16, y + 26, `${i + 1}.`, 20) + lines2(40, y + 26, q, 18) + box(590, y + 24, 130, 54, a, key).replace('font-size="36"', 'font-size="24"'); });
+  const P3 = sheet("Dividing Unit Fractions • Grade 5", "1/3 ÷ 4: split one third into 4 equal parts → 1/12. 4 ÷ 1/3: how many thirds fit in 4 wholes? → 12.",
+    sec("Divide.") + svg(440, dv) + sec("Word problems.") + svg(400, wp) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+function grade5d(key){
+  const D3 = () => { const dp = ri(1, 3); return [ri(10 ** dp + 1, 99 * 10 ** dp), dp]; };
+  let cp = ""; for (let i = 0; i < 6; i++) { const [a, da] = D3(); let b = a + (ri(0, 1) ? 1 : -1) * ri(1, 9) * 10 ** ri(0, da - 1), db = da; if (ri(0, 3) === 0) { b = a * 10; db = da + 1; }
+    const x = (i % 3) * 245, y = Math.floor(i / 3) * 76, A = a / 10 ** da, B = b / 10 ** db;
+    cp += num(x + 46, y + 44, dstr(a, da), 22) + wbox(x + 96, y + 8, 50, A > B ? "&gt;" : A < B ? "&lt;" : "=", key, 28) + num(x + 200, y + 44, db > da ? dstr(a, da) + "0" : dstr(b, db), 22); }
+  let rd = ""; for (let i = 0; i < 6; i++) { let n; do n = ri(1001, 99999); while (n % 10 === 0); const to = i % 2 ? "hundredth" : "tenth", x = (i % 2) * 370, y = Math.floor(i / 2) * 66, k = to === "tenth" ? 100 : 10;
+    rd += txt(x + 6, y + 38, `${dstr(n, 3)} → nearest ${to}`, 18) + wbox(x + 256, y + 4, 100, (Math.round(n / k) * k / 1000).toFixed(to === "tenth" ? 1 : 2), key, 24); }
+  let pw = ""; for (let i = 0; i < 8; i++) { let a; do a = ri(11, 999); while (a % 10 === 0); const da = ri(1, 2), e = ri(1, 3), mul = i % 2 === 0, x = (i % 2) * 370, y = Math.floor(i / 2) * 64;
+    pw += hq(x, y, `${dstr(a, da)} ${mul ? "×" : "÷"} ${10 ** e} =`, mul ? dstr(a * (da >= e ? 1 : 10 ** (e - da)), Math.max(da - e, 0)) : dstr(a, da + e), key); }
+  const P1 = sheet("Decimal Place Value • Grade 5", "× 10, 100, 1000: digits move 1, 2, 3 places to the left. ÷ 10, 100, 1000: they move to the right. To round, look one place to the right.",
+    sec("Compare. Write &gt;, &lt; or =.") + svg(152, cp) + sec("Round.") + svg(198, rd) + sec("Multiply or divide by a power of 10.") + svg(256, pw) + `<div class="grow"></div>`);
+  let as = ""; for (let i = 0; i < 12; i++) { const add = i % 2 === 0; let da = ri(1, 2), db = ri(1, 3), a = ri(10 ** da, 50 * 10 ** da), b = ri(10 ** db, 30 * 10 ** db); const dp = Math.max(da, db);
+    if (!add && a * 10 ** (dp - da) < b * 10 ** (dp - db)) { [a, b] = [b, a]; [da, db] = [db, da]; }
+    const A = a * 10 ** (dp - da), B = b * 10 ** (dp - db);
+    as += hq((i % 2) * 370, Math.floor(i / 2) * 64, `${dstr(a, da)} ${add ? "+" : "−"} ${dstr(b, db)} =`, dstr(add ? A + B : A - B, dp), key); }
+  const P2 = sheet("Adding & Subtracting Decimals • Grade 5", "Rewrite each problem in a column with the decimal points lined up. Fill empty places with zeros, then add or subtract like whole numbers.",
+    sec("Add or subtract. Use the space to line up the decimal points.") + svg(384, as) + `<div class="lines" style="flex:1;background:repeating-linear-gradient(#fff 0 34px,#ddd 34px 35px)"></div>`);
+  let md = ""; for (let i = 0; i < 12; i++) { let q, ans; const x = (i % 2) * 370, y = Math.floor(i / 2) * 64;
+    if (i < 4) { const a = ri(12, 999), da = ri(1, 2), n = ri(2, 9); q = `${dstr(a, da)} × ${n} =`; ans = dstr(a * n, da); }
+    else if (i < 8) { const a = ri(2, 99), da = 1, b = ri(2, 99), db = ri(1, 2); q = `${dstr(a, da)} × ${dstr(b, db)} =`; ans = dstr(a * b, da + db); }
+    else { const n = ri(2, 9), qv = ri(11, 999), dq = ri(1, 2); q = `${dstr(qv * n, dq)} ÷ ${n} =`; ans = dstr(qv, dq); }
+    md += hq(x, y, q, ans, key); }
+  const P3 = sheet("Multiplying & Dividing Decimals • Grade 5", "Multiply as if there were no decimal points, then count the decimal places in both factors to place the point. Dividing by a whole number: put the point straight up in the answer.",
+    sec("Multiply or divide.") + svg(384, md) + `<div class="lines" style="flex:1;background:repeating-linear-gradient(#fff 0 34px,#ddd 34px 35px)"></div>`);
+  return [P1, P2, P3];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");
@@ -786,7 +846,9 @@ function render(){
   document.title = `Printable Worksheets — ${L} | FangMath`;
   history.replaceState(null, "", `?level=${level}&n=${seed}`);
 }
-document.getElementById("lv").innerHTML = Object.entries(LEVELS).map(([k, v]) => `<button type="button" data-l="${k}">${v.label}</button>`).join(" ");
+const GRP = k => k === "age4" ? "Age 4" : k === "k" ? "Kindergarten" : "Grade " + k[1], SHORT = { age4: "Counting & Numbers", k: "Counting & Numbers", g1: "Add, Subtract & Place Value", g2: "Add, Subtract & Place Value" };
+document.getElementById("lv").innerHTML = [...new Set(Object.keys(LEVELS).map(GRP))].map(g => `<span class="lvg">${g}</span><span class="lvb">` +
+  Object.entries(LEVELS).filter(([k]) => GRP(k) === g).sort(([a], [b]) => (a === "g3p" ? -1 : 0) - (b === "g3p" ? -1 : 0)).map(([k, v]) => `<button type="button" data-l="${k}">${SHORT[k] || v.label.replace(/^Gr \d · /, "")}</button>`).join("") + `</span>`).join("");
 document.querySelectorAll("#lv button").forEach(b => b.onclick = () => { level = b.dataset.l; render(); });
 document.getElementById("newBtn").onclick = () => { seed++; render(); };
 const keyBtn = document.getElementById("keyBtn");

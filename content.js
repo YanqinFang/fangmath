@@ -224,8 +224,10 @@ const COURSES = [
         { t: "Equivalent fractions, adding & subtracting fractions, tenths & hundredths · Grade 4", href: "practice/numbers.html?level=g4f", ic: "🍕", tag: "Printable" } ] },
       { title: "4. Fraction Operations & Decimals", cal: { id: "grade4", weeks: [16, 21] }, lessons: [], tools: [
         { t: "Equivalent fractions, adding & subtracting fractions, tenths & hundredths · Grade 4", href: "practice/numbers.html?level=g4f", ic: "🍕", tag: "Printable" } ] },
-      { title: "5. Measurement & Data", cal: { id: "grade4", weeks: [22, 25] }, lessons: [] },
-      { title: "6. Angles, Lines & Shapes", cal: { id: "grade4", weeks: [26, 31] }, lessons: [] },
+      { title: "5. Measurement & Data", cal: { id: "grade4", weeks: [22, 25] }, lessons: [], tools: [
+        { t: "Converting units, area & perimeter formulas, line plots · Grade 4", href: "practice/numbers.html?level=g4d", ic: "📏", tag: "Printable" } ] },
+      { title: "6. Angles, Lines & Shapes", cal: { id: "grade4", weeks: [26, 31] }, lessons: [], tools: [
+        { t: "Angle types, reading a protractor, missing angles, lines, symmetry · Grade 4", href: "practice/numbers.html?level=g4a", ic: "📐", tag: "Printable" } ] },
     ],
   },
   {

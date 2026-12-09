@@ -830,14 +830,71 @@ function grade5d(key){
   return [P1, P2, P3];
 }
 
+/* ===== GRADE 5: VOLUME & MEASUREMENT, COORDINATE PLANE & EXPRESSIONS ===== */
+function cuboid(x, y, l, w, h, u, grid = true){   // oblique box of unit cubes; (x,y) = top-left of the front face
+  const d = u * .5, L = l * u, H = h * u, D = w * d, ln = (a, b, c, e, sw = 1) => `<line x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(e)}" stroke="#000" stroke-width="${sw}"/>`;
+  let s = `<polygon points="${polyPts([[x, y], [x + L, y], [x + L + D, y - D], [x + D, y - D]])}" fill="#dfe8f5"/><polygon points="${polyPts([[x + L, y], [x + L + D, y - D], [x + L + D, y + H - D], [x + L, y + H]])}" fill="#c3d3ea"/><rect x="${x}" y="${y}" width="${L}" height="${H}" fill="#eef3fa"/>`;
+  if (grid) { for (let i = 1; i < l; i++) s += ln(x + i * u, y, x + i * u, y + H) + ln(x + i * u, y, x + i * u + D, y - D);
+    for (let j = 1; j < h; j++) s += ln(x, y + j * u, x + L, y + j * u) + ln(x + L, y + j * u, x + L + D, y + j * u - D);
+    for (let k = 1; k < w; k++) s += ln(x + k * d, y - k * d, x + L + k * d, y - k * d) + ln(x + L + k * d, y - k * d, x + L + k * d, y + H - k * d); }
+  return s + `<polygon points="${polyPts([[x, y], [x + L, y], [x + L, y + H], [x, y + H]])}" fill="none" stroke="#000" stroke-width="2.5"/><polygon points="${polyPts([[x, y], [x + D, y - D], [x + L + D, y - D], [x + L + D, y + H - D], [x + L, y + H], [x + L, y]])}" fill="none" stroke="#000" stroke-width="2.5"/>` + ln(x + L, y, x + L + D, y - D, 2.5);
+}
+function grade5v(key){
+  let cu = ""; uniq(4, () => [ri(2, 5), ri(2, 4), ri(2, 4)]).forEach(([l, w, h], i) => { const x = (i % 2) * 370 + 30, y = Math.floor(i / 2) * 200 + 60, u = 26;
+    cu += cuboid(x, y, l, w, h, u) + txt(x + 190, y + 40, "V =", 18) + wbox(x + 228, y + 8, 80, l * w * h, key) + txt(x + 190, y + 84, "cubic units", 15); });
+  const UN = ["cm", "in", "ft", "m"][ri(0, 3)];
+  let fm = ""; uniq(4, () => [ri(3, 12), ri(2, 9), ri(2, 10)]).forEach(([l, w, h], i) => { const x = (i % 2) * 370 + 46, y = Math.floor(i / 2) * 190 + 54;
+    fm += cuboid(x, y, 5, 3, 3, 24, false) + lab(x + 60, y + 96, `${l} ${UN}`) + lab(x + 162, y + 42, `${h} ${UN}`, "start") + lab(x + 12, y - 14, `${w} ${UN}`, "end") +
+      txt(x + 218, y + 40, "V =", 18) + wbox(x + 250, y + 8, 64, l * w * h, key, 24) + txt(x + 218, y + 84, `cubic ${UN}`, 15); });
+  const P1 = sheet("Volume • Grade 5", "Volume is how many unit cubes fill a solid. Count one layer (length × width), then multiply by the number of layers (height): V = l × w × h.",
+    sec("Count the cubes. Find the volume.") + svg(400, cu) + sec("Use the formula V = l × w × h.") + svg(380, fm) + `<div class="grow"></div>`);
+  let cp = ""; for (let i = 0; i < 2; i++) { const l1 = ri(3, 6), w = ri(2, 4), h1 = ri(2, 3), l2 = ri(2, l1 - 1), h2 = ri(2, 3), x = i * 370 + 24, y = 150, u = 22;
+    cp += cuboid(x, y, l1, w, h1, u) + cuboid(x, y - h2 * u, l2, w, h2, u) + txt(x, y + h1 * u + 32, `Bottom: ${l1} × ${w} × ${h1}   Top: ${l2} × ${w} × ${h2}`, 15) + txt(x, y + h1 * u + 72, "Total V =", 18) + wbox(x + 92, y + h1 * u + 40, 90, l1 * w * h1 + l2 * w * h2, key) + txt(x + 190, y + h1 * u + 72, "cubic units", 15); }
+  const CV = [[() => { const a = ri(2, 9) * 10 + 5 * ri(0, 1); return [`${dstr(a, 1)} m =`, a * 10, "cm"]; }], [() => { const a = ri(12, 95); return [`${a * 10} mm =`, dstr(a, 0), "cm"]; }], [() => { const a = ri(11, 99); return [`${dstr(a, 1)} kg =`, a * 100, "g"]; }],
+    [() => { const a = ri(1100, 9900); return [`${a} mL =`, dstr(a, 3), "L"]; }], [() => { const a = ri(2, 9); return [`${a} 1/2 ft =`, a * 12 + 6, "in"]; }], [() => { const a = ri(2, 8); return [`${a} yd =`, a * 36, "in"]; }],
+    [() => { const a = ri(2, 9); return [`${a * 2 + 1} pt =`, `${a} 1/2`, "qt"]; }], [() => { const a = ri(3, 9); return [`${a * 16 + 8} oz =`, `${a} 1/2`, "lb"]; }]];
+  let cv = ""; CV.forEach(([g], i) => { const [q, a, un] = g(), x = (i % 2) * 370, y = Math.floor(i / 2) * 64; cv += txt(x + 6, y + 38, q, 21) + wbox(x + 150, y + 4, 110, a, key, 24) + txt(x + 268, y + 38, un, 19); });
+  const P2 = sheet("Volume Puzzles & Converting • Grade 5", "Solid made of two boxes: find each volume, then add. Metric units go by 10, 100, 1000; customary: 12 in = 1 ft, 3 ft = 1 yd, 2 pt = 1 qt, 16 oz = 1 lb.",
+    sec("Find the total volume of each solid.") + svg(300, cp) + sec("Convert.") + svg(260, cv) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+function grade5g(key){
+  const G = (x0, y0, u = 28) => { let s = ""; for (let i = 0; i <= 10; i++) { s += `<line x1="${x0 + i * u}" y1="${y0}" x2="${x0 + i * u}" y2="${y0 + 10 * u}" stroke="${i ? "#ccc" : "#000"}" stroke-width="${i ? 1 : 2.5}"/><line x1="${x0}" y1="${y0 + i * u}" x2="${x0 + 10 * u}" y2="${y0 + i * u}" stroke="${i === 10 ? "#000" : "#ccc"}" stroke-width="${i === 10 ? 2.5 : 1}"/>` +
+      `<text x="${x0 + i * u}" y="${y0 + 10 * u + 18}" text-anchor="middle" font-family="Inter,sans-serif" font-size="12">${i}</text>` + (i ? `<text x="${x0 - 8}" y="${y0 + 10 * u - i * u + 4}" text-anchor="end" font-family="Inter,sans-serif" font-size="12">${i}</text>` : ""); }
+    return s + `<text x="${x0 + 10 * u + 8}" y="${y0 + 10 * u + 4}" font-family="Inter,sans-serif" font-size="13" font-style="italic">x</text><text x="${x0 - 4}" y="${y0 - 8}" font-family="Inter,sans-serif" font-size="13" font-style="italic">y</text>`; };
+  const pt = (x0, y0, [a, b], L, c = "#000", u = 28) => `<circle cx="${x0 + a * u}" cy="${y0 + 10 * u - b * u}" r="5" fill="${c}"/><text x="${x0 + a * u + 7}" y="${y0 + 10 * u - b * u - 6}" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="${c}">${L}</text>`;
+  const pts = () => uniq(5, () => [ri(0, 10), ri(0, 10)]);
+  const A = pts(), B = pts(), Ls = "ABCDE", Ms = "PQRST";
+  let g = G(26, 20) + A.map((p, i) => pt(26, 20, p, Ls[i])).join("") + G(400, 20) + (key ? B.map((p, i) => pt(400, 20, p, Ms[i], RD)).join("") : "");
+  A.forEach((p, i) => { g += txt(26, 350 + i * 50, `${Ls[i]} = (`, 19) + box(78, 322 + i * 50, 70, 40, `${p[0]}, ${p[1]}`, key).replace('font-size="36"', 'font-size="22"') + txt(152, 350 + i * 50, ")", 19); });
+  g += txt(400, 350, "Plot and label:", 17); B.forEach((p, i) => g += txt(400 + (i % 2) * 140, 386 + Math.floor(i / 2) * 40, `${Ms[i]} (${p[0]}, ${p[1]})`, 19));
+  const P1 = sheet("The Coordinate Plane • Grade 5", "An ordered pair (x, y): start at 0, go right x, then up y. The first number is always across, the second is up.",
+    sec("Write the coordinates of each point (left). Plot and label the points (right).") + svg(580, g) + `<div class="grow"></div>`);
+  const T = [() => { const a = ri(2, 20), b = ri(2, 9), c = ri(2, 9); return [`${a} + ${b} × ${c}`, a + b * c]; }, () => { const a = ri(2, 12), b = ri(2, 9), c = ri(2, 6); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; },
+    () => { const a = ri(2, 9), b = ri(2, 9), c = ri(2, 6), d = ri(2, 6); return [`${a} × ${b} − ${c} × ${d}`, a * b - c * d]; }, () => { const c = ri(2, 6), q = ri(2, 9), b = ri(1, c * q - 1); return [`(${c * q - b} + ${b}) ÷ ${c}`, q]; },
+    () => { const c = ri(2, 6), q = ri(2, 9), a = ri(10, 40), d = ri(2, 9); return [`${a} − ${c * q} ÷ ${c} + ${d}`, a - q + d]; }, () => { const a = ri(2, 9), b = ri(2, 9), c = ri(2, 5), d = ri(1, 9); return [`[(${a} + ${b}) × ${c}] − ${d}`, (a + b) * c - d]; },
+    () => { const a = ri(20, 60), b = ri(2, 9), c = ri(2, 5), d = ri(2, 4); return [`${a} − (${b} + ${c}) × ${d}`, a - (b + c) * d]; }, () => { const a = ri(2, 6), b = ri(5, 12), c = ri(1, 4); return [`${a} × [${b} − (${c} + 1)]`, a * (b - c - 1)]; }];
+  let oo = ""; T.forEach((t, i) => { const [q, a] = t(); oo += hq((i % 2) * 370, Math.floor(i / 2) * 64, `${q} =`, a, key, 90); });
+  const WE = [() => { const a = ri(2, 12), b = ri(2, 12), c = ri(2, 5); return [`Add ${a} and ${b}, then multiply by ${c}.`, `(${a} + ${b}) × ${c}`]; }, () => { const a = ri(10, 30), b = ri(2, 9), c = ri(2, 5); return [`Subtract ${b} from ${a}, then divide by ${c}.`, `(${a} − ${b}) ÷ ${c}`]; },
+    () => { const a = ri(2, 9), b = ri(2, 9), c = ri(2, 20); return [`Multiply ${a} by ${b}, then add ${c}.`, `${a} × ${b} + ${c}`]; }, () => { const a = ri(2, 9), b = ri(2, 9), c = ri(2, 5); return [`${c} times the sum of ${a} and ${b}.`, `${c} × (${a} + ${b})`]; }];
+  let we = ""; WE.forEach((t, i) => { const [q, a] = t(); we += txt(6, i * 62 + 38, `${i + 1}.  ${q}`, 19) + box(440, i * 62 + 4, 280, 50, a, key).replace('font-size="36"', 'font-size="22"'); });
+  const ra = ri(2, 4), rb = ra * ri(2, 3); let tb = "";
+  ["Term", "Rule A: add " + ra, "Rule B: add " + rb].forEach((h, r) => { tb += txt(6, r * 52 + 34, h, 17, 'font-weight="700"');
+    for (let k = 0; k < 6; k++) { const x = 200 + k * 86, v = r === 0 ? k : r === 1 ? k * ra : k * rb; tb += r === 0 || k < 2 ? num(x + 40, r * 52 + 34, v, 20) : box(x + 6, r * 52 + 6, 70, 42, v, key).replace('font-size="36"', 'font-size="22"'); } });
+  tb += txt(6, 196, "Each Rule B number is", 18) + box(210, 166, 60, 44, rb / ra, key).replace('font-size="36"', 'font-size="24"') + txt(280, 196, "times the Rule A number.", 18);
+  const P2 = sheet("Expressions & Patterns • Grade 5", "Order of operations: parentheses and brackets first, then × and ÷ from left to right, then + and − from left to right.",
+    sec("Evaluate.") + svg(256, oo) + sec("Write an expression. (Don't solve it.)") + svg(250, we) + sec("Two patterns start at 0. Fill in the table.") + svg(216, tb) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

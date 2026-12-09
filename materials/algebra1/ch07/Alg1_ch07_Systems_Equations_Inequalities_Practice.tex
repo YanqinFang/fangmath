@@ -1,0 +1,314 @@
+% =====================================================================
+%  Systems of Linear Equations & Inequalities -- Worksheet + Answer Key
+%  Graphing | Substitution | Elimination | Word Problems | Systems of Inequalities | Extra word problems (F, G)
+%  Fang Math house style. Compile with pdflatex (twice).
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.75in,headheight=15pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{needspace}
+
+\definecolor{FangBlue}{HTML}{1F4E79}
+\definecolor{FangLight}{HTML}{E8EEF5}
+\definecolor{FangGold}{HTML}{C9932B}
+\definecolor{LineR}{HTML}{B3261E}
+\definecolor{LineG}{HTML}{2E7D4F}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{FangBlue}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{FangBlue}\textbf{Fang Math}\quad Algebra 1}
+\fancyhead[R]{\small\color{FangBlue}Systems of Equations \& Inequalities}
+\fancyfoot[L]{\footnotesize\color{gray}\copyright\ 2026 Yanqin Fang (FangMath)}
+\fancyfoot[R]{\footnotesize\color{gray}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\newcommand{\partbox}[2]{\needspace{8\baselineskip}\vspace{6pt}%
+  \begin{tcolorbox}[colback=FangBlue,colframe=FangBlue,coltext=white,arc=1.5mm,left=6pt,right=6pt,top=3pt,bottom=3pt,boxsep=0pt]
+  {\bfseries #1}\ \ #2\end{tcolorbox}\vspace{-2pt}}
+\newcommand{\tip}[1]{\begin{tcolorbox}[colback=FangLight,colframe=FangLight,arc=1.5mm,left=6pt,right=6pt,top=3pt,bottom=3pt,boxsep=0pt]\small #1\end{tcolorbox}}
+\newcommand{\ans}[1]{\textcolor{FangBlue}{\boldmath\textbf{#1}}}
+
+% ---------- coordinate grid, -6..6 ----------
+\newcommand{\gridbase}{%
+  \draw[black!15,line width=0.4pt] (-6,-6) grid (6,6);
+  \draw[black!70,line width=0.8pt,-latex] (-6.4,0)--(6.5,0) node[right,font=\scriptsize] {$x$};
+  \draw[black!70,line width=0.8pt,-latex] (0,-6.4)--(0,6.5) node[above,font=\scriptsize] {$y$};
+  \foreach \t in {-6,-4,-2,2,4,6}{\node[font=\scriptsize,below] at (\t,0) {$\t$}; \node[font=\scriptsize,left] at (0,\t) {$\t$};}}
+% #1 = extra drawing (answer key), clipped to the grid
+\newcommand{\grid}[1][]{\begin{tikzpicture}[scale=\gs]\gridbase
+  \begin{scope}\clip (-6,-6) rectangle (6,6); #1\end{scope}\end{tikzpicture}}
+% lines y = m x + b
+\newcommand{\lin}[3][LineR]{\draw[#1,line width=1.3pt] (-7,{-7*(#2)+(#3)})--(7,{7*(#2)+(#3)});}
+\newcommand{\dlin}[3][LineR]{\draw[#1,line width=1.3pt,dash pattern=on 4pt off 3pt] (-7,{-7*(#2)+(#3)})--(7,{7*(#2)+(#3)});}
+\newcommand{\pt}[2]{\fill[FangGold,draw=black] (#1,#2) circle (0.35);}
+% half-planes (for clipping)
+\newcommand{\habove}[2]{(-7,{-7*(#1)+(#2)})--(7,{7*(#1)+(#2)})--(7,60)--(-7,60)--cycle}
+\newcommand{\hbelow}[2]{(-7,{-7*(#1)+(#2)})--(7,{7*(#1)+(#2)})--(7,-60)--(-7,-60)--cycle}
+
+
+% ---------- first-quadrant grid: #1 x-unit #2 y-unit #3 x-step #4 y-step #5 x-label #6 y-label #7 content ----------
+\newcommand{\qgrid}[7]{\begin{tikzpicture}[x=#1,y=#2]
+ \pgfmathsetmacro{\XM}{12*#3}\pgfmathsetmacro{\YM}{12*#4}
+ \draw[black!15,line width=0.4pt,xstep=#3,ystep=#4] (0,0) grid (\XM,\YM);
+ \begin{scope}\clip (0,0) rectangle (\XM,\YM); #7\end{scope}
+ \draw[black!70,line width=0.8pt,-latex] (0,0)--(\XM+0.6*#3,0);
+ \draw[black!70,line width=0.8pt,-latex] (0,0)--(0,\YM+0.6*#4);
+ \foreach \k in {2,4,...,12}{\pgfmathtruncatemacro{\a}{\k*#3}\pgfmathtruncatemacro{\b}{\k*#4}
+   \node[font=\scriptsize,below] at (\a,0) {$\a$}; \node[font=\scriptsize,left] at (0,\b) {$\b$};}
+ \node[font=\scriptsize,below=9pt] at (\XM/2,0) {#5};
+ \node[font=\scriptsize,rotate=90,above=12pt] at (0,\YM/2) {#6};
+ \end{tikzpicture}}
+\newcommand{\wpi}[2]{\Q \begin{minipage}[t]{0.47\linewidth}\vspace{0pt}#1\end{minipage}\hfill
+ \begin{minipage}[t]{0.45\linewidth}\vspace{0pt}\hfill #2\end{minipage}}
+\newlist{probs}{enumerate}{1}
+\setlist[probs]{leftmargin=2em,itemsep=8pt}
+\newcounter{pn}\newcommand{\Q}{\stepcounter{pn}\item[\textbf{\thepn.}]}
+\newcommand{\gs}{0.42}
+\newcommand{\gprob}[2]{\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\stepcounter{pn}\textbf{\thepn.}\ \ $\displaystyle #1$\par\smallskip{\small #2}\par\medskip\centering\grid\end{minipage}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{FangBlue} Systems of Linear Equations \& Inequalities}\\[3pt]
+{\large Practice Worksheet}
+\end{center}
+Name: \rule{2.8in}{0.4pt}\hfill Date: \rule{1.2in}{0.4pt}
+
+% =====================================================================
+\partbox{Part A.}{Solve by Graphing}
+\tip{Graph both lines. The solution is the point where they cross. Write it as an ordered pair $(x,y)$ and check it in \emph{both} equations.
+Parallel lines $\Rightarrow$ no solution. Same line $\Rightarrow$ infinitely many solutions.}
+\vspace{4pt}
+\gprob{\begin{cases} y = 2x - 1\\ y = -x + 5\end{cases}}{Solution: \rule{1.1in}{0.4pt}}\hfill
+\gprob{\begin{cases} y = \tfrac12 x + 1\\ y = -2x + 6\end{cases}}{Solution: \rule{1.1in}{0.4pt}}\par\vspace{14pt}
+\gprob{\begin{cases} x + y = 4\\ x - y = -2\end{cases}}{Hint: rewrite in $y=mx+b$ form first.\\ Solution: \rule{1.1in}{0.4pt}}\hfill
+\gprob{\begin{cases} 2x + 3y = 6\\ y = x - 3\end{cases}}{\phantom{Hint}\\ Solution: \rule{1.1in}{0.4pt}}
+\newpage
+\gprob{\begin{cases} y = 3x + 2\\ y = 3x - 4\end{cases}}{What do you notice about the slopes?\\ Solution: \rule{1.1in}{0.4pt}}\hfill
+\gprob{\begin{cases} y = -\tfrac23 x + 1\\ x - y = 4\end{cases}}{\phantom{Hint}\\ Solution: \rule{1.1in}{0.4pt}}
+
+% =====================================================================
+\partbox{Part B.}{Solve by Substitution}
+\tip{Solve one equation for one variable (pick one with coefficient 1). Substitute into the \emph{other} equation, solve, then back-substitute.}
+\begin{multicols}{2}
+\begin{probs}
+\Q $\begin{cases} y = 3x\\ x + y = 12\end{cases}$\par\vspace{1.25in}
+\Q $\begin{cases} x = 2y + 1\\ 3x - 4y = 7\end{cases}$\par\vspace{1.25in}
+\Q $\begin{cases} 2x + y = 7\\ 5x - 3y = 1\end{cases}$\par\vspace{1.25in}
+\columnbreak
+\Q $\begin{cases} x + 3y = -4\\ 2x - 5y = 14\end{cases}$\par\vspace{1.25in}
+\Q $\begin{cases} 4x - 2y = 10\\ y = 2x - 5\end{cases}$\\[3pt] {\small What happens to the variables? What does that mean?}\par\vspace{1.25in}
+\end{probs}
+\end{multicols}
+\newpage
+\partbox{Part C.}{Solve by Elimination}
+\tip{Line up $x$, $y$ and constants. Multiply one or both equations so one variable has opposite coefficients, then add to eliminate it.}
+\begin{multicols}{2}
+\begin{probs}
+\Q $\begin{cases} x + y = 10\\ x - y = 4\end{cases}$\par\vspace{1.35in}
+\Q $\begin{cases} 3x + 2y = 16\\ 5x - 2y = 16\end{cases}$\par\vspace{1.35in}
+\Q $\begin{cases} 2x + 3y = 12\\ 4x - y = 10\end{cases}$\par\vspace{1.35in}
+\columnbreak
+\Q $\begin{cases} 3x + 4y = 2\\ 5x + 3y = 7\end{cases}$\par\vspace{1.35in}
+\Q $\begin{cases} 6x - 4y = 8\\ 9x - 6y = 5\end{cases}$\\[3pt] {\small Classify: one solution, no solution, or infinitely many?}\par\vspace{1.35in}
+\end{probs}
+\end{multicols}
+\newpage
+\partbox{Part D.}{Word Problems}
+\tip{Define your variables, write two equations, solve with any method, and answer in a sentence with units.}
+\begin{probs}
+\Q \textbf{School play.} Adult tickets cost \$12 and student tickets cost \$8. The school sold 150 tickets and collected \$1{,}440. How many of each type were sold?\vspace{1.15in}
+\Q \textbf{Gym memberships.} Gym A charges \$30 to join plus \$5 per visit. Gym B charges \$50 to join plus \$3 per visit. After how many visits do the two gyms cost the same? What is that cost? Which gym is cheaper if you go 15 times?\vspace{1.15in}
+\Q \textbf{Coffee blend.} A shop mixes coffee worth \$8 per pound with coffee worth \$12 per pound to make 20 pounds of a blend worth \$9.50 per pound. How many pounds of each should be used?\vspace{1.15in}
+\Q \textbf{Boat trip.} A boat travels 36 miles downstream in 2 hours and returns 36 miles upstream in 3 hours. Find the speed of the boat in still water and the speed of the current.\vspace{1.15in}
+\Q \textbf{Piggy bank.} Mia has 30 coins, all dimes and quarters, worth \$5.10 in total. How many of each coin does she have?\vspace{0.9in}
+\end{probs}
+\newpage
+% =====================================================================
+\partbox{Part E.}{Systems of Linear Inequalities}
+\tip{Graph each boundary line: \textbf{solid} for $\le,\ \ge$ and \textbf{dashed} for $<,\ >$. Shade the side that makes the inequality true (test $(0,0)$ if it is not on the line).
+The solution is where the shadings \textbf{overlap}. Then name one point in the solution and one point that is not.}
+\vspace{4pt}
+\gprob{\begin{cases} y \ge x - 2\\ y < -x + 4\end{cases}}{\phantom{Careful}\\ In: \rule{0.8in}{0.4pt}\quad Not in: \rule{0.8in}{0.4pt}}\hfill
+\gprob{\begin{cases} y > 2x + 1\\ y \le -\tfrac12 x + 3\end{cases}}{\phantom{Careful}\\ In: \rule{0.8in}{0.4pt}\quad Not in: \rule{0.8in}{0.4pt}}\par\vspace{14pt}
+\gprob{\begin{cases} x + y \le 5\\ x \ge 1\\ y > -2\end{cases}}{\phantom{Careful}\\ In: \rule{0.8in}{0.4pt}\quad Not in: \rule{0.8in}{0.4pt}}\hfill
+\gprob{\begin{cases} 2x - 3y \ge 6\\ y > -x + 1\end{cases}}{Careful: dividing by a negative flips the sign.\\ In: \rule{0.8in}{0.4pt}\quad Not in: \rule{0.8in}{0.4pt}}
+\newpage
+\begin{probs}
+\Q \begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+\textbf{Summer jobs.} Leo can work at most 10 hours a week. He earns \$15/hour tutoring ($x$ hours) and \$10/hour at a cafe ($y$ hours). He wants to earn at least \$120 a week.\\[6pt]
+(a) Write a system of inequalities (include $x\ge0,\ y\ge0$).\vspace{0.9in}
+
+(b) Graph the system. Each square = 1 hour.\\[6pt]
+(c) Give one combination of hours that works, and check it.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\hfill
+\begin{tikzpicture}[scale=0.5]
+ \draw[black!15,line width=0.4pt] (0,0) grid (12,12);
+ \draw[black!70,line width=0.8pt,-latex] (0,0)--(12.6,0) node[right,font=\scriptsize] {$x$};
+ \draw[black!70,line width=0.8pt,-latex] (0,0)--(0,12.6) node[above,font=\scriptsize] {$y$};
+ \foreach \t in {2,4,...,12}{\node[font=\scriptsize,below] at (\t,0) {$\t$}; \node[font=\scriptsize,left] at (0,\t) {$\t$};}
+\end{tikzpicture}\end{minipage}
+\end{probs}
+
+% =====================================================================
+\newpage
+% =====================================================================
+\partbox{Part F.}{More Word Problems --- Systems of Equations}
+\tip{Define your variables, write a system, solve it by \emph{any} method, and answer in a complete sentence with units.}
+\begin{probs}
+\Q \textbf{Moving day.} Van Rental A charges \$50 plus \$0.25 per mile. Van Rental B charges \$30 plus \$0.45 per mile.
+(a) For how many miles do the two companies charge the same amount? What is that amount?
+(b) The Lees will drive 140 miles. Which company should they choose, and how much will they save?\vspace{1.9in}
+\Q \textbf{On the farm.} A farmer counts 40 heads and 110 legs among her chickens and cows. How many chickens and how many cows does she have?\vspace{1.9in}
+\Q \textbf{Snack stand.} At the snack stand, 4 burgers and 3 drinks cost \$27.00, and 2 burgers and 5 drinks cost \$20.50. Find the price of one burger and the price of one drink.\vspace{1.5in}
+\end{probs}
+\newpage
+\partbox{Part G.}{Word Problems --- Systems of Inequalities}
+\tip{Write one inequality for each condition (``at most'' $\to\ \le$, ``at least'' $\to\ \ge$), graph the system in the first quadrant, and test a point from the overlap.}
+\begin{probs}
+\wpi{\textbf{Bake sale.} The club sells cookies for \$2 each ($x$) and brownies for \$3 each ($y$). They can bake \textbf{at most 50} items and want to raise \textbf{at least \$120}.\\[4pt]
+(a) Write a system of inequalities.\vspace{0.55in}
+
+(b) Graph it. (c) Can they reach their goal by selling 30 cookies and 10 brownies? Explain.}
+{\qgrid{0.075cm}{0.075cm}{5}{5}{cookies $x$}{brownies $y$}{}}
+\par\vspace{6pt}
+\wpi{\textbf{Field trip.} A class of at least 40 people needs rides. A van seats 8 ($v$) and a car seats 4 ($c$). Only \textbf{8 drivers} are available, so at most 8 vehicles can go.\\[4pt]
+(a) Write a system of inequalities.\vspace{0.55in}
+
+(b) Graph it. (c) What is the \emph{fewest} vans they can use? Give the matching number of cars.}
+{\qgrid{0.375cm}{0.375cm}{1}{1}{vans $v$}{cars $c$}{}}
+\par\vspace{6pt}
+\wpi{\textbf{Garden plan.} A tomato plant ($x$) needs 4 ft$^2$ and a pepper plant ($y$) needs 2 ft$^2$. The garden has \textbf{at most 40 ft$^2$}. Sam wants \textbf{at least 3} tomato plants and \textbf{at least as many} pepper plants as tomato plants.\\[4pt]
+(a) Write a system of inequalities.\vspace{0.55in}
+
+(b) Graph it. (c) Name one possible plan.}
+{\qgrid{0.375cm}{0.1875cm}{1}{2}{tomato plants $x$}{pepper plants $y$}{}}
+\end{probs}
+\newpage
+\fancyhead[R]{\small\color{FangBlue}Systems of Equations \& Inequalities --- \textbf{Answer Key}}
+\begin{center}{\LARGE\bfseries\color{FangBlue} Answer Key}\end{center}\renewcommand{\gs}{0.36}
+
+\partbox{Part A.}{Graphing}
+\begin{center}
+\begin{tabular}{ccc}
+\grid[{\lin{2}{-1}\lin[LineG]{-1}{5}\pt{2}{3}}] & \grid[{\lin{0.5}{1}\lin[LineG]{-2}{6}\pt{2}{2}}] & \grid[{\lin{-1}{4}\lin[LineG]{1}{2}\pt{1}{3}}]\\
+\small\textbf{1.} \ans{$(2,\,3)$} & \small\textbf{2.} \ans{$(2,\,2)$} & \small\textbf{3.} \ans{$(1,\,3)$}\\[2pt]
+{\scriptsize $2x-1=-x+5\Rightarrow x=2$} & {\scriptsize $\tfrac12x+1=-2x+6\Rightarrow x=2$} & {\scriptsize $y=-x+4,\ y=x+2$}\\[8pt]
+\grid[{\lin{-2/3}{2}\lin[LineG]{1}{-3}\pt{3}{0}}] & \grid[{\lin{3}{2}\lin[LineG]{3}{-4}}] & \grid[{\lin{-2/3}{1}\lin[LineG]{1}{-4}\pt{3}{-1}}]\\
+\small\textbf{4.} \ans{$(3,\,0)$} & \small\textbf{5.} \ans{No solution} & \small\textbf{6.} \ans{$(3,\,-1)$}\\[2pt]
+{\scriptsize $y=-\tfrac23x+2,\ y=x-3$} & {\scriptsize same slope 3, different $y$-int.\ $\Rightarrow$ parallel} & {\scriptsize $y=x-4$}
+\end{tabular}
+\end{center}
+
+\partbox{Part B.}{Substitution}
+\begin{multicols}{2}\small
+\textbf{7.} $x+3x=12\Rightarrow x=3,\ y=9$. \ \ans{$(3,9)$}
+
+\textbf{8.} $3(2y+1)-4y=7\Rightarrow 2y=4\Rightarrow y=2,\ x=5$. \ \ans{$(5,2)$}
+
+\textbf{9.} $y=7-2x$; $5x-3(7-2x)=1\Rightarrow 11x=22\Rightarrow x=2,\ y=3$. \ \ans{$(2,3)$}
+
+\textbf{10.} $x=-4-3y$; $2(-4-3y)-5y=14\Rightarrow -11y=22\Rightarrow y=-2,\ x=2$. \ \ans{$(2,-2)$}
+
+\textbf{11.} $4x-2(2x-5)=10\Rightarrow 10=10$ (always true). \ \ans{Infinitely many solutions} (same line).
+\end{multicols}
+
+\partbox{Part C.}{Elimination}
+\begin{multicols}{2}\small
+\textbf{12.} Add: $2x=14\Rightarrow x=7,\ y=3$. \ \ans{$(7,3)$}
+
+\textbf{13.} Add: $8x=32\Rightarrow x=4,\ y=2$. \ \ans{$(4,2)$}
+
+\textbf{14.} $\times3$ the 2nd: $12x-3y=30$; add: $14x=42\Rightarrow x=3,\ y=2$. \ \ans{$(3,2)$}
+
+\textbf{15.} $\times3$, $\times4$: $9x+12y=6$, $20x+12y=28$; subtract: $11x=22\Rightarrow x=2,\ y=-1$. \ \ans{$(2,-1)$}
+
+\textbf{16.} $\times3$: $18x-12y=24$; $\times2$: $18x-12y=10$; subtract: $0=14$ (false). \ \ans{No solution}
+\end{multicols}
+
+\newpage
+\partbox{Part D.}{Word Problems}
+\small
+\textbf{17.} $a+s=150,\ 12a+8s=1440 \Rightarrow 12a+8(150-a)=1440\Rightarrow 4a=240$. \ \ans{60 adult, 90 student tickets.}
+
+\textbf{18.} $C=30+5v,\ C=50+3v\Rightarrow 2v=20$. \ \ans{Same cost after 10 visits: \$80.} At 15 visits: A $=\$105$, B $=\$95$ \ \ans{$\Rightarrow$ Gym B is cheaper.}
+
+\textbf{19.} $x+y=20,\ 8x+12y=9.5(20)=190 \Rightarrow 8x+12(20-x)=190\Rightarrow -4x=-50$. \ \ans{12.5 lb of \$8 coffee, 7.5 lb of \$12 coffee.}
+
+\textbf{20.} Rates: $b+c=36/2=18,\ b-c=36/3=12$. Add: $2b=30$. \ \ans{Boat 15 mph, current 3 mph.}
+
+\textbf{21.} $d+q=30,\ 0.10d+0.25q=5.10 \Rightarrow 10(30-q)+25q=510\Rightarrow 15q=210$. \ \ans{14 quarters, 16 dimes.}
+\normalsize
+
+\partbox{Part E.}{Systems of Inequalities}
+{\small Shaded overlap = solution. Solid line = boundary included; dashed = not included. Sample points shown; many answers are possible.}
+\begin{center}
+\begin{tabular}{ccc}
+\grid[{\begin{scope}\clip \habove{1}{-2}; \clip \hbelow{-1}{4}; \fill[FangBlue!30] (-6,-6) rectangle (6,6);\end{scope}\lin{1}{-2}\dlin[LineG]{-1}{4}\pt{3}{1}}] &
+\grid[{\begin{scope}\clip \habove{2}{1}; \clip \hbelow{-0.5}{3}; \fill[FangBlue!30] (-6,-6) rectangle (6,6);\end{scope}\dlin{2}{1}\lin[LineG]{-0.5}{3}}] &
+\grid[{\begin{scope}\clip \hbelow{-1}{5}; \clip (1,-2) rectangle (8,8); \fill[FangBlue!30] (-6,-6) rectangle (6,6);\end{scope}\lin{-1}{5}\draw[LineG,line width=1.3pt] (1,-7)--(1,7);\draw[FangGold!90!black,line width=1.3pt,dash pattern=on 4pt off 3pt] (-7,-2)--(7,-2);}]\\
+\parbox{1.9in}{\centering\small\textbf{22.} vertex $(3,1)$\\ In: \ans{$(0,0)$} \ Not in: \ans{$(0,5)$}} &
+\parbox{1.9in}{\centering\small\textbf{23.} lines meet at $(0.8,\,2.6)$\\ In: \ans{$(-2,0)$} \ Not in: \ans{$(0,0)$}} &
+\parbox{1.9in}{\centering\small\textbf{24.} triangle region\\ In: \ans{$(2,0)$} \ Not in: \ans{$(0,0)$}}
+\end{tabular}\\[10pt]
+\begin{tabular}{cc}
+\grid[{\begin{scope}\clip \hbelow{2/3}{-2}; \clip \habove{-1}{1}; \fill[FangBlue!30] (-6,-6) rectangle (6,6);\end{scope}\lin{2/3}{-2}\dlin[LineG]{-1}{1}}] &
+\begin{tikzpicture}[scale=\gs]
+ \begin{scope}\clip (0,0) rectangle (12,12); \clip (0,0)--(10,0)--(0,10)--cycle; \clip (0,12)--(8,0)--(12,0)--(12,12)--cycle; \fill[FangBlue!30] (0,0) rectangle (12,12);\end{scope}
+ \draw[black!15,line width=0.4pt] (0,0) grid (12,12);
+ \draw[black!70,line width=0.8pt,-latex] (0,0)--(12.6,0) node[right,font=\scriptsize] {$x$};
+ \draw[black!70,line width=0.8pt,-latex] (0,0)--(0,12.6) node[above,font=\scriptsize] {$y$};
+ \foreach \t in {2,4,...,12}{\node[font=\tiny,below] at (\t,0) {$\t$}; \node[font=\tiny,left] at (0,\t) {$\t$};}
+ \draw[LineR,line width=1.3pt] (0,10)--(10,0); \draw[LineG,line width=1.3pt] (0,12)--(8,0); \pt{8}{1}
+\end{tikzpicture}\\
+\parbox{2.4in}{\centering\small\textbf{25.} $y\le\tfrac23x-2$ (solid), $y>-x+1$ (dashed)\\ In: \ans{$(5,0)$} \ Not in: \ans{$(0,0)$}} &
+\parbox{2.9in}{\centering\small\textbf{26.} \ans{$x+y\le10,\ 15x+10y\ge120,\ x\ge0,\ y\ge0$}\\ e.g.\ \ans{8 h tutoring + 1 h cafe} ($\$130$, 9 h)}
+\end{tabular}
+\end{center}
+
+
+\newpage
+\partbox{Part F.}{More Word Problems --- Systems of Equations}
+\small
+\textbf{27.} $C=50+0.25m,\ C=30+0.45m\Rightarrow 20=0.20m\Rightarrow m=100$. \ \ans{Same cost at 100 miles: \$75.}
+At 140 mi: A $=50+35=\$85$, B $=30+63=\$93$. \ \ans{Choose A and save \$8.}
+
+\textbf{28.} $c+w=40,\ 2c+4w=110\Rightarrow 2c+4(40-c)=110\Rightarrow -2c=-50$. \ \ans{25 chickens and 15 cows.} \ (Check: $50+60=110$ legs.)
+
+\textbf{29.} $4b+3d=27,\ 2b+5d=20.5$. Double the 2nd: $4b+10d=41$; subtract: $7d=14\Rightarrow d=2$, $4b=21\Rightarrow b=5.25$. \ \ans{Burger \$5.25, drink \$2.00.}
+\normalsize
+
+\partbox{Part G.}{Word Problems --- Systems of Inequalities}
+\begin{center}
+\setlength{\tabcolsep}{2pt}\begin{tabular}{ccc}
+\qgrid{0.075cm}{0.075cm}{5}{5}{cookies $x$}{brownies $y$}{\begin{scope}\clip (0,50)--(50,0)--(0,0)--cycle; \clip (0,40)--(60,0)--(70,0)--(70,70)--(0,70)--cycle; \fill[FangBlue!30] (0,0) rectangle (60,60);\end{scope}\draw[LineR,line width=1.3pt] (0,50)--(50,0); \draw[LineG,line width=1.3pt] (0,40)--(60,0); \fill[FangGold,draw=black] (10,35) circle (3pt);}
+ &
+\qgrid{0.375cm}{0.375cm}{1}{1}{vans $v$}{cars $c$}{\begin{scope}\clip (0,8)--(8,0)--(0,0)--cycle; \clip (0,10)--(5,0)--(14,0)--(14,14)--(0,14)--cycle; \fill[FangBlue!30] (0,0) rectangle (12,12);\end{scope}\draw[LineR,line width=1.3pt] (0,8)--(8,0); \draw[LineG,line width=1.3pt] (0,10)--(5,0); \fill[FangGold,draw=black] (2,6) circle (3pt);}
+ &
+\qgrid{0.375cm}{0.1875cm}{1}{2}{tomato $x$}{pepper $y$}{\begin{scope}\clip (0,20)--(10,0)--(0,0)--cycle; \clip (3,0) rectangle (14,30); \clip (0,0)--(14,14)--(0,14)--cycle; \fill[FangBlue!30] (0,0) rectangle (12,24);\end{scope}\draw[LineR,line width=1.3pt] (0,20)--(10,0); \draw[LineG,line width=1.3pt] (3,0)--(3,24); \draw[FangGold!90!black,line width=1.3pt] (0,0)--(12,12); \fill[FangGold,draw=black] (4,8) circle (3pt);}
+\end{tabular}
+
+\end{center}
+\small
+\textbf{30.} {\footnotesize(left)} \ans{$x+y\le 50,\ \ 2x+3y\ge120,\ \ x\ge0,\ y\ge0$.} Corners of the region: $(0,40),\ (0,50),\ (30,20)$.
+(c) $30+10=40\le50$ \checkmark\ but $2(30)+3(10)=90<120$. \ \ans{No --- they raise only \$90.} (Dot: 10 cookies + 35 brownies $=\$125$ works.)
+
+\textbf{31.} {\footnotesize(middle)} \ans{$v+c\le 8,\ \ 8v+4c\ge40,\ \ v\ge0,\ c\ge0$.} Corners: $(2,6),\ (5,0),\ (8,0)$.
+(c) $v=2$: $16+4c\ge40\Rightarrow c\ge6$ and $c\le6$. \ \ans{Fewest = 2 vans with 6 cars} (exactly 40 seats; dot). With 1 van, $c\ge8$ but $c\le7$ --- impossible.
+
+\textbf{32.} {\footnotesize(right)} \ans{$4x+2y\le40,\ \ x\ge3,\ \ y\ge x$} (and $y\ge0$). Corners: $(3,3),\ (3,14),\ (6\tfrac23,6\tfrac23)$.
+(c) e.g.\ \ans{4 tomato + 8 pepper plants} (dot): $16+16=32\le40$ \checkmark, $4\ge3$ \checkmark, $8\ge4$ \checkmark.
+\normalsize
+\end{document}

@@ -361,9 +361,12 @@ const COURSES = [
             { q: "The hypotenuse is $20$ and one angle is $30^\\circ$ ($\\sin 30^\\circ = 0.5$). How long is the side opposite the $30^\\circ$ angle?", answer: "10" },
             { q: "A triangle with sides $6$, $8$, $10$ is a scale drawing of a $3$-$4$-$5$ triangle. Are its angles the same?", choices: ["Yes", "No"], answer: 0, simpler: "Scaling changes lengths, not angles." }
           ] }
-      ] },
-      { title: "5. Area, Surface Area & Volume", cal: { id: "grade7", weeks: [22, 26] }, lessons: [] },
-      { title: "6. Probability & Statistics", cal: { id: "grade7", weeks: [27, 31] }, lessons: [] },
+      ], tools: [
+        { t: "Scale drawings, angle relationships, circumference & area of circles · Grade 7", href: "practice/numbers.html?level=g7g", ic: "⭕", tag: "Printable" } ] },
+      { title: "5. Area, Surface Area & Volume", cal: { id: "grade7", weeks: [22, 26] }, lessons: [], tools: [
+        { t: "Volume & surface area of prisms, composite area · Grade 7", href: "practice/numbers.html?level=g7v", ic: "📦", tag: "Printable" } ] },
+      { title: "6. Probability & Statistics", cal: { id: "grade7", weeks: [27, 31] }, lessons: [], tools: [
+        { t: "Probability, compound events, sampling · Grade 7", href: "practice/numbers.html?level=g7s", ic: "🎲", tag: "Printable" } ] },
     ],
   },
   {

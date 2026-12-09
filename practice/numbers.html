@@ -549,14 +549,44 @@ function grade3a(key){
   return [P1, P2, P3];
 }
 
+/* ===== GRADE 3: PLACE VALUE, ROUNDING, ADD & SUBTRACT TO 1000 ===== */
+const rnd = (n, to) => Math.round(n / to) * to;
+function grade3p(key){
+  const sb = (x, y, w, v) => box(x, y, w, 50, v, key).replace('font-size="36"', 'font-size="28"');
+  let ex = ""; pickDistinct(4, 102, 989).forEach((n, i) => { const x = (i % 2) * 370, y = Math.floor(i / 2) * 72, H = Math.floor(n / 100) * 100, T = Math.floor(n / 10) % 10 * 10, O = n % 10;
+    ex += num(x + 34, y + 38, n, 26) + num(x + 78, y + 38, "=", 24) + sb(x + 96, y + 4, 74, H) + num(x + 184, y + 38, "+", 24) + sb(x + 198, y + 4, 62, T) + num(x + 274, y + 38, "+", 24) + sb(x + 288, y + 4, 54, O); });
+  let vd = ""; uniq(4, () => { let n; do n = ri(123, 987); while (new Set(String(n)).size < 3 || String(n).includes("0")); return [n, ri(0, 2)]; }).forEach(([n, p], i) => { const x = (i % 2) * 370, y = Math.floor(i / 2) * 72, d = String(n)[p];
+    vd += txt(x + 6, y + 38, `The value of the <tspan font-weight="700">${d}</tspan> in <tspan font-weight="700">${n}</tspan> is`, 19) + sb(x + 262, y + 4, 96, +d * [100, 10, 1][p]); });
+  const rr = (to, lo, hi) => { let s = ""; pickDistinct(6, lo, hi).forEach((n, i) => { const x = (i % 3) * 245, y = Math.floor(i / 3) * 70; s += num(x + 44, y + 38, n, 26) + num(x + 100, y + 38, "→", 24) + sb(x + 122, y + 4, 90, rnd(n, to)); }); return s; };
+  const P1 = sheet("Place Value & Rounding • Grade 3", "Rounding: look at the digit to the right. 5 or more rounds up; 4 or less rounds down.",
+    sec("Write each number in expanded form.") + svg(146, ex) + sec("What is the value of the digit?") + svg(146, vd) +
+    sec("Round to the nearest 10.") + svg(142, rr(10, 11, 989)) + sec("Round to the nearest 100.") + svg(142, rr(100, 101, 949)) + `<div class="grow"></div>`);
+  let ad = ""; for (let i = 0; i < 12; i++) { const a = ri(105, 689), b = ri(105, 999 - a - 1 < 105 ? 105 : 999 - a - 1), x = (i % 4) * 182, y = Math.floor(i / 4) * 175; ad += vProb(x, y, a, "+", Math.min(b, 999 - a), a + Math.min(b, 999 - a), key); }
+  const P2 = sheet("Adding within 1000 • Grade 3", "Line up the places. Add ones, then tens, then hundreds. 10 ones make a new ten; 10 tens make a new hundred.", sec("Add.") + svg(520, ad) + `<div class="grow"></div>`);
+  let sbt = ""; for (let i = 0; i < 12; i++) { let a = ri(300, 999); if (i % 4 === 3) a = ri(3, 9) * 100 + ri(0, 9) * (R() < .5 ? 0 : 1); const b = ri(102, a - 50), x = (i % 4) * 182, y = Math.floor(i / 4) * 175; sbt += vProb(x, y, a, "−", b, a - b, key); }
+  const P3 = sheet("Subtracting within 1000 • Grade 3", "Start with the ones. Not enough? Regroup from the next place. Check: add your answer to the number you took away.", sec("Subtract.") + svg(520, sbt) + `<div class="grow"></div>`);
+  const W3 = [() => { const a = ri(120, 480), b = ri(120, 480); return [`A school has ${a} boys and ${b} girls.|How many students are there in all?`, a + b]; },
+    () => { const a = ri(400, 950), b = ri(120, a - 60); return [`A farm had ${a} eggs. It sold ${b} eggs.|How many eggs are left?`, a - b]; },
+    () => { const a = ri(150, 450), b = ri(a + 40, 900); return [`Ana read ${a} pages in May and ${b} pages in June.|How many more pages did she read in June?`, b - a]; },
+    () => { const a = ri(200, 500), b = ri(150, 450); return [`A plane flew ${a} miles on Monday and ${b} miles on Tuesday.|How many miles did it fly in all?`, a + b]; },
+    () => { const a = ri(500, 990), b = ri(110, a - 100); return [`The library has ${a} books. ${b} are checked out.|How many books are still on the shelves?`, a - b]; },
+    () => { const a = ri(300, 600), b = ri(100, 300), c = ri(100, a); return [`A store had ${a} apples. It got ${b} more, then sold ${c}.|How many apples does the store have now?`, a + b - c]; },
+    () => { const a = ri(120, 440), b = ri(120, 440); return [`Estimate: round each number to the nearest 100, then add.|${a} + ${b} is about how much?`, rnd(a, 100) + rnd(b, 100)]; },
+    () => { const a = ri(610, 980), b = ri(110, 480); return [`Estimate: round each number to the nearest 10, then subtract.|${a} − ${b} is about how much?`, rnd(a, 10) - rnd(b, 10)]; }];
+  let wp = ""; shuffle(W3.slice()).slice(0, 6).map(g => g()).forEach(([q, a], i) => { const y = i * 118;
+    wp += num(16, y + 26, `${i + 1}.`, 20) + lines2(40, y + 26, q, 19) + `<line x1="40" y1="${y + 106}" x2="560" y2="${y + 106}" stroke="#ddd" stroke-width="1"/>` + box(600, y + 40, 110, 58, a, key); });
+  const P4 = sheet("Word Problems & Estimating • Grade 3", "Read twice. Does the story put together (+) or take apart (−)? Estimate first so you know if your answer makes sense.", sec("Solve. Show your work.") + svg(710, wp) + `<div class="grow"></div>`);
+  return [P1, P2, P3, P4];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

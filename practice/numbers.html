@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Printable Math Worksheets — Age 4 to Grade 3 | FangMath</title>
+<title>Printable Math Worksheets — Age 4 to Grade 4 | FangMath</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
   <button type="button" id="keyBtn">Show answer key</button>
   <button type="button" class="p" onclick="window.print()">🖨️ Print</button>
 </div>
-<p class="note">Free printable math worksheets from Age 4 to Grade 3. Pick a level, then print (3 or 4 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
+<p class="note">Free printable math worksheets from Age 4 to Grade 4. Pick a level, then print (3 or 4 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
 <div id="out"></div>
 <script>
 /* ===== seeded random, so the same worksheet number always gives the same page ===== */
@@ -579,14 +579,62 @@ function grade3p(key){
   return [P1, P2, P3, P4];
 }
 
+/* ===== GRADE 4: MULTI-DIGIT MULTIPLY & LONG DIVISION ===== */
+const stackT = (xr, y, v, fill = "#000", size = 32) => `<text x="${xr}" y="${y}" text-anchor="end" font-family="Inter,sans-serif" font-weight="700" font-size="${size}" letter-spacing="4" fill="${fill}">${v}</text>`;
+function mul2x2(x, y, a, b, key){   // 2-digit × 2-digit with two partial-product lines
+  const R = x + 140, p1 = a * (b % 10), p2 = a * Math.floor(b / 10) * 10, rd = "#c0392b";
+  let s = stackT(R, y + 34, a) + stackT(R, y + 74, b) + `<text x="${x + 30}" y="${y + 74}" font-family="Inter,sans-serif" font-weight="700" font-size="32">×</text>` +
+    `<line x1="${x + 22}" y1="${y + 86}" x2="${R + 6}" y2="${y + 86}" stroke="#000" stroke-width="3"/>` +
+    `<line x1="${x + 40}" y1="${y + 124}" x2="${R + 6}" y2="${y + 124}" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="${x + 40}" y1="${y + 162}" x2="${R + 6}" y2="${y + 162}" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 4"/>` +
+    `<text x="${x + 30}" y="${y + 160}" font-family="Inter,sans-serif" font-weight="700" font-size="28">+</text><line x1="${x + 22}" y1="${y + 170}" x2="${R + 6}" y2="${y + 170}" stroke="#000" stroke-width="3"/>` +
+    `<rect x="${x + 40}" y="${y + 178}" width="${R - x - 34}" height="50" rx="6" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="6 4"/>`;
+  if (key) s += stackT(R, y + 118, p1, rd, 26) + stackT(R, y + 156, p2, rd, 26) + stackT(R, y + 216, a * b, rd);
+  return s;
+}
+function longDiv(x, y, n, d, key){   // divisor ) dividend with the answer box on top
+  const q = Math.floor(n / d), r = n % d, w = Math.max(String(n).length * 25 + 26, 140);
+  return `<rect x="${x + 58}" y="${y}" width="${Math.max(w, 116)}" height="44" rx="6" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="6 4"/>` +
+    (key ? `<text x="${x + 64}" y="${y + 33}" font-family="Inter,sans-serif" font-weight="800" font-size="26" fill="#c0392b">${q}${r ? ` R ${r}` : ""}</text>` : "") +
+    `<text x="${x + 44}" y="${y + 90}" text-anchor="end" font-family="Inter,sans-serif" font-weight="700" font-size="32">${d}</text>` +
+    `<path d="M${x + 50},${y + 54} Q${x + 62},${y + 76} ${x + 50},${y + 100}" fill="none" stroke="#000" stroke-width="3"/><line x1="${x + 50}" y1="${y + 54}" x2="${x + 58 + Math.max(w, 116)}" y2="${y + 54}" stroke="#000" stroke-width="3"/>` +
+    `<text x="${x + 64}" y="${y + 90}" font-family="Inter,sans-serif" font-weight="700" font-size="32" letter-spacing="4">${n}</text>`;
+}
+function mul1(x, y, a, b, key){   // stacked multi-digit × 1-digit with a wide answer box
+  const R = x + 150;
+  return stackT(R, y + 36, a) + stackT(R, y + 78, b) + `<text x="${x + 22}" y="${y + 78}" font-family="Inter,sans-serif" font-weight="700" font-size="32">×</text>` +
+    `<line x1="${x + 14}" y1="${y + 90}" x2="${R + 6}" y2="${y + 90}" stroke="#000" stroke-width="3"/>` +
+    `<rect x="${x + 18}" y="${y + 98}" width="${R - x - 12}" height="52" rx="6" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="6 4"/>` + (key ? stackT(R, y + 136, a * b, "#c0392b") : "");
+}
+function grade4m(key){
+  let m1 = ""; for (let i = 0; i < 12; i++) { const a = i < 8 ? ri(112, 989) : ri(1012, 4987), b = ri(3, 9), x = (i % 4) * 182, y = Math.floor(i / 4) * 175; m1 += mul1(x, y, a, b, key); }
+  const P1 = sheet("Multiplying by 1 Digit • Grade 4", "Multiply the ones, then the tens, then the hundreds. Carry what you regroup and add it to the next product.", sec("Multiply.") + svg(520, m1) + `<div class="grow"></div>`);
+  let m2 = ""; uniq(8, () => { let a, b; do { a = ri(13, 98); b = ri(12, 89); } while (a % 10 === 0 || b % 10 === 0); return [a, b]; }).forEach(([a, b], i) => { const x = (i % 4) * 182, y = Math.floor(i / 4) * 300; m2 += mul2x2(x, y, a, b, key); });
+  const P2 = sheet("Multiplying 2 Digits by 2 Digits • Grade 4", "Line 1: multiply by the ones digit. Line 2: multiply by the tens digit (write a 0 in the ones place first). Then add the two lines.",
+    sec("Multiply. Show both partial products.") + svg(560, m2) + `<div class="grow"></div>`);
+  let ld = ""; for (let i = 0; i < 9; i++) { const d = ri(2, 9), n = i < 3 ? ri(50, 99) : i < 6 ? ri(102, 999) : ri(1005, 4999), x = (i % 3) * 245, y = Math.floor(i / 3) * 235 + 4; ld += longDiv(x, y, n < d * 10 ? n + d * 10 : n, d, key); }
+  const P3 = sheet("Long Division • Grade 4", "Divide, multiply, subtract, bring down — repeat. The remainder (R) must be smaller than the divisor.", sec("Divide. Write any remainder with R.") + svg(700, ld) + `<div class="grow"></div>`);
+  const W4 = [() => { const a = ri(120, 480), b = ri(4, 9); return [`A theater has ${a} seats in each section. There are ${b} sections.|How many seats are there in all?`, a * b]; },
+    () => { const b = ri(25, 45), n = ri(4, 8) * b + ri(1, b - 1); return [`${n} students are going on a trip. Each bus holds ${b} students.|How many buses are needed?`, Math.ceil(n / b)]; },
+    () => { const k = ri(4, 8), q = ri(21, 99); return [`${k * q} stickers are shared equally among ${k} kids.|How many stickers does each kid get?`, q]; },
+    () => { const a = ri(12, 48), b = ri(12, 36); return [`A box holds ${a} crayons. A teacher buys ${b} boxes.|How many crayons does she buy?`, a * b]; },
+    () => { const d = ri(4, 9), n = ri(10, 30) * d + ri(1, d - 1); return [`${n} eggs are packed ${d} to a box. Only full boxes can be sold.|How many full boxes are there?`, Math.floor(n / d)]; },
+    () => { const a = ri(14, 28), b = ri(15, 30), c = ri(40, 150); return [`Tickets cost $${a} each. The class buys ${b} tickets and pays $${c} for a bus.|What is the total cost in dollars?`, a * b + c]; },
+    () => { const d = ri(3, 8), n = ri(20, 99) * d + ri(1, d - 1); return [`${n} cookies are shared equally by ${d} friends.|How many cookies are left over?`, n % d]; },
+    () => { const a = ri(125, 375), b = ri(3, 7), c = ri(100, 400); return [`A farm picks ${a} apples a day for ${b} days, then sells ${c}.|How many apples are left?`, a * b - c]; }];
+  let wp = ""; shuffle(W4.slice()).slice(0, 6).map(g => g()).forEach(([q, a], i) => { const y = i * 118;
+    wp += num(16, y + 26, `${i + 1}.`, 20) + lines2(40, y + 26, q, 18) + `<line x1="40" y1="${y + 106}" x2="560" y2="${y + 106}" stroke="#ddd" stroke-width="1"/>` + box(600, y + 40, 110, 58, a, key); });
+  const P4 = sheet("Word Problems • Grade 4", "Decide: multiply or divide? With a remainder, ask what the question wants — round up, drop it, or the remainder itself.", sec("Solve. Show your work.") + svg(710, wp) + `<div class="grow"></div>`);
+  return [P1, P2, P3, P4];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

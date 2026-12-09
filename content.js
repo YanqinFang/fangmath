@@ -287,7 +287,8 @@ const COURSES = [
     id: "grade7", group: "K–8", title: "Grade 7", short: "7", color: "#B7472A", cal: "grade7",
     blurb: "Rational numbers, proportions and percents, equations and inequalities, geometry, probability.",
     units: [
-      { title: "1. Operations with Rational Numbers", cal: { id: "grade7", weeks: [1, 4] }, lessons: [] },
+      { title: "1. Operations with Rational Numbers", cal: { id: "grade7", weeks: [1, 4] }, lessons: [], tools: [
+        { t: "Integer operations, operations with negative fractions & decimals · Grade 7", href: "practice/numbers.html?level=g7n", ic: "➖", tag: "Printable" } ] },
       { title: "2. Proportional Relationships & Percents", cal: { id: "grade7", weeks: [5, 10] }, lessons: [
         { title: "Graphing on the Coordinate Plane (Test Review)", grade: "7",
           notes: "materials/grade7/unit2/G7_Coordinate_Plane_Worksheet.pdf",
@@ -339,8 +340,10 @@ const COURSES = [
             { q: "Shrink a photo to $80\\%$, then to $80\\%$ again. The area is about what percent of the original?", choices: ["$64\\%$", "$60\\%$", "$41\\%$", "$80\\%$"], answer: 2, simpler: "Lengths: $0.8 \\times 0.8 = 0.64$. Area: $0.64 \\times 0.64$." },
             { q: "Raj earns $\\$500$ plus $7\\%$ of sales over $\\$5000$. He sold $\\$12{,}000$. Total pay?", answer: "990" }
           ] }
-      ] },
-      { title: "3. Expressions, Equations & Inequalities", cal: { id: "grade7", weeks: [11, 15] }, lessons: [] },
+      ], tools: [
+        { t: "Proportional tables, solving proportions, tax, discount, tip, percent change, interest · Grade 7", href: "practice/numbers.html?level=g7p", ic: "⚖️", tag: "Printable" } ] },
+      { title: "3. Expressions, Equations & Inequalities", cal: { id: "grade7", weeks: [11, 15] }, lessons: [], tools: [
+        { t: "Two-step equations, inequalities, equation word problems · Grade 7", href: "practice/numbers.html?level=g7e", ic: "🔤", tag: "Printable" } ] },
       { title: "4. Scale Drawings, Angles & Circles", cal: { id: "grade7", weeks: [16, 21] }, lessons: [
         { title: "First Steps in Trigonometry: Sine, Cosine & Tangent", grade: "7",
           notes: "materials/grade7/unit4/G7_Trig_First_Steps_Worksheet.pdf",

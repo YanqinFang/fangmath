@@ -960,14 +960,82 @@ function grade6i(key){
   return [P1, P2];
 }
 
+/* ===== GRADE 6: EXPRESSIONS & EQUATIONS, AREA & SURFACE AREA, STATISTICS ===== */
+const SUP = { 2: "²", 3: "³", 4: "⁴" }, sg = v => v < 0 ? `−${-v}` : `${v}`;
+function grade6e(key){
+  const EV = [() => { const a = ri(2, 9), b = ri(1, 12), x = ri(2, 9); return [`${a}x + ${b},  x = ${x}`, a * x + b]; }, () => { const x = ri(2, 9), b = ri(1, 9); return [`x² + ${b},  x = ${x}`, x * x + b]; },
+    () => { const a = ri(2, 5), e = ri(2, 3), b = ri(1, 20); return [`${a}${SUP[e]} − ${b}`, a ** e - b]; }, () => { const x = ri(2, 6), y = ri(2, 9), a = ri(2, 5); return [`${a}(x + y),  x = ${x}, y = ${y}`, a * (x + y)]; },
+    () => { const x = ri(3, 9), y = ri(1, x - 1); return [`x² − y²,  x = ${x}, y = ${y}`, x * x - y * y]; }, () => { const y = ri(2, 6), x = y * ri(2, 9), b = ri(1, 9); return [`x ÷ y + ${b},  x = ${x}, y = ${y}`, x / y + b]; },
+    () => { const a = ri(2, 4), b = ri(2, 3); return [`${a}${SUP[b]} + ${b}${SUP[a] || "²"}`, a ** b + b ** (SUP[a] ? a : 2)]; }, () => { const x = ri(2, 5); return [`2x³,  x = ${x}`, 2 * x ** 3]; }];
+  let ev = ""; EV.forEach((g, i) => { const [q, a] = g(); ev += hq((i % 2) * 370, Math.floor(i / 2) * 62, q, a, key, 80); });
+  const WR = [() => { const n = ri(3, 12); return [`${n} more than a number n`, `n + ${n}`]; }, () => { const n = ri(2, 9); return [`${n} times a number x`, `${n}x`]; }, () => { const n = ri(2, 15); return [`a number y decreased by ${n}`, `y − ${n}`]; }, () => { const n = ri(2, 9); return [`the quotient of a number p and ${n}`, `p ÷ ${n}`]; }];
+  let wr = ""; WR.forEach((g, i) => { const [q, a] = g(); wr += txt(6, i * 58 + 36, `${i + 1}.  ${q}`, 19) + box(470, i * 58 + 6, 250, 46, a, key).replace('font-size="36"', 'font-size="22"'); });
+  const EQ = [() => { const a = ri(2, 9), b = ri(2, 9); return [`${a}x + ${b * a}x`, `${a + b * a}x`]; }, () => { const a = ri(2, 6), b = ri(2, 9); return [`${a}(x + ${b})`, `${a}x + ${a * b}`]; },
+    () => { const a = ri(2, 9), b = ri(1, 9), c = ri(2, 9); return [`${a}y + ${b} + ${c}y`, `${a + c}y + ${b}`]; }, () => { const g = ri(2, 6), m = ri(2, 5), n = ri(1, 7); return [`${g * m}x + ${g * n} (factor)`, `${g}(${m}x + ${n})`]; }];
+  let eq = ""; EQ.forEach((g, i) => { const [q, a] = g(); eq += txt(6, i * 58 + 36, `${i + 1}.  ${q} =`, 20) + box(400, i * 58 + 6, 320, 46, a, key).replace('font-size="36"', 'font-size="22"'); });
+  const P1 = sheet("Expressions • Grade 6", "Evaluate: substitute the numbers, then follow the order of operations (exponents before × and ÷). Like terms have the same variable: 3x + 5x = 8x.",
+    sec("Evaluate.") + svg(250, ev) + sec("Write an expression.") + svg(234, wr) + sec("Write an equivalent expression.") + svg(234, eq) + `<div class="grow"></div>`);
+  let os = ""; for (let i = 0; i < 12; i++) { const x = ri(2, 20), a = ri(2, 12), t = i % 4, X = (i % 2) * 370, Y = Math.floor(i / 2) * 60;
+    const q = t === 0 ? `x + ${a} = ${x + a}` : t === 1 ? `x − ${a} = ${x}` : t === 2 ? `${a}x = ${a * x}` : `x ÷ ${a} = ${x}`, ans = t === 1 ? x + a : t === 3 ? x * a : x; os += hq(X, Y, `${q}  →  x =`, ans, key, 80); }
+  const IQ = [() => { const n = ri(5, 20); return [`at least ${n}`, `x ≥ ${n}`]; }, () => { const n = ri(5, 20); return [`less than ${n}`, `x < ${n}`]; }, () => { const n = ri(5, 20); return [`more than ${n}`, `x > ${n}`]; }, () => { const n = ri(5, 20); return [`no more than ${n}`, `x ≤ ${n}`]; }];
+  let iq = ""; IQ.forEach((g, i) => { const [q, a] = g(); iq += txt(6 + (i % 2) * 370, Math.floor(i / 2) * 58 + 36, `x is ${q}:`, 19) + box(220 + (i % 2) * 370, Math.floor(i / 2) * 58 + 6, 130, 46, a, key).replace('font-size="36"', 'font-size="22"'); });
+  let sv = ""; for (let i = 0; i < 2; i++) { const n = ri(4, 9), gt = i === 0, vals = shuffle([n - 2, n - 1, n, n + 1, n + 2, n + 3]), y = i * 70;
+    sv += txt(6, y + 36, `Circle the values that make  x ${gt ? ">" : "≤"} ${n}  true:`, 19) + vals.map((v, j) => num(380 + j * 56, y + 36, v, 24) + (key && (gt ? v > n : v <= n) ? ring(380 + j * 56, y + 28, 22, 20) : "")).join(""); }
+  const P2 = sheet("Equations & Inequalities • Grade 6", "Solve by doing the opposite operation to both sides: + undoes −, × undoes ÷. An inequality has many solutions.",
+    sec("Solve.") + svg(366, os) + sec("Write an inequality.") + svg(116, iq) + sec("Which values are solutions?") + svg(140, sv) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+function grade6a(key){
+  const UN = ["cm", "in", "ft", "m"][ri(0, 3)];
+  const SH = ["triangle", "parallelogram", "trapezoid", "triangle", "parallelogram", "trapezoid"];
+  let ar = ""; SH.forEach((k, i) => { const x = (i % 3) * 245 + 20, y = Math.floor(i / 3) * 220 + 20, W = 150, H = 90; let b = ri(4, 16), h = ri(3, 12), b2 = ri(2, b - 1), pts, area;
+    if (k === "triangle") { const top = x + ri(20, 130); pts = [[x, y + H], [x + W, y + H], [top, y]]; area = fracStr(b * h, 2); ar += `<line x1="${top}" y1="${y}" x2="${top}" y2="${y + H}" stroke="#555" stroke-dasharray="5 4"/>`; }
+    else if (k === "parallelogram") { pts = [[x, y + H], [x + W - 40, y + H], [x + W, y], [x + 40, y]]; area = b * h; ar += `<line x1="${x + 40}" y1="${y}" x2="${x + 40}" y2="${y + H}" stroke="#555" stroke-dasharray="5 4"/>`; }
+    else { pts = [[x, y + H], [x + W, y + H], [x + W - 35, y], [x + 35, y]]; area = fracStr((b + b2) * h, 2); ar += `<line x1="${x + 35}" y1="${y}" x2="${x + 35}" y2="${y + H}" stroke="#555" stroke-dasharray="5 4"/>` + lab(x + W / 2, y - 8, `${b2} ${UN}`); }
+    ar = `<polygon points="${polyPts(pts)}" fill="#e8eef7" stroke="#000" stroke-width="3"/>` + ar.slice(0) ;
+    ar += lab(x + (k === "parallelogram" ? 55 : W / 2), y + H + 22, `${b} ${UN}`) + lab((k === "triangle" ? pts[2][0] : x + (k === "parallelogram" ? 40 : 35)) + 6, y + H / 2 + 6, `${h} ${UN}`, "start") +
+      txt(x, y + H + 70, "A =", 18) + wbox(x + 38, y + H + 38, 110, area, key, 22) + txt(x + 154, y + H + 70, `sq ${UN}`, 15); });
+  const P1 = sheet("Area of Triangles & Quadrilaterals • Grade 6", "Triangle: A = ½ × b × h. Parallelogram: A = b × h. Trapezoid: A = ½ × (b₁ + b₂) × h. The height meets the base at a right angle. (Not drawn to scale.)",
+    sec("Find the area.") + svg(450, ar.replace(/^/, "")) + `<div class="grow"></div>`);
+  let sa = ""; uniq(3, () => [ri(2, 10), ri(2, 8), ri(2, 9)]).forEach(([l, w, h], i) => { const x = i * 245 + 40, y = 60;
+    sa += cuboid(x, y, 5, 3, 3, 22, false) + lab(x + 55, y + 90, `${l} ${UN}`) + lab(x + 147, y + 40, `${h} ${UN}`, "start") + lab(x + 10, y - 12, `${w} ${UN}`, "end") +
+      txt(x - 30, y + 140, "SA =", 18) + wbox(x + 14, y + 108, 90, 2 * (l * w + l * h + w * h), key, 24) + txt(x + 112, y + 140, `sq ${UN}`, 15); });
+  let fv = ""; for (let i = 0; i < 4; i++) { const l = ri(2, 6) * 2 + 1, w = ri(2, 6), h = ri(1, 4) * 2, x = (i % 2) * 370, y = Math.floor(i / 2) * 64;
+    fv += txt(x + 6, y + 38, `${fracStr(l, 2)} × ${w} × ${fracStr(h, 2)} ${UN}`, 20) + wbox(x + 210, y + 4, 110, fracStr(l * w * h, 4), key, 22) + txt(x + 326, y + 38, `${UN}³`, 15); }
+  const P2 = sheet("Surface Area & Volume • Grade 6", "Surface area: add the areas of all 6 faces, SA = 2(lw + lh + wh). Volume with fractions still uses V = l × w × h.",
+    sec("Find the surface area of each box.") + svg(260, sa) + sec("Find the volume (l × w × h).") + svg(130, fv) +
+    sec("Remember:") + svg(90, txt(6, 30, "A net is the box unfolded flat: 3 pairs of matching rectangles.", 18) + txt(6, 64, "Volume is in cubic units (cm³); surface area is in square units (cm²).", 18)) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+function grade6s(key){
+  const meanSet = n => { let v; do { v = [...Array(n)].map(() => ri(2, 30)); } while (v.reduce((a, b) => a + b, 0) % n); return v; };
+  const med = a => { const s = a.slice().sort((p, q) => p - q), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const mode = a => { const c = {}; a.forEach(v => c[v] = (c[v] || 0) + 1); const mx = Math.max(...Object.values(c)); return mx < 2 ? "none" : Object.keys(c).filter(k => c[k] === mx).join(", "); };
+  let st = ""; for (let i = 0; i < 3; i++) { let v = meanSet([7, 8, 9][i]); if (i < 2) v[ri(0, v.length - 1)] = v[0]; while (v.reduce((a, b) => a + b, 0) % v.length) v[1]++;
+    const y = i * 150; st += txt(6, y + 28, `Data: ${v.join(", ")}`, 20);
+    [["Mean", v.reduce((a, b) => a + b, 0) / v.length], ["Median", med(v)], ["Mode", mode(v)], ["Range", Math.max(...v) - Math.min(...v)]].forEach(([l, a], j) => st += txt(6 + j * 182, y + 74, l, 17) + box(6 + j * 182, y + 84, 150, 46, a, key).replace('font-size="36"', 'font-size="22"')); }
+  const P1 = sheet("Mean, Median, Mode & Range • Grade 6", "Mean: add, then divide by how many. Median: the middle number in order (average the two middles if even). Mode: most often. Range: greatest − least.",
+    sec("Find each measure. Put the data in order first!") + svg(450, st) + `<div class="grow"></div>`);
+  let bp = ""; for (let i = 0; i < 2; i++) { const v = [...Array(11)].map(() => ri(2, 48)).sort((p, q) => p - q), mn = v[0], q1 = v[2], m = v[5], q3 = v[8], mx = v[10], y = i * 300;
+    bp += txt(6, y + 26, `Data: ${shuffle(v.slice()).join(", ")}`, 18);
+    [["Min", mn], ["Q1", q1], ["Median", m], ["Q3", q3], ["Max", mx], ["IQR", q3 - q1]].forEach(([l, a], j) => bp += txt(6 + j * 121, y + 68, l, 16) + box(6 + j * 121, y + 76, 100, 44, a, key).replace('font-size="36"', 'font-size="22"'));
+    const X = vv => 30 + vv * 13.6, ly = y + 250; bp += `<line x1="20" y1="${ly}" x2="710" y2="${ly}" stroke="#000" stroke-width="2"/>`;
+    for (let t = 0; t <= 50; t += 5) bp += `<line x1="${X(t)}" y1="${ly - 6}" x2="${X(t)}" y2="${ly + 6}" stroke="#000" stroke-width="1.5"/>` + num(X(t), ly + 24, t, 13);
+    if (key) { const yy = ly - 60; bp += `<rect x="${X(q1)}" y="${yy - 22}" width="${X(q3) - X(q1)}" height="44" fill="#f2b8b0" stroke="${RD}" stroke-width="2.5"/>` + [mn, m, mx].map(t => `<line x1="${X(t)}" y1="${yy - (t === m ? 22 : 12)}" x2="${X(t)}" y2="${yy + (t === m ? 22 : 12)}" stroke="${RD}" stroke-width="2.5"/>`).join("") +
+      `<line x1="${X(mn)}" y1="${yy}" x2="${X(q1)}" y2="${yy}" stroke="${RD}" stroke-width="2.5"/><line x1="${X(q3)}" y1="${yy}" x2="${X(mx)}" y2="${yy}" stroke="${RD}" stroke-width="2.5"/>`; } }
+  const P2 = sheet("Box Plots • Grade 6", "Order the 11 values. Median = 6th value. Q1 = median of the lower 5 (3rd value). Q3 = median of the upper 5 (9th value). IQR = Q3 − Q1. Then draw the box plot.",
+    sec("Find the five-number summary and draw a box plot.") + svg(600, bp) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g }, g6n:{ label:"Gr 6 · Numbers & Fraction Division", fn:grade6n }, g6r:{ label:"Gr 6 · Ratios, Rates & Percents", fn:grade6r }, g6i:{ label:"Gr 6 · Integers & Coordinates", fn:grade6i } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g }, g6n:{ label:"Gr 6 · Numbers & Fraction Division", fn:grade6n }, g6r:{ label:"Gr 6 · Ratios, Rates & Percents", fn:grade6r }, g6i:{ label:"Gr 6 · Integers & Coordinates", fn:grade6i }, g6e:{ label:"Gr 6 · Expressions & Equations", fn:grade6e }, g6a:{ label:"Gr 6 · Area & Surface Area", fn:grade6a }, g6s:{ label:"Gr 6 · Statistics", fn:grade6s } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

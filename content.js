@@ -234,7 +234,8 @@ const COURSES = [
     id: "grade5", group: "K–8", title: "Grade 5", short: "5", color: "#3D9A50", cal: "grade5",
     blurb: "Decimals, all four fraction operations, volume, and the coordinate plane.",
     units: [
-      { title: "1. Place Value & Decimals", cal: { id: "grade5", weeks: [1, 4] }, lessons: [] },
+      { title: "1. Place Value & Decimals", cal: { id: "grade5", weeks: [1, 4] }, lessons: [], tools: [
+        { t: "Decimal place value, rounding, adding, subtracting, multiplying & dividing decimals · Grade 5", href: "practice/numbers.html?level=g5d", ic: "🔢", tag: "Printable" } ] },
       { title: "2. Multi-Digit & Decimal Operations", cal: { id: "grade5", weeks: [5, 10] }, lessons: [
         { title: "Area of Rectangles: 2-Digit × 2-Digit", grade: "5",
           worksheet: "materials/grade5/unit2/G5_Area_of_Rectangles_Worksheet.pdf", bw: true,
@@ -251,9 +252,12 @@ const COURSES = [
             { q: "A rectangle has area $234$ cm$^2$ and width $13$ cm. How long is it?", answer: "18", simpler: "Which number times $13$ makes $234$? Try $18$." },
             { q: "Find the area of a rectangle $17$ cm by $18$ cm (in cm$^2$).", answer: "306" }
           ] }
-      ] },
-      { title: "3. Adding & Subtracting Fractions", cal: { id: "grade5", weeks: [11, 15] }, lessons: [] },
-      { title: "4. Multiplying & Dividing Fractions", cal: { id: "grade5", weeks: [16, 20] }, lessons: [] },
+      ], tools: [
+        { t: "Decimal place value, rounding, adding, subtracting, multiplying & dividing decimals · Grade 5", href: "practice/numbers.html?level=g5d", ic: "🔢", tag: "Printable" } ] },
+      { title: "3. Adding & Subtracting Fractions", cal: { id: "grade5", weeks: [11, 15] }, lessons: [], tools: [
+        { t: "Adding & subtracting unlike fractions, multiplying fractions, dividing unit fractions · Grade 5", href: "practice/numbers.html?level=g5f", ic: "🍕", tag: "Printable" } ] },
+      { title: "4. Multiplying & Dividing Fractions", cal: { id: "grade5", weeks: [16, 20] }, lessons: [], tools: [
+        { t: "Adding & subtracting unlike fractions, multiplying fractions, dividing unit fractions · Grade 5", href: "practice/numbers.html?level=g5f", ic: "🍕", tag: "Printable" } ] },
       { title: "5. Measurement, Data & Volume", cal: { id: "grade5", weeks: [21, 26] }, lessons: [] },
       { title: "6. Expressions, Patterns & Geometry", cal: { id: "grade5", weeks: [27, 31] }, lessons: [] },
     ],

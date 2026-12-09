@@ -219,8 +219,11 @@ const COURSES = [
           ] },
       ], tools: [
         { t: "Multiplying by 1 digit and 2 digits, long division, word problems · Grade 4", href: "practice/numbers.html?level=g4m", ic: "➗", tag: "Printable" } ] },
-      { title: "3. Factors, Patterns & Equivalent Fractions", cal: { id: "grade4", weeks: [11, 15] }, lessons: [] },
-      { title: "4. Fraction Operations & Decimals", cal: { id: "grade4", weeks: [16, 21] }, lessons: [] },
+      { title: "3. Factors, Patterns & Equivalent Fractions", cal: { id: "grade4", weeks: [11, 15] }, lessons: [], tools: [
+        { t: "Factors & multiples, prime or composite, number patterns · Grade 4", href: "practice/numbers.html?level=g4k", ic: "🔍", tag: "Printable" },
+        { t: "Equivalent fractions, adding & subtracting fractions, tenths & hundredths · Grade 4", href: "practice/numbers.html?level=g4f", ic: "🍕", tag: "Printable" } ] },
+      { title: "4. Fraction Operations & Decimals", cal: { id: "grade4", weeks: [16, 21] }, lessons: [], tools: [
+        { t: "Equivalent fractions, adding & subtracting fractions, tenths & hundredths · Grade 4", href: "practice/numbers.html?level=g4f", ic: "🍕", tag: "Printable" } ] },
       { title: "5. Measurement & Data", cal: { id: "grade4", weeks: [22, 25] }, lessons: [] },
       { title: "6. Angles, Lines & Shapes", cal: { id: "grade4", weeks: [26, 31] }, lessons: [] },
     ],

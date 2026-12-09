@@ -688,14 +688,96 @@ function grade4k(key){
   return [P1, P2];
 }
 
+/* ===== GRADE 4: MEASUREMENT & DATA, ANGLES & LINES ===== */
+const RD = "#c0392b", wbox = (x, y, w, v, key, fs = 26) => box(x, y, w, 50, v, key).replace('font-size="36"', `font-size="${fs}"`);
+const mixedStr = q => { const w = Math.floor(q / 4), r = q % 4, fr = ["", "1/4", "1/2", "3/4"][r]; return w && fr ? `${w} ${fr}` : w ? `${w}` : fr; };
+function grade4d(key){
+  const CV = [["ft", "in", 12], ["yd", "ft", 3], ["yd", "in", 36], ["hr", "min", 60], ["min", "sec", 60], ["m", "cm", 100], ["km", "m", 1000], ["kg", "g", 1000], ["lb", "oz", 16], ["gal", "qt", 4], ["qt", "pt", 2], ["day", "hr", 24]];
+  let cv = ""; shuffle(CV.slice()).slice(0, 12).forEach(([big, sm, k], i) => { const n = ri(2, 9), x = (i % 3) * 245, y = Math.floor(i / 3) * 66;
+    cv += txt(x + 6, y + 38, `${n} ${big} =`, 21) + wbox(x + 92, y + 4, 92, n * k, key) + txt(x + 192, y + 38, sm, 19); });
+  let mx = ""; [["ft", "in", 12], ["hr", "min", 60], ["lb", "oz", 16], ["yd", "ft", 3]].forEach(([big, sm, k], i) => { const a = ri(2, 7), b = ri(1, k - 1), x = (i % 2) * 370, y = Math.floor(i / 2) * 66;
+    mx += txt(x + 6, y + 38, `${a} ${big} ${b} ${sm} =`, 21) + wbox(x + 170, y + 4, 100, a * k + b, key) + txt(x + 280, y + 38, sm, 19); });
+  const P1 = sheet("Converting Units • Grade 4", "Big unit → small unit: multiply by how many small units fit in one big unit.",
+    sec("Convert.") + svg(264, cv) + sec("Change to the smaller unit only.") + svg(132, mx) +
+    sec("Remember the facts:") + svg(150, [["1 foot", "12 inches"], ["1 yard", "3 feet"], ["1 hour", "60 minutes"], ["1 meter", "100 centimeters"], ["1 kilogram", "1,000 grams"], ["1 pound", "16 ounces"], ["1 gallon", "4 quarts"], ["1 quart", "2 pints"]]
+      .map(([a, b], i) => txt((i % 2) * 370 + 10, Math.floor(i / 2) * 36 + 26, `${a} = ${b}`, 18)).join("")) + `<div class="grow"></div>`);
+  const UN = ["ft", "m", "in", "cm"][ri(0, 3)];
+  let ap = ""; uniq(4, () => [ri(3, 15), ri(2, 9)]).forEach(([l, w], i) => { const x = (i % 2) * 370, y = Math.floor(i / 2) * 190;
+    ap += `<rect x="${x + 60}" y="${y + 12}" width="150" height="80" fill="#e8eef7" stroke="#000" stroke-width="3"/>` + lab(x + 135, y + 114, `${l} ${UN}`) + lab(x + 52, y + 58, `${w} ${UN}`, "end") +
+      txt(x + 224, y + 44, "A =", 18) + wbox(x + 262, y + 12, 70, l * w, key) + txt(x + 224, y + 108, "P =", 18) + wbox(x + 262, y + 76, 70, 2 * (l + w), key) + txt(x + 60, y + 160, `A in sq ${UN}, P in ${UN}`, 14); });
+  let ms = ""; for (let i = 0; i < 3; i++) { const w = ri(3, 9), l = ri(w + 1, 14), y = i * 70, byA = i < 2;
+    ms += txt(6, y + 38, byA ? `A rectangle has an area of ${l * w} sq ${UN}. Its width is ${w} ${UN}. How long is it?` : `A rectangle has a perimeter of ${2 * (l + w)} ${UN}. Its width is ${w} ${UN}. How long is it?`, 17) + wbox(620, y + 6, 90, l, key); }
+  const P2 = sheet("Area & Perimeter Formulas • Grade 4", "Area A = length × width (square units). Perimeter P = 2 × length + 2 × width, or add all four sides.",
+    sec("Find the area (A) and the perimeter (P).") + svg(370, ap) + sec("Find the missing length.") + svg(210, ms) + `<div class="grow"></div>`);
+  const thing = ["pencils", "leaves", "ribbons", "crayons", "seashells"][ri(0, 4)];
+  let cnt; do { cnt = [0, 1, 2, 3, 4].map(() => ri(0, 5)); } while (cnt.reduce((a, b) => a + b, 0) < 10 || cnt.reduce((a, b) => a + b, 0) > 15 || new Set(cnt).size < 4 || cnt.filter(c => c > 0).length < 4);
+  const data = shuffle(cnt.flatMap((c, i) => Array(c).fill(4 + i)));
+  let lp = txt(6, 24, `Lengths of ${data.length} ${thing} (in inches):`, 18) + txt(6, 56, data.slice(0, 8).map(mixedStr).join(",   "), 20) + txt(6, 86, data.slice(8).map(mixedStr).join(",   "), 20);
+  lp += `<line x1="60" y1="300" x2="680" y2="300" stroke="#000" stroke-width="2.5"/>`;
+  for (let i = 0; i <= 4; i++) { const x = 90 + i * 140; lp += `<line x1="${x}" y1="290" x2="${x}" y2="310" stroke="#000" stroke-width="2.5"/>` + num(x, 336, mixedStr(4 + i), 18);
+    if (key) for (let k = 0; k < cnt[i]; k++) lp += num(x, 280 - k * 34, "✕", 26, `fill="${RD}"`); }
+  const used = cnt.map((c, i) => [c, i]).filter(([c]) => c > 0), mxI = cnt.indexOf(Math.max(...cnt)), lo = used[0][1], hi = used[used.length - 1][1], pk = used[ri(0, used.length - 1)][1];
+  const P3 = sheet("Line Plots • Grade 4", "Make one ✕ above the number line for each measurement. Stack the ✕s for numbers that repeat.",
+    svg(350, lp) + sec("Use your line plot.") + svg(262, questions([[`How many ${thing} are ${mixedStr(4 + pk)} inches long?`, cnt[pk]], ["Which length is the most common?", mixedStr(4 + mxI) + " in", 130],
+      ["Longest minus shortest: how many inches?", mixedStr(hi - lo) || "0", 110], [`How many ${thing} are longer than 1 1/2 inches?`, cnt[3] + cnt[4]]], 0, key)) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+function angleRays(cx, cy, r, a0, deg, arc = 26){   // two rays from (cx,cy); angles in degrees, counter-clockwise from the right
+  const P = a => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)], [x1, y1] = P(a0), [x2, y2] = P(a0 + deg);
+  const A = a => [cx + arc * Math.cos(a * Math.PI / 180), cy - arc * Math.sin(a * Math.PI / 180)], [p, q] = A(a0), [u, v] = A(a0 + deg);
+  return `<line x1="${cx}" y1="${cy}" x2="${f(x1)}" y2="${f(y1)}" stroke="#000" stroke-width="3" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${f(x2)}" y2="${f(y2)}" stroke="#000" stroke-width="3" stroke-linecap="round"/>` +
+    (deg === 90 ? `<path d="M${f(cx + 16 * Math.cos(a0 * Math.PI / 180))},${f(cy - 16 * Math.sin(a0 * Math.PI / 180))} l${f(16 * Math.cos((a0 + 90) * Math.PI / 180))},${f(-16 * Math.sin((a0 + 90) * Math.PI / 180))} l${f(-16 * Math.cos(a0 * Math.PI / 180))},${f(16 * Math.sin(a0 * Math.PI / 180))}" fill="none" stroke="#000" stroke-width="2"/>`
+      : `<path d="M${f(p)},${f(q)} A${arc},${arc} 0 ${deg > 180 ? 1 : 0} 0 ${f(u)},${f(v)}" fill="none" stroke="#000" stroke-width="2"/>`) + `<circle cx="${cx}" cy="${cy}" r="4" fill="#000"/>`;
+}
+function protractor(cx, cy, R){ let s = `<path d="M${cx - R},${cy} A${R},${R} 0 0 1 ${cx + R},${cy} Z" fill="#f4f7fb" stroke="#555" stroke-width="1.5"/>`;
+  for (let d = 0; d <= 180; d += 5) { const a = d * Math.PI / 180, l = d % 10 ? 6 : 12; s += `<line x1="${f(cx + R * Math.cos(a))}" y1="${f(cy - R * Math.sin(a))}" x2="${f(cx + (R - l) * Math.cos(a))}" y2="${f(cy - (R - l) * Math.sin(a))}" stroke="#555" stroke-width="1"/>`;
+    if (d % 30 === 0) s += `<text x="${f(cx + (R - 24) * Math.cos(a))}" y="${f(cy - (R - 24) * Math.sin(a) + 4)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#555">${d}</text>`; }
+  return s; }
+function grade4a(key){
+  const TY = d => d < 90 ? "acute" : d === 90 ? "right" : d < 180 ? "obtuse" : "straight";
+  let ty = ""; shuffle([ri(2, 8) * 10 - 5 + 5, 90, ri(10, 17) * 10, ri(3, 8) * 10, 180, ri(10, 16) * 10 + 5]).forEach((d, i) => { const x = (i % 3) * 245, y = Math.floor(i / 3) * 170;
+    ty += angleRays(x + 70, y + 100, 80, ri(0, 3) * 10 * (d === 180 ? 0 : 1), d) + wbox(x + 70, y + 112, 120, TY(d), key, 22); });
+  let pm = ""; uniq(4, () => [ri(3, 33) * 5]).forEach(([d], i) => { const cx = (i % 2) * 370 + 175, cy = Math.floor(i / 2) * 185 + 130;
+    pm += protractor(cx, cy, 120) + angleRays(cx, cy, 140, 0, d, 20) + txt(cx - 150, cy + 38, "Angle =", 17) + wbox(cx - 80, cy + 8, 80, `${d}°`, key, 24); });
+  const P1 = sheet("Angles • Grade 4", "Acute: less than 90°. Right: exactly 90° (a square corner). Obtuse: between 90° and 180°. Straight: 180°. On a protractor, start at 0 on the bottom ray and count up.",
+    sec("Name each angle: acute, right, obtuse or straight.") + svg(340, ty) + sec("Read the protractor.") + svg(380, pm) + `<div class="grow"></div>`);
+  let ma = ""; for (let i = 0; i < 4; i++) { const whole = i < 2 ? 90 : 180, a = ri(4, whole / 5 - 4) * 5, cx = (i % 2) * 370 + 175, cy = Math.floor(i / 2) * 180 + 116;
+    ma += angleRays(cx, cy, 120, 0, whole, 22) + angleRays(cx, cy, 120, 0, a, 40) + lab(cx + 62 * Math.cos(a / 2 * Math.PI / 180), cy - 62 * Math.sin(a / 2 * Math.PI / 180) + 6, `${a}°`) +
+      lab(cx + 62 * Math.cos((a + whole) / 2 * Math.PI / 180), cy - 62 * Math.sin((a + whole) / 2 * Math.PI / 180) + 6, "?") + txt(cx - 150, cy + 44, `whole = ${whole}°`, 16) + txt(cx - 10, cy + 44, "? =", 18) + wbox(cx + 26, cy + 14, 80, `${whole - a}°`, key, 22); }
+  const LN = ["parallel", "perpendicular", "intersecting"];
+  let ln = ""; shuffle([0, 1, 2, 0, 1, 2]).forEach((t, i) => { const cx = (i % 3) * 245 + 112, cy = Math.floor(i / 3) * 180 + 56, a = ri(0, 5) * 30 * Math.PI / 180, L = 52;
+    const seg = (ang, ox, oy) => `<line x1="${f(cx + ox - L * Math.cos(ang))}" y1="${f(cy + oy + L * Math.sin(ang))}" x2="${f(cx + ox + L * Math.cos(ang))}" y2="${f(cy + oy - L * Math.sin(ang))}" stroke="#000" stroke-width="3" stroke-linecap="round"/>`;
+    ln += t === 0 ? seg(a, -22 * Math.sin(a), -22 * Math.cos(a)) + seg(a, 22 * Math.sin(a), 22 * Math.cos(a)) : seg(a, 0, 0) + seg(a + (t === 1 ? Math.PI / 2 : Math.PI / 4), 0, 0);
+    ln += wbox(cx - 85, cy + 64, 170, LN[t], key, 18); });
+  const P2 = sheet("Angle Puzzles & Lines • Grade 4", "Angles that make a right angle add to 90°; angles on a straight line add to 180°. Parallel lines never meet. Perpendicular lines meet at a right angle.",
+    sec("Find the missing angle.") + svg(360, ma) + sec("Parallel, perpendicular or intersecting?") + svg(360, ln) + `<div class="grow"></div>`);
+  const SH = [["square", 4], ["rectangle", 2], ["triangle", 3], ["trapezoid", 1], ["hexagon", 6], ["parallelogram", 0], ["kite", 1], ["pentagon", 5]];
+  let sy = ""; shuffle(SH.slice()).slice(0, 6).forEach(([k, n], i) => { const cx = (i % 3) * 245 + 112, cy = Math.floor(i / 3) * 200 + 70, r = 54;
+    let pts; const reg = m => [...Array(m)].map((_, j) => { const a = -Math.PI / 2 + j * 2 * Math.PI / m + (m % 2 ? 0 : Math.PI / m); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+    if (k === "square") pts = reg(4); else if (k === "triangle") pts = reg(3); else if (k === "hexagon") pts = reg(6); else if (k === "pentagon") pts = reg(5);
+    else if (k === "rectangle") pts = [[cx - 70, cy - 36], [cx + 70, cy - 36], [cx + 70, cy + 36], [cx - 70, cy + 36]];
+    else if (k === "trapezoid") pts = [[cx - 70, cy + 36], [cx + 70, cy + 36], [cx + 36, cy - 36], [cx - 36, cy - 36]];
+    else if (k === "parallelogram") pts = [[cx - 70, cy + 36], [cx + 36, cy + 36], [cx + 70, cy - 36], [cx - 36, cy - 36]];
+    else pts = [[cx, cy - 56], [cx + 40, cy - 16], [cx, cy + 56], [cx - 40, cy - 16]];
+    sy += `<polygon points="${polyPts(pts)}" fill="#e8eef7" stroke="#000" stroke-width="3"/>`;
+    if (key && n) { const ang = k === "rectangle" ? [0, 90] : (k === "trapezoid" || k === "kite") ? [90] : [...Array(n)].map((_, j) => 90 + j * 180 / n);
+      ang.forEach(a => { const t = a * Math.PI / 180, L = 74; sy += `<line x1="${f(cx - L * Math.cos(t))}" y1="${f(cy - L * Math.sin(t))}" x2="${f(cx + L * Math.cos(t))}" y2="${f(cy + L * Math.sin(t))}" stroke="${RD}" stroke-width="2" stroke-dasharray="6 4"/>`; }); }
+    sy += txt(cx - 100, cy + 118, "lines of symmetry:", 16) + wbox(cx + 46, cy + 86, 56, n, key, 24); });
+  let tr = ""; shuffle([["right", [[0, 0], [150, 0], [0, -100]]], ["acute", [[0, 0], [150, 0], [70, -110]]], ["obtuse", [[0, 0], [170, 0], [-60, -70]]]]).forEach(([t, p], i) => { const x = i * 245 + 50, y = 140;
+    tr += `<polygon points="${polyPts(p.map(([a, b]) => [x + a, y + b]))}" fill="#e8eef7" stroke="#000" stroke-width="3"/>` + wbox(x - 10, y + 18, 140, t, key, 20); });
+  const P3 = sheet("Symmetry & Triangles • Grade 4", "A line of symmetry folds a shape into two matching halves. Name a triangle by its biggest angle: right, acute (all angles less than 90°) or obtuse.",
+    sec("Draw the lines of symmetry. How many are there?") + svg(410, sy) + sec("Is the triangle right, acute or obtuse?") + svg(210, tr) + `<div class="grow"></div>`);
+  return [P1, P2, P3];
+}
+
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f } };
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");

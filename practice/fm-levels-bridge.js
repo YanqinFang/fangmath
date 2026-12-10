@@ -1327,3 +1327,47 @@
   window.fmCertificate = () => certificate();      // for checking in the browser console
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
 })();
+
+/* ---------- Hide / show the chapter list (left sidebar) ----------
+   Wide screens only: a small "Hide" button at the top of the chapter list,
+   and a "Chapters" button at the bottom-left to bring it back. The choice is
+   remembered in this browser (localStorage "fm-side-hidden").
+   ------------------------------------------------------------------ */
+(function () {
+  if (window.__fmSideToggle) return; window.__fmSideToggle = 1;
+  const KEY = "fm-side-hidden";
+  const get = () => { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
+  const put = v => { try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {} };
+  const css = document.createElement("style");
+  css.textContent =
+    ".fm-side-hide,.fm-side-show{display:none}" +
+    "@media (min-width:720px){" +
+      "html.fm-side-off .wrap{grid-template-columns:minmax(0,1fr)!important}" +
+      "html.fm-side-off .wrap>.chapters{display:none!important}" +
+      ".fm-side-hide{display:block;position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:999px;" +
+        "border:1px solid var(--line,#E8E2D8);background:var(--surface,#fff);color:var(--muted,#5B6474);" +
+        "font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer}" +
+      ".fm-side-hide:hover{color:var(--navy,#1F3A68);background:var(--bg,#FBF8F3)}" +
+      "html.fm-side-off .fm-side-show{display:block;position:fixed;left:14px;bottom:14px;z-index:55;padding:9px 14px;" +
+        "border-radius:999px;border:1px solid var(--line,#E8E2D8);background:var(--surface,#fff);color:var(--navy,#1F3A68);" +
+        "font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(22,35,59,.12)}" +
+      ".fm-side-show:hover{background:var(--bg,#FBF8F3)}" +
+    "}" +
+    "@media print{.fm-side-hide,.fm-side-show{display:none!important}}";
+  document.head.appendChild(css);
+  const start = () => {
+    const side = document.querySelector(".wrap > .chapters");
+    if (!side || document.querySelector(".fm-side-hide")) return;
+    if (getComputedStyle(side).position === "static") side.style.position = "relative";
+    const mk = (cls, text, title) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.title = title; return b; };
+    const hide = mk("fm-side-hide", "‹ Hide", "Hide the chapter list");
+    const show = mk("fm-side-show", "☰ Chapters", "Show the chapter list");
+    const set = off => { document.documentElement.classList.toggle("fm-side-off", off); put(off); };
+    hide.addEventListener("click", () => set(true));
+    show.addEventListener("click", () => set(false));
+    side.appendChild(hide);
+    document.body.appendChild(show);
+    document.documentElement.classList.toggle("fm-side-off", get());
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

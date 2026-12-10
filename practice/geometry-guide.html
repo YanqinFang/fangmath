@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry Course Guide — FangMath</title>
+<meta name="description" content="Read this first: the symbols, postulates, theorems and kinds of proof used all year in FangMath Geometry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+:root{--bg:#FBF8F3;--surface:#FFFFFF;--ink:#16233B;--muted:#5B6474;--faint:#8C93A0;--line:#E8E2D8;--navy:#1F3A68;--teal:#0F7C7C;--teal-soft:#DDF0EE;--gold:#C9962B;--gold-soft:#FBF1DC;--radius:18px;--shadow:0 8px 26px rgba(22,35,59,.07)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55}
+a{color:var(--teal)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--ink);line-height:1.2}
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--teal)}
+.back{margin-left:auto;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:700}
+h1{font-size:40px;margin:6px 0 8px}
+.lead{color:var(--muted);font-size:17px;max-width:720px;margin:0 0 16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.btn{display:inline-block;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--navy);cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.toc a{display:block;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin:0 0 22px}
+section.card>h2{font-size:28px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px}
+h3{font-size:19px;margin:20px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+table.sy th:nth-child(1){width:24%}table.sy th:nth-child(2){width:22%}table.sy th.ph{width:150px}
+table.mk th:nth-child(1){width:24%}table.mk th.ph{width:170px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:700}
+td.sym{white-space:nowrap;font-size:17px}
+td.pic svg{display:block}
+.ch{white-space:nowrap;color:var(--faint);font-size:13px;font-weight:600}
+.note{border-left:4px solid var(--gold);background:var(--gold-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box h4{margin:0 0 6px;font-size:15px}
+.box ul{margin:0;padding-left:18px}
+.yes h4{color:#1E7A45}.no h4{color:#B3261E}
+ul.thm{list-style:none;padding:0;margin:0}
+ul.thm li{padding:7px 0;border-bottom:1px dashed var(--line)}
+ul.thm b{color:var(--navy)}
+ul.sub-list{margin:4px 0 0;padding-left:20px}ul.sub-list li{border:0;padding:2px 0}
+.proof{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.proof h3{margin:0 0 4px}
+.proof .when{color:var(--muted);margin:0 0 8px}
+.proof table td:first-child{width:52%}
+.map{list-style:none;padding:0;margin:0;counter-reset:none}
+.map li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.map .n{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.map a.t{font-weight:700;color:var(--ink);text-decoration:none;font-size:17px}
+.map p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.map .why{color:var(--ink);font-size:15px}
+footer{color:var(--faint);font-size:13px;text-align:center;padding:10px 0 30px}
+@media (max-width:700px){h1{font-size:30px}.two{grid-template-columns:1fr}section.card{padding:16px}td.pic{display:none}}
+/* Printing: ink-saving, black on white, no filled bars or shadows */
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;color:#000;font-size:11pt}
+  header.top,.actions,.toc,footer{display:none!important}
+  main{padding:0;max-width:none}
+  h1{font-size:24pt}
+  section.card{box-shadow:none;border:none;padding:0;margin:0 0 14pt;break-inside:auto}
+  section.card>h2{font-size:17pt;border-bottom:1.5pt solid #000;padding-bottom:3pt}
+  .note{background:none!important;border:1pt solid #000;border-left-width:3pt}
+  .map .n{background:none!important;color:#000;border:1pt solid #000}
+  th,td{border-bottom:.5pt solid #999;padding:4pt 6pt}
+  table.sy th.ph,table.mk th.ph{width:110px}
+  h3{margin:10pt 0 4pt}
+  tr,.proof,.box,.map li,ul.thm li{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+  .yes h4,.no h4,ul.thm b{color:#000}
+  .kicker,.sub,.ch,th,.proof .when,.map p{color:#333}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../index.html#/">Fang<span>Math</span></a>
+  <a class="back" href="geometry-levels.html">← Back to Geometry lessons</a>
+</div></header>
+
+<main>
+  <div class="kicker">Geometry · Read this first</div>
+  <h1>Geometry Course Guide</h1>
+  <p class="lead">Everything you will use all year, in one place: how to write and read the symbols, the postulates and theorems, and the kinds of proof. Keep it next to you, or print it for your binder.</p>
+  <div class="actions">
+    <a class="btn primary" href="geometry-levels.html#ch1-learn">Start Chapter 1 →</a>
+    <button class="btn" type="button" onclick="window.print()">🖨 Print this guide</button>
+  </div>
+  <ul class="toc">
+    <li><a href="#symbols">1 · Symbols &amp; notation</a></li>
+    <li><a href="#diagrams">2 · Reading a diagram</a></li>
+    <li><a href="#postulates">3 · Postulates</a></li>
+    <li><a href="#theorems">4 · Key theorems</a></li>
+    <li><a href="#proofs">5 · Kinds of proof</a></li>
+    <li><a href="#map">6 · Course map</a></li>
+  </ul>
+
+  <!-- 1. SYMBOLS -->
+  <section class="card" id="symbols">
+    <h2>1 · Symbols &amp; notation</h2>
+    <p class="sub">Geometry has its own shorthand. Learn to write each symbol and to say it out loud.</p>
+
+    <h3>Points, lines and planes</h3>
+    <table class="sy">
+      <tr><th>Write</th><th>Say</th><th>What it means</th><th class="ph">Picture</th></tr>
+      <tr><td class="sym">$A$</td><td>point $A$</td><td>A location. Points are named with one capital letter.</td>
+        <td class="pic"><svg width="120" height="30" viewBox="0 0 120 30"><circle cx="60" cy="16" r="3.5" fill="#16233B"/><text x="66" y="12" font-size="12" font-style="italic">A</text></svg></td></tr>
+      <tr><td class="sym">$\overleftrightarrow{AB}$</td><td>line $AB$</td><td>Goes on forever in both directions. Arrows on both ends. (Also named with one lowercase letter, like line $\ell$.)</td>
+        <td class="pic"><svg width="120" height="30" viewBox="0 0 120 30"><line x1="8" y1="18" x2="112" y2="18" stroke="#16233B" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/><circle cx="40" cy="18" r="3" fill="#16233B"/><circle cx="80" cy="18" r="3" fill="#16233B"/><text x="36" y="11" font-size="11" font-style="italic">A</text><text x="76" y="11" font-size="11" font-style="italic">B</text></svg></td></tr>
+      <tr><td class="sym">$\overrightarrow{AB}$</td><td>ray $AB$</td><td>Starts at $A$ and goes through $B$ forever. The <b>endpoint is written first</b>, so $\overrightarrow{AB}$ and $\overrightarrow{BA}$ are different rays.</td>
+        <td class="pic"><svg width="120" height="30" viewBox="0 0 120 30"><line x1="30" y1="18" x2="112" y2="18" stroke="#16233B" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="30" cy="18" r="3" fill="#16233B"/><circle cx="72" cy="18" r="3" fill="#16233B"/><text x="26" y="11" font-size="11" font-style="italic">A</text><text x="68" y="11" font-size="11" font-style="italic">B</text></svg></td></tr>
+      <tr><td class="sym">$\overline{AB}$</td><td>segment $AB$</td><td>The two endpoints $A$ and $B$ and every point between them.</td>
+        <td class="pic"><svg width="120" height="30" viewBox="0 0 120 30"><line x1="30" y1="18" x2="90" y2="18" stroke="#16233B" stroke-width="1.6"/><circle cx="30" cy="18" r="3" fill="#16233B"/><circle cx="90" cy="18" r="3" fill="#16233B"/><text x="26" y="11" font-size="11" font-style="italic">A</text><text x="86" y="11" font-size="11" font-style="italic">B</text></svg></td></tr>
+      <tr><td class="sym">$AB$</td><td>the length of $\overline{AB}$</td><td>A <b>number</b>: the distance from $A$ to $B$. No bar on top.</td><td class="pic"></td></tr>
+      <tr><td class="sym">plane $M$<br>plane $ABC$</td><td>plane $M$</td><td>A flat surface that goes on forever. Named with one capital letter or by three points that are not on one line.</td>
+        <td class="pic"><svg width="120" height="34" viewBox="0 0 120 34"><polygon points="20,28 45,6 112,6 87,28" fill="none" stroke="#16233B" stroke-width="1.4"/><text x="92" y="22" font-size="11" font-style="italic">M</text></svg></td></tr>
+    </table>
+
+    <h3>Angles and triangles</h3>
+    <table class="sy">
+      <tr><th>Write</th><th>Say</th><th>What it means</th><th class="ph">Picture</th></tr>
+      <tr><td class="sym">$\angle ABC$, $\angle B$, $\angle 1$</td><td>angle $ABC$</td><td>The <b>vertex goes in the middle</b>. Use $\angle B$ only when just one angle has vertex $B$.</td>
+        <td class="pic"><svg width="120" height="40" viewBox="0 0 120 40"><polyline points="100,8 30,32 105,32" fill="none" stroke="#16233B" stroke-width="1.6"/><text x="20" y="38" font-size="11" font-style="italic">B</text><text x="98" y="7" font-size="11" font-style="italic">A</text><text x="108" y="36" font-size="11" font-style="italic">C</text></svg></td></tr>
+      <tr><td class="sym">$m\angle ABC = 40^\circ$</td><td>the measure of angle $ABC$ is 40 degrees</td><td>$m$ means “measure”. $\angle ABC$ is the angle; $m\angle ABC$ is its number of degrees.</td><td class="pic"></td></tr>
+      <tr><td class="sym">$\triangle ABC$</td><td>triangle $ABC$</td><td>The triangle with vertices $A$, $B$, $C$.</td><td class="pic"></td></tr>
+    </table>
+
+    <h3>Relationships</h3>
+    <table class="sy">
+      <tr><th>Write</th><th>Say</th><th>What it means</th></tr>
+      <tr><td class="sym">$\cong$</td><td>is congruent to</td><td>Same size and same shape. Used between <b>figures</b>: $\overline{AB}\cong\overline{CD}$, $\angle A\cong\angle D$, $\triangle ABC\cong\triangle DEF$.</td></tr>
+      <tr><td class="sym">$=$</td><td>equals</td><td>Used between <b>numbers</b>: $AB = CD$, $m\angle A = m\angle D$.</td></tr>
+      <tr><td class="sym">$\sim$</td><td>is similar to</td><td>Same shape, maybe a different size: $\triangle ABC \sim \triangle DEF$.</td></tr>
+      <tr><td class="sym">$\parallel$</td><td>is parallel to</td><td>Lines in the same plane that never meet: $\overleftrightarrow{AB}\parallel\overleftrightarrow{CD}$.</td></tr>
+      <tr><td class="sym">$\perp$</td><td>is perpendicular to</td><td>Lines that meet at a right angle: $\overleftrightarrow{AB}\perp\overleftrightarrow{CD}$.</td></tr>
+    </table>
+    <div class="note"><b>Order matters.</b> $\triangle ABC\cong\triangle DEF$ means $A$ matches $D$, $B$ matches $E$ and $C$ matches $F$. Write the matching vertices in the same order.</div>
+
+    <h3>Circles, transformations, reasoning</h3>
+    <table class="sy">
+      <tr><th>Write</th><th>Say</th><th>What it means</th></tr>
+      <tr><td class="sym">$\odot P$</td><td>circle $P$</td><td>The circle with center $P$.</td></tr>
+      <tr><td class="sym">$\overset{\frown}{AB}$, $\overset{\frown}{ACB}$</td><td>arc $AB$, arc $ACB$</td><td>Part of a circle. A minor arc uses 2 letters; a major arc uses 3.</td></tr>
+      <tr><td class="sym">$m\overset{\frown}{AB}=80^\circ$</td><td>the measure of arc $AB$</td><td>The arc's measure in degrees (the same as its central angle).</td></tr>
+      <tr><td class="sym">$A'$</td><td>$A$ prime</td><td>The image of point $A$ after a transformation ($A''$ after two).</td></tr>
+      <tr><td class="sym">$\sin A,\ \cos A,\ \tan A$</td><td>sine, cosine, tangent of $A$</td><td>Ratios of sides in a right triangle (Chapter 8).</td></tr>
+      <tr><td class="sym">$p \to q$</td><td>if $p$, then $q$</td><td>A conditional statement (Chapter 2).</td></tr>
+      <tr><td class="sym">$\therefore$</td><td>therefore</td><td>Introduces a conclusion.</td></tr>
+    </table>
+  </section>
+
+  <!-- 2. DIAGRAMS -->
+  <section class="card" id="diagrams">
+    <h2>2 · Reading a diagram</h2>
+    <p class="sub">Marks tell you what is equal. If something is not marked, you cannot assume it (Lesson 2.3).</p>
+    <h3>Marks</h3>
+    <table class="mk">
+      <tr><th>Mark</th><th>Meaning</th><th class="ph">Picture</th></tr>
+      <tr><td>Tick marks on segments</td><td>Segments with the same number of ticks are congruent.</td>
+        <td class="pic"><svg width="150" height="30" viewBox="0 0 150 30"><line x1="8" y1="18" x2="68" y2="18" stroke="#16233B" stroke-width="1.6"/><line x1="38" y1="12" x2="38" y2="24" stroke="#16233B" stroke-width="1.6"/><line x1="82" y1="18" x2="142" y2="18" stroke="#16233B" stroke-width="1.6"/><line x1="112" y1="12" x2="112" y2="24" stroke="#16233B" stroke-width="1.6"/></svg></td></tr>
+      <tr><td>Arcs in angles</td><td>Angles with the same number of arcs are congruent.</td>
+        <td class="pic"><svg width="150" height="34" viewBox="0 0 150 34"><polyline points="60,6 10,30 66,30" fill="none" stroke="#16233B" stroke-width="1.6"/><path d="M28,30 A18,18 0 0 0 26,22" fill="none" stroke="#16233B" stroke-width="1.4"/><polyline points="134,6 84,30 140,30" fill="none" stroke="#16233B" stroke-width="1.6"/><path d="M102,30 A18,18 0 0 0 100,22" fill="none" stroke="#16233B" stroke-width="1.4"/></svg></td></tr>
+      <tr><td>Small square in a corner</td><td>A right angle ($90^\circ$).</td>
+        <td class="pic"><svg width="150" height="34" viewBox="0 0 150 34"><polyline points="20,4 20,30 80,30" fill="none" stroke="#16233B" stroke-width="1.6"/><polyline points="20,22 28,22 28,30" fill="none" stroke="#16233B" stroke-width="1.4"/></svg></td></tr>
+      <tr><td>Arrowheads on lines</td><td>Lines with the same number of arrowheads are parallel.</td>
+        <td class="pic"><svg width="150" height="34" viewBox="0 0 150 34"><line x1="10" y1="9" x2="140" y2="9" stroke="#16233B" stroke-width="1.6"/><polyline points="70,5 76,9 70,13" fill="none" stroke="#16233B" stroke-width="1.6"/><line x1="10" y1="27" x2="140" y2="27" stroke="#16233B" stroke-width="1.6"/><polyline points="70,23 76,27 70,31" fill="none" stroke="#16233B" stroke-width="1.6"/></svg></td></tr>
+    </table>
+    <h3>What you may assume</h3>
+    <div class="two">
+      <div class="box yes"><h4>✓ You may assume</h4><ul>
+        <li>Points that are drawn on one line are collinear.</li>
+        <li>A point drawn between two others on a line is between them.</li>
+        <li>Lines drawn crossing do intersect.</li>
+        <li>Angles drawn as a linear pair or as vertical angles are.</li>
+      </ul></div>
+      <div class="box no"><h4>✗ Don't assume, unless it is marked or given</h4><ul>
+        <li>Right angles.</li>
+        <li>Congruent segments or angles.</li>
+        <li>Parallel or perpendicular lines.</li>
+        <li>Anything because it “looks” true.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- 3. POSTULATES -->
+  <section class="card" id="postulates">
+    <h2>3 · Postulates</h2>
+    <p class="sub">A <b>postulate</b> is a rule we accept without proof. A <b>theorem</b> is a statement we prove using postulates, definitions and theorems we already have.</p>
+    <ul class="thm">
+      <li><b>Segment Addition Postulate</b> <span class="ch">· 1.2</span><br>If $B$ is between $A$ and $C$, then $AB + BC = AC$.</li>
+      <li><b>Angle Addition Postulate</b> <span class="ch">· 1.5</span><br>If $P$ is in the interior of $\angle RST$, then $m\angle RSP + m\angle PST = m\angle RST$.</li>
+      <li><b>Point, line and plane postulates</b> <span class="ch">· 2.3</span>
+        <ul class="sub-list">
+          <li>Through any two points there is exactly one line.</li>
+          <li>Through any three noncollinear points there is exactly one plane.</li>
+          <li>A line contains at least two points; a plane contains at least three noncollinear points.</li>
+          <li>If two points lie in a plane, the line containing them lies in the plane (Plane–Line Postulate).</li>
+          <li>If two lines intersect, they meet in exactly one point. If two planes intersect, they meet in exactly one line.</li>
+        </ul></li>
+      <li><b>Linear Pair Postulate</b> <span class="ch">· 2.6</span><br>If two angles form a linear pair, then they are supplementary (they add to $180^\circ$).</li>
+      <li><b>Corresponding Angles Postulate</b> <span class="ch">· 3.2</span><br>If two parallel lines are cut by a transversal, then corresponding angles are congruent. Its converse is used to prove lines parallel (3.3).</li>
+    </ul>
+  </section>
+
+  <!-- 4. THEOREMS -->
+  <section class="card" id="theorems">
+    <h2>4 · Key theorems, chapter by chapter</h2>
+    <p class="sub">The big results you will quote as reasons. Each chapter's Cheat Sheet has the full list with examples.</p>
+
+    <h3>Properties used as reasons <span class="ch">· 2.4</span></h3>
+    <p>Addition, Subtraction, Multiplication, Division, Substitution and Distributive Properties of Equality; Reflexive ($AB = AB$), Symmetric (if $a=b$, then $b=a$) and Transitive (if $a=b$ and $b=c$, then $a=c$) Properties of equality and congruence.</p>
+
+    <h3>Angles <span class="ch">· Ch 2</span></h3>
+    <ul class="thm">
+      <li><b>Vertical Angles Congruence Theorem</b> — vertical angles are congruent.</li>
+      <li><b>Right Angles Congruence Theorem</b> — all right angles are congruent.</li>
+      <li><b>Congruent Supplements / Complements Theorems</b> — angles supplementary (or complementary) to the same angle are congruent.</li>
+    </ul>
+
+    <h3>Parallel and perpendicular lines <span class="ch">· Ch 3</span></h3>
+    <ul class="thm">
+      <li><b>Alternate Interior / Alternate Exterior Angles Theorems</b> — with parallel lines, these pairs are congruent.</li>
+      <li><b>Consecutive Interior Angles Theorem</b> — with parallel lines, these angles are supplementary.</li>
+      <li><b>The converses</b> — if those angle pairs are congruent (or supplementary), the lines are parallel.</li>
+      <li><b>Linear Pair Perpendicular, Perpendicular Transversal, Lines Perpendicular to a Transversal Theorems</b>.</li>
+      <li><b>Slopes</b> — parallel lines have equal slopes; perpendicular lines have slopes whose product is $-1$.</li>
+    </ul>
+
+    <h3>Triangles <span class="ch">· Ch 4–5</span></h3>
+    <ul class="thm">
+      <li><b>Triangle Sum Theorem</b> — the angles add to $180^\circ$. <b>Exterior Angle Theorem</b> — an exterior angle equals the sum of the two remote interior angles. <b>Third Angles Theorem</b>.</li>
+      <li><b>Isosceles triangles</b> — base angles are congruent, and the converse.</li>
+      <li><b>Congruence shortcuts</b> — SSS, SAS, ASA, AAS, and HL for right triangles. Not shortcuts: SSA and AAA.</li>
+      <li><b>CPCTC</b> — corresponding parts of congruent triangles are congruent.</li>
+      <li><b>Midsegment Theorem</b> — a midsegment is parallel to the third side and half as long.</li>
+      <li><b>Perpendicular and angle bisectors</b> — points on them are equidistant from the endpoints / from the sides.</li>
+      <li><b>Points of concurrency</b> — circumcenter, incenter, centroid (2/3 of the way along each median from the vertex), orthocenter.</li>
+      <li><b>Triangle Inequality Theorem</b> — any two sides add to more than the third. <b>Hinge Theorem</b> and its converse.</li>
+    </ul>
+
+    <h3>Polygons <span class="ch">· Ch 6</span></h3>
+    <ul class="thm">
+      <li><b>Polygon angle sums</b> — interior angles add to $(n-2)\cdot 180^\circ$; exterior angles (one at each vertex) add to $360^\circ$.</li>
+      <li><b>Parallelograms</b> — opposite sides and opposite angles are congruent, consecutive angles are supplementary, diagonals bisect each other; the converses prove a quadrilateral is a parallelogram.</li>
+      <li><b>Rectangles, rhombuses, squares</b> — a rectangle's diagonals are congruent; a rhombus's diagonals are perpendicular and bisect its angles.</li>
+      <li><b>Trapezoids and kites</b> — trapezoid midsegment $=\tfrac12(b_1+b_2)$; a kite's diagonals are perpendicular.</li>
+    </ul>
+
+    <h3>Similarity <span class="ch">· Ch 7</span></h3>
+    <ul class="thm">
+      <li><b>Proving triangles similar</b> — AA, SSS similarity, SAS similarity.</li>
+      <li><b>Triangle Proportionality Theorem</b> — a line parallel to one side divides the other two sides proportionally. <b>Triangle Angle Bisector Theorem</b>.</li>
+    </ul>
+
+    <h3>Right triangles and trigonometry <span class="ch">· Ch 8</span></h3>
+    <ul class="thm">
+      <li><b>Pythagorean Theorem</b> — $a^2+b^2=c^2$, and its converse.</li>
+      <li><b>Special right triangles</b> — $45^\circ$-$45^\circ$-$90^\circ$: $x,\ x,\ x\sqrt2$. $30^\circ$-$60^\circ$-$90^\circ$: $x,\ x\sqrt3,\ 2x$.</li>
+      <li><b>Trig ratios (SOH-CAH-TOA)</b> — $\sin=\dfrac{\text{opp}}{\text{hyp}}$, $\cos=\dfrac{\text{adj}}{\text{hyp}}$, $\tan=\dfrac{\text{opp}}{\text{adj}}$; $\sin A=\cos(90^\circ-A)$.</li>
+      <li><b>Law of Sines</b> $\dfrac{\sin A}{a}=\dfrac{\sin B}{b}=\dfrac{\sin C}{c}$, <b>Law of Cosines</b> $c^2=a^2+b^2-2ab\cos C$, <b>Area</b> $=\tfrac12 ab\sin C$.</li>
+    </ul>
+
+    <h3>Transformations <span class="ch">· Ch 9</span></h3>
+    <ul class="thm">
+      <li><b>Rigid motions</b> (translations, reflections, rotations) keep lengths and angles, so they make congruent figures. A <b>dilation</b> with scale factor $k$ multiplies lengths by $k$ and makes similar figures.</li>
+    </ul>
+
+    <h3>Circles <span class="ch">· Ch 10</span></h3>
+    <ul class="thm">
+      <li><b>Tangents</b> — a tangent is perpendicular to the radius at the point of tangency; two tangents from one outside point are congruent.</li>
+      <li><b>Inscribed angles</b> — an inscribed angle is half its intercepted arc; an angle inscribed in a semicircle is a right angle.</li>
+      <li><b>Segments</b> — chords: $ab=cd$; secants and tangents: (whole)(outside) is the same for both.</li>
+      <li><b>Equation of a circle</b> — $(x-h)^2+(y-k)^2=r^2$. <b>Arc length</b> $=\tfrac{\theta}{360^\circ}\cdot 2\pi r$, <b>sector area</b> $=\tfrac{\theta}{360^\circ}\cdot\pi r^2$.</li>
+    </ul>
+
+    <h3>Area, volume and probability <span class="ch">· Ch 11–13</span></h3>
+    <ul class="thm">
+      <li><b>Area</b> — triangle $\tfrac12bh$, trapezoid $\tfrac12(b_1+b_2)h$, circle $\pi r^2$, regular polygon $\tfrac12aP$.</li>
+      <li><b>Volume</b> — prism and cylinder $Bh$; pyramid and cone $\tfrac13Bh$; sphere $\tfrac43\pi r^3$. <b>Cavalieri's Principle</b>: same height and same cross-section areas give the same volume.</li>
+      <li><b>Similar figures</b> — scale factor $k$: lengths $\times k$, areas $\times k^2$, volumes $\times k^3$.</li>
+      <li><b>Probability</b> — $P(A\text{ or }B)=P(A)+P(B)-P(A\text{ and }B)$; $P(A\text{ and }B)=P(A)\cdot P(B\mid A)$; ${}_nP_r=\tfrac{n!}{(n-r)!}$, ${}_nC_r=\tfrac{n!}{r!\,(n-r)!}$.</li>
+    </ul>
+  </section>
+
+  <!-- 5. PROOFS -->
+  <section class="card" id="proofs">
+    <h2>5 · Kinds of proof</h2>
+    <p class="sub">A proof is a chain of true statements, each with a reason. The reasons can only be: <b>given</b> facts, <b>definitions</b>, <b>postulates</b>, <b>properties</b> and <b>theorems</b> already proved.</p>
+
+    <div class="note"><b>Before proofs: reasoning (Chapter 2).</b> <i>Inductive</i> reasoning finds a pattern and makes a conjecture (it might be wrong). <i>Deductive</i> reasoning goes from facts that are known to be true to a conclusion that must be true. Proofs use deductive reasoning.
+      A conditional “if $p$, then $q$” has a <b>converse</b> (if $q$, then $p$), an <b>inverse</b> (if not $p$, then not $q$) and a <b>contrapositive</b> (if not $q$, then not $p$). A conditional and its contrapositive are always both true or both false.</div>
+
+    <div class="proof">
+      <h3>① Two-column proof <span class="ch">· 2.5</span></h3>
+      <p class="when">The standard form: statements on the left, reasons on the right. Use it for most proofs.</p>
+      <p><b>Given</b> $AB = CD$, with $A, B, C, D$ on a line in that order. <b>Prove</b> $AC = BD$.</p>
+      <table>
+        <tr><th>Statements</th><th>Reasons</th></tr>
+        <tr><td>1. $AB = CD$</td><td>1. Given</td></tr>
+        <tr><td>2. $AB + BC = CD + BC$</td><td>2. Addition Property of Equality</td></tr>
+        <tr><td>3. $AB + BC = AC$, $\;BC + CD = BD$</td><td>3. Segment Addition Postulate</td></tr>
+        <tr><td>4. $AC = BD$</td><td>4. Substitution Property of Equality</td></tr>
+      </table>
+    </div>
+
+    <div class="proof">
+      <h3>② Proving parts equal with CPCTC <span class="ch">· 4.4–4.5</span></h3>
+      <p class="when">To show two segments or angles are congruent: find two triangles that contain them, prove the triangles congruent (SSS, SAS, ASA, AAS or HL), then say “CPCTC”.</p>
+      <p><b>Plan:</b> mark the given parts on the diagram → look for a shared side (Reflexive Property) or vertical angles → name the shortcut → finish with CPCTC.</p>
+    </div>
+
+    <div class="proof">
+      <h3>③ Indirect proof (proof by contradiction) <span class="ch">· 5.4</span></h3>
+      <p class="when">Use it when it is easier to show the opposite is impossible.</p>
+      <p><b>Steps:</b> (1) assume the opposite of what you want to prove; (2) reason until you reach something false; (3) so the assumption was wrong, and the statement is true.</p>
+      <p><b>Example:</b> a triangle cannot have two right angles. Suppose it did. Then those two angles alone add to $180^\circ$, so the third angle would be $0^\circ$. That contradicts the Triangle Sum Theorem, so a triangle has at most one right angle.</p>
+    </div>
+
+    <div class="proof">
+      <h3>④ Coordinate proof <span class="ch">· 6.3</span></h3>
+      <p class="when">Use it for figures you can place on a grid. Put a vertex at the origin and a side on an axis to keep the algebra simple, then use the distance, midpoint and slope formulas.</p>
+      <p><b>Example:</b> the diagonals of a rectangle are congruent. Place it at $(0,0)$, $(a,0)$, $(a,b)$, $(0,b)$. Both diagonals have length $\sqrt{a^2+b^2}$, so they are congruent.</p>
+    </div>
+
+    <div class="proof">
+      <h3>⑤ Proof with rigid motions <span class="ch">· 9.4</span></h3>
+      <p class="when">Two figures are congruent if a sequence of translations, reflections and rotations maps one onto the other. Add a dilation and they are similar.</p>
+      <p><b>Steps:</b> describe each move (for example, “translate 3 units right, then reflect in the $x$-axis”) and check that every vertex lands on its partner.</p>
+    </div>
+  </section>
+
+  <!-- 6. MAP -->
+  <section class="card" id="map">
+    <h2>6 · Course map</h2>
+    <p class="sub">13 chapters. Each one builds on the ones before it. Click a chapter to open it.</p>
+    <ol class="map">
+      <li><span class="n">1</span><div><a class="t" href="geometry-levels.html#ch1-learn">Foundations of Geometry</a><div class="why">The words, symbols and measuring tools used all year.</div><p>1.1 Undefined &amp; defined terms · 1.2 Segment Addition Postulate · 1.3 Midpoint, distance &amp; partitioning · 1.4 Perimeter &amp; area in the coordinate plane · 1.5 Angles · 1.6 Constructions</p></div></li>
+      <li><span class="n">2</span><div><a class="t" href="geometry-levels.html#ch2-learn">Reasoning &amp; Proof</a><div class="why">How to give a reason for every step: your first proofs.</div><p>2.1 Inductive reasoning · 2.2 Conditional statements · 2.3 Postulates &amp; diagrams · 2.4 Algebraic reasoning · 2.5 Two-column proofs · 2.6 Proving angle relationships</p></div></li>
+      <li><span class="n">3</span><div><a class="t" href="geometry-levels.html#ch3-learn">Parallel &amp; Perpendicular Lines</a><div class="why">Angle pairs made by a transversal, and using them to prove lines parallel.</div><p>3.1 Pairs of lines &amp; angles · 3.2 Parallel lines &amp; transversals · 3.3 Proving lines parallel · 3.4 Perpendicular lines · 3.5 Equations of parallel &amp; perpendicular lines</p></div></li>
+      <li><span class="n">4</span><div><a class="t" href="geometry-levels.html#ch4-learn">Congruent Triangles</a><div class="why">SSS, SAS, ASA, AAS, HL and CPCTC: the heart of geometry proofs.</div><p>4.1 Angles of triangles · 4.2 Congruent polygons · 4.3 Isosceles &amp; equilateral triangles · 4.4 Proving triangles congruent · 4.5 CPCTC</p></div></li>
+      <li><span class="n">5</span><div><a class="t" href="geometry-levels.html#ch5-learn">Relationships Within Triangles</a><div class="why">Special segments, centers of a triangle, inequalities and indirect proof.</div><p>5.1 Midsegments, bisectors &amp; medians · 5.2 Points of concurrency · 5.3 Triangle inequalities · 5.4 Indirect proof &amp; the Hinge Theorem</p></div></li>
+      <li><span class="n">6</span><div><a class="t" href="geometry-levels.html#ch6-learn">Polygons &amp; Quadrilaterals</a><div class="why">Angle sums, the parallelogram family and coordinate proofs.</div><p>6.1 Angles of polygons · 6.2 Properties of parallelograms · 6.3 Proving a parallelogram · coordinate proofs · 6.4 Rectangles, rhombuses &amp; squares · 6.5 Trapezoids &amp; kites</p></div></li>
+      <li><span class="n">7</span><div><a class="t" href="geometry-levels.html#ch7-learn">Similarity</a><div class="why">Same shape, different size: ratios, AA and proportional sides.</div><p>7.1 Ratios &amp; scale factor · 7.2 Similar polygons · 7.3 Proving triangles similar · 7.4 Proportionality theorems</p></div></li>
+      <li><span class="n">8</span><div><a class="t" href="geometry-levels.html#ch8-learn">Right Triangles &amp; Trigonometry</a><div class="why">Pythagoras, special right triangles, sine, cosine and tangent.</div><p>8.1 Pythagorean Theorem &amp; special right triangles · 8.2 Similar right triangles · 8.3 Trig ratios · 8.4 Solving right triangles · 8.5 Law of Sines &amp; Law of Cosines</p></div></li>
+      <li><span class="n">9</span><div><a class="t" href="geometry-levels.html#ch9-learn">Transformations</a><div class="why">Moving figures, and what congruence and similarity really mean.</div><p>9.1 Translations &amp; reflections · 9.2 Rotations &amp; dilations · 9.3 Symmetry &amp; compositions · 9.4 Congruence &amp; similarity transformations</p></div></li>
+      <li><span class="n">10</span><div><a class="t" href="geometry-levels.html#ch10-learn">Circles</a><div class="why">Tangents, arcs, inscribed angles and the equation of a circle.</div><p>10.1 Lines &amp; segments of circles · 10.2 Central &amp; inscribed angles · 10.3 Chords, secants &amp; tangents · 10.4 Segment relationships · 10.5 Equations, arc length, sectors &amp; radians · 10.6 Parabolas</p></div></li>
+      <li><span class="n">11</span><div><a class="t" href="geometry-levels.html#ch11-learn">Area</a><div class="why">Area of polygons, circles and shaded regions.</div><p>11.1 Triangles &amp; quadrilaterals · 11.2 Circles &amp; shaded regions · 11.3 Regular polygons &amp; similar figures</p></div></li>
+      <li><span class="n">12</span><div><a class="t" href="geometry-levels.html#ch12-learn">Surface Area &amp; Volume</a><div class="why">Solids: cross sections, surface area and volume.</div><p>12.1 Cross sections · 12.2 Prisms &amp; cylinders · 12.3 Pyramids &amp; cones · 12.4 Spheres &amp; similar solids · 12.5 Cavalieri, density &amp; design</p></div></li>
+      <li><span class="n">13</span><div><a class="t" href="geometry-levels.html#ch13-learn">Probability</a><div class="why">Counting outcomes and the chance of events.</div><p>13.1 Basic probability · 13.2 Two-way tables · 13.3 Compound &amp; conditional probability · 13.4 Permutations &amp; combinations</p></div></li>
+    </ol>
+  </section>
+</main>
+<footer>© 2026 Yanqin Fang (FangMath)</footer>
+
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16233B"/></marker></defs></svg>
+</body>
+</html>

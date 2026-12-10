@@ -1414,3 +1414,33 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* ---------- Course Guide link at the top of the chapter list ----------
+   Each course can have a "read this first" guide (symbols, postulates, theorems,
+   kinds of proof, course map). Add a course here when its guide is ready.
+   ------------------------------------------------------------------ */
+(function () {
+  if (window.__fmGuideLink) return; window.__fmGuideLink = 1;
+  const GUIDES = { "geometry-levels.html": "geometry-guide.html" };
+  const page = location.pathname.split("/").pop();
+  const href = GUIDES[page]; if (!href) return;
+  const css = document.createElement("style");
+  css.textContent =
+    ".fm-guide-link{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--navy,#1F3A68);font-weight:700;" +
+      "border:1px solid var(--line,#E8E2D8);border-radius:10px;padding:8px 10px;margin:0 0 6px;background:var(--gold-soft,#FBF1DC)}" +
+    ".fm-guide-link:hover{border-color:var(--gold,#C9962B)}" +
+    ".fm-guide-link small{display:block;font-weight:500;color:var(--muted,#5B6474);font-size:12px}" +
+    "@media (max-width:719px){.fm-guide-link{width:100%}}" +
+    "@media print{.fm-guide-link{display:none!important}}";
+  document.head.appendChild(css);
+  const a = document.createElement("a");
+  a.className = "fm-guide-link"; a.href = href;
+  a.innerHTML = '<span aria-hidden="true">📘</span><span>Course Guide<small>Symbols, postulates, proofs — read first</small></span>';
+  // the chapter list is drawn (and redrawn) by the page script, so keep the link at its top
+  const ensure = () => {
+    const side = document.querySelector(".wrap > .chapters") || document.getElementById("chapters");
+    if (side && side.firstElementChild !== a) side.insertBefore(a, side.firstElementChild);
+  };
+  const start = () => { ensure(); setInterval(ensure, 800); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

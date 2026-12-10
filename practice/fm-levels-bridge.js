@@ -1355,19 +1355,25 @@
     "}" +
     "@media print{.fm-side-hide,.fm-side-show{display:none!important}}";
   document.head.appendChild(css);
-  const start = () => {
+  const mk = (cls, text, title) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.title = title; return b; };
+  const hide = mk("fm-side-hide", "‹ Hide", "Hide the chapter list");
+  const show = mk("fm-side-show", "☰ Chapters", "Show the chapter list");
+  const set = off => { document.documentElement.classList.toggle("fm-side-off", off); put(off); };
+  hide.addEventListener("click", () => set(true));
+  show.addEventListener("click", () => set(false));
+  // The page script draws (and may redraw) the chapter list, so keep the Hide button attached to it.
+  const ensure = () => {
     const side = document.querySelector(".wrap > .chapters");
-    if (!side || document.querySelector(".fm-side-hide")) return;
-    if (getComputedStyle(side).position === "static") side.style.position = "relative";
-    const mk = (cls, text, title) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.title = title; return b; };
-    const hide = mk("fm-side-hide", "‹ Hide", "Hide the chapter list");
-    const show = mk("fm-side-show", "☰ Chapters", "Show the chapter list");
-    const set = off => { document.documentElement.classList.toggle("fm-side-off", off); put(off); };
-    hide.addEventListener("click", () => set(true));
-    show.addEventListener("click", () => set(false));
-    side.appendChild(hide);
-    document.body.appendChild(show);
+    if (!side) return;
+    if (!side.contains(hide)) {
+      if (getComputedStyle(side).position === "static") side.style.position = "relative";
+      side.appendChild(hide);
+    }
+    if (!show.isConnected) document.body.appendChild(show);
+  };
+  const start = () => {
     document.documentElement.classList.toggle("fm-side-off", get());
+    ensure(); setInterval(ensure, 800);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

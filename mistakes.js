@@ -463,3 +463,36 @@ body.fm-focus #practice #pFb,body.fm-focus #practice #pSuggest,body.fm-focus #pr
   const wait = (n = 0) => { if (!mount() && n < 60) setTimeout(() => wait(n + 1), 250); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => wait()); else wait();
 })();
+
+/* =====================================================================
+   FOCUS QUIZZES & TESTS — while a quiz or test is running (#quizView),
+   it fills the screen on its own clean page. "← Back" (or the browser
+   Back button) returns to the lesson page; test answers stay saved.
+   ===================================================================== */
+(function () {
+  if (window.__fmFocusQ) return; window.__fmFocusQ = 1;
+  const css = document.createElement("style");
+  css.textContent = `body.fm-focus-q{overflow:hidden}
+body.fm-focus-q #quizView:not([hidden]){position:fixed;inset:0;z-index:50;margin:0;overflow-y:auto;background-color:var(--bg,#FBF8F3);background-attachment:fixed;
+  padding:clamp(12px,2.5vw,28px) max(16px,calc((100vw - 860px)/2)) 130px}
+body.fm-focus-q #quizView .qt-bar{top:0}
+.fm-qback{display:inline-flex;width:max-content;justify-self:start;align-self:flex-start;align-items:center;gap:6px;margin:0 0 12px;border:1px solid #E8E2D8;background:#fff;color:#16233B;border-radius:999px;padding:7px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.fm-qback:hover{border-color:#0F7C7C;color:#0F7C7C}
+@media print{body.fm-focus-q #quizView{position:static!important;padding:0!important}.fm-qback{display:none!important}}`;
+  document.head.appendChild(css);
+  let on = false, v = null;
+  const running = () => v && !v.hidden && !!v.querySelector(".qt-bar,#qtC,#qtSubmit,#qtQuit");
+  const leave = () => { const q = document.getElementById("qtQuit"); if (q) { q.click(); return; } if (typeof window.setTab === "function") window.setTab("learn"); else v.hidden = true; };
+  const addBack = () => { if (!on || v.querySelector(".fm-qback")) return; const b = document.createElement("button"); b.type = "button"; b.className = "fm-qback";
+    b.textContent = v.querySelector("#qtSubmit") ? "← Back to the lesson (answers are kept)" : "← Back to the lesson"; b.onclick = () => { if (history.state && history.state.fmFocusQ) history.back(); else leave(); }; v.prepend(b); };
+  const set = x => { if (x === on) { if (on) addBack(); return; } on = x; document.body.classList.toggle("fm-focus-q", x);
+    if (x) { const bi = getComputedStyle(document.body).backgroundImage; v.style.backgroundImage = bi && bi !== "none" ? bi : ""; v.scrollTop = 0; addBack();
+      try { history.pushState(Object.assign({}, history.state, { fmFocusQ: 1 }), ""); } catch (e) {} }
+    else { v.style.backgroundImage = ""; if (history.state && history.state.fmFocusQ) try { history.back(); } catch (e) {} } };
+  addEventListener("popstate", e => { if (on && !(e.state && e.state.fmFocusQ)) { on = false; document.body.classList.remove("fm-focus-q"); v.style.backgroundImage = ""; if (running()) { leave(); if (running()) set(true); } } });
+  const mount = () => { v = document.getElementById("quizView"); if (!v) return false;
+    new MutationObserver(() => set(running())).observe(v, { attributes: true, attributeFilter: ["hidden"], childList: true });
+    set(running()); return true; };
+  const wait = (n = 0) => { if (!mount() && n < 80) setTimeout(() => wait(n + 1), 250); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => wait()); else wait();
+})();

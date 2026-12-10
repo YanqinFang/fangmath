@@ -264,8 +264,9 @@
 })();
 
 /* =====================================================================
-   BACKGROUND PICKER — the 🎨 button lets a student choose a page
-   background. Saved in this browser (localStorage "fm-bg").
+   BACKGROUND & BUDDY PICKER — the 🎨 button lets a student choose a page
+   background and an animal buddy that keeps them company and cheers on
+   practice answers. Saved in this browser (localStorage "fm-bg", "fm-buddy").
    ===================================================================== */
 (function () {
   if (window.__fmBg) return; window.__fmBg = 1;
@@ -283,7 +284,37 @@
     { id: "grid", name: "Graph paper", bg: "#FBFCFE", img: svg(24, 24, `<path d='M24 0H0V24' fill='none' stroke='#DCE6F2' stroke-width='1'/>`) },
     { id: "space", name: "Moon & planets", bg: "#EEF0F8", img: svg(240, 200, `<circle cx='50' cy='50' r='18' fill='#E1E4F2'/><circle cx='44' cy='45' r='4' fill='#D3D7EA'/><circle cx='58' cy='58' r='3' fill='#D3D7EA'/><circle cx='180' cy='140' r='13' fill='#F4DCCF'/><ellipse cx='180' cy='140' rx='26' ry='6' fill='none' stroke='#EBCBB9' stroke-width='2'/>` + star(150, 40, 5, "#E3E0F3") + star(60, 160, 4, "#E3E0F3")) }
   ];
-  const KEY = "fm-bg"; let cur = "classic"; try { cur = localStorage.getItem(KEY) || "classic"; } catch (e) {}
+
+  /* ---------- buddies: simple original animal faces, viewBox 0 0 100 100 ---------- */
+  const K = "#2B2B2B";
+  const eye = (x, y, r = 5.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/><circle cx="${x + r * .33}" cy="${y - r * .33}" r="${r * .33}" fill="#fff"/>`;
+  const eyes = (y = 52, dx = 12, r) => eye(50 - dx, y, r) + eye(50 + dx, y, r);
+  const cheeks = (y = 64, dx = 21, c = "#FF8FA3") => `<ellipse cx="${50 - dx}" cy="${y}" rx="6" ry="4" fill="${c}" opacity=".55"/><ellipse cx="${50 + dx}" cy="${y}" rx="6" ry="4" fill="${c}" opacity=".55"/>`;
+  const smile = (y = 67, w = 6) => `<path d="M${50 - w} ${y} q${w} ${w} ${2 * w} 0" stroke="${K}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const wmouth = (y = 66) => `<path d="M44 ${y} q3 4 6 0 q3 4 6 0" stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const BUDDIES = [
+    { id: "none", name: "No buddy", svg: "" },
+    { id: "bird", name: "Bird", svg: `<ellipse cx="44" cy="17" rx="5" ry="10" fill="#4FA9D6" transform="rotate(-20 44 17)"/><ellipse cx="54" cy="15" rx="5" ry="11" fill="#4FA9D6" transform="rotate(15 54 15)"/><ellipse cx="14" cy="62" rx="10" ry="16" fill="#4FA9D6" transform="rotate(25 14 62)"/><ellipse cx="86" cy="62" rx="10" ry="16" fill="#4FA9D6" transform="rotate(-25 86 62)"/><circle cx="50" cy="56" r="34" fill="#6EC1E4"/><ellipse cx="50" cy="72" rx="20" ry="15" fill="#D8F0FA"/>` + eyes(50) + cheeks(62, 22) + `<polygon points="43,59 57,59 50,69" fill="#F5A623"/>` },
+    { id: "elephant", name: "Elephant", svg: `<ellipse cx="17" cy="52" rx="19" ry="25" fill="#8796A8"/><ellipse cx="19" cy="53" rx="11" ry="16" fill="#F4C6CF"/><ellipse cx="83" cy="52" rx="19" ry="25" fill="#8796A8"/><ellipse cx="81" cy="53" rx="11" ry="16" fill="#F4C6CF"/><circle cx="50" cy="50" r="31" fill="#9AA9B9"/><path d="M43 58 q-2 24 9 31 q8 3 8 -4 q-9 -5 -8 -27z" fill="#9AA9B9"/>` + eyes(46, 13) + cheeks(58, 22) },
+    { id: "lion", name: "Lion", svg: [...Array(14)].map((_, i) => { const a = i * Math.PI * 2 / 14; return `<circle cx="${(50 + 36 * Math.cos(a)).toFixed(1)}" cy="${(54 + 36 * Math.sin(a)).toFixed(1)}" r="13" fill="#C8742B"/>`; }).join("") + `<circle cx="50" cy="54" r="38" fill="#D88A3D"/><circle cx="29" cy="30" r="8" fill="#F2C14E"/><circle cx="71" cy="30" r="8" fill="#F2C14E"/><circle cx="50" cy="55" r="29" fill="#F2C14E"/><ellipse cx="50" cy="67" rx="13" ry="9" fill="#FBE3A6"/>` + eyes(50, 11) + cheeks(62, 20) + `<path d="M45 61 h10 l-5 5z" fill="#7A4A2A"/>` + wmouth(68) },
+    { id: "dog", name: "Puppy", svg: `<circle cx="50" cy="54" r="33" fill="#E0B07A"/><ellipse cx="20" cy="52" rx="11" ry="23" fill="#8A5A3B" transform="rotate(18 20 52)"/><ellipse cx="80" cy="52" rx="11" ry="23" fill="#8A5A3B" transform="rotate(-18 80 52)"/><ellipse cx="62" cy="45" rx="9" ry="8" fill="#C98F55"/><ellipse cx="50" cy="68" rx="15" ry="11" fill="#F6E7D3"/>` + eyes(50, 12) + cheeks(64, 22) + `<ellipse cx="50" cy="62" rx="5.5" ry="4" fill="${K}"/><path d="M50 66 v4" stroke="${K}" stroke-width="2.4"/><path d="M45 71 q5 4 10 0" stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="75" rx="3.5" ry="4" fill="#FF7A8A"/>` },
+    { id: "cat", name: "Kitty", svg: `<polygon points="17,44 22,8 46,28" fill="#F4A259"/><polygon points="83,44 78,8 54,28" fill="#F4A259"/><polygon points="23,36 25,17 38,28" fill="#FFC2CC"/><polygon points="77,36 75,17 62,28" fill="#FFC2CC"/><circle cx="50" cy="56" r="34" fill="#F4A259"/><path d="M50 24 v10 M42 26 l2 8 M58 26 l-2 8" stroke="#D9803A" stroke-width="3" stroke-linecap="round"/>` + eyes(52, 13) + cheeks(65, 22) + `<path d="M46 60 h8 l-4 4z" fill="#FF7A8A"/>` + wmouth(65) + `<g stroke="${K}" stroke-width="1.5" stroke-linecap="round"><path d="M30 63 l-14 -2 M30 67 l-14 3 M70 63 l14 -2 M70 67 l14 3"/></g>` },
+    { id: "kangaroo", name: "Kangaroo", svg: `<ellipse cx="33" cy="20" rx="8" ry="20" fill="#C98B5B" transform="rotate(-18 33 20)"/><ellipse cx="33" cy="21" rx="4" ry="13" fill="#F3C9A7" transform="rotate(-18 33 21)"/><ellipse cx="67" cy="20" rx="8" ry="20" fill="#C98B5B" transform="rotate(18 67 20)"/><ellipse cx="67" cy="21" rx="4" ry="13" fill="#F3C9A7" transform="rotate(18 67 21)"/><ellipse cx="50" cy="57" rx="29" ry="32" fill="#C98B5B"/><ellipse cx="50" cy="73" rx="16" ry="13" fill="#EBC29C"/>` + eyes(52, 12) + cheeks(64, 21) + `<ellipse cx="50" cy="67" rx="5" ry="3.5" fill="${K}"/>` + smile(73, 5) },
+    { id: "rabbit", name: "Bunny", svg: `<ellipse cx="38" cy="20" rx="9" ry="22" fill="#F7F4F2" stroke="#DDD3CC" stroke-width="2"/><ellipse cx="38" cy="21" rx="4.5" ry="15" fill="#FFC2CC"/><ellipse cx="62" cy="20" rx="9" ry="22" fill="#F7F4F2" stroke="#DDD3CC" stroke-width="2"/><ellipse cx="62" cy="21" rx="4.5" ry="15" fill="#FFC2CC"/><circle cx="50" cy="60" r="31" fill="#F7F4F2" stroke="#DDD3CC" stroke-width="2"/>` + eyes(56, 12) + cheeks(68, 20) + `<ellipse cx="50" cy="65" rx="4" ry="3" fill="#FF7A8A"/>` + wmouth(69) + `<rect x="46.5" y="71" width="7" height="6" rx="1.5" fill="#fff" stroke="#DDD3CC"/>` },
+    { id: "panda", name: "Panda", svg: `<circle cx="24" cy="26" r="12" fill="${K}"/><circle cx="76" cy="26" r="12" fill="${K}"/><circle cx="50" cy="55" r="34" fill="#fff" stroke="#E2E2E2" stroke-width="2"/><ellipse cx="37" cy="52" rx="9" ry="11" fill="${K}" transform="rotate(25 37 52)"/><ellipse cx="63" cy="52" rx="9" ry="11" fill="${K}" transform="rotate(-25 63 52)"/><circle cx="38" cy="51" r="3.5" fill="#fff"/><circle cx="62" cy="51" r="3.5" fill="#fff"/>` + cheeks(66, 22) + `<ellipse cx="50" cy="64" rx="5" ry="3.5" fill="${K}"/>` + wmouth(68) },
+    { id: "bear", name: "Bear", svg: `<circle cx="24" cy="28" r="12" fill="#A0683E"/><circle cx="24" cy="28" r="6" fill="#E2B48C"/><circle cx="76" cy="28" r="12" fill="#A0683E"/><circle cx="76" cy="28" r="6" fill="#E2B48C"/><circle cx="50" cy="56" r="33" fill="#A0683E"/><ellipse cx="50" cy="68" rx="15" ry="12" fill="#E2B48C"/>` + eyes(50, 12) + cheeks(62, 22) + `<ellipse cx="50" cy="63" rx="6" ry="4" fill="${K}"/>` + smile(70, 5) },
+    { id: "fox", name: "Fox", svg: `<polygon points="16,42 20,6 44,28" fill="#E8763A"/><polygon points="84,42 80,6 56,28" fill="#E8763A"/><polygon points="22,34 23,16 36,27" fill="#FFF3E6"/><polygon points="78,34 77,16 64,27" fill="#FFF3E6"/><path d="M50 88 L14 52 Q16 24 50 22 Q84 24 86 52 Z" fill="#E8763A"/><path d="M50 88 L16 56 Q32 60 42 70 Q50 64 58 70 Q68 60 84 56 Z" fill="#FFF3E6"/>` + eyes(50, 14) + `<ellipse cx="50" cy="82" rx="5" ry="4" fill="${K}"/>` },
+    { id: "penguin", name: "Penguin", svg: `<ellipse cx="12" cy="66" rx="8" ry="16" fill="#2E3A4F" transform="rotate(25 12 66)"/><ellipse cx="88" cy="66" rx="8" ry="16" fill="#2E3A4F" transform="rotate(-25 88 66)"/><circle cx="50" cy="54" r="36" fill="#2E3A4F"/><path d="M50 40 C40 26 18 34 22 56 C24 78 40 86 50 86 C60 86 76 78 78 56 C82 34 60 26 50 40Z" fill="#fff"/>` + eyes(54, 12) + cheeks(65, 21) + `<path d="M43 60 h14 l-7 8z" fill="#F5A623"/>` },
+    { id: "owl", name: "Owl", svg: `<polygon points="18,30 22,6 40,24" fill="#7E5F44"/><polygon points="82,30 78,6 60,24" fill="#7E5F44"/><circle cx="50" cy="56" r="36" fill="#9C7A5B"/><ellipse cx="50" cy="74" rx="20" ry="14" fill="#D9C2A5"/><circle cx="35" cy="48" r="14" fill="#fff"/><circle cx="65" cy="48" r="14" fill="#fff"/>` + eye(35, 48, 7) + eye(65, 48, 7) + `<polygon points="45,58 55,58 50,68" fill="#F5A623"/><path d="M40 76 q4 4 8 0 M52 76 q4 4 8 0" stroke="#B99B7A" stroke-width="2" fill="none"/>` },
+    { id: "monkey", name: "Monkey", svg: `<circle cx="16" cy="52" r="12" fill="#8B5E3C"/><circle cx="16" cy="52" r="6.5" fill="#F3D2B3"/><circle cx="84" cy="52" r="12" fill="#8B5E3C"/><circle cx="84" cy="52" r="6.5" fill="#F3D2B3"/><circle cx="50" cy="54" r="33" fill="#8B5E3C"/><circle cx="40" cy="48" r="12" fill="#F3D2B3"/><circle cx="60" cy="48" r="12" fill="#F3D2B3"/><ellipse cx="50" cy="68" rx="20" ry="15" fill="#F3D2B3"/>` + eyes(48, 10, 5) + `<circle cx="46" cy="62" r="1.8" fill="${K}"/><circle cx="54" cy="62" r="1.8" fill="${K}"/>` + smile(69, 8) },
+    { id: "frog", name: "Frog", svg: `<circle cx="31" cy="30" r="14" fill="#7BC86C"/><circle cx="69" cy="30" r="14" fill="#7BC86C"/><circle cx="31" cy="30" r="9" fill="#fff"/><circle cx="69" cy="30" r="9" fill="#fff"/>` + `<ellipse cx="50" cy="60" rx="40" ry="30" fill="#7BC86C"/><circle cx="31" cy="30" r="9" fill="#fff"/><circle cx="69" cy="30" r="9" fill="#fff"/>` + eye(31, 31, 5) + eye(69, 31, 5) + cheeks(64, 26) + `<path d="M32 62 q18 16 36 0" stroke="${K}" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="45" cy="52" r="1.6" fill="#3E7A33"/><circle cx="55" cy="52" r="1.6" fill="#3E7A33"/>` },
+    { id: "tiger", name: "Tiger", svg: `<circle cx="24" cy="28" r="11" fill="#F29B38"/><circle cx="24" cy="28" r="5.5" fill="#FFF3E6"/><circle cx="76" cy="28" r="11" fill="#F29B38"/><circle cx="76" cy="28" r="5.5" fill="#FFF3E6"/><circle cx="50" cy="56" r="34" fill="#F29B38"/><path d="M50 22 v9 M40 24 l3 8 M60 24 l-3 8 M16 50 h10 M17 60 h9 M84 50 h-10 M83 60 h-9" stroke="${K}" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="70" rx="17" ry="13" fill="#FFF3E6"/>` + eyes(50, 12) + cheeks(62, 22) + `<path d="M45 63 h10 l-5 5z" fill="${K}"/>` + wmouth(70) },
+    { id: "giraffe", name: "Giraffe", svg: `<line x1="38" y1="24" x2="34" y2="8" stroke="#E0A93B" stroke-width="4"/><circle cx="34" cy="7" r="5" fill="#9C6B2F"/><line x1="62" y1="24" x2="66" y2="8" stroke="#E0A93B" stroke-width="4"/><circle cx="66" cy="7" r="5" fill="#9C6B2F"/><ellipse cx="18" cy="38" rx="11" ry="6" fill="#F2C14E" transform="rotate(-25 18 38)"/><ellipse cx="82" cy="38" rx="11" ry="6" fill="#F2C14E" transform="rotate(25 82 38)"/><ellipse cx="50" cy="52" rx="29" ry="31" fill="#F2C14E"/><circle cx="32" cy="34" r="5" fill="#D58E2C"/><circle cx="68" cy="30" r="4" fill="#D58E2C"/><circle cx="72" cy="56" r="4" fill="#D58E2C"/><ellipse cx="50" cy="74" rx="18" ry="13" fill="#F8DFA0"/>` + eyes(50, 12) + `<circle cx="44" cy="72" r="2" fill="#9C6B2F"/><circle cx="56" cy="72" r="2" fill="#9C6B2F"/>` + smile(77, 6) }
+  ];
+  const art = (b, size) => `<svg viewBox="0 0 100 100" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${b.svg}</svg>`;
+
+  const get = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const KEY = "fm-bg", BKEY = "fm-buddy"; let cur = get(KEY, "classic"), bud = get(BKEY, "none");
   const st = document.createElement("style"); st.id = "fm-bg-style"; document.head.appendChild(st);
   const apply = id => { const t = THEMES.find(x => x.id === id) || THEMES[0]; cur = t.id;
     st.textContent = t.id === "classic" ? "" : `:root{--bg:${t.bg} !important}html,body{background-color:${t.bg} !important;background-image:${t.img || "none"} !important;background-attachment:fixed !important}`; };
@@ -291,31 +322,69 @@
   const css = document.createElement("style");
   css.textContent = `.fm-bgbtn{position:fixed;right:14px;bottom:14px;z-index:55;width:46px;height:46px;border-radius:50%;border:1px solid rgba(22,35,59,.15);background:#fff;box-shadow:0 6px 18px rgba(22,35,59,.15);font-size:22px;cursor:pointer;display:grid;place-items:center;padding:0}
 .fm-bgbtn:hover{transform:scale(1.07)}
-.fm-bgpanel{position:fixed;right:14px;bottom:70px;z-index:56;width:min(330px,calc(100vw - 28px));background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(22,35,59,.22);padding:14px;font:14px/1.4 Inter,system-ui,sans-serif;color:#16233B}
-.fm-bgpanel h4{margin:0 0 10px;font-size:15px}
+.fm-bgpanel{position:fixed;right:14px;bottom:70px;z-index:57;width:min(360px,calc(100vw - 28px));max-height:calc(100vh - 100px);overflow-y:auto;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(22,35,59,.22);padding:14px;font:14px/1.4 Inter,system-ui,sans-serif;color:#16233B}
+.fm-bgpanel h4{margin:4px 0 10px;font-size:15px}
+.fm-bgpanel h4+.fm-bggrid{margin-bottom:14px}
 .fm-bggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
 .fm-bgsw{border:2px solid #E8E2D8;border-radius:12px;padding:0;cursor:pointer;background:#fff;overflow:hidden;text-align:center;font:600 12px Inter,system-ui,sans-serif;color:#16233B}
-.fm-bgsw span{display:block;height:46px}
+.fm-bgsw span{display:grid;place-items:center;height:46px}
+.fm-bgsw.bd span{height:58px;background:#F7F5F1}
 .fm-bgsw b{display:block;padding:4px 2px;font-weight:600}
 .fm-bgsw.on{border-color:#0F7C7C;box-shadow:0 0 0 2px #DDF0EE}
-@media print{.fm-bgbtn,.fm-bgpanel{display:none!important}html,body{background:#fff!important}}`;
+.fm-buddy{position:fixed;right:68px;bottom:8px;z-index:54;width:84px;height:84px;cursor:pointer;background:none;border:0;padding:0;animation:fmBob 3s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(22,35,59,.18))}
+.fm-buddy svg{width:100%;height:100%;display:block}
+.fm-buddy.hop{animation:fmHop .7s ease-out}
+.fm-buddy.sad{animation:fmTilt .9s ease-in-out}
+.fm-say{position:fixed;right:70px;bottom:98px;z-index:56;max-width:210px;background:#fff;color:#16233B;border:2px solid #E8E2D8;border-radius:14px;padding:8px 12px;font:600 14px/1.35 Inter,system-ui,sans-serif;box-shadow:0 8px 20px rgba(22,35,59,.14);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.fm-say:after{content:"";position:absolute;right:30px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid #E8E2D8;border-bottom:2px solid #E8E2D8;transform:rotate(45deg)}
+.fm-say.on{opacity:1;transform:none}
+@keyframes fmBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes fmHop{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-26px) scale(1.08) rotate(-6deg)}60%{transform:translateY(0) scale(.96)}80%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+@keyframes fmTilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
+@media (max-width:600px){.fm-buddy{width:64px;height:64px;right:64px}.fm-say{bottom:78px}}
+@media (prefers-reduced-motion:reduce){.fm-buddy,.fm-buddy.hop,.fm-buddy.sad{animation:none}}
+@media print{.fm-bgbtn,.fm-bgpanel,.fm-buddy,.fm-say{display:none!important}html,body{background:#fff!important}}`;
   document.head.appendChild(css);
+
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const CHEER = ["Great job! ⭐", "You got it! 🎉", "Awesome! Keep going!", "Yes! That's right! 🌟", "Super smart! 💡", "Wow, nice work!"];
+  const STREAK = n => [`${n} in a row! 🔥`, `${n} right in a row — amazing!`, `You're on fire! ${n} in a row! 🔥`];
+  const OOPS = ["Nice try! Let's look at it again. 💪", "Oops! Mistakes help us learn.", "Almost! Check each step.", "That's OK — try the next one! 🙂"];
+  const TAP = ["You can do it! 💪", "Math is fun!", "I believe in you!", "Let's try one more problem!", "Take your time. Think it through.", "Hi friend! 👋"];
+  let el = null, say = null, sayT = 0, streak = 0;
+  const speak = (msg, mood) => { if (!el) return; say.textContent = msg; say.classList.add("on"); clearTimeout(sayT); sayT = setTimeout(() => say.classList.remove("on"), 3200);
+    el.classList.remove("hop", "sad"); void el.offsetWidth; if (mood) el.classList.add(mood); };
+  const showBuddy = id => { const b = BUDDIES.find(x => x.id === id) || BUDDIES[0]; bud = b.id;
+    if (b.id === "none") { if (el) { el.remove(); say.remove(); el = say = null; } return; }
+    if (!el) { el = document.createElement("button"); el.type = "button"; el.className = "fm-buddy"; el.onclick = e => { e.stopPropagation(); speak(pick(TAP), "hop"); };
+      el.addEventListener("animationend", () => el && el.classList.remove("hop", "sad"));
+      say = document.createElement("div"); say.className = "fm-say"; say.setAttribute("role", "status"); document.body.append(el, say); }
+    el.innerHTML = art(b, 84); el.title = el.ariaLabel = `Your buddy: ${b.name}`; };
+  window.fmBuddy = { cheer: ok => { if (!el) return; if (ok) { streak++; speak(streak >= 3 && streak % 3 === 0 ? pick(STREAK(streak)) : pick(CHEER), "hop"); } else { streak = 0; speak(pick(OOPS), "sad"); } } };
+  const hook = (tries = 0) => { if (typeof window.finish === "function") { if (window.finish.__fmBuddy) return; const orig = window.finish;
+      const w = function (correct) { try { window.fmBuddy.cheer(!!correct); } catch (e) {} return orig.apply(this, arguments); }; w.__fmBuddy = 1; window.finish = w; }
+    else if (tries < 100) setTimeout(() => hook(tries + 1), 150); };
+
   const mount = () => {
-    const btn = document.createElement("button"); btn.type = "button"; btn.className = "fm-bgbtn"; btn.title = "Choose a background"; btn.setAttribute("aria-label", "Choose a background"); btn.textContent = "🎨";
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "fm-bgbtn"; btn.title = "Background & buddy"; btn.setAttribute("aria-label", "Choose a background and a buddy"); btn.textContent = "🎨";
     let panel = null;
     const close = () => { if (panel) { panel.remove(); panel = null; } };
+    const grid = (items, isOn, swatch, onPick, cls) => { const g = document.createElement("div"); g.className = "fm-bggrid";
+      items.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "fm-bgsw " + cls + (isOn(t) ? " on" : "");
+        const sw = document.createElement("span"); swatch(sw, t); const n = document.createElement("b"); n.textContent = t.name; b.append(sw, n);
+        b.onclick = () => { onPick(t); g.querySelectorAll(".fm-bgsw").forEach(x => x.classList.toggle("on", x === b)); }; g.appendChild(b); }); return g; };
     btn.onclick = e => { e.stopPropagation(); if (panel) return close();
-      panel = document.createElement("div"); panel.className = "fm-bgpanel"; panel.innerHTML = "<h4>🎨 Pick your background</h4>";
-      const grid = document.createElement("div"); grid.className = "fm-bggrid";
-      THEMES.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "fm-bgsw" + (t.id === cur ? " on" : "");
-        const sw = document.createElement("span"); sw.style.background = t.bg; if (t.img) { sw.style.backgroundImage = t.img; if (t.id === "rainbow") sw.style.backgroundSize = "cover"; }
-        const n = document.createElement("b"); n.textContent = t.name; b.append(sw, n);
-        b.onclick = () => { apply(t.id); try { localStorage.setItem(KEY, t.id); } catch (e) {} grid.querySelectorAll(".fm-bgsw").forEach(x => x.classList.toggle("on", x === b)); };
-        grid.appendChild(b); });
-      panel.appendChild(grid); panel.onclick = e => e.stopPropagation(); document.body.appendChild(panel); };
+      panel = document.createElement("div"); panel.className = "fm-bgpanel";
+      const h1 = document.createElement("h4"); h1.textContent = "🐾 Pick your buddy";
+      const g1 = grid(BUDDIES, t => t.id === bud, (sw, t) => { sw.innerHTML = t.svg ? art(t, 52) : '<span style="font-size:22px;height:auto;background:none">🚫</span>'; },
+        t => { put(BKEY, t.id); showBuddy(t.id); if (t.id !== "none") speak(`Hi! I'm your ${t.name.toLowerCase()} buddy! 👋`, "hop"); }, "bd");
+      const h2 = document.createElement("h4"); h2.textContent = "🎨 Pick your background";
+      const g2 = grid(THEMES, t => t.id === cur, (sw, t) => { sw.style.background = t.bg; if (t.img) { sw.style.backgroundImage = t.img; if (t.id === "rainbow") sw.style.backgroundSize = "cover"; } },
+        t => { apply(t.id); put(KEY, t.id); }, "");
+      panel.append(h1, g1, h2, g2); panel.onclick = e => e.stopPropagation(); document.body.appendChild(panel); };
     document.addEventListener("click", close); document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-    window.addEventListener("storage", e => { if (e.key === KEY) apply(e.newValue || "classic"); });
-    document.body.appendChild(btn);
+    window.addEventListener("storage", e => { if (e.key === KEY) apply(e.newValue || "classic"); if (e.key === BKEY) showBuddy(e.newValue || "none"); });
+    document.body.appendChild(btn); showBuddy(bud); hook();
   };
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
 })();

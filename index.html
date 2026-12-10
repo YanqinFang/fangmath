@@ -761,7 +761,7 @@ function pageHighSchool(v){
         h("span", { class:"t" }, h("b", {}, d.title.replace(/ — Daily Practice Calendar.*$/, "")), h("span", {}, "Follows " + (d.text.match(/Follows (.*?)\.?$/) || [, ""])[1])),
         h("span", { class:"b" }, d.cal ? h("a", { class:"btn sm ghost", href:"#/calendar/" + d.cal }, "Online") : null, h("a", { class:"btn sm teal", href:d.file, target:"_blank", rel:"noopener" }, "PDF")))))) : null));
 }
-/* the grade ladder: Age 4 → Kindergarten → Grade 1 … Grade 8 → Algebra 1 … (home page and the Age 4 – Grade 8 page) */
+/* the grade ladder: Age 4 → Kindergarten → Grade 1 … Grade 8 → Algebra 1 … (home page) */
 const LADDER = ["age4", "kinder", "grade1", "grade2", "grade3", "grade4", "grade5", "grade6", "grade7", "grade8", "alg1", "geo", "alg2", "precalc", "calcab"];
 const LADDER_LABEL = { age4:"Age 4", kinder:"Kindergarten", alg1:"Algebra 1", geo:"Geometry", alg2:"Algebra 2", precalc:"Precalculus", calcab:"AP Calculus" };
 function gradeLadder(){
@@ -777,7 +777,6 @@ function pageK8(v){
   const sec = (t, d, list) => list.length ? h("section", { class:"hs-sec" }, h("div", { class:"sec-head" }, h("div", {}, h("h2", {}, t), h("p", {}, d))), h("div", { class:"grid" }, list.map(courseCard))) : null;
   v.append(h("div", { class:"wrap" },
     h("div", { class:"page-head" }, h("h1", {}, "Age 4 – Grade 8"), h("p", {}, "Start at your child's age or grade and climb one step at a time. Every idea starts with something you can see, touch or draw.")),
-    gradeLadder(),
     sec("Early Math · Age 4 to Grade 2", "Counting, shapes and patterns through play, drawing and picture books. Printable pages for small hands.", early),
     sec("Grades 3–8", "Daily practice calendars, lessons and 5-level practice, unit by unit.", later)));
 }

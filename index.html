@@ -705,9 +705,8 @@ function pageHome(v){
     h("div", { class:"sec-head", id:"courses" }, h("div", {}, h("h2", {}, "Courses"), h("p", {}, "Free notes, worksheets, answer keys and video lessons — organized by grade and course."))),
     h("p", { class:"muted", style:"margin:-6px 0 10px;font-size:15px" }, h("b", {}, "Start here: "), "pick your child's age or grade."),
     gradeLadder(),
-    (() => { const ready = COURSES.filter(courseReady), groups = [];
-      ready.forEach(c => { const g = c.group === "Calculus & Beyond" ? "AP Calculus & College" : (GROUPS[c.group] || {}).title || c.group; let e = groups.find(x => x[0] === g); if (!e) groups.push(e = [g, []]); e[1].push(c); });
-      return groups.map(([g, cs]) => fold(g, cs.map(c => c.title).join(" · "), h("div", { class:"grid" }, cs.map(courseCard)), false)); })(),
+    (() => { const extra = COURSES.filter(c => courseReady(c) && !LADDER.includes(c.id)); return extra.length ? h("p", { class:"muted", style:"margin:16px 0 0;font-size:15px;line-height:1.9" }, h("b", {}, "More courses: "),
+      extra.map((c, i) => [i ? " · " : "", h("a", { href:"#/course/" + c.id }, c.title)])) : null; })(),
     (() => { const soon = COURSES.filter(c => !courseReady(c)); return soon.length ? h("p", { class:"muted", style:"margin:18px 0 0;font-size:15px;line-height:1.9" }, h("b", {}, "Coming soon: "),
       soon.map((c, i) => [i ? " · " : "", h("a", { href:"#/course/" + c.id }, c.title)])) : null; })())));
 

@@ -388,3 +388,43 @@
   };
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
 })();
+
+/* =====================================================================
+   TRY EASIER / TRY HARDER — on the practice pages (*-levels.html), two
+   buttons under each problem move one level down or up. After 2 misses
+   in a row "Try easier" glows; after 3 right in a row "Try harder" glows.
+   ===================================================================== */
+(function () {
+  if (window.__fmTry) return; window.__fmTry = 1;
+  const css = document.createElement("style");
+  css.textContent = `.fm-tryrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.fm-try{border:1.5px solid #E8E2D8;background:#fff;color:#16233B;border-radius:999px;padding:6px 14px;font:600 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.fm-try:hover:not(:disabled){border-color:var(--c,#0F7C7C);color:var(--c,#0F7C7C)}
+.fm-try:disabled{opacity:.4;cursor:default}
+.fm-try small{font-weight:500;opacity:.75}
+.fm-try.glow{border-color:var(--c,#0F7C7C);box-shadow:0 0 0 4px color-mix(in srgb,var(--c,#0F7C7C) 18%,transparent);animation:fmGlow 1.4s ease-in-out 3}
+@keyframes fmGlow{50%{transform:scale(1.06)}}
+@media print{.fm-tryrow{display:none!important}}`;
+  document.head.appendChild(css);
+  let miss = 0, hit = 0, row = null, dn = null, up = null;
+  const pills = () => [...document.querySelectorAll("#pLevels .pill")];
+  const cur = () => pills().findIndex(p => p.classList.contains("on"));
+  const name = p => p ? p.textContent.replace(/✓\d+/, "").replace(/^\d+\s*/, "").trim() : "";
+  const refresh = () => { if (!row) return; const P = pills(), i = cur();
+    [[dn, i - 1, "⬇ Try easier"], [up, i + 1, "Try harder ⬆"]].forEach(([b, j, lab]) => { const p = P[j]; b.disabled = i < 0 || !p;
+      const h = p ? `${lab} <small>· ${name(p)}</small>` : lab, c = (p && getComputedStyle(p).getPropertyValue("--c").trim()) || "#0F7C7C";
+      if (b.innerHTML !== h) b.innerHTML = h; if (b.style.getPropertyValue("--c") !== c) b.style.setProperty("--c", c); }); };
+  const go = d => { const P = pills(), i = cur(), p = P[i + d]; if (!p) return; miss = hit = 0; dn.classList.remove("glow"); up.classList.remove("glow"); p.click(); };
+  const mount = () => { const q = document.getElementById("pQ"), lv = document.getElementById("pLevels"); if (!q || !lv) return false;
+    row = document.createElement("div"); row.className = "fm-tryrow";
+    dn = document.createElement("button"); dn.type = "button"; dn.className = "fm-try"; dn.onclick = () => go(-1);
+    up = document.createElement("button"); up.type = "button"; up.className = "fm-try"; up.onclick = () => go(1);
+    row.append(dn, up); q.after(row);
+    new MutationObserver(refresh).observe(document.getElementById("practice") || q.parentNode, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    refresh(); return true; };
+  const wait = (n = 0) => { if (!mount() && n < 60) setTimeout(() => wait(n + 1), 250); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => wait()); else wait();
+  const hookCheer = (n = 0) => { const B = window.fmBuddy; if (!B) return n < 40 && setTimeout(() => hookCheer(n + 1), 150); if (B.__try) return; const orig = B.cheer;
+    B.cheer = ok => { try { if (row) { if (ok) { hit++; miss = 0; } else { miss++; hit = 0; } dn.classList.toggle("glow", miss >= 2 && !dn.disabled); up.classList.toggle("glow", hit >= 3 && !up.disabled); } } catch (e) {} return orig(ok); }; B.__try = 1; };
+  hookCheer();
+})();

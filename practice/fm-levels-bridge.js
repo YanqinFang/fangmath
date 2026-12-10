@@ -1444,3 +1444,45 @@
   const start = () => { ensure(); setInterval(ensure, 800); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* ---------- Unit headings in the chapter list ----------
+   Groups a course's chapters into units: a small heading goes above the
+   first chapter of each unit. Chapter numbers and links do not change.
+   Add a course here to give it units.
+   ------------------------------------------------------------------ */
+(function () {
+  if (window.__fmUnits) return; window.__fmUnits = 1;
+  const UNITS = {
+    "geometry-levels.html": [
+      [1, "Unit 1 · Tools of Geometry & Proof"],
+      [3, "Unit 2 · Lines & Triangles"],
+      [6, "Unit 3 · Polygons, Similarity & Trigonometry"],
+      [9, "Unit 4 · Transformations & Circles"],
+      [11, "Unit 5 · Measurement & Probability"]
+    ]
+  };
+  const list = UNITS[location.pathname.split("/").pop()]; if (!list) return;
+  const css = document.createElement("style");
+  css.textContent =
+    ".fm-unit-head{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint,#8C93A0);" +
+      "font-weight:700;padding:12px 8px 3px;line-height:1.3;flex-basis:100%}" +
+    ".fm-unit-head.first{padding-top:2px}" +
+    "@media print{.fm-unit-head{display:none}}";
+  document.head.appendChild(css);
+  const ensure = () => {
+    const side = document.querySelector(".wrap > .chapters") || document.getElementById("chapters");
+    if (!side) return;
+    side.querySelectorAll(".chap:not(.eoc)").forEach(b => {
+      const n = parseInt((b.querySelector("i") || b).textContent, 10);
+      const u = list.find(x => x[0] === n); if (!u) return;
+      const prev = b.previousElementSibling;
+      if (prev && prev.classList.contains("fm-unit-head") && prev.dataset.n === String(n)) return;
+      side.querySelectorAll('.fm-unit-head[data-n="' + n + '"]').forEach(x => x.remove());   // a stale copy elsewhere
+      const d = document.createElement("div");
+      d.className = "fm-unit-head" + (n === list[0][0] ? " first" : ""); d.dataset.n = String(n); d.textContent = u[1];
+      b.before(d);
+    });
+  };
+  const start = () => { ensure(); setInterval(ensure, 800); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

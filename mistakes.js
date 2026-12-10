@@ -498,26 +498,28 @@ body.fm-focus-q #quizView .qt-bar{top:0}
 })();
 
 /* =====================================================================
-   COMPACT CHAPTER HEADER — on the practice pages, the repeated intro
-   sentence is hidden and the "This chapter" note + progress card fold
-   into one slim line. "Details" opens them again (remembered).
+   COMPACT CHAPTER HEADER — on the practice pages only the chapter title
+   shows; the subject label, intro sentence, "This chapter" note and
+   progress card are tucked behind a small "Progress" button (remembered).
    ===================================================================== */
 (function () {
   if (window.__fmCompact) return; window.__fmCompact = 1;
   const KEY = "fm-chdetails";
   const css = document.createElement("style");
-  css.textContent = `body.fm-compact .intro>p{display:none}
+  css.textContent = `body.fm-compact .intro>p,body.fm-compact .intro>.label{display:none}
+body.fm-compact .intro{position:relative;padding-right:130px}
 body.fm-compact .intro h1{font-size:clamp(26px,3.4vw,36px);margin-bottom:4px}
 body.fm-compact:not(.fm-chdetails) #chroute,body.fm-compact:not(.fm-chdetails) #fmProg{display:none!important}
-.fm-chbar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:6px 0 14px;font:14px/1.4 Inter,system-ui,sans-serif;color:var(--muted,#5B6474)}
+.fm-chbar{position:absolute;right:0;bottom:8px;display:flex;align-items:center;margin:0;font:14px/1.4 Inter,system-ui,sans-serif;color:var(--muted,#5B6474)}
 .fm-chbar .fm-goal{color:var(--ink,#16233B);font-weight:600}
 .fm-chbar .fm-mini{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .fm-chbar .fm-mini i{display:inline-block;width:70px;height:6px;border-radius:9px;background:var(--line,#E8E2D8);overflow:hidden;font-style:normal}
 .fm-chbar .fm-mini i b{display:block;height:100%;background:var(--teal,#0F7C7C)}
 .fm-chbar button{margin-left:auto;border:1px solid var(--line,#E8E2D8);background:#fff;border-radius:999px;padding:4px 12px;font:600 13px Inter,system-ui,sans-serif;color:var(--ink,#16233B);cursor:pointer}
+@media (max-width:600px){body.fm-compact .intro{padding-right:0}.fm-chbar{position:static;margin-top:6px}}
 @media print{.fm-chbar{display:none!important}}`;
   document.head.appendChild(css);
-  let bar = null;
+  let bar = null, introEl = null;
   const frac = s => { const m = /(\d+)\s*\/\s*(\d+)/.exec(s || ""); return m ? [+m[1], +m[2]] : null; };
   const fill = () => { if (!bar) return; const r = document.getElementById("chroute"), p = document.getElementById("fmProg");
     const goal = r ? ((r.querySelector("b,strong") || {}).textContent || "").trim() : "";
@@ -526,11 +528,12 @@ body.fm-compact:not(.fm-chdetails) #chroute,body.fm-compact:not(.fm-chdetails) #
     const mini = (lab, s) => { const f = frac(s); return f ? `<span class="fm-mini">${lab} ${f[0]}/${f[1]} <i><b style="width:${f[1] ? Math.round(100 * f[0] / f[1]) : 0}%"></b></i></span>` : ""; };
     const html = (goal ? `<span class="fm-goal">🧭 ${goal.replace(/</g, "&lt;")}</span>` : "") + mini("This chapter", ch) + mini("Course", co);
     const open = document.body.classList.contains("fm-chdetails");
-    const h = html + `<button type="button">${open ? "Hide details ▴" : "Details ▾"}</button>`;
+    if (introEl && !introEl.contains(bar)) introEl.appendChild(bar);
+    const h = `<button type="button">${open ? "Hide progress ▴" : "Progress ▾"}</button>`;
     if (bar.__h !== h) { bar.__h = h; bar.innerHTML = h; bar.querySelector("button").onclick = () => { const o = !document.body.classList.contains("fm-chdetails"); document.body.classList.toggle("fm-chdetails", o); try { localStorage.setItem(KEY, o ? "1" : ""); } catch (e) {} fill(); }; } };
   const mount = () => { const intro = document.querySelector(".lv-main .intro") || document.querySelector(".intro"); if (!intro || !document.getElementById("chTitle")) return false;
     document.body.classList.add("fm-compact"); try { if (localStorage.getItem(KEY)) document.body.classList.add("fm-chdetails"); } catch (e) {}
-    bar = document.createElement("div"); bar.className = "fm-chbar"; intro.after(bar); fill();
+    introEl = intro; bar = document.createElement("div"); bar.className = "fm-chbar"; intro.appendChild(bar); fill();
     let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(fill, 50); }).observe(intro.parentNode, { childList: true, subtree: true, characterData: true });
     return true; };
   const wait = (n = 0) => { if (!mount() && n < 80) setTimeout(() => wait(n + 1), 250); };

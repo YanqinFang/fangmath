@@ -866,7 +866,8 @@ function pageWorksheets(v, sel){
       h("div", {}, h("b", {}, "⏱ Test"), h("span", {}, "Timed, graded, with a topic report. Paper version too.")),
       h("div", {}, h("b", {}, "🔑 Answer key"), h("span", {}, "Answers with steps — download it separately or in the same file."))),
     h("nav", { class:"ws-tabs" }, cs.map(c => h("a", { href:"#/worksheets/" + c.id, class:cur === c ? "on" : "", style:"--c:" + c.color }, c.title))));
-  const list = cur ? [cur] : cs;
+  const list = cur ? [cur] : [];
+  if (!cur) wrap.append(h("p", { class:"muted", style:"margin:18px 4px 0;font-size:16px" }, "👆 Pick a grade or course above to see its worksheets, quizzes and tests."));
   list.forEach(c => {
     const chs = wsChapters(c), two = new Set(chs.map(x => x.href)).size > 1;
     wrap.append(h("div", { class:"card ws-course", style:"--c:" + c.color },

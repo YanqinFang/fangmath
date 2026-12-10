@@ -282,7 +282,12 @@
     { id: "sunny", name: "Sunny", bg: "#FFF8E1", img: svg(200, 200, `<g fill='none' stroke='#F6E3A6' stroke-width='3'><circle cx='50' cy='50' r='16'/><path d='M50 22v-8M50 78v8M22 50h-8M78 50h8M30 30l-6-6M70 70l6 6M70 30l6-6M30 70l-6 6'/></g><circle cx='150' cy='150' r='5' fill='#F9E4AE'/>`) },
     { id: "rainbow", name: "Rainbow", bg: "#FDF7F2", img: "linear-gradient(160deg,#FDE2E4 0%,#FFF1D6 22%,#FBF8D8 40%,#DFF5E3 58%,#DCEEFB 78%,#ECE3FB 100%)" },
     { id: "grid", name: "Graph paper", bg: "#FBFCFE", img: svg(24, 24, `<path d='M24 0H0V24' fill='none' stroke='#DCE6F2' stroke-width='1'/>`) },
-    { id: "space", name: "Moon & planets", bg: "#EEF0F8", img: svg(240, 200, `<circle cx='50' cy='50' r='18' fill='#E1E4F2'/><circle cx='44' cy='45' r='4' fill='#D3D7EA'/><circle cx='58' cy='58' r='3' fill='#D3D7EA'/><circle cx='180' cy='140' r='13' fill='#F4DCCF'/><ellipse cx='180' cy='140' rx='26' ry='6' fill='none' stroke='#EBCBB9' stroke-width='2'/>` + star(150, 40, 5, "#E3E0F3") + star(60, 160, 4, "#E3E0F3")) }
+    { id: "space", name: "Moon & planets", bg: "#EEF0F8", img: svg(240, 200, `<circle cx='50' cy='50' r='18' fill='#E1E4F2'/><circle cx='44' cy='45' r='4' fill='#D3D7EA'/><circle cx='58' cy='58' r='3' fill='#D3D7EA'/><circle cx='180' cy='140' r='13' fill='#F4DCCF'/><ellipse cx='180' cy='140' rx='26' ry='6' fill='none' stroke='#EBCBB9' stroke-width='2'/>` + star(150, 40, 5, "#E3E0F3") + star(60, 160, 4, "#E3E0F3")) },
+    { id: "paper", name: "Warm paper", bg: "#F5EEDC", img: "", fx: "sepia(.25) brightness(.96)", sw: "#EFE3C4" },
+    { id: "night", name: "Night (dark)", bg: "#FBF8F3", img: "", fx: "invert(.9) hue-rotate(180deg)", sw: "#1E2024" },
+    { id: "midnight", name: "Midnight blue", bg: "#E4ECFF", img: "", fx: "invert(.9) hue-rotate(180deg)", sw: "#141C33" },
+    { id: "starry", name: "Starry night", bg: "#F1EEFC", img: svg(160, 160, star(30, 30, 9, "#D6CCF7") + star(115, 70, 6, "#E7C9F0") + star(60, 120, 7, "#CFE0F7") + `<circle cx='140' cy='140' r='2.5' fill='#D6CCF7'/><circle cx='90' cy='20' r='2' fill='#E7C9F0'/>`), fx: "invert(.9) hue-rotate(180deg)", sw: "#1B1830" },
+    { id: "forestnight", name: "Forest night", bg: "#E6F4E8", img: "", fx: "invert(.9) hue-rotate(180deg)", sw: "#13241A" }
   ];
 
   /* ---------- buddies: simple original animal faces, viewBox 0 0 100 100 ---------- */
@@ -317,7 +322,10 @@
   const KEY = "fm-bg", BKEY = "fm-buddy"; let cur = get(KEY, "classic"), bud = get(BKEY, "none");
   const st = document.createElement("style"); st.id = "fm-bg-style"; document.head.appendChild(st);
   const apply = id => { const t = THEMES.find(x => x.id === id) || THEMES[0]; cur = t.id;
-    st.textContent = t.id === "classic" ? "" : `:root{--bg:${t.bg} !important}html,body{background-color:${t.bg} !important;background-image:${t.img || "none"} !important;background-attachment:fixed !important}`; };
+    const inv = !!(t.fx && t.fx.includes("invert"));
+    st.textContent = t.id === "classic" ? "" : `:root{--bg:${t.bg} !important}html,body{background-color:${t.bg} !important;background-image:${t.img || "none"} !important;background-attachment:fixed !important}` +
+      (t.fx ? `html{filter:${t.fx}}@media print{html{filter:none!important}}` : "") +
+      (inv ? `img,video,iframe,canvas,picture,.fm-buddy svg,.fm-bgpanel,.fm-say{filter:invert(1) hue-rotate(180deg)}@media print{img,video,iframe,canvas,picture{filter:none!important}}` : ""); };
   apply(cur);
   const css = document.createElement("style");
   css.textContent = `.fm-bgbtn{position:fixed;right:14px;bottom:14px;z-index:55;width:46px;height:46px;border-radius:50%;border:1px solid rgba(22,35,59,.15);background:#fff;box-shadow:0 6px 18px rgba(22,35,59,.15);font-size:22px;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -379,7 +387,7 @@
       const g1 = grid(BUDDIES, t => t.id === bud, (sw, t) => { sw.innerHTML = t.svg ? art(t, 52) : '<span style="font-size:22px;height:auto;background:none">🚫</span>'; },
         t => { put(BKEY, t.id); showBuddy(t.id); if (t.id !== "none") speak(`Hi! I'm your ${t.name.toLowerCase()} buddy! 👋`, "hop"); }, "bd");
       const h2 = document.createElement("h4"); h2.textContent = "🎨 Pick your background";
-      const g2 = grid(THEMES, t => t.id === cur, (sw, t) => { sw.style.background = t.bg; if (t.img) { sw.style.backgroundImage = t.img; if (t.id === "rainbow") sw.style.backgroundSize = "cover"; } },
+      const g2 = grid(THEMES, t => t.id === cur, (sw, t) => { sw.style.background = t.sw || t.bg; if (t.img && !t.sw) { sw.style.backgroundImage = t.img; if (t.id === "rainbow") sw.style.backgroundSize = "cover"; } if (t.fx && t.fx.includes("invert")) sw.textContent = "🌙"; },
         t => { apply(t.id); put(KEY, t.id); }, "");
       panel.append(h1, g1, h2, g2); panel.onclick = e => e.stopPropagation(); document.body.appendChild(panel); };
     document.addEventListener("click", close); document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });

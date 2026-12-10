@@ -1445,10 +1445,11 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 
-/* ---------- Unit headings in the chapter list ----------
-   Groups a course's chapters into units: a small heading goes above the
-   first chapter of each unit. Chapter numbers and links do not change.
-   Add a course here to give it units.
+/* ---------- Unit headings in the chapter list (collapsible) ----------
+   Groups a course's chapters into units. Each unit heading has a +/− to show
+   or hide its chapters (remembered in this browser); the unit of the open
+   chapter always opens. Clicking the open chapter shows/hides its lessons.
+   Chapter numbers and links do not change. Add a course here to give it units.
    ------------------------------------------------------------------ */
 (function () {
   if (window.__fmUnits) return; window.__fmUnits = 1;
@@ -1461,28 +1462,73 @@
       [11, "Unit 5 · Measurement & Probability"]
     ]
   };
-  const list = UNITS[location.pathname.split("/").pop()]; if (!list) return;
+  const page = location.pathname.split("/").pop();
+  const list = UNITS[page]; if (!list) return;
+  const KEY = "fm-units-open:" + page;
+  let open = null;
+  try { const v = localStorage.getItem(KEY); if (v) open = new Set(JSON.parse(v)); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...open])); } catch (e) {} };
   const css = document.createElement("style");
   css.textContent =
-    ".fm-unit-head{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint,#8C93A0);" +
-      "font-weight:700;padding:12px 8px 3px;line-height:1.3;flex-basis:100%}" +
+    ".fm-unit-head{display:flex;align-items:center;gap:6px;width:100%;flex-basis:100%;background:none;border:0;cursor:pointer;" +
+      "text-align:left;font-family:inherit;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint,#8C93A0);" +
+      "font-weight:700;padding:12px 8px 3px;line-height:1.3;border-radius:8px}" +
+    ".fm-unit-head:hover{color:var(--navy,#1F3A68)}" +
     ".fm-unit-head.first{padding-top:2px}" +
+    ".fm-unit-head .pm{flex:0 0 16px;height:16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line,#E8E2D8);" +
+      "border-radius:4px;font-size:13px;letter-spacing:0;color:var(--muted,#5B6474);background:var(--surface,#fff)}" +
+    ".fm-unit-off,.fm-lessons-off{display:none!important}" +
+    ".chap.fm-has-secs::after{content:'−';margin-left:auto;padding-left:8px;font-weight:700;opacity:.75}" +
+    ".chap.fm-has-secs.fm-secs-shut::after{content:'+'}" +
     "@media print{.fm-unit-head{display:none}}";
   document.head.appendChild(css);
+  const num = b => parseInt((b.querySelector("i") || b).textContent, 10);
+  const unitOf = n => { let u = list[0][0]; list.forEach(x => { if (n >= x[0]) u = x[0]; }); return u; };
+  let lastActive, lessonsShut = false;
   const ensure = () => {
     const side = document.querySelector(".wrap > .chapters") || document.getElementById("chapters");
     if (!side) return;
+    // 1. a heading above the first chapter of each unit
     side.querySelectorAll(".chap:not(.eoc)").forEach(b => {
-      const n = parseInt((b.querySelector("i") || b).textContent, 10);
-      const u = list.find(x => x[0] === n); if (!u) return;
+      const n = num(b); const u = list.find(x => x[0] === n); if (!u) return;
       const prev = b.previousElementSibling;
-      if (prev && prev.classList.contains("fm-unit-head") && prev.dataset.n === String(n)) return;
-      side.querySelectorAll('.fm-unit-head[data-n="' + n + '"]').forEach(x => x.remove());   // a stale copy elsewhere
-      const d = document.createElement("div");
-      d.className = "fm-unit-head" + (n === list[0][0] ? " first" : ""); d.dataset.n = String(n); d.textContent = u[1];
+      if (prev && prev.classList.contains("fm-unit-head") && prev.dataset.n === String(n) && prev.querySelector(".pm")) return;
+      side.querySelectorAll('.fm-unit-head[data-n="' + n + '"]').forEach(x => x.remove());
+      const d = document.createElement("button"); d.type = "button";
+      d.className = "fm-unit-head" + (n === list[0][0] ? " first" : ""); d.dataset.n = String(n);
+      d.innerHTML = '<span class="pm" aria-hidden="true"></span><span></span>'; d.lastChild.textContent = u[1];
+      d.addEventListener("click", () => { open.has(n) ? open.delete(n) : open.add(n); save(); ensure(); });
       b.before(d);
     });
+    // 2. which units are open: the open chapter's unit always opens when you move into it
+    const active = side.querySelector(".chap.on:not(.eoc)"), an = active ? num(active) : null;
+    if (!open) open = new Set([an ? unitOf(an) : list[0][0]]);
+    if (an !== lastActive) { lastActive = an; lessonsShut = false; if (an && !open.has(unitOf(an))) { open.add(unitOf(an)); save(); } }
+    let cur = null;
+    [...side.children].forEach(el => {
+      if (el.classList.contains("fm-unit-head")) {
+        cur = +el.dataset.n; const isOpen = open.has(cur);
+        const pm = el.querySelector(".pm"); if (pm) pm.textContent = isOpen ? "−" : "+";
+        el.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        el.title = isOpen ? "Hide these chapters" : "Show these chapters";
+        return;
+      }
+      if (el.classList.contains("eoc") || !(el.classList.contains("chap") || el.classList.contains("secs"))) { cur = null; return; }
+      el.classList.toggle("fm-unit-off", cur !== null && !open.has(cur));
+    });
+    // 3. the open chapter's lesson list
+    side.querySelectorAll(".chap.fm-has-secs").forEach(b => { if (b !== active) b.classList.remove("fm-has-secs", "fm-secs-shut"); });
+    const secs = active && active.nextElementSibling && active.nextElementSibling.classList.contains("secs") ? active.nextElementSibling : null;
+    if (active) { active.classList.toggle("fm-has-secs", !!secs); active.classList.toggle("fm-secs-shut", !!secs && lessonsShut); }
+    if (secs) secs.classList.toggle("fm-lessons-off", lessonsShut);
   };
-  const start = () => { ensure(); setInterval(ensure, 800); };
+  // clicking the chapter that is already open shows/hides its lessons
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest(".chap.fm-has-secs");
+    if (!b || !b.classList.contains("on")) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    lessonsShut = !lessonsShut; ensure();
+  }, true);
+  const start = () => { ensure(); setInterval(ensure, 600); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

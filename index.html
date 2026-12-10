@@ -784,14 +784,14 @@ function pageGroup(v, group, title, intro){
   if (group === "K–8") return pageK8(v);
   v.append(h("div", { class:"wrap" },
     h("div", { class:"page-head" }, h("h1", {}, title), h("p", {}, intro)),
+    h("div", { class:"grid", style:"margin:0 0 22px" }, COURSES.filter(c => c.group === group).map(courseCard)),
     (group === "K–8" ? [] : (GROUPS[group] || {}).downloads || []).map(d =>   // Grades 3–8: calendars live inside each grade's course page
      h("div", { class:"solve-hero dl-hero", style:"margin:0 0 18px;max-width:none" },
       h("span", { class:"ic", "aria-hidden":"true" }, "📅"),
       h("span", { class:"txt" }, h("b", {}, d.title), h("span", {}, d.text)),
       h("span", { class:"dl-btns" },
         d.cal ? h("a", { class:"btn ghost", href:"#/calendar/" + d.cal }, "Online calendar") : null,
-        h("a", { class:"btn teal", href:d.file, target:"_blank", rel:"noopener" }, "Download PDF")))),
-    h("div", { class:"grid" }, COURSES.filter(c => c.group === group).map(courseCard))));
+        h("a", { class:"btn teal", href:d.file, target:"_blank", rel:"noopener" }, "Download PDF"))))));
 }
 /* ---------------- worksheets, quizzes & tests — every chapter in one place ---------------- */
 function wsChapters(c){

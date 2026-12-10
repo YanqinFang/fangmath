@@ -15,11 +15,12 @@
   .bar a.home{font-weight:700;color:var(--navy);text-decoration:none;margin-right:auto}
   .bar button{font:600 14px Inter,sans-serif;border:1.5px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;padding:7px 14px;cursor:pointer}
   .bar button.on,.bar button.p{background:var(--teal);color:#fff}
-  #lv{order:9;flex-basis:100%;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;padding:6px 0 2px}
-  #lv .lvg{font:700 13px Inter,sans-serif;color:var(--navy);white-space:nowrap}
-  #lv .lvb{display:flex;flex-wrap:wrap;gap:6px}
+  #lv{order:9;flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0 2px}
+  #lv select{font:700 14px Inter,sans-serif;color:var(--navy);border:1.5px solid var(--navy);border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer}
+  #lv .lvb{display:none;flex-wrap:wrap;gap:6px}
+  #lv .lvb.cur{display:flex}
   #lv button{padding:5px 12px;font-size:13px}
-  .note{max-width:8.5in;margin:0 auto;padding:0 16px 10px;color:var(--muted);font-size:14px}
+  .note{display:none}
   .sheet{background:#fff;width:8.5in;max-width:100%;margin:12px auto;padding:.45in .6in .35in;box-shadow:0 6px 24px rgba(22,35,59,.08);border-radius:6px;display:flex;flex-direction:column;min-height:11in}
   .sheet h1{font:700 26px Inter,sans-serif;margin:0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
   .sheet h1 small{font:400 15px Inter,sans-serif}
@@ -1445,14 +1446,17 @@ function render(){
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");
   document.querySelectorAll("#lv button").forEach(b => b.classList.toggle("on", b.dataset.l === level));
+  document.getElementById("gsel").value = GRP(level); document.querySelectorAll("#lv .lvb").forEach(x => x.classList.toggle("cur", x.dataset.g === GRP(level)));
   document.querySelectorAll(".sheet:not(.key) h1 small").forEach(s => s.insertAdjacentHTML("beforeend", ` <span style="color:#aaa;font-size:11px">#${seed}</span>`));
   document.title = `Printable Worksheets — ${L} | FangMath`;
   history.replaceState(null, "", `?level=${level}&n=${seed}`);
 }
 const GRP = k => k === "age4" ? "Age 4" : k === "k" ? "Kindergarten" : k.startsWith("a1") ? "Algebra 1" : "Grade " + k[1], SHORT = { age4: "Counting & Numbers", k: "Counting & Numbers", g1: "Add, Subtract & Place Value", g2: "Add, Subtract & Place Value" };
-document.getElementById("lv").innerHTML = [...new Set(Object.keys(LEVELS).map(GRP))].map(g => `<span class="lvg">${g}</span><span class="lvb">` +
+const GRPS = [...new Set(Object.keys(LEVELS).map(GRP))];
+document.getElementById("lv").innerHTML = `<select id="gsel" aria-label="Grade">${GRPS.map(g => `<option>${g}</option>`).join("")}</select>` + GRPS.map(g => `<span class="lvb" data-g="${g}">` +
   Object.entries(LEVELS).filter(([k]) => GRP(k) === g).sort(([a], [b]) => (a === "g3p" ? -1 : 0) - (b === "g3p" ? -1 : 0)).map(([k, v]) => `<button type="button" data-l="${k}">${SHORT[k] || v.label.replace(/^(Gr \d|Alg 1) · /, "")}</button>`).join("") + `</span>`).join("");
 document.querySelectorAll("#lv button").forEach(b => b.onclick = () => { level = b.dataset.l; render(); });
+document.getElementById("gsel").onchange = e => { const b = document.querySelector(`#lv .lvb[data-g="${e.target.value}"] button`); if (b) { level = b.dataset.l; seed = 1; render(); } };
 document.getElementById("newBtn").onclick = () => { seed++; render(); };
 const keyBtn = document.getElementById("keyBtn");
 keyBtn.onclick = () => { const k = document.body.classList.toggle("nokey"); keyBtn.textContent = k ? "Show answer key" : "Hide answer key"; keyBtn.classList.toggle("on", !k); };

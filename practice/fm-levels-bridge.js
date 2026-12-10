@@ -1377,3 +1377,40 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* ---------- One "back" button at a time ----------
+   A lesson can show up to three: "← Back" inside the lesson (previous step),
+   "← Back" under it (previous part: Story, Postulates…) and "← Previous lesson".
+   Keep only the closest one: previous step, else previous part, else previous lesson.
+   ------------------------------------------------------------------ */
+(function () {
+  if (window.__fmOneBack) return; window.__fmOneBack = 1;
+  const css = document.createElement("style");
+  css.textContent = ".fm-dup-back{visibility:hidden!important}.fm-dup-prev{display:none!important}";
+  document.head.appendChild(css);
+  const shown = e => !!(e && e.offsetParent);
+  const isBack = b => /^\s*←\s*Back\s*$/.test(b.textContent);
+  const tidy = () => {
+    const lv = document.getElementById("learnView"); if (!lv) return;
+    const stepBacks = [...lv.querySelectorAll(".wfoot button")].filter(isBack);
+    const partBacks = [...lv.querySelectorAll("#fmPartsNav button")].filter(isBack);
+    const prevs = [...lv.querySelectorAll(".lnav button")].filter(b => /Previous lesson/.test(b.textContent));
+    const pnav = document.getElementById("fmPartsNav");
+    [...stepBacks, ...partBacks].forEach(b => b.classList.remove("fm-dup-back"));
+    prevs.forEach(b => b.classList.remove("fm-dup-prev"));
+    if (pnav) pnav.classList.remove("fm-dup-prev");
+    const step = stepBacks.some(shown), part = partBacks.some(shown);
+    if (step) partBacks.forEach(b => b.classList.add("fm-dup-back"));
+    if (step || part) prevs.forEach(b => b.classList.add("fm-dup-prev"));
+    // with its Back hidden and no "Next" left, the row under the lesson only repeats "4 of 4": hide it
+    if (step && pnav && ![...pnav.querySelectorAll("button")].some(b => !isBack(b) && shown(b))) pnav.classList.add("fm-dup-prev");
+  };
+  let queued = false;
+  const later = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; tidy(); }); };
+  const start = () => {
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("click", () => setTimeout(tidy, 0), true);
+    tidy();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

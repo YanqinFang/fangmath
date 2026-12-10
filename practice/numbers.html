@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Printable Math Worksheets — Age 4 to Grade 8 | FangMath</title>
+<title>Printable Math Worksheets — Age 4 to Algebra 1 | FangMath</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@
   <button type="button" id="keyBtn">Show answer key</button>
   <button type="button" class="p" onclick="window.print()">🖨️ Print</button>
 </div>
-<p class="note">Free printable math worksheets from Age 4 to Grade 8. Pick a level, then print (3 or 4 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
+<p class="note">Free printable math worksheets from Age 4 to Algebra 1. Pick a level, then print (3 or 4 pages, plus the answer key if it is shown). "New worksheet" makes a fresh set with new numbers — the answer key always matches.</p>
 <div id="out"></div>
 <script>
 /* ===== seeded random, so the same worksheet number always gives the same page ===== */
@@ -1327,13 +1327,120 @@ function grade8d(key){
 }
 
 /* ===== page ===== */
-const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g }, g6n:{ label:"Gr 6 · Numbers & Fraction Division", fn:grade6n }, g6r:{ label:"Gr 6 · Ratios, Rates & Percents", fn:grade6r }, g6i:{ label:"Gr 6 · Integers & Coordinates", fn:grade6i }, g6e:{ label:"Gr 6 · Expressions & Equations", fn:grade6e }, g6a:{ label:"Gr 6 · Area & Surface Area", fn:grade6a }, g6s:{ label:"Gr 6 · Statistics", fn:grade6s }, g7n:{ label:"Gr 7 · Rational Numbers", fn:grade7n }, g7p:{ label:"Gr 7 · Proportions & Percents", fn:grade7p }, g7e:{ label:"Gr 7 · Equations & Inequalities", fn:grade7e }, g7g:{ label:"Gr 7 · Scale, Angles & Circles", fn:grade7g }, g7v:{ label:"Gr 7 · Area & Volume", fn:grade7v }, g7s:{ label:"Gr 7 · Probability", fn:grade7s }, g8x:{ label:"Gr 8 · Exponents & Real Numbers", fn:grade8x }, g8l:{ label:"Gr 8 · Linear Equations & Slope", fn:grade8l }, g8f:{ label:"Gr 8 · Functions & Systems", fn:grade8f }, g8t:{ label:"Gr 8 · Transformations & Similarity", fn:grade8t }, g8p:{ label:"Gr 8 · Pythagorean Theorem & Volume", fn:grade8p }, g8d:{ label:"Gr 8 · Scatter Plots & Data", fn:grade8d } };
+/* ===== ALGEBRA 1: FOUNDATIONS, LINEAR EQUATIONS, LINEAR INEQUALITIES ===== */
+const E = s => String(s).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const trm = L => { let s = ""; L.forEach(([c, v]) => { if (!c) return; const a = Math.abs(c), body = (a === 1 && v ? "" : a) + v; s += s ? (c < 0 ? " − " : " + ") + body : (c < 0 ? "−" : "") + body; }); return s || "0"; };
+const pr = v => v < 0 ? `(${sg(v)})` : `${v}`;
+const qrow = (x, y, q, a, key, w, colW = 365, fs = 18, afs = 20) => txt(x + 6, y + 36, E(q), fs) + wbox(x + colW - w - 14, y + 4, w, E(a), key, afs);
+const ruled = `<div class="lines" style="flex:1;background:repeating-linear-gradient(#fff 0 34px,#ddd 34px 35px)"></div>`;
+function alg1f(key){
+  const OO = [() => { const a = ri(2, 20), b = ri(2, 9), c = ri(2, 9); return [`${a} + ${b} × ${c}`, a + b * c]; },
+    () => { const a = ri(2, 9), b = ri(2, 9), c = ri(2, 6), d = ri(1, 20); return [`(${a} + ${b}) × ${c} − ${d}`, (a + b) * c - d]; },
+    () => { const a = ri(3, 9), b = ri(2, 6), c = ri(2, 9); return [`${a}² − ${b} × ${c}`, a * a - b * c]; },
+    () => { const a = ri(5, 20), b = ri(2, 5), c = ri(1, 9), d = (c + ri(1, 8)) % 10; return [`${a} − ${b}(${c} − ${d})`, a - b * (c - d)]; },
+    () => { const c = ri(2, 9), q = ri(2, 9), e = ri(2, 5); return [`${c * q} ÷ ${c} × ${e}`, q * e]; },
+    () => { const b = ri(4, 9), c = ri(1, 3), d = ri(2, 5), sq = (b - c) ** 2; let r = Math.ceil((sq + 1) / d); r += ri(0, 3); return [`[${d * r - sq} + (${b} − ${c})²] ÷ ${d}`, r]; },
+    () => { const a = ri(2, 6), b = ri(1, 30); return [`−${a}² + ${b}`, b - a * a]; },
+    () => { const a = ri(1, 4), b = ri(a + 1, a + 4); return [`(${a} − ${b})³`, (a - b) ** 3]; },
+    () => { const d = ri(2, 6), q = nz(-6, 6), a = ri(1, 30), b = q * d - a, c = ri(1, 9); return [`(${a} ${b < 0 ? "−" : "+"} ${Math.abs(b)}) ÷ (${c + d} − ${c})`, q]; },
+    () => { const a = nz(-9, 9), b = nz(-6, 6), c = ri(2, 6); return [`${pr(a)}(${pr(b)}) − ${c}²`, a * b - c * c]; }];
+  let oo = ""; shuffle(OO).slice(0, 8).forEach((g, i) => { const [q, a] = g(); oo += qrow((i % 2) * 370, Math.floor(i / 2) * 58, `${q} =`, sg(a), key, 80, 365, 20, 22); });
+  const x = nz(-5, 5), y = nz(-5, 5), z = ri(2, 6);
+  const EV = [["3x² − 2y", 3 * x * x - 2 * y], ["(x − y)²", (x - y) ** 2], ["2x − 3y + 5", 2 * x - 3 * y + 5], ["xy − y²", x * y - y * y], ["|x − y| + z", Math.abs(x - y) + z], ["x³ + z", x ** 3 + z], ["z(x + y)", z * (x + y)], ["−x² + 4y", -x * x + 4 * y], ["(y − x) ÷ z", null]].filter(([, v]) => v !== null);
+  let ev = ""; shuffle(EV).slice(0, 6).forEach(([q, a], i) => ev += qrow((i % 2) * 370, Math.floor(i / 2) * 58, `${q} =`, sg(a), key, 80, 365, 20, 22));
+  const a = ri(2, 9), b = ri(2, 9), c = ri(2, 9);
+  const PP = shuffle([[`${a} + x = x + ${a}`, "commutative (+)"], [`${a} · x = x · ${a}`, "commutative (×)"], [`(x + ${a}) + ${b} = x + (${a} + ${b})`, "associative (+)"], [`(${a} · ${b})x = ${a}(${b}x)`, "associative (×)"],
+    [`${a}(x + ${b}) = ${a}x + ${a * b}`, "distributive"], [`x + 0 = x`, "identity (+)"], [`${c}x · 1 = ${c}x`, "identity (×)"], [`${a}y + (−${a}y) = 0`, "inverse (+)"], [`${a} · 1/${a} = 1`, "inverse (×)"], [`${c} · 0 = 0`, "zero property"]]).slice(0, 6);
+  let pp = ""; PP.forEach(([q, ans], i) => pp += qrow((i % 2) * 370, Math.floor(i / 2) * 58, q, ans, key, 160, 365, 17, 16));
+  const P1 = sheet("Order of Operations & Properties • Algebra 1", "Order: grouping symbols, exponents, multiply/divide left to right, add/subtract left to right. Note −3² = −9 but (−3)² = 9. To evaluate, substitute each value in parentheses.",
+    sec("Evaluate.") + svg(232, oo) + sec(`Evaluate when x = ${sg(x)}, y = ${sg(y)} and z = ${z}.`) + svg(174, ev) + sec("Name the property shown.") + svg(174, pp) + `<div class="grow"></div>`);
+  let cl = ""; for (let i = 0; i < 6; i++) { let p, q, r, s; do { p = nz(-9, 9); q = ri(-12, 12); r = nz(-9, 9); s = nz(-12, 12); } while (p + r === 0);
+    const two = i >= 4, T = two ? [[p, "x"], [q || 3, "y"], [r, "x"], [s, "y"]] : shuffle([[p, "x"], [q, ""], [r, "x"], [s, ""]]); if (!two && !T[0][0]) T.push(T.shift());
+    const ans = two ? trm([[p + r, "x"], [(q || 3) + s, "y"]]) : trm([[p + r, "x"], [q + s, ""]]); cl += qrow((i % 2) * 370, Math.floor(i / 2) * 58, trm(T) + " =", ans, key, 130); }
+  let ds = ""; for (let i = 0; i < 6; i++) { let p, A, B, q, C, D; do { p = ri(2, 6); A = nz(-5, 5); B = nz(-9, 9); q = nz(-5, 5); C = nz(-5, 5); D = nz(-9, 9); } while (p * A + q * C === 0);
+    const lone = i < 2, sec2 = lone ? ` ${C < 0 ? "−" : "+"} ${Math.abs(C) === 1 ? "" : Math.abs(C)}x` : ` ${q < 0 ? "−" : "+"} ${Math.abs(q) === 1 ? "" : Math.abs(q)}(${trm([[C, "x"], [D, ""]])})`;
+    const ans = lone ? trm([[p * A + C, "x"], [p * B, ""]]) : trm([[p * A + q * C, "x"], [p * B + q * D, ""]]); if (lone && p * A + C === 0) { i--; continue; }
+    ds += qrow((i % 2) * 370, Math.floor(i / 2) * 58, `${p}(${trm([[A, "x"], [B, ""]])})${sec2} =`, ans, key, 120); }
+  const k = ri(2, 9), m = (k + ri(1, 6)) % 8 + 2;
+  const WD = shuffle([[`${k} more than a number`, `n + ${k}`], [`${k} less than a number`, `n − ${k}`], [`twice a number, decreased by ${k}`, `2n − ${k}`], [`the product of ${k} and a number`, `${k}n`],
+    [`${k} times the sum of a number and ${m}`, `${k}(n + ${m})`], [`the quotient of a number and ${k}, plus ${m}`, `n/${k} + ${m}`], [`${k} less than ${m} times a number`, `${m}n − ${k}`], [`the square of a number, minus ${k}`, `n² − ${k}`], [`${m} subtracted from half a number`, `n/2 − ${m}`]]).slice(0, 4);
+  let wd = ""; WD.forEach(([q, ans], i) => wd += qrow(0, i * 56, `${i + 1}.  ${q}`, ans, key, 170, 730, 18, 20));
+  const P2 = sheet("Simplifying Expressions • Algebra 1", "Like terms have the same variable part: 4x and −9x combine; 4x and 4 do not. Distribute first: a(b + c) = ab + ac (watch the sign in front of the parentheses).",
+    sec("Combine like terms.") + svg(174, cl) + sec("Distribute, then simplify.") + svg(174, ds) + sec("Write an expression. Let n be the number.") + svg(226, wd) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+function alg1e(key){
+  const L = (a, b) => trm([[a, "x"], [b, ""]]);
+  const EQ = [() => { const x = ri(-9, 9), a = nz(-9, 9), b = nz(-15, 15); return [`${L(a, b)} = ${sg(a * x + b)}`, x]; },
+    () => { const a = ri(2, 6), t = nz(-6, 6), b = nz(-9, 9); return [`x/${a} ${b < 0 ? "−" : "+"} ${Math.abs(b)} = ${sg(t + b)}`, a * t]; },
+    () => { const x = ri(-9, 9), a = nz(-6, 6), b = nz(-9, 9); return [`${a === -1 ? "−" : sg(a)}(${L(1, b)}) = ${sg(a * (x + b))}`, x]; },
+    () => { const x = ri(-9, 9), a = ri(2, 6), b = nz(-9, 9), c = nz(-5, 5); if (a + c === 0) return null; return [`${a}(${L(1, b)}) ${c < 0 ? "−" : "+"} ${Math.abs(c) === 1 ? "" : Math.abs(c)}x = ${sg(a * (x + b) + c * x)}`, x]; },
+    () => { const x = ri(-9, 9); let a, c; do { a = nz(-9, 9); c = nz(-9, 9); } while (a === c); const b = nz(-15, 15); return [`${L(a, b)} = ${L(c, (a - c) * x + b)}`, x]; },
+    () => { const x = ri(-9, 9); let a, c; do { a = ri(2, 6); c = nz(-6, 6); } while (a === c); const b = nz(-9, 9); return [`${a}(${L(1, b)}) = ${L(c, a * (x + b) - c * x)}`, x]; },
+    () => { const p = ri(1, 4), q = ri(p + 1, 6), t = nz(-5, 5), b = nz(-9, 9); if (gcd(p, q) > 1) return null; return [`(${p}/${q})x ${b < 0 ? "−" : "+"} ${Math.abs(b)} = ${sg(p * t + b)}`, q * t]; },
+    () => { const x = ri(-9, 9), a = ri(2, 5), b = nz(-6, 6), c = ri(2, 5), d = nz(-6, 6); if (a === c) return null; return [`${a}(${L(1, b)}) − ${c}(${L(1, d)}) = ${sg(a * (x + b) - c * (x + d))}`, x]; }];
+  const order = [0, 0, 1, 2, 2, 3, 4, 4, 5, 6, 7, 7]; let eq = "";
+  order.forEach((t, i) => { let r; do r = EQ[t](); while (!r); eq += qrow((i % 2) * 370, Math.floor(i / 2) * 58, r[0], `x = ${sg(r[1])}`, key, 96, 365, 18, 18); });
+  const P1 = sheet("Solving Linear Equations • Algebra 1", "Simplify each side (distribute, combine like terms), move the variable terms to one side, then undo + and − before × and ÷. Check by substituting your answer.",
+    sec("Solve for x.") + svg(348, eq) + ruled);
+  const LT = shuffle([["P = 2l + 2w  for w", "w = (P − 2l)/2"], ["A = ½bh  for h", "h = 2A/b"], ["y = mx + b  for x", "x = (y − b)/m"], ["ax + by = c  for y", "y = (c − ax)/b"], ["d = rt  for t", "t = d/r"],
+    ["V = lwh  for w", "w = V/(lh)"], ["C = 5/9(F − 32)  for F", "F = 9C/5 + 32"], ["I = Prt  for r", "r = I/(Pt)"], ["A = P + Prt  for t", "t = (A − P)/(Pr)"], ["S = 2πrh  for h", "h = S/(2πr)"]]).slice(0, 6);
+  let lt = ""; LT.forEach(([q, ans], i) => lt += qrow((i % 2) * 370, Math.floor(i / 2) * 58, q, ans, key, 150, 365, 18, 16));
+  const n = ri(-20, 40), w = ri(3, 15), kk = ri(1, 6), g = ri(4, 20), b1 = ri(2, 6), d1 = b1 + ri(1, 5), c1 = ri(10, 30), a1 = c1 + (d1 - b1) * g, fee = ri(3, 12), pt = ri(6, 25), nt = ri(3, 12);
+  const WP = [[`The sum of three consecutive integers is ${3 * n + 3}.|What is the smallest of the three integers?`, sg(n)], [`A rectangle's length is ${kk} cm more than twice its width.|Its perimeter is ${6 * w + 2 * kk} cm. Find the width.`, `${w} cm`],
+    [`Plan A costs $${a1} a month plus $${b1} per GB. |Plan B costs $${c1} a month plus $${d1} per GB. For how many| GB do the two plans cost the same?`, `${g} GB`], [`Concert tickets cost $${pt} each plus a one-time $${fee} fee.|Mia paid $${pt * nt + fee}. How many tickets did she buy?`, nt]];
+  let wp = ""; WP.forEach(([q, ans], i) => wp += num(16, i * 80 + 26, `${i + 1}.`, 18) + lines2(40, i * 80 + 26, q, 17) + wbox(590, i * 80 + 10, 130, ans, key, 22));
+  const P2 = sheet("Literal Equations & Word Problems • Algebra 1", "A literal equation has several letters. Solve for the named one exactly as you would for x: undo each operation on both sides. For a word problem, name the unknown, write an equation, solve, and check.",
+    sec("Solve for the variable named.") + svg(174, lt) + sec("Write an equation and solve.") + svg(320, wp) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+function alg1i(key){
+  const OPS = ["<", ">", "≤", "≥"], FL = { "<": ">", ">": "<", "≤": "≥", "≥": "≤" }, L = (a, b) => trm([[a, "x"], [b, ""]]), op = () => OPS[ri(0, 3)];
+  const IN = [() => { const v = ri(-9, 9), b = nz(-12, 12), o = op(); return [`${L(1, b)} ${o} ${sg(v + b)}`, `x ${o} ${sg(v)}`]; },
+    () => { const v = ri(-6, 6), a = nz(-6, 6), o = op(); if (Math.abs(a) < 2) return null; return [`${a}x ${o} ${sg(a * v)}`, `x ${a < 0 ? FL[o] : o} ${sg(v)}`]; },
+    () => { const v = ri(-6, 6), a = nz(-6, 6), b = nz(-12, 12), o = op(); return [`${L(a, b)} ${o} ${sg(a * v + b)}`, `x ${a < 0 ? FL[o] : o} ${sg(v)}`]; },
+    () => { const v = ri(-6, 6), a = ri(2, 5), b = nz(-9, 9), o = op(); return [`${b} − ${a}x ${o} ${sg(b - a * v)}`.replace(/^-/, "−"), `x ${FL[o]} ${sg(v)}`]; },
+    () => { const v = ri(-6, 6), a = nz(-5, 5), b = nz(-6, 6), o = op(); if (Math.abs(a) < 2) return null; return [`${a}(${L(1, b)}) ${o} ${sg(a * (v + b))}`, `x ${a < 0 ? FL[o] : o} ${sg(v)}`]; },
+    () => { const v = ri(-6, 6); let a, c; do { a = nz(-7, 7); c = nz(-7, 7); } while (a === c); const b = nz(-9, 9), o = op(); return [`${L(a, b)} ${o} ${L(c, (a - c) * v + b)}`, `x ${a - c < 0 ? FL[o] : o} ${sg(v)}`]; }];
+  const order = [0, 1, 1, 2, 2, 3, 4, 5]; let si = "";
+  order.forEach((t, i) => { let r; do r = IN[t](); while (!r); si += qrow((i % 2) * 370, Math.floor(i / 2) * 58, r[0], r[1], key, 96, 365, 18, 18); });
+  const nlx = v => 40 + (v + 8) * 40;
+  const nl = (y, parts, key) => { let s = `<line x1="14" y1="${y}" x2="716" y2="${y}" stroke="#000" stroke-width="2"/><path d="M14,${y} l10,-6 v12z M716,${y} l-10,-6 v12z"/>`;
+    for (let v = -8; v <= 8; v++) s += `<line x1="${nlx(v)}" y1="${y - 7}" x2="${nlx(v)}" y2="${y + 7}" stroke="#000" stroke-width="1.6"/>` + num(nlx(v), y + 26, sg(v), 14, 'font-weight="500"');
+    if (key) parts.forEach(([a, b, ca, cb]) => { const x1 = a === null ? 14 : nlx(a), x2 = b === null ? 716 : nlx(b);
+      s += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${RD}" stroke-width="6"/>` + (a === null ? `<path d="M10,${y} l14,-9 v18z" fill="${RD}"/>` : "") + (b === null ? `<path d="M720,${y} l-14,-9 v18z" fill="${RD}"/>` : "") +
+        (a !== null ? `<circle cx="${x1}" cy="${y}" r="7" fill="${ca ? RD : "#fff"}" stroke="${RD}" stroke-width="3"/>` : "") + (b !== null ? `<circle cx="${x2}" cy="${y}" r="7" fill="${cb ? RD : "#fff"}" stroke="${RD}" stroke-width="3"/>` : ""); }); return s; };
+  const G = []; { const v = ri(-6, 6), o = OPS[ri(0, 3)], cl = o.length === 1 && "≤≥".includes(o); G.push([`x ${o} ${sg(v)}`, o === "<" || o === "≤" ? [[null, v, 0, cl]] : [[v, null, cl, 0]]]); }
+  { const v = ri(-6, 6), up = ri(0, 1); G.push([`${sg(v)} ${up ? "≤" : "&gt;"} x`.replace("&gt;", ">"), up ? [[v, null, 1, 0]] : [[null, v, 0, 0]]]); }
+  { const lo = ri(-7, 0), hi = ri(lo + 2, 7), c1 = ri(0, 1), c2 = ri(0, 1); G.push([`${sg(lo)} ${c1 ? "≤" : "<"} x ${c2 ? "≤" : "<"} ${sg(hi)}`, [[lo, hi, c1, c2]]]); }
+  { const lo = ri(-7, -1), hi = ri(lo + 2, 7), c1 = ri(0, 1), c2 = ri(0, 1); G.push([`x ${c1 ? "≤" : "<"} ${sg(lo)}  or  x ${c2 ? "≥" : ">"} ${sg(hi)}`, [[null, lo, 0, c1], [hi, null, c2, 0]]]); }
+  let gr = ""; G.forEach(([q, parts], i) => gr += txt(6, i * 78 + 22, `${i + 1}.  ${E(q)}`, 18, 'font-weight="600"') + nl(i * 78 + 46, parts, key));
+  const P1 = sheet("Solving & Graphing Inequalities • Algebra 1", "Solve an inequality like an equation, but flip the sign when you multiply or divide both sides by a negative number. Graph: open circle for < or >, closed circle for ≤ or ≥.",
+    sec("Solve.") + svg(232, si) + sec("Graph on the number line.") + svg(316, gr) + `<div class="grow"></div>`);
+  let cp = ""; for (let i = 0; i < 4; i++) { const lo = ri(-6, 2), hi = ri(lo + 1, 8), b = i === 3 ? -ri(2, 4) : ri(2, 5), c = nz(-9, 9), o1 = ["<", "≤"][ri(0, 1)], o2 = ["<", "≤"][ri(0, 1)];
+    const q = b > 0 ? `${sg(b * lo + c)} ${o1} ${L(b, c)} ${o2} ${sg(b * hi + c)}` : `${sg(b * hi + c)} ${o1} ${L(b, c)} ${o2} ${sg(b * lo + c)}`, a = b > 0 ? `${sg(lo)} ${o1} x ${o2} ${sg(hi)}` : `${sg(lo)} ${o2} x ${o1} ${sg(hi)}`;
+    cp += qrow((i % 2) * 370, Math.floor(i / 2) * 58, q, a, key, 150, 365, 18, 17); }
+  let co = ""; for (let i = 0; i < 2; i++) { const p = ri(-7, 0), q = ri(p + 1, 8), a = ri(2, 5), b = nz(-9, 9), c = ri(2, 5), d = nz(-9, 9), o1 = ["<", "≤"][ri(0, 1)], o2 = [">", "≥"][ri(0, 1)];
+    co += qrow(0, i * 58, `${L(a, b)} ${o1} ${sg(a * p + b)}  or  ${L(c, d)} ${o2} ${sg(c * q + d)}`, `x ${o1} ${sg(p)} or x ${o2} ${sg(q)}`, key, 230, 730, 18, 18); }
+  let av = ""; for (let i = 0; i < 4; i++) { let q, ans; if (i === 3 && ri(0, 1)) { const h = nz(-6, 6), c = ri(1, 9); q = `|${L(1, h)}| + ${c + ri(1, 5)} = ${c}`; ans = "no solution"; }
+    else { const h = nz(-7, 7), r = ri(1, 8), a = i >= 2 ? ri(2, 3) : 1, d = i >= 2 ? nz(-6, 6) : 0; q = `${a > 1 ? a : ""}|${L(1, -h)}|${d ? ` ${d < 0 ? "−" : "+"} ${Math.abs(d)}` : ""} = ${a * r + d}`; ans = `x = ${sg(h - r)} or ${sg(h + r)}`; }
+    av += qrow((i % 2) * 370, Math.floor(i / 2) * 58, q, ans, key, 160, 365, 18, 17); }
+  let ai = ""; for (let i = 0; i < 2; i++) { const h = nz(-6, 6), r = ri(1, 7), lt = (i + ri(0, 1)) % 2 === 0, cl = ri(0, 1), o = lt ? (cl ? "≤" : "<") : (cl ? "≥" : ">");
+    ai += qrow(0, i * 58, `|${L(1, -h)}| ${o} ${r}`, lt ? `${sg(h - r)} ${o} x ${o} ${sg(h + r)}` : `x ${FL[o]} ${sg(h - r)} or x ${o} ${sg(h + r)}`, key, 230, 730, 18, 18); }
+  const M = ri(30, 60), cc = ri(5, 15), pp = ri(2, 6), T = ri(80, 88); let s3, need; do { s3 = [ri(70, 98), ri(70, 98), ri(70, 98)]; need = 4 * T - s3[0] - s3[1] - s3[2]; } while (need < 65 || need > 100);
+  const WQ = [[`You have $${M}. A park pass costs $${cc} and each ride costs $${pp}.|At most how many rides can you take?`, Math.floor((M - cc) / pp)], [`Your test scores are ${s3.join(", ")}. What is the lowest score|on the next test that gives an average of at least ${T}?`, need]];
+  let wq = ""; WQ.forEach(([q, ans], i) => wq += num(16, i * 84 + 26, `${i + 1}.`, 18) + lines2(40, i * 84 + 26, q, 17) + wbox(590, i * 84 + 10, 130, ans, key, 22));
+  const P2 = sheet("Compound & Absolute Value • Algebra 1", "“and” (a < x < b): solve all three parts at once. “or”: solve each part. |x − h| = r means x = h ± r. |x − h| < r means h − r < x < h + r; |x − h| > r means x < h − r or x > h + r.",
+    sec("Solve the compound inequality.") + svg(116, cp) + sec("Solve each “or” inequality.") + svg(116, co) + sec("Solve the absolute value equation.") + svg(116, av) + sec("Solve the absolute value inequality.") + svg(116, ai) + sec("Write an inequality and solve.") + svg(170, wq) + `<div class="grow"></div>`);
+  return [P1, P2];
+}
+const LEVELS = { age4:{ label:"Age 4", fn:age4 }, k:{ label:"Kindergarten", fn:kinder }, g1:{ label:"Grade 1", fn:grade1 }, g2:{ label:"Grade 2", fn:grade2 }, g1m:{ label:"Gr 1 · Time & Measure", fn:grade1m }, g2m:{ label:"Gr 2 · Time & Money", fn:grade2m }, g1s:{ label:"Gr 1 · Shapes & Data", fn:grade1s }, g2s:{ label:"Gr 2 · Shapes & Data", fn:grade2s }, g3x:{ label:"Gr 3 · Multiply & Divide", fn:grade3x }, g3f:{ label:"Gr 3 · Fractions", fn:grade3f }, g3a:{ label:"Gr 3 · Area & Perimeter", fn:grade3a }, g3p:{ label:"Gr 3 · Place Value & +/−", fn:grade3p }, g4m:{ label:"Gr 4 · Multiply & Divide", fn:grade4m }, g4k:{ label:"Gr 4 · Factors & Patterns", fn:grade4k }, g4f:{ label:"Gr 4 · Fractions & Decimals", fn:grade4f }, g4d:{ label:"Gr 4 · Measurement & Data", fn:grade4d }, g4a:{ label:"Gr 4 · Angles & Lines", fn:grade4a }, g5f:{ label:"Gr 5 · Fractions", fn:grade5f }, g5d:{ label:"Gr 5 · Decimals", fn:grade5d }, g5v:{ label:"Gr 5 · Volume & Measurement", fn:grade5v }, g5g:{ label:"Gr 5 · Coordinates & Expressions", fn:grade5g }, g6n:{ label:"Gr 6 · Numbers & Fraction Division", fn:grade6n }, g6r:{ label:"Gr 6 · Ratios, Rates & Percents", fn:grade6r }, g6i:{ label:"Gr 6 · Integers & Coordinates", fn:grade6i }, g6e:{ label:"Gr 6 · Expressions & Equations", fn:grade6e }, g6a:{ label:"Gr 6 · Area & Surface Area", fn:grade6a }, g6s:{ label:"Gr 6 · Statistics", fn:grade6s }, g7n:{ label:"Gr 7 · Rational Numbers", fn:grade7n }, g7p:{ label:"Gr 7 · Proportions & Percents", fn:grade7p }, g7e:{ label:"Gr 7 · Equations & Inequalities", fn:grade7e }, g7g:{ label:"Gr 7 · Scale, Angles & Circles", fn:grade7g }, g7v:{ label:"Gr 7 · Area & Volume", fn:grade7v }, g7s:{ label:"Gr 7 · Probability", fn:grade7s }, g8x:{ label:"Gr 8 · Exponents & Real Numbers", fn:grade8x }, g8l:{ label:"Gr 8 · Linear Equations & Slope", fn:grade8l }, g8f:{ label:"Gr 8 · Functions & Systems", fn:grade8f }, g8t:{ label:"Gr 8 · Transformations & Similarity", fn:grade8t }, g8p:{ label:"Gr 8 · Pythagorean Theorem & Volume", fn:grade8p }, g8d:{ label:"Gr 8 · Scatter Plots & Data", fn:grade8d }, a1f:{ label:"Alg 1 · Expressions & Properties", fn:alg1f }, a1e:{ label:"Alg 1 · Linear Equations", fn:alg1e }, a1i:{ label:"Alg 1 · Inequalities", fn:alg1i } };
 const params = new URLSearchParams(location.search);
 let level = LEVELS[params.get("level")] ? params.get("level") : "age4";
 let seed = Math.max(1, parseInt(params.get("n"), 10) || 1);
 function render(){
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251, g8x:257, g8l:263, g8f:269, g8t:271, g8p:277, g8d:281 }[level])); const pages = LEVELS[level].fn(false);
-  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251, g8x:257, g8l:263, g8f:269, g8t:271, g8p:277, g8d:281 }[level])); const keys = LEVELS[level].fn(true);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251, g8x:257, g8l:263, g8f:269, g8t:271, g8p:277, g8d:281, a1f:283, a1e:293, a1i:307 }[level])); const pages = LEVELS[level].fn(false);
+  R = rng(seed * 7919 + ({ age4:0, k:13, g1:29, g2:47, g1m:61, g2m:83, g1s:97, g2s:109, g3x:113, g3f:127, g3a:131, g3p:137, g4m:139, g4k:149, g4f:151, g4d:157, g4a:163, g5f:167, g5d:173, g5v:179, g5g:181, g6n:191, g6r:193, g6i:197, g6e:199, g6a:211, g6s:223, g7n:227, g7p:229, g7e:233, g7g:239, g7v:241, g7s:251, g8x:257, g8l:263, g8f:269, g8t:271, g8p:277, g8d:281, a1f:283, a1e:293, a1i:307 }[level])); const keys = LEVELS[level].fn(true);
   const L = LEVELS[level].label;
   document.getElementById("out").innerHTML = pages.join("") +
     keys.map((k, i) => k.replace('<section class="sheet ', '<section class="sheet key ').replace(/<span>([^<]*)<\/span>/, `<span>Answer Key ${i + 1} • $1</span>`).replace(/<small>Name: _+<\/small>/, `<small>Worksheet no. ${seed}</small>`)).join("");
@@ -1342,9 +1449,9 @@ function render(){
   document.title = `Printable Worksheets — ${L} | FangMath`;
   history.replaceState(null, "", `?level=${level}&n=${seed}`);
 }
-const GRP = k => k === "age4" ? "Age 4" : k === "k" ? "Kindergarten" : "Grade " + k[1], SHORT = { age4: "Counting & Numbers", k: "Counting & Numbers", g1: "Add, Subtract & Place Value", g2: "Add, Subtract & Place Value" };
+const GRP = k => k === "age4" ? "Age 4" : k === "k" ? "Kindergarten" : k.startsWith("a1") ? "Algebra 1" : "Grade " + k[1], SHORT = { age4: "Counting & Numbers", k: "Counting & Numbers", g1: "Add, Subtract & Place Value", g2: "Add, Subtract & Place Value" };
 document.getElementById("lv").innerHTML = [...new Set(Object.keys(LEVELS).map(GRP))].map(g => `<span class="lvg">${g}</span><span class="lvb">` +
-  Object.entries(LEVELS).filter(([k]) => GRP(k) === g).sort(([a], [b]) => (a === "g3p" ? -1 : 0) - (b === "g3p" ? -1 : 0)).map(([k, v]) => `<button type="button" data-l="${k}">${SHORT[k] || v.label.replace(/^Gr \d · /, "")}</button>`).join("") + `</span>`).join("");
+  Object.entries(LEVELS).filter(([k]) => GRP(k) === g).sort(([a], [b]) => (a === "g3p" ? -1 : 0) - (b === "g3p" ? -1 : 0)).map(([k, v]) => `<button type="button" data-l="${k}">${SHORT[k] || v.label.replace(/^(Gr \d|Alg 1) · /, "")}</button>`).join("") + `</span>`).join("");
 document.querySelectorAll("#lv button").forEach(b => b.onclick = () => { level = b.dataset.l; render(); });
 document.getElementById("newBtn").onclick = () => { seed++; render(); };
 const keyBtn = document.getElementById("keyBtn");

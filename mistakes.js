@@ -262,3 +262,60 @@
     }
   };
 })();
+
+/* =====================================================================
+   BACKGROUND PICKER — the 🎨 button lets a student choose a page
+   background. Saved in this browser (localStorage "fm-bg").
+   ===================================================================== */
+(function () {
+  if (window.__fmBg) return; window.__fmBg = 1;
+  const svg = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${body}</svg>`)}")`;
+  const star = (x, y, r, c) => { let p = ""; for (let i = 0; i < 10; i++) { const a = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; p += `${(x + rr * Math.cos(a)).toFixed(1)},${(y + rr * Math.sin(a)).toFixed(1)} `; } return `<polygon points='${p}' fill='${c}'/>`; };
+  const THEMES = [
+    { id: "classic", name: "Classic", bg: "#FBF8F3", img: "" },
+    { id: "sky", name: "Sky", bg: "#EAF4FD", img: svg(220, 140, `<g fill='#fff' opacity='.95'><ellipse cx='50' cy='40' rx='34' ry='13'/><ellipse cx='68' cy='31' rx='20' ry='14'/><ellipse cx='165' cy='105' rx='30' ry='11'/><ellipse cx='180' cy='97' rx='17' ry='12'/></g>`) },
+    { id: "stars", name: "Stars", bg: "#F1EEFC", img: svg(160, 160, star(30, 30, 9, "#D6CCF7") + star(115, 70, 6, "#E7C9F0") + star(60, 120, 7, "#CFE0F7") + `<circle cx='140' cy='140' r='2.5' fill='#D6CCF7'/><circle cx='90' cy='20' r='2' fill='#E7C9F0'/>`) },
+    { id: "ocean", name: "Ocean", bg: "#E6F6F6", img: svg(180, 120, `<g fill='none' stroke='#B9E3E3' stroke-width='2'><circle cx='30' cy='30' r='10'/><circle cx='52' cy='14' r='5'/><circle cx='130' cy='80' r='13'/><circle cx='155' cy='60' r='6'/></g><path d='M0 110 q22 -12 45 0 t45 0 t45 0 t45 0' fill='none' stroke='#C8EAEA' stroke-width='3'/>`) },
+    { id: "forest", name: "Forest", bg: "#EDF7EE", img: svg(150, 150, `<g fill='#CDEBD2'><path d='M30 50 q-18 -22 0 -36 q18 14 0 36z'/><path d='M110 120 q-16 -20 0 -32 q16 12 0 32z'/></g><g stroke='#BFE3C6' stroke-width='2'><line x1='30' y1='50' x2='30' y2='60'/><line x1='110' y1='120' x2='110' y2='129'/></g><circle cx='115' cy='35' r='4' fill='#F6D6DE'/><circle cx='40' cy='118' r='3' fill='#F9E7B5'/>`) },
+    { id: "candy", name: "Candy", bg: "#FDF0F4", img: svg(80, 80, `<circle cx='20' cy='20' r='7' fill='#F8D3E0'/><circle cx='60' cy='60' r='7' fill='#FBE3C8'/><circle cx='60' cy='20' r='3' fill='#E3D7F7'/><circle cx='20' cy='60' r='3' fill='#D3ECF8'/>`) },
+    { id: "sunny", name: "Sunny", bg: "#FFF8E1", img: svg(200, 200, `<g fill='none' stroke='#F6E3A6' stroke-width='3'><circle cx='50' cy='50' r='16'/><path d='M50 22v-8M50 78v8M22 50h-8M78 50h8M30 30l-6-6M70 70l6 6M70 30l6-6M30 70l-6 6'/></g><circle cx='150' cy='150' r='5' fill='#F9E4AE'/>`) },
+    { id: "rainbow", name: "Rainbow", bg: "#FDF7F2", img: "linear-gradient(160deg,#FDE2E4 0%,#FFF1D6 22%,#FBF8D8 40%,#DFF5E3 58%,#DCEEFB 78%,#ECE3FB 100%)" },
+    { id: "grid", name: "Graph paper", bg: "#FBFCFE", img: svg(24, 24, `<path d='M24 0H0V24' fill='none' stroke='#DCE6F2' stroke-width='1'/>`) },
+    { id: "space", name: "Moon & planets", bg: "#EEF0F8", img: svg(240, 200, `<circle cx='50' cy='50' r='18' fill='#E1E4F2'/><circle cx='44' cy='45' r='4' fill='#D3D7EA'/><circle cx='58' cy='58' r='3' fill='#D3D7EA'/><circle cx='180' cy='140' r='13' fill='#F4DCCF'/><ellipse cx='180' cy='140' rx='26' ry='6' fill='none' stroke='#EBCBB9' stroke-width='2'/>` + star(150, 40, 5, "#E3E0F3") + star(60, 160, 4, "#E3E0F3")) }
+  ];
+  const KEY = "fm-bg"; let cur = "classic"; try { cur = localStorage.getItem(KEY) || "classic"; } catch (e) {}
+  const st = document.createElement("style"); st.id = "fm-bg-style"; document.head.appendChild(st);
+  const apply = id => { const t = THEMES.find(x => x.id === id) || THEMES[0]; cur = t.id;
+    st.textContent = t.id === "classic" ? "" : `:root{--bg:${t.bg} !important}html,body{background-color:${t.bg} !important;background-image:${t.img || "none"} !important;background-attachment:fixed !important}`; };
+  apply(cur);
+  const css = document.createElement("style");
+  css.textContent = `.fm-bgbtn{position:fixed;right:14px;bottom:14px;z-index:55;width:46px;height:46px;border-radius:50%;border:1px solid rgba(22,35,59,.15);background:#fff;box-shadow:0 6px 18px rgba(22,35,59,.15);font-size:22px;cursor:pointer;display:grid;place-items:center;padding:0}
+.fm-bgbtn:hover{transform:scale(1.07)}
+.fm-bgpanel{position:fixed;right:14px;bottom:70px;z-index:56;width:min(330px,calc(100vw - 28px));background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(22,35,59,.22);padding:14px;font:14px/1.4 Inter,system-ui,sans-serif;color:#16233B}
+.fm-bgpanel h4{margin:0 0 10px;font-size:15px}
+.fm-bggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.fm-bgsw{border:2px solid #E8E2D8;border-radius:12px;padding:0;cursor:pointer;background:#fff;overflow:hidden;text-align:center;font:600 12px Inter,system-ui,sans-serif;color:#16233B}
+.fm-bgsw span{display:block;height:46px}
+.fm-bgsw b{display:block;padding:4px 2px;font-weight:600}
+.fm-bgsw.on{border-color:#0F7C7C;box-shadow:0 0 0 2px #DDF0EE}
+@media print{.fm-bgbtn,.fm-bgpanel{display:none!important}html,body{background:#fff!important}}`;
+  document.head.appendChild(css);
+  const mount = () => {
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "fm-bgbtn"; btn.title = "Choose a background"; btn.setAttribute("aria-label", "Choose a background"); btn.textContent = "🎨";
+    let panel = null;
+    const close = () => { if (panel) { panel.remove(); panel = null; } };
+    btn.onclick = e => { e.stopPropagation(); if (panel) return close();
+      panel = document.createElement("div"); panel.className = "fm-bgpanel"; panel.innerHTML = "<h4>🎨 Pick your background</h4>";
+      const grid = document.createElement("div"); grid.className = "fm-bggrid";
+      THEMES.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "fm-bgsw" + (t.id === cur ? " on" : "");
+        const sw = document.createElement("span"); sw.style.background = t.bg; if (t.img) { sw.style.backgroundImage = t.img; if (t.id === "rainbow") sw.style.backgroundSize = "cover"; }
+        const n = document.createElement("b"); n.textContent = t.name; b.append(sw, n);
+        b.onclick = () => { apply(t.id); try { localStorage.setItem(KEY, t.id); } catch (e) {} grid.querySelectorAll(".fm-bgsw").forEach(x => x.classList.toggle("on", x === b)); };
+        grid.appendChild(b); });
+      panel.appendChild(grid); panel.onclick = e => e.stopPropagation(); document.body.appendChild(panel); };
+    document.addEventListener("click", close); document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    window.addEventListener("storage", e => { if (e.key === KEY) apply(e.newValue || "classic"); });
+    document.body.appendChild(btn);
+  };
+  if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
+})();

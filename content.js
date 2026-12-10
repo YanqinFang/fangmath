@@ -397,7 +397,8 @@ const COURSES = [
         { title: "Practice · Warm-Up: Adding & Subtracting Mixed Numbers with Negatives", worksheet: "materials/algebra1/ch01/Alg1_ch01_Mixed_Numbers_Negatives_Warmup.pdf", summary: "A warm-up before algebra: add and subtract mixed numbers, including negative ones. Answer key included." },
         { title: "Practice · Real Numbers & Algebraic Expressions", worksheet: "materials/algebra1/ch01/Alg1_ch01_Real_Numbers_Algebraic_Expressions.pdf", summary: "A chapter practice packet in 11 short parts: classify, compare and order real numbers; simplify and estimate square roots; properties of real numbers; write, simplify and evaluate algebraic expressions; word problems." },
         { title: "Practice · Properties of Real Numbers", worksheet: "materials/algebra1/ch01/Alg1_ch01_Properties_Worksheet.pdf", summary: "A quick-reference page of the key properties, then 10 multiple-choice questions (Easy → Hard), 10 fill-in-the-blank questions and word problems, with detailed solutions." }
-      ] },
+      ], tools: [
+        { t: "Order of operations, properties, simplifying expressions · Algebra 1", href: "practice/numbers.html?level=a1f", ic: "🧮", tag: "Printable" } ] },
       { title: "2. Solving Linear Equations", app: "practice/algebra1.html?chapter=a2", appTopics: 6, lessons: [
         { title: "Equations, Ratio & Similarity — Practice Set",
           notes: "materials/algebra1/ch02/Alg1_Equations_Ratio_Similarity_Worksheet.pdf",
@@ -415,7 +416,8 @@ const COURSES = [
         { title: "Practice · Literal Equations & Formulas", worksheet: "materials/algebra1/ch02/Alg1_ch02_Literal_Equations.pdf", summary: "Solve formulas for a chosen letter: circumference, area of a rectangle and triangle, perimeter, d = rt, temperature conversion, general literal equations and word problems, with a detailed answer key." },
         { title: "Practice · Literal Equations — Set A", worksheet: "materials/algebra1/ch02/Alg1_ch02_Literal_Equations_Set_A.pdf", answers: "materials/algebra1/ch02/Alg1_ch02_Literal_Equations_Set_A_Key.pdf", summary: "Easy-level set: a worked example before each type, then 30 problems solving for one letter. Separate answer key." },
         { title: "Practice · Literal Equations — Set B", worksheet: "materials/algebra1/ch02/Alg1_ch02_Literal_Equations_Set_B.pdf", answers: "materials/algebra1/ch02/Alg1_ch02_Literal_Equations_Set_B_Key.pdf", summary: "A second set in the same format as Set A for more practice. Separate answer key." }
-      ] },
+      ], tools: [
+        { t: "Multi-step & literal equations, word problems · Algebra 1", href: "practice/numbers.html?level=a1e", ic: "⚖️", tag: "Printable" } ] },
       { title: "3. Linear Inequalities", app: "practice/algebra1.html?chapter=a3", appTopics: 5, lessons: [
         { title: "Notes · Sets, Compound Inequalities & Absolute Value: Three Ways", notes: "materials/algebra1/ch03/Alg1_ch03_Sets_Compound_Inequalities_Absolute_Value.pdf", summary: "Intersection, union and the empty set; “and” compound inequalities two ways (all three parts at once, or split and keep the overlap); “or” inequalities; then absolute value equations and inequalities solved three ways — number line (center and distance), function graph, and algebra (In or Out). Worked examples, 27 practice problems by type, and a full answer key. Black and white." },
         { title: "Notes · Absolute Value Equations: Introduction", notes: "materials/algebra1/ch03/Alg1_ch03_Absolute_Value_Equations_Intro.pdf", summary: "What absolute value means as distance, two worked examples ($|x| = 5$ and $|x - 3| = 4$), then 20 practice problems with answers." },
@@ -426,7 +428,8 @@ const COURSES = [
         { title: "Practice · Absolute Value Inequalities: Special Cases — Set 2", worksheet: "materials/algebra1/ch03/Alg1_ch03_Absolute_Value_Special_Cases_Set_2.pdf", answers: "materials/algebra1/ch03/Alg1_ch03_Absolute_Value_Special_Cases_Set_2_Key.pdf", summary: "A second one-page set of special cases. Separate answer key." },
         { title: "Practice · Absolute Value Equations & Inequalities", worksheet: "materials/algebra1/ch03/Alg1_ch03_Absolute_Value_Equations_Inequalities.pdf", summary: "Mixed practice on absolute value equations and inequalities, with an answer key." },
         { title: "Review · Review: Equations, Absolute Value & Inequalities", worksheet: "materials/algebra1/ch03/Alg1_ch03_Equations_AbsValue_Inequalities_Review.pdf", summary: "A 62-problem review of chapters 2–3: one-step and two-step equations, absolute value equations, and inequalities (adding, multiplying, flipping the sign). Answer key included." }
-      ] },
+      ], tools: [
+        { t: "Inequalities: graphing, compound & absolute value · Algebra 1", href: "practice/numbers.html?level=a1i", ic: "↔️", tag: "Printable" } ] },
       { title: "4. Functions & Function Notation", app: "practice/algebra1.html?chapter=a4", appTopics: 5, lessons: [
         { title: "Notes · Transformations Warm-Up: Move, Stretch, Reflect", notes: "materials/algebra1/ch04/Alg1_ch04_Transformations_Warmup.pdf", summary: "Start with points on a grid: move a point left, right, up and down, stretch and shrink like a spring, and reflect in a mirror — before any function notation." },
         { title: "Notes · Visualizing Transformations: Motion, Springs & Mirrors", notes: "materials/algebra1/ch04/Alg1_ch04_Visualizing_Transformations.pdf", summary: "Learning goals and vocabulary (translation, reflection, stretch, shrink), then guided practice with the coordinate rules." },

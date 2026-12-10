@@ -29,28 +29,32 @@
 \newtcolorbox{keyidea}{enhanced,colback=fmkey!7,colframe=fmkey,boxrule=0.9pt,arc=2mm,
   title={Key Idea},fonttitle=\bfseries,coltitle=fmkey,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
-  boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt},top=4mm}
+  boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt},top=4mm
+  ,colbacktitle=white}
 \newtcolorbox{watchme}{enhanced,colback=fmwatch!7,colframe=fmwatch,boxrule=0.9pt,arc=2mm,
   title={Watch Me},fonttitle=\bfseries,coltitle=fmwatch,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
-  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt},top=4mm}
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt},top=4mm
+  ,colbacktitle=white}
 \newtcolorbox{mistake}{enhanced,colback=fmans!6,colframe=fmans,boxrule=0.9pt,arc=2mm,
   title={Common Mistake},fonttitle=\bfseries,coltitle=fmans,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
-  boxed title style={colback=white,colframe=fmans,boxrule=0.9pt},top=4mm}
+  boxed title style={colback=white,colframe=fmans,boxrule=0.9pt},top=4mm
+  ,colbacktitle=white}
 \newtcolorbox{challenge}{enhanced,colback=fmnotice!6,colframe=fmnotice,boxrule=0.9pt,arc=2mm,
   title={Challenge},fonttitle=\bfseries,coltitle=fmnotice,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
-  boxed title style={colback=white,colframe=fmnotice,boxrule=0.9pt},top=4mm}
+  boxed title style={colback=white,colframe=fmnotice,boxrule=0.9pt},top=4mm
+  ,colbacktitle=white}
 
-\newcommand{\badge}[1]{\colorbox{fmtitle}{\color{white}\bfseries\small\,#1\,}}
+\newcommand{\badge}[1]{\fcolorbox{fmtitle}{white}{\color{fmtitle}\bfseries\small\,#1\,}}
 \newcommand{\parttitle}[2]{\needspace{6cm}\vspace{4mm}%
-  {\colorbox{fmtitle}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\bfseries\large Part #1 \quad #2}}}\par\vspace{3mm}}
+  {\fcolorbox{fmtitle}{white}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{fmtitle}\bfseries\large Part #1 \quad #2}}}\par\vspace{3mm}}
 \newcommand{\blank}{\underline{\hspace{2.2cm}}}
 \newcommand{\sblank}{\underline{\hspace{1.3cm}}}
 \newcommand{\ans}[1]{\textcolor{fmans}{\textbf{#1}}}
 \usepackage{tikz}
-\newcommand{\leveltag}[2]{\colorbox{#1}{\color{white}\bfseries\small\,#2\,}}
+\newcommand{\leveltag}[2]{\fcolorbox{#1}{white}{\color{#1}\bfseries\small\,#2\,}}
 \newcommand{\bk}{\underline{\hspace{0.9cm}}}
 \newcommand{\lbk}{\underline{\hspace{1.6cm}}}
 

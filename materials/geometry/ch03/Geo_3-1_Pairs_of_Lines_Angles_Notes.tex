@@ -30,30 +30,33 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 
-\newcommand{\badge}[1]{\colorbox{fmtitle}{\color{white}\bfseries\small\ #1\ }}
-\newcommand{\leveltag}[2]{\colorbox{#1}{\color{white}\bfseries\scriptsize\ #2\ }}
+\newcommand{\badge}[1]{\fcolorbox{fmtitle}{white}{\color{fmtitle}\bfseries\small\ #1\ }}
+\newcommand{\leveltag}[2]{\fcolorbox{#1}{white}{\color{#1}\bfseries\scriptsize\ #2\ }}
 \newcommand{\LE}{\leveltag{fmwatch}{EASY}}
 \newcommand{\LM}{\leveltag{fmturn}{MEDIUM}}
 \newcommand{\LH}{\leveltag{fmmistake}{HARD}}
 
 \newcommand{\sectionbar}[2]{\needspace{6cm}\par\vspace{4mm}
-  \begin{tcolorbox}[enhanced,colback=fmtitle,colframe=fmtitle,arc=2mm,
+  \begin{tcolorbox}[enhanced,colback=white,colframe=fmtitle,boxrule=1.2pt,arc=2mm,
     left=4mm,top=1.5mm,bottom=1.5mm]
-  \color{white}\bfseries\large #1\hfill{\normalsize\mdseries #2}
+  \color{fmtitle}\bfseries\large #1\hfill{\normalsize\mdseries #2}
   \end{tcolorbox}}
 
 \newtcolorbox{keyidea}{enhanced,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
   title={Key Idea},coltitle=fmkey,fonttitle=\bfseries,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
-  boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt}}
+  boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt}
+  ,colbacktitle=white}
 \newtcolorbox{watchme}{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
   title={Watch Me --- Worked Example},coltitle=fmwatch,fonttitle=\bfseries,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
-  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}}
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
+  ,colbacktitle=white}
 \newtcolorbox{mistakebox}{enhanced,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
   title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
-  boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt}}
+  boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt}
+  ,colbacktitle=white}
 \newtcolorbox{yourturn}{enhanced,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
   title={Your Turn},coltitle=fmturn,fonttitle=\bfseries,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
@@ -61,7 +64,8 @@
 \newtcolorbox{answerbox}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
   title={#1},coltitle=fmwatch,fonttitle=\bfseries,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
-  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}}
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
+  ,colbacktitle=white}
 
 \newcommand{\work}[1]{\par\vspace{#1}}
 \setlist[enumerate]{itemsep=2pt,topsep=3pt}
@@ -70,14 +74,16 @@
 \newtcolorbox{notebox}{enhanced,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
   title={Notice},coltitle=fmnotice,fonttitle=\bfseries,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
-  boxed title style={colback=white,colframe=fmnotice,boxrule=0.9pt}}
+  boxed title style={colback=white,colframe=fmnotice,boxrule=0.9pt}
+  ,colbacktitle=white}
 \newtcolorbox{exbox}{enhanced,colback=white,colframe=fmwatch,boxrule=0.8pt,arc=2mm,
   title={Example},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
-  boxed title style={colback=white,colframe=fmwatch,boxrule=0.8pt},fontupper=\small}
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.8pt},fontupper=\small
+  ,colbacktitle=white}
 \newcommand{\topicbar}[1]{\needspace{4.5cm}\par\vspace{5mm}
-  \begin{tcolorbox}[enhanced,colback=fmtitle,colframe=fmtitle,arc=2mm,left=4mm,top=1.5mm,bottom=1.5mm]
-  \color{white}\bfseries\large #1
+  \begin{tcolorbox}[enhanced,colback=white,colframe=fmtitle,boxrule=1.2pt,arc=2mm,left=4mm,top=1.5mm,bottom=1.5mm]
+  \color{fmtitle}\bfseries\large #1
   \end{tcolorbox}}
 \usepackage{multicol}
 
@@ -113,7 +119,7 @@
 \foreach \n/\x/\y in {1/-0.02/1.3,2/1.15/1.3,3/0.05/0.7,4/1.22/0.7,5/-1.22/-0.7,6/-0.05/-0.7,7/-1.15/-1.3,8/0.02/-1.3}{\node[font=\small\bfseries] at (\x,\y){\n};}
 \end{tikzpicture}}
 \begin{document}
-\ifnum\iskey=1 \colorbox{fmwatch}{\color{white}\bfseries\small\ ANSWER KEY\ }\else\badge{WATCH \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 3.1}\par\vspace{4mm}
+\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WATCH \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 3.1}\par\vspace{4mm}
 {\color{fmtitle}\LARGE\bfseries Pairs of Lines \& Angles --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
 {\color{fmgray}Watch the video and fill in each blank. Pause when you see ``Your turn.''}\par\vspace{3mm}
 Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{2mm}

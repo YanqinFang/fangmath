@@ -37,9 +37,11 @@
 
 % ---- boxes ----
 \newtcolorbox{keybox}[1]{enhanced,colback=FangLight,colframe=FangBlue,
-  fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+  fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt,left=6pt,right=6pt,top=4pt,bottom=4pt
+  ,colbacktitle=white
+  ,coltitle=FangBlue}
 \newtcolorbox{example}[1]{enhanced,breakable,colback=white,colframe=FangBlue,
-  coltitle=white,colbacktitle=FangBlue,fonttitle=\bfseries,title=#1,
+  coltitle=FangBlue,colbacktitle=white,fonttitle=\bfseries,title=#1,
   arc=2mm,boxrule=0.8pt,left=6pt,right=6pt}
 \newtcolorbox{tipbox}{enhanced,colback=FangGold!10,colframe=FangGold,
   arc=2mm,boxrule=0.6pt,left=6pt,right=6pt,top=3pt,bottom=3pt}

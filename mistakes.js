@@ -563,3 +563,36 @@ body.fm-compact:not(.fm-chdetails) #chroute,body.fm-compact:not(.fm-chdetails) #
   const wait = (n = 0) => { if (!mount() && n < 80) setTimeout(() => wait(n + 1), 250); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => wait()); else wait();
 })();
+
+/* =====================================================================
+   WELCOME PICKER — on a device's first visit, the 🎨 panel opens in the
+   middle of the screen with a short welcome, so a student picks a buddy
+   and a background right away. Shown once (localStorage "fm-welcome").
+   ===================================================================== */
+(function () {
+  if (window.__fmWelcome) return; window.__fmWelcome = 1;
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return "x"; } };
+  if (get("fm-welcome") || get("fm-buddy") || get("fm-bg")) return;
+  if (/[?&](key|print)=/.test(location.search)) return;
+  const css = document.createElement("style");
+  css.textContent = `.fm-wbg{position:fixed;inset:0;background:rgba(22,35,59,.45);z-index:58}
+body.fm-welcome .fm-bgpanel{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:88vh;z-index:59;padding:18px 20px}
+.fm-whead{text-align:center;margin:0 0 12px}
+.fm-whead b{display:block;font-size:22px;margin-bottom:4px}
+.fm-whead span{color:#5B6474;font-size:14px}
+.fm-wgo{display:block;margin:14px auto 2px;border:0;background:#0F7C7C;color:#fff;border-radius:999px;padding:10px 26px;font:700 16px Inter,system-ui,sans-serif;cursor:pointer}`;
+  document.head.appendChild(css);
+  const done = () => { try { localStorage.setItem("fm-welcome", "1"); } catch (e) {} document.body.classList.remove("fm-welcome"); const b = document.querySelector(".fm-wbg"); if (b) b.remove(); };
+  const start = (n = 0) => { const btn = document.querySelector(".fm-bgbtn"); if (!btn) return n < 40 && setTimeout(() => start(n + 1), 250);
+    if (document.querySelector(".fm-bgpanel")) return;
+    const bg = document.createElement("div"); bg.className = "fm-wbg"; document.body.appendChild(bg);
+    document.body.classList.add("fm-welcome"); btn.click();
+    const panel = document.querySelector(".fm-bgpanel"); if (!panel) return done();
+    const head = document.createElement("div"); head.className = "fm-whead";
+    head.innerHTML = "<b>👋 Welcome to FangMath!</b><span>Pick a buddy to keep you company and a background you like. You can change them any time with the 🎨 button.</span>";
+    panel.prepend(head);
+    const go = document.createElement("button"); go.type = "button"; go.className = "fm-wgo"; go.textContent = "Let's go! →"; go.onclick = () => document.body.click(); panel.append(go);
+    new MutationObserver((m, o) => { if (!document.body.contains(panel)) { o.disconnect(); done(); } }).observe(document.body, { childList: true }); };
+  const go = () => setTimeout(start, 900);
+  if (document.readyState === "complete") go(); else addEventListener("load", go);
+})();

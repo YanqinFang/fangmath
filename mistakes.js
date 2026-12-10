@@ -428,3 +428,38 @@
     B.cheer = ok => { try { if (row) { if (ok) { hit++; miss = 0; } else { miss++; hit = 0; } dn.classList.toggle("glow", miss >= 2 && !dn.disabled); up.classList.toggle("glow", hit >= 3 && !up.disabled); } } catch (e) {} return orig(ok); }; B.__try = 1; };
   hookCheer();
 })();
+
+/* =====================================================================
+   FOCUS PRACTICE — on the practice pages, starting practice opens the
+   problem card as its own clean full-screen page (problem, answer, levels,
+   buddy). "← back" or the browser Back button returns to the lesson page.
+   ===================================================================== */
+(function () {
+  if (window.__fmFocus) return; window.__fmFocus = 1;
+  const css = document.createElement("style");
+  css.textContent = `body.fm-focus{overflow:hidden}
+body.fm-focus #practice>*{flex-shrink:0}
+body.fm-focus #practice:not([hidden]){position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;box-shadow:none;max-width:none;width:auto;overflow-y:auto;
+  background-color:var(--bg,#FBF8F3);background-attachment:fixed;padding:clamp(14px,3vw,36px) max(16px,calc((100vw - 840px)/2)) 130px;gap:16px;scroll-margin-top:0}
+body.fm-focus #practice .phead{flex-direction:row-reverse;justify-content:flex-end;gap:14px;padding-bottom:12px;border-bottom:1px solid #E8E2D8}
+body.fm-focus #practice .phead h2{font-size:clamp(18px,2.4vw,22px);margin:0}
+body.fm-focus #closeP{font-size:15px}
+body.fm-focus #practice .problem{background:#fff;border:1px solid #E8E2D8;box-shadow:0 8px 26px rgba(22,35,59,.07);font-size:clamp(21px,3vw,28px);padding:clamp(18px,3vw,28px);border-radius:18px}
+body.fm-focus #practice #pAns{font-size:20px;min-height:52px}
+body.fm-focus #practice .row .btn{min-height:52px;font-size:17px}
+body.fm-focus #practice #pFb,body.fm-focus #practice #pSuggest,body.fm-focus #practice .howto,body.fm-focus #practice .streak{font-size:16px}
+@media print{body.fm-focus #practice{position:static!important;padding:0!important}}`;
+  document.head.appendChild(css);
+  let on = false;
+  const set = v => { const p = document.getElementById("practice"); if (!p || v === on) return; on = v; document.body.classList.toggle("fm-focus", v);
+    if (v) { const bi = getComputedStyle(document.body).backgroundImage; p.style.backgroundImage = bi && bi !== "none" ? bi : ""; p.scrollTop = 0;
+      try { history.pushState(Object.assign({}, history.state, { fmFocus: 1 }), ""); } catch (e) {} setTimeout(() => { const a = document.getElementById("pAns"); if (a && !a.disabled && matchMedia("(pointer:fine)").matches) a.focus({ preventScroll: true }); }, 60); }
+    else { p.style.backgroundImage = ""; if (history.state && history.state.fmFocus) try { history.back(); } catch (e) {} } };
+  addEventListener("popstate", e => { if (on && !(e.state && e.state.fmFocus)) { on = false; document.body.classList.remove("fm-focus"); const c = document.getElementById("closeP"); const p = document.getElementById("practice"); if (p && !p.hidden) { if (c) c.click(); else p.hidden = true; } } });
+  const mount = () => { const p = document.getElementById("practice"); if (!p || !document.getElementById("pQ")) return false;
+    new MutationObserver(() => set(!p.hidden)).observe(p, { attributes: true, attributeFilter: ["hidden"] }); if (!p.hidden) set(true);
+    new MutationObserver(() => { if (on) { const bi = getComputedStyle(document.body).backgroundImage; p.style.backgroundImage = bi && bi !== "none" ? bi : ""; } }).observe(document.head, { childList: true, subtree: true, characterData: true });
+    return true; };
+  const wait = (n = 0) => { if (!mount() && n < 60) setTimeout(() => wait(n + 1), 250); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => wait()); else wait();
+})();

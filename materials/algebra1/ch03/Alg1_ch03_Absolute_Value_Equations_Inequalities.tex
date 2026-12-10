@@ -20,14 +20,16 @@
 \tcbuselibrary{skins,breakable}
 
 \newtcolorbox{keybox}{enhanced,breakable,
-  colback=keybg,colframe=navy,coltitle=white,
+  colback=keybg,colframe=navy,coltitle=navy,
   fonttitle=\bfseries\large,title={Key Concepts},
-  arc=5pt,boxrule=1.5pt,left=10pt,right=10pt,top=7pt,bottom=7pt}
+  arc=5pt,boxrule=1.5pt,left=10pt,right=10pt,top=7pt,bottom=7pt
+  ,colbacktitle=white}
 
 \newtcolorbox{exbox}[1]{enhanced,breakable,
-  colback=exbg,colframe=teal,coltitle=white,
+  colback=exbg,colframe=teal,coltitle=teal,
   fonttitle=\bfseries,title={#1},
-  arc=5pt,boxrule=1.4pt,left=10pt,right=10pt,top=7pt,bottom=8pt}
+  arc=5pt,boxrule=1.4pt,left=10pt,right=10pt,top=7pt,bottom=8pt
+  ,colbacktitle=white}
 
 \newtcolorbox{secbox}[1]{enhanced,
   colback=sectiongray!30,colframe=sectiongray,coltitle=black,
@@ -345,7 +347,8 @@ Keep practicing!''}
   enhanced, colback=green!6, colframe=green!60!black,
   arc=4pt, boxrule=1pt,
   left=8pt, right=8pt, top=6pt, bottom=6pt,
-  fonttitle=\bfseries, coltitle=green!40!black}}
+  fonttitle=\bfseries, coltitle=green!40!black}
+  ,colbacktitle=white}
 
 %% ── Section A ────────────────────────────────────────────
 \begin{tcolorbox}[anskey, title={Section A \textemdash\ Absolute Value Equations}]

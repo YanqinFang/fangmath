@@ -32,12 +32,12 @@
 \newtcolorbox{examplebox}[1][]{
   colback=blue!5, colframe=brandblue, boxrule=1.2pt, arc=1.5mm,
   left=3mm, right=3mm, top=2mm, bottom=2mm,
-  title={\textbf{Worked Example --- Follow These Steps}}, coltitle=white, colbacktitle=brandblue, #1
+  title={\textbf{Worked Example --- Follow These Steps}}, coltitle=brandblue, colbacktitle=white, #1
 }
 \newtcolorbox{tipbox}[1][]{
   colback=lightgray, colframe=black!50, boxrule=0.8pt, arc=1.5mm,
   left=3mm, right=3mm, top=2mm, bottom=2mm,
-  title={\textbf{Tips}}, coltitle=white, colbacktitle=black!55, #1
+  title={\textbf{Tips}}, coltitle=black!55, colbacktitle=white, #1
 }
 \newtcolorbox{wordbox}[1][]{
   colback=green!5, colframe=brandgreen, boxrule=1pt, arc=1.5mm,
@@ -46,7 +46,7 @@
 
 \newcommand{\banner}[2]{%
   \begin{center}
-  \colorbox{#1}{\parbox{0.97\linewidth}{\centering\color{white}\bfseries\large\vspace{1.2mm} #2 \vspace{1.2mm}}}
+  \fcolorbox{#1}{white}{\parbox{0.97\linewidth}{\centering\color{#1}\bfseries\large\vspace{1.2mm} #2 \vspace{1.2mm}}}
   \end{center}%
   \vspace{2mm}
 }

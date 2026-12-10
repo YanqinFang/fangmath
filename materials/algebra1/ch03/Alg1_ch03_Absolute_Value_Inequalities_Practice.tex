@@ -35,15 +35,15 @@
 \newtcolorbox{stepbox}[1]{
   colback=FangLight, colframe=FangBlue, boxrule=0.8pt, arc=3pt,
   left=10pt, right=10pt, top=6pt, bottom=6pt,
-  fonttitle=\bfseries\color{white},
-  colbacktitle=FangBlue, coltitle=white,
+  fonttitle=\bfseries\color{FangBlue},
+  colbacktitle=white, coltitle=FangBlue,
   title={#1}, breakable}
 % ---- Mistake box ----
 \newtcolorbox{mistakebox}{
   colback=white, colframe=FangRed, boxrule=1pt, arc=3pt,
   left=10pt, right=10pt, top=6pt, bottom=6pt,
-  fonttitle=\bfseries\color{white},
-  colbacktitle=FangRed, coltitle=white,
+  fonttitle=\bfseries\color{FangRed},
+  colbacktitle=white, coltitle=FangRed,
   title={Common Mistake to Avoid}, breakable}
 % ---- Answer box ----
 \newtcolorbox{answerbox}{
@@ -55,11 +55,12 @@
 % ---- Leveled practice box (structure borrowed from the equations worksheet) ----
 \newtcolorbox{partbox}[2]{
   enhanced, breakable,
-  colback=#1!7, colframe=#1, coltitle=white,
+  colback=#1!7, colframe=#1, coltitle=#1,
   fonttitle=\bfseries\large,
   title={#2},
   arc=3pt, boxrule=1.2pt,
-  left=10pt, right=10pt, top=7pt, bottom=7pt}
+  left=10pt, right=10pt, top=7pt, bottom=7pt
+  ,colbacktitle=white}
 
 % ---- Fill-in-the-blank helpers ----
 \newcommand{\blank}{\underline{\hspace{2.6cm}}}
@@ -192,10 +193,10 @@
 
 % ─── TITLE BANNER ─────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced, arc=6pt,
-  colback=FangBlue, colframe=FangGreen, boxrule=2.2pt,
+  colback=white, colframe=FangGreen, boxrule=2.2pt,
   left=12pt, right=12pt, top=10pt, bottom=10pt]
   \begin{center}
-    {\color{white}\fontsize{19}{23}\selectfont\bfseries
+    {\color{FangBlue}\fontsize{19}{23}\selectfont\bfseries
       Solving Absolute Value Inequalities}\\[4pt]
     {\color{FangLight}\normalsize The ``In or Out'' Method --- Step-by-Step Practice}
   \end{center}
@@ -605,10 +606,11 @@ Graph it: \blanknumline
 %% ══════════════════════════════════════════════════════════════════
 \newpage
 \begin{tcolorbox}[enhanced, breakable, arc=5pt,
-  colback=FangGreen!10, colframe=FangGreen, coltitle=white,
+  colback=FangGreen!10, colframe=FangGreen, coltitle=FangGreen,
   fonttitle=\bfseries\large,
   title={\quad Answer Key \quad (Teacher Copy)},
-  boxrule=1.5pt, left=10pt, right=10pt, top=8pt, bottom=8pt]
+  boxrule=1.5pt, left=10pt, right=10pt, top=8pt, bottom=8pt
+  ,colbacktitle=white]
 
 \textbf{\color{FangBlue}Part A} --- each: boundaries, center test, and/or, final answer, graph
 \begin{multicols}{2}

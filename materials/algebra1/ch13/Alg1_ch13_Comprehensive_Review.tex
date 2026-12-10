@@ -30,9 +30,9 @@
 \newcommand{\worksheetsection}[1]{%
   \stepcounter{sectionnum}%
   \vspace{10pt}%
-  \noindent\colorbox{navyblue}{%
+  \noindent\fcolorbox{navyblue}{white}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \strut\color{white}\bfseries\large
+      \strut\color{navyblue}\bfseries\large
       Section \thesectionnum: #1%
     }%
   }%
@@ -64,7 +64,8 @@
     left=6pt, right=6pt, top=4pt, bottom=4pt,
     before skip=4pt, after skip=6pt
   }
-}
+  ,colbacktitle=white
+  ,coltitle=navyblue}
 
 % ── Work space box ────────────────────────────────────────────────────────────
 \newcommand{\workbox}[1][2.0cm]{%
@@ -130,13 +131,13 @@
 
 % ── Title block ───────────────────────────────────────────────────────────────
 \begin{tcolorbox}[
-  colback=navyblue, colframe=navyblue,
-  arc=4pt, boxrule=0pt,
+  colback=white, colframe=navyblue,
+  arc=4pt, boxrule=1.2pt,
   left=10pt, right=10pt, top=8pt, bottom=8pt,
   halign=center
 ]
-  {\Large\bfseries\color{white} Algebra 1 \textemdash{} Comprehensive Review Worksheet}\\[4pt]
-  {\small\color{white!85!navyblue}
+  {\Large\bfseries\color{navyblue} Algebra 1 \textemdash{} Comprehensive Review Worksheet}\\[4pt]
+  {\small\color{navyblue!75}
     Factoring $\cdot$ Completing the Square $\cdot$ Graphing Quadratics
     $\cdot$ Sequences $\cdot$ Exponential Transformations}
 \end{tcolorbox}

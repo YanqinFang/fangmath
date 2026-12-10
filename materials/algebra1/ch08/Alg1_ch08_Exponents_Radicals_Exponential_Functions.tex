@@ -82,9 +82,10 @@
     arc=2pt,
     fonttitle=\bfseries\color{ExBorder!80!black},
     attach boxed title to top left={yshift=-2mm, xshift=6mm},
-    boxed title style={colback=ExBorder, colframe=ExBorder, arc=2pt},
+    boxed title style={colback=white, colframe=ExBorder, arc=2pt},
   }
-}
+  ,colbacktitle=white
+  ,coltitle=ExBorder}
 
 \newtcolorbox{examplebox}[1][]{exstyle, title={Worked Example: #1}}
 
@@ -105,9 +106,10 @@
   leftrule=4pt, arc=2pt,
   fonttitle=\bfseries\color{GreenOK!70!black},
   attach boxed title to top left={yshift=-2mm, xshift=6mm},
-  boxed title style={colback=GreenOK, colframe=GreenOK, arc=2pt},
+  boxed title style={colback=white, colframe=GreenOK, arc=2pt},
   title={#1}
-}
+  ,colbacktitle=white
+  ,coltitle=GreenOK}
 
 % Law card (for the five laws grid)
 \newtcolorbox{lawcard}[1]{
@@ -424,14 +426,18 @@ portraits of queues of points.
 \begin{center}
 \begin{tabular}{p{0.44\textwidth} p{0.44\textwidth}}
 \begin{tcolorbox}[colback=red!5, colframe=red!60!black, arc=4pt,
-                  title={\small As $x \to -\infty$}, fonttitle=\bfseries]
+                  title={\small As $x \to -\infty$}, fonttitle=\bfseries
+  ,colbacktitle=white
+  ,coltitle=red!60!black]
   \centering $y \to 0$\\[4pt]
   \small\itshape The curve approaches --- but never touches --- the $x$-axis
   (horizontal asymptote at $y=0$)
 \end{tcolorbox}
 &
 \begin{tcolorbox}[colback=green!5, colframe=green!50!black, arc=4pt,
-                  title={\small As $x \to +\infty$}, fonttitle=\bfseries]
+                  title={\small As $x \to +\infty$}, fonttitle=\bfseries
+  ,colbacktitle=white
+  ,coltitle=green!50!black]
   \centering $y \to +\infty$\\[4pt]
   \small\itshape The curve shoots upward without bound (exponential growth)
 \end{tcolorbox}

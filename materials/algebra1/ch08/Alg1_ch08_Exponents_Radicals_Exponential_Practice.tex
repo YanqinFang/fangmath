@@ -50,9 +50,10 @@
     arc=2pt,
     fonttitle=\large\bfseries\color{PartBorder!80!black},
     attach boxed title to top left={yshift=-2mm, xshift=6mm},
-    boxed title style={colback=PartBorder, colframe=PartBorder, arc=2pt},
+    boxed title style={colback=white, colframe=PartBorder, arc=2pt},
   }
-}
+  ,colbacktitle=white
+  ,coltitle=PartBorder}
 \newtcolorbox{partbox}[1][]{partstyle, title={#1}}
 
 % ── Helpers ──────────────────────────────────────────────────
@@ -364,9 +365,10 @@ $(\phantom{1024})^{\phantom{1/10}} = \sansline$
     arc=2pt,
     fonttitle=\bfseries\color{green!40!black},
     attach boxed title to top left={yshift=-2mm, xshift=6mm},
-    boxed title style={colback=green!50!black, colframe=green!50!black, arc=2pt},
+    boxed title style={colback=white, colframe=green!50!black, arc=2pt},
   }
-}
+  ,colbacktitle=white
+  ,coltitle=green!50!black}
 \newtcolorbox{ansbox}[1][]{ansstyle, title={#1}}
 
 % ── PART A ──────────────────────────────────────────────────

@@ -41,60 +41,72 @@
   \stepcounter{mysec}%
   \vspace{14pt}%
   \noindent
-  \begin{tcolorbox}[enhanced,colback=navy,colframe=navy,
+  \begin{tcolorbox}[enhanced,colback=white,colframe=navy,boxrule=1.2pt,
     boxrule=0pt,arc=3pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
     before skip=0pt,after skip=10pt]
-    \color{white}\bfseries\large Section~\themysec\enspace---\enspace #1
+    \color{navy}\bfseries\large Section~\themysec\enspace---\enspace #1
   \end{tcolorbox}}
 
 %-- Boxes
 \newtcolorbox{insightbox}[1]{enhanced,breakable,
   colback=bgorange,colframe=orange,
-  title={\textbf{#1}},fonttitle=\bfseries\color{white},
+  title={\textbf{#1}},fonttitle=\bfseries\color{orange},
   attach boxed title to top left={yshift=-2mm,xshift=6mm},
-  boxed title style={colback=orange,colframe=orange,arc=2pt},
+  boxed title style={colback=white,colframe=orange,arc=2pt},
   arc=3pt,left=8pt,right=8pt,top=10pt,bottom=8pt,
-  before skip=6pt,after skip=10pt}
+  before skip=6pt,after skip=10pt
+  ,colbacktitle=white
+  ,coltitle=orange}
 
 \newtcolorbox{conceptbox}[1]{enhanced,breakable,
   colback=bgblue,colframe=navy,
-  title={\textbf{Core Concept: }#1},fonttitle=\bfseries\color{white},
+  title={\textbf{Core Concept: }#1},fonttitle=\bfseries\color{navy},
   attach boxed title to top left={yshift=-2mm,xshift=6mm},
-  boxed title style={colback=navy,colframe=navy,arc=2pt},
+  boxed title style={colback=white,colframe=navy,arc=2pt},
   arc=3pt,left=8pt,right=8pt,top=10pt,bottom=8pt,
-  before skip=6pt,after skip=10pt}
+  before skip=6pt,after skip=10pt
+  ,colbacktitle=white
+  ,coltitle=navy}
 
 \newtcolorbox{bigpicturebox}{enhanced,breakable,
   colback=bggreen,colframe=darkgreen,
-  title={\textbf{The Big Picture}},fonttitle=\bfseries\color{white},
+  title={\textbf{The Big Picture}},fonttitle=\bfseries\color{darkgreen},
   attach boxed title to top left={yshift=-2mm,xshift=6mm},
-  boxed title style={colback=darkgreen,colframe=darkgreen,arc=2pt},
+  boxed title style={colback=white,colframe=darkgreen,arc=2pt},
   arc=3pt,left=8pt,right=8pt,top=10pt,bottom=8pt,
-  before skip=6pt,after skip=10pt}
+  before skip=6pt,after skip=10pt
+  ,colbacktitle=white
+  ,coltitle=darkgreen}
 
 \newtcolorbox{examplebox}[1]{enhanced,breakable,
   colback=bggreen,colframe=darkgreen,
-  title={\textbf{Worked Example: }#1},fonttitle=\bfseries\color{white},
+  title={\textbf{Worked Example: }#1},fonttitle=\bfseries\color{darkgreen},
   attach boxed title to top left={yshift=-2mm,xshift=6mm},
-  boxed title style={colback=darkgreen,colframe=darkgreen,arc=2pt},
+  boxed title style={colback=white,colframe=darkgreen,arc=2pt},
   arc=3pt,left=8pt,right=8pt,top=10pt,bottom=8pt,
-  before skip=6pt,after skip=10pt}
+  before skip=6pt,after skip=10pt
+  ,colbacktitle=white
+  ,coltitle=darkgreen}
 
 \newtcolorbox{practicebox}[1]{enhanced,breakable,
   colback=bgyellow,colframe=crimson,
-  title={\textbf{#1}},fonttitle=\bfseries\color{white},
+  title={\textbf{#1}},fonttitle=\bfseries\color{crimson},
   attach boxed title to top left={yshift=-2mm,xshift=6mm},
-  boxed title style={colback=crimson,colframe=crimson,arc=2pt},
+  boxed title style={colback=white,colframe=crimson,arc=2pt},
   arc=3pt,left=8pt,right=8pt,top=10pt,bottom=8pt,
-  before skip=6pt,after skip=10pt}
+  before skip=6pt,after skip=10pt
+  ,colbacktitle=white
+  ,coltitle=crimson}
 
 \newtcolorbox{solutionbox}[1]{enhanced,breakable,
   colback=bgred,colframe=crimson,
-  title={\textbf{#1}},fonttitle=\bfseries\color{white},
+  title={\textbf{#1}},fonttitle=\bfseries\color{crimson},
   attach boxed title to top left={yshift=-2mm,xshift=6mm},
-  boxed title style={colback=crimson,colframe=crimson,arc=2pt},
+  boxed title style={colback=white,colframe=crimson,arc=2pt},
   arc=3pt,left=8pt,right=8pt,top=10pt,bottom=8pt,
-  before skip=6pt,after skip=14pt}
+  before skip=6pt,after skip=14pt
+  ,colbacktitle=white
+  ,coltitle=crimson}
 
 \newtcolorbox{notebox}{enhanced,
   colback=bgteal,colframe=teal,
@@ -113,9 +125,9 @@
 %======================================================
 %  TITLE
 %======================================================
-\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=6pt,
+\begin{tcolorbox}[enhanced,colback=white,colframe=navy,boxrule=1.2pt,arc=6pt,
   left=12pt,right=12pt,top=12pt,bottom=12pt]
-  \centering\color{white}
+  \centering\color{navy}
   {\LARGE\bfseries Chapter 8 --- nth Roots \& Rational Exponents}\\[6pt]
   {\large Algebra 1 \quad $\bullet$ \quad Complete Study Guide: Concept to Practice}
 \end{tcolorbox}
@@ -581,9 +593,9 @@ Find $T$ when $L=2.45$ m.
 %  COMPLETE SOLUTIONS
 %======================================================
 \newpage
-\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=6pt,
+\begin{tcolorbox}[enhanced,colback=white,colframe=navy,boxrule=1.2pt,arc=6pt,
   left=12pt,right=12pt,top=8pt,bottom=8pt]
-  \centering\color{white}{\Large\bfseries Complete Solutions --- Chapter 8}
+  \centering\color{navy}{\Large\bfseries Complete Solutions --- Chapter 8}
 \end{tcolorbox}
 \vspace{8pt}
 

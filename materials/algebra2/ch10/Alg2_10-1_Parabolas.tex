@@ -48,24 +48,24 @@
 
 % ---------- boxes ----------
 \newtcolorbox{idea}[1][]{colback=Soft,colframe=FangBlue,boxrule=0.8pt,arc=3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
-  fonttitle=\bfseries,coltitle=white,colbacktitle=FangBlue,title={#1}}
+  fonttitle=\bfseries,coltitle=FangBlue,colbacktitle=white,title={#1}}
 \newtcolorbox{example}[1][]{colback=white,colframe=FangTeal,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
   fonttitle=\bfseries,coltitle=FangTeal,colbacktitle=white,title={#1},attach boxed title to top left={xshift=8pt,yshift=-7pt},boxed title style={boxrule=0pt,colframe=white}, enhanced}
 \newtcolorbox{warn}{colback=FangRed!5,colframe=FangRed,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=4pt,bottom=4pt,leftrule=3pt}
 \newtcolorbox{simple}{colback=FangGold!10,colframe=FangGold,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=4pt,bottom=4pt,leftrule=3pt}
 \newtcolorbox{sol}{colback=FangGreen!6,colframe=FangGreen,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,breakable}
 
-\newcommand{\badge}[2]{\tcbox[on line,colback=#1,colframe=#1,coltext=white,boxrule=0pt,arc=6pt,left=4pt,right=4pt,top=1pt,bottom=1pt,fontupper=\scriptsize\bfseries]{#2}}
+\newcommand{\badge}[2]{\tcbox[on line,colback=white,colframe=#1,coltext=#1,boxrule=0pt,arc=6pt,left=4pt,right=4pt,top=1pt,bottom=1pt,fontupper=\scriptsize\bfseries]{#2}}
 \newcommand{\easy}{\badge{FangGreen}{EASY}}
 \newcommand{\medium}{\badge{FangTeal}{MEDIUM}}
 \newcommand{\hard}{\badge{FangRed}{HARD}}
 \newcommand{\finv}{f^{-1}}
 \newcommand{\work}[2][]{\ifkey\begin{sol}#2\end{sol}\else\vspace*{#1}\fi}
 \newcommand{\np}[1][6cm]{\needspace{#1}}
-\newcommand{\sect}[2]{\par\needspace{7cm}\medskip{\Large\bfseries\color{FangBlue}\tcbox[on line,colback=FangBlue,colframe=FangBlue,coltext=white,arc=2pt,boxrule=0pt,left=5pt,right=5pt,top=1pt,bottom=1pt]{#1}\ #2}\par\smallskip}
+\newcommand{\sect}[2]{\par\needspace{7cm}\medskip{\Large\bfseries\color{FangBlue}\tcbox[on line,colback=white,colframe=FangBlue,coltext=FangBlue,arc=2pt,boxrule=0pt,left=5pt,right=5pt,top=1pt,bottom=1pt]{#1}\ #2}\par\smallskip}
 
 \setlist[enumerate,1]{label=\textbf{\color{FangBlue}\arabic*.},leftmargin=*,itemsep=6pt}
-\newcommand{\type}[3]{\par\needspace{5cm}\medskip{\Large\bfseries\color{FangBlue}\tcbox[on line,colback=FangBlue,colframe=FangBlue,coltext=white,arc=2pt,boxrule=0pt,left=5pt,right=5pt,top=1pt,bottom=1pt]{#1}\ #2}\hfill{\large #3}\par\smallskip}
+\newcommand{\type}[3]{\par\needspace{5cm}\medskip{\Large\bfseries\color{FangBlue}\tcbox[on line,colback=white,colframe=FangBlue,coltext=FangBlue,arc=2pt,boxrule=0pt,left=5pt,right=5pt,top=1pt,bottom=1pt]{#1}\ #2}\hfill{\large #3}\par\smallskip}
 \newcommand{\minipara}[2]{% #1 = 1 up, 2 down, 3 right, 4 left ; #2 label
 \begin{tikzpicture}[scale=0.55]
 \draw[gray!60,-{Stealth}] (-2.2,0)--(2.2,0);\draw[gray!60,-{Stealth}] (0,-2.2)--(0,2.2);

@@ -27,31 +27,31 @@
 %%── Box styles ───────────────────────────────────────────────────────
 \newtcolorbox{ideabox}[2]{%
   enhanced, breakable,
-  colback=#1!9, colframe=#1, coltitle=white,
+  colback=#1!9, colframe=#1, coltitle=#1,
   fonttitle=\bfseries\large,
   title={#2},
   arc=5pt, boxrule=1.5pt,
   left=9pt, right=9pt, top=6pt, bottom=6pt,
   drop shadow={#1!35}%
-}
+  ,colbacktitle=white}
 
 \newtcolorbox{watchbox}{%
   enhanced,
-  colback=lightpink, colframe=crimson, coltitle=white,
+  colback=lightpink, colframe=crimson, coltitle=crimson,
   fonttitle=\bfseries,
   title={$\boldsymbol{\triangleright}$ Caution --- Parentheses Matter!},
   arc=4pt, boxrule=1.3pt,
   left=8pt, right=8pt, top=5pt, bottom=5pt%
-}
+  ,colbacktitle=white}
 
 \newtcolorbox{pracbox}[2]{%
   enhanced, breakable,
-  colback=#1!6, colframe=#1, coltitle=white,
+  colback=#1!6, colframe=#1, coltitle=#1,
   fonttitle=\bfseries,
   title={#2},
   arc=4pt, boxrule=1.3pt,
   left=8pt, right=8pt, top=6pt, bottom=6pt%
-}
+  ,colbacktitle=white}
 
 \newtcolorbox{keystrip}[1]{%
   enhanced,
@@ -78,7 +78,7 @@
 
 %%──────────────── TITLE BANNER ──────────────────────────────────────
 \begin{tcolorbox}[enhanced, arc=7pt,
-  colback=navy, colframe=gold, boxrule=2.8pt,
+  colback=white, colframe=gold, boxrule=2.8pt,
   left=14pt, right=14pt, top=11pt, bottom=11pt]
   \begin{center}
     {\color{gold}\fontsize{22}{26}\selectfont\bfseries
@@ -381,7 +381,7 @@ Improper: split the whole part first
 %%  ANSWER KEY
 %%══════════════════════════════════════════════════════════════════
 \begin{tcolorbox}[enhanced, arc=7pt,
-  colback=navy, colframe=gold, boxrule=2.8pt,
+  colback=white, colframe=gold, boxrule=2.8pt,
   left=14pt, right=14pt, top=10pt, bottom=10pt]
   \begin{center}
     {\color{gold}\fontsize{18}{22}\selectfont\bfseries

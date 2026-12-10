@@ -48,39 +48,39 @@
 \newcommand{\mneg}[1]{\textcolor{crim}{#1}}
 \newcommand{\A}[1]{A(#1)}
 
-\newtcolorbox{keybox}[1][How To Do It]{colback=inkpale,colframe=ink,coltitle=white,
-  colbacktitle=ink,fonttitle=\bfseries,title={#1},
+\newtcolorbox{keybox}[1][How To Do It]{colback=inkpale,colframe=ink,coltitle=ink,
+  colbacktitle=white,fonttitle=\bfseries,title={#1},
   arc=2pt,boxrule=0.9pt,left=7pt,right=7pt,top=4pt,bottom=4pt,breakable}
-\newtcolorbox{exbox}[1][\ding{43}\ \ Worked Example]{colback=seapale,colframe=sea,coltitle=white,
-  colbacktitle=sea,fonttitle=\bfseries,title={#1},
+\newtcolorbox{exbox}[1][\ding{43}\ \ Worked Example]{colback=seapale,colframe=sea,coltitle=sea,
+  colbacktitle=white,fonttitle=\bfseries,title={#1},
   arc=2pt,boxrule=0.9pt,left=7pt,right=7pt,top=4pt,bottom=4pt,breakable}
 \newtcolorbox{warnbox}[1][\ding{55}\ \ Common Mistake]{colback=crimpale,colframe=crim,
-  coltitle=white,colbacktitle=crim,fonttitle=\bfseries,title={#1},
+  coltitle=crim,colbacktitle=white,fonttitle=\bfseries,title={#1},
   arc=2pt,boxrule=0.9pt,left=7pt,right=7pt,top=4pt,bottom=4pt,breakable}
 \newtcolorbox{notebox}[1][\ding{42}\ \ Note]{colback=amberpale,colframe=amber,
-  coltitle=white,colbacktitle=amber,fonttitle=\bfseries,title={#1},
+  coltitle=amber,colbacktitle=white,fonttitle=\bfseries,title={#1},
   arc=2pt,boxrule=0.9pt,left=7pt,right=7pt,top=4pt,bottom=4pt,breakable}
-\newtcolorbox{deepbox}[1]{colback=violetpale,colframe=violet,coltitle=white,
-  colbacktitle=violet,fonttitle=\bfseries,title={\ding{72}\ \ #1},
+\newtcolorbox{deepbox}[1]{colback=violetpale,colframe=violet,coltitle=violet,
+  colbacktitle=white,fonttitle=\bfseries,title={\ding{72}\ \ #1},
   arc=2pt,boxrule=0.9pt,left=7pt,right=7pt,top=4pt,bottom=4pt,breakable}
 
 \newcounter{topicnum}
 \newcommand{\topic}[2]{%
   \clearpage\refstepcounter{topicnum}\markboth{Topic \thetopicnum: #1}{Topic \thetopicnum: #1}%
   \vspace*{-4pt}\par\noindent
-  \begin{tcolorbox}[colback=ink,colframe=ink,arc=3pt,
-    left=12pt,right=12pt,top=7pt,bottom=7pt,boxrule=0pt]
-  {\color{white}\bfseries\Large Topic \thetopicnum\ \ $\cdot$\ \ #1}\\[2pt]
-  {\color{white}\itshape\small #2}
+  \begin{tcolorbox}[colback=white,colframe=ink,arc=3pt,
+    left=12pt,right=12pt,top=7pt,bottom=7pt,boxrule=1.2pt]
+  {\color{ink}\bfseries\Large Topic \thetopicnum\ \ $\cdot$\ \ #1}\\[2pt]
+  {\color{ink}\itshape\small #2}
   \end{tcolorbox}\par\vspace{5pt}}
 
 \newcommand{\banner}[3]{%
   \clearpage\markboth{#1}{#1}%
   \vspace*{-4pt}\par\noindent
-  \begin{tcolorbox}[colback=#3,colframe=#3,arc=3pt,
-    left=12pt,right=12pt,top=7pt,bottom=7pt,boxrule=0pt]
-  {\color{white}\bfseries\Large #1}\\[2pt]
-  {\color{white}\itshape\small #2}
+  \begin{tcolorbox}[colback=white,colframe=#3,arc=3pt,
+    left=12pt,right=12pt,top=7pt,bottom=7pt,boxrule=1.2pt]
+  {\color{#3}\bfseries\Large #1}\\[2pt]
+  {\color{#3}\itshape\small #2}
   \end{tcolorbox}\par\vspace{5pt}}
 
 \newcommand{\lvl}[3]{%

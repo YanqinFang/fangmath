@@ -39,18 +39,18 @@
 \newcommand{\partbanner}[1]{%
   \stepcounter{partnum}%
   \vspace{8pt}\par\noindent
-  \begin{tcolorbox}[colback=primary,colframe=primary,arc=2pt,
+  \begin{tcolorbox}[colback=white,colframe=primary,boxrule=1.2pt,arc=2pt,
     left=10pt,right=10pt,top=5pt,bottom=5pt,boxrule=0pt]
-  {\color{accent}\bfseries Part \thepartnum\ \ \textbullet\ \ }{\color{white}\bfseries\large #1}
+  {\color{accent}\bfseries Part \thepartnum\ \ \textbullet\ \ }{\color{primary}\bfseries\large #1}
   \end{tcolorbox}\par\vspace{3pt}}
 
 \newcounter{practnum}
 \newcommand{\practbanner}[1]{%
   \stepcounter{practnum}%
   \vspace{8pt}\par\noindent
-  \begin{tcolorbox}[colback=primary,colframe=primary,arc=2pt,
+  \begin{tcolorbox}[colback=white,colframe=primary,boxrule=1.2pt,arc=2pt,
     left=10pt,right=10pt,top=5pt,bottom=5pt,boxrule=0pt]
-  {\color{accent}\bfseries Practice \Alph{practnum}\ \ \textbullet\ \ }{\color{white}\bfseries\large #1}
+  {\color{accent}\bfseries Practice \Alph{practnum}\ \ \textbullet\ \ }{\color{primary}\bfseries\large #1}
   \end{tcolorbox}\par\vspace{3pt}}
 
 \newcommand{\sectionbanner}[2]{%
@@ -62,17 +62,17 @@
   \end{center}\vspace{4pt}}
 
 % ---------- boxes ----------
-\newtcolorbox{keybox}{colback=boxfill,colframe=primary,coltitle=white,
-  colbacktitle=primary,fonttitle=\bfseries,title={Key Idea},
+\newtcolorbox{keybox}{colback=boxfill,colframe=primary,coltitle=primary,
+  colbacktitle=white,fonttitle=\bfseries,title={Key Idea},
   arc=2pt,boxrule=0.8pt,left=7pt,right=7pt,top=4pt,bottom=4pt}
-\newtcolorbox{exbox}{colback=tipfill,colframe=primary,coltitle=white,
-  colbacktitle=primary,fonttitle=\bfseries,title={\ding{43}\ \ Worked Example},
+\newtcolorbox{exbox}{colback=tipfill,colframe=primary,coltitle=primary,
+  colbacktitle=white,fonttitle=\bfseries,title={\ding{43}\ \ Worked Example},
   arc=2pt,boxrule=0.8pt,left=7pt,right=7pt,top=4pt,bottom=4pt}
-\newtcolorbox{warnbox}{colback=tipfill,colframe=primary,coltitle=white,
-  colbacktitle=primary,fonttitle=\bfseries,title={\ding{55}\ \ Common Mistakes},
+\newtcolorbox{warnbox}{colback=tipfill,colframe=primary,coltitle=primary,
+  colbacktitle=white,fonttitle=\bfseries,title={\ding{55}\ \ Common Mistakes},
   arc=2pt,boxrule=0.8pt,left=7pt,right=7pt,top=4pt,bottom=4pt}
-\newtcolorbox{anskey}{colback=keyfill,colframe=primary,coltitle=white,
-  colbacktitle=primary,fonttitle=\bfseries,title={Answer Key},
+\newtcolorbox{anskey}{colback=keyfill,colframe=primary,coltitle=primary,
+  colbacktitle=white,fonttitle=\bfseries,title={Answer Key},
   arc=2pt,boxrule=0.8pt,left=7pt,right=7pt,top=4pt,bottom=4pt,breakable}
 
 % ---------- difficulty dots ----------

@@ -27,26 +27,27 @@
 \tcbuselibrary{skins,breakable}
 \tcbset{
   exbox/.style={enhanced,colback=lightblue,colframe=mainblue,
-    fonttitle=\bfseries\color{white},
+    fonttitle=\bfseries\color{mainblue},
     attach boxed title to top left={yshift=-2mm,xshift=6mm},
-    boxed title style={colback=mainblue},
+    boxed title style={colback=white},
     boxrule=1pt,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=6pt},
   keybox/.style={enhanced,colback=lightorange,colframe=mainorange,
-    fonttitle=\bfseries\color{white},
+    fonttitle=\bfseries\color{mainblue},
     attach boxed title to top left={yshift=-2mm,xshift=6mm},
-    boxed title style={colback=mainorange},
+    boxed title style={colback=white},
     boxrule=1pt,arc=4pt,left=8pt,right=8pt,top=6pt,bottom=6pt},
   ansbox/.style={enhanced jigsaw,colback=lightgreen,colframe=maingreen,
-    fonttitle=\bfseries\color{white},
+    fonttitle=\bfseries\color{mainblue},
     attach boxed title to top left={yshift=-2mm,xshift=6mm},
-    boxed title style={colback=maingreen},
+    boxed title style={colback=white},
     boxrule=1pt,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=6pt,breakable},
   tablebox/.style={enhanced,colback=lightpurple,colframe=mainpurple,
-    fonttitle=\bfseries\color{white},
+    fonttitle=\bfseries\color{mainblue},
     attach boxed title to top left={yshift=-2mm,xshift=6mm},
-    boxed title style={colback=mainpurple},
+    boxed title style={colback=white},
     boxrule=1pt,arc=4pt,left=8pt,right=8pt,top=8pt,bottom=6pt},
-}
+  ,colbacktitle=white
+  ,coltitle=mainblue}
 
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\textit{Math Practice Worksheet}\quad{\color{mainorange}\textbf{FangMath}}}
@@ -56,7 +57,7 @@
 \renewcommand{\headrulewidth}{0.4pt}
 
 \titleformat{\section}{\large\bfseries\color{mainblue}}{}{0em}
-  {\colorbox{mainblue}{\color{white}\;\thesection\;}\;\;}[\vspace{-4pt}\rule{\linewidth}{1pt}]
+  {\fcolorbox{mainblue}{white}{\color{mainblue}\;\thesection\;}\;\;}[\vspace{-4pt}\rule{\linewidth}{1pt}]
 
 \newcommand{\smallgrid}{%
 \begin{tikzpicture}[scale=0.52]

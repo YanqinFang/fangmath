@@ -34,53 +34,53 @@
 \newtcolorbox{targetbox}[1][]{
   colback=white, colframe=brandred, boxrule=1.3pt, arc=1.5mm,
   left=3mm, right=3mm, top=2mm, bottom=2mm,
-  title={\textbf{\large Target Problem}}, coltitle=white, colbacktitle=brandred, #1
+  title={\textbf{\large Target Problem}}, coltitle=brandred, colbacktitle=white, #1
 }
 \newtcolorbox{choosebox}[1][]{
   colback=lightblue, colframe=brandblue, boxrule=1pt, arc=1.5mm,
   left=3mm, right=3mm, top=2mm, bottom=2mm,
-  title={\textbf{Step 1 \; Choose: Which Equation Can Help You?}}, coltitle=white, colbacktitle=brandblue, #1
+  title={\textbf{Step 1 \; Choose: Which Equation Can Help You?}}, coltitle=brandblue, colbacktitle=white, #1
 }
 \newtcolorbox{helperbox}[1][]{
   colback=lightgreen, colframe=brandgreen, boxrule=1pt, arc=1.5mm,
   left=3mm, right=3mm, top=2mm, bottom=2mm,
-  title={\textbf{Step 2 \; Solve the ``Assistant Equation'' First}}, coltitle=white, colbacktitle=brandgreen, #1
+  title={\textbf{Step 2 \; Solve the ``Assistant Equation'' First}}, coltitle=brandgreen, colbacktitle=white, #1
 }
 \newtcolorbox{applybox}[1][]{
   colback=white, colframe=brandred, boxrule=1.1pt, arc=1.5mm,
   left=3mm, right=3mm, top=2mm, bottom=2mm,
-  title={\textbf{Step 3 \; Worked Example --- Solve the Target Problem}}, coltitle=white, colbacktitle=brandred, #1
+  title={\textbf{Step 3 \; Worked Example --- Solve the Target Problem}}, coltitle=brandred, colbacktitle=white, #1
 }
 \newtcolorbox{mcbox}[1][]{
   colback=lightpurple, colframe=brandpurple, boxrule=1pt, arc=1.5mm,
   left=3mm, right=3mm, top=2mm, bottom=2mm,
-  title={\textbf{Practice 1 \; Multiple Choice (Modeled on the Example)}}, coltitle=white, colbacktitle=brandpurple, #1
+  title={\textbf{Practice 1 \; Multiple Choice (Modeled on the Example)}}, coltitle=brandpurple, colbacktitle=white, #1
 }
 \newtcolorbox{fillbox}[1][]{
   colback=lightteal, colframe=brandteal, boxrule=1pt, arc=1.5mm,
   left=3mm, right=3mm, top=2mm, bottom=2mm,
-  title={\textbf{Practice 2 \; Fill in the Blanks (with Reasons)}}, coltitle=white, colbacktitle=brandteal, #1
+  title={\textbf{Practice 2 \; Fill in the Blanks (with Reasons)}}, coltitle=brandteal, colbacktitle=white, #1
 }
 \newtcolorbox{indepbox}[1][]{
   colback=white, colframe=black!70, boxrule=1.2pt, arc=1.5mm,
   left=3mm, right=3mm, top=2mm, bottom=2mm,
-  title={\textbf{Practice 3 \; Solve It Completely on Your Own}}, coltitle=white, colbacktitle=black!70, #1
+  title={\textbf{Practice 3 \; Solve It Completely on Your Own}}, coltitle=black!70, colbacktitle=white, #1
 }
 \newtcolorbox{bonusbox}[1][]{
   colback=lightgray, colframe=black!50, boxrule=0.8pt, arc=1.5mm,
   left=3mm, right=3mm, top=2mm, bottom=2mm,
-  title={\textbf{Bonus \; Reasoning}}, coltitle=white, colbacktitle=black!60, #1
+  title={\textbf{Bonus \; Reasoning}}, coltitle=black!60, colbacktitle=white, #1
 }
 \newtcolorbox{warmbox}{
   colback=yellow!12, colframe=orange!80!black, boxrule=1pt, arc=1.5mm,
   left=3mm, right=3mm, top=2mm, bottom=2mm,
-  title={\textbf{Warm-Up · Review of One-Step Equations}}, coltitle=white, colbacktitle=orange!80!black
+  title={\textbf{Warm-Up · Review of One-Step Equations}}, coltitle=orange!80!black, colbacktitle=white
 }
 
 \newcommand{\choice}[2]{\hspace{2mm}$\bigcirc$\; \textbf{#1.} #2}
 \newcommand{\banner}[2]{%
   \begin{center}
-  \colorbox{#1}{\parbox{0.97\linewidth}{\centering\color{white}\bfseries\Large\vspace{1.2mm} #2 \vspace{1.2mm}}}
+  \fcolorbox{#1}{white}{\parbox{0.97\linewidth}{\centering\color{#1}\bfseries\Large\vspace{1.2mm} #2 \vspace{1.2mm}}}
   \end{center}%
   \vspace{2mm}
 }

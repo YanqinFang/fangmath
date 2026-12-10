@@ -539,3 +539,27 @@ body.fm-compact:not(.fm-chdetails) #chroute,body.fm-compact:not(.fm-chdetails) #
   const wait = (n = 0) => { if (!mount() && n < 80) setTimeout(() => wait(n + 1), 250); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => wait()); else wait();
 })();
+
+/* =====================================================================
+   ONE "NEXT" AT A TIME — in a lesson, the step path (Watch → Words →
+   Story → Learn it) always sits on top and the step's Back/Next row at
+   the bottom. While a step has its own "Next" (e.g. Words to know 1 of 5),
+   the step row is hidden, so there is only ever one Next button.
+   ===================================================================== */
+(function () {
+  if (window.__fmOneNext) return; window.__fmOneNext = 1;
+  const css = document.createElement("style");
+  css.textContent = `#fmPartsNav.fm-hold{display:none!important}`;
+  document.head.appendChild(css);
+  const vis = e => !!(e && e.offsetParent !== null && getComputedStyle(e).visibility !== "hidden");
+  const tidy = () => { const lv = document.getElementById("learnView"), parts = document.getElementById("fmParts"), nav = document.getElementById("fmPartsNav"); if (!lv || !parts || !nav) return;
+    if (parts.parentNode === lv && lv.firstElementChild !== parts) lv.prepend(parts);
+    if (nav.parentNode === lv && lv.lastElementChild !== nav) lv.append(nav);
+    const inner = [...lv.querySelectorAll("button")].some(b => !nav.contains(b) && !parts.contains(b) && /^(Next|Done|Continue)\b/i.test(b.textContent.trim()) && vis(b));
+    nav.classList.toggle("fm-hold", inner); };
+  const mount = () => { const lv = document.getElementById("learnView"); if (!lv || !document.getElementById("fmParts")) return false;
+    let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(tidy, 30); }).observe(lv, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "open", "style"] });
+    tidy(); return true; };
+  const wait = (n = 0) => { if (!mount() && n < 80) setTimeout(() => wait(n + 1), 250); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => wait()); else wait();
+})();

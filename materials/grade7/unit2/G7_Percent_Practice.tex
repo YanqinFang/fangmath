@@ -1,0 +1,267 @@
+% Build: pdflatex "\def\iskey{}\input{G7_Percent_Practice}"  for the key;  add \def\isbw{} for black & white
+\ifdefined\isbw\PassOptionsToPackage{gray}{xcolor}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in,headheight=15pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{array}
+\definecolor{fangblue}{HTML}{1F4E79}
+\definecolor{fanggold}{HTML}{C8962E}
+\definecolor{fanglight}{HTML}{EAF1F8}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{fangblue}\textbf{FangMath} $|$ Grade 7 Enhanced Math}
+\rhead{\color{fangblue}Unit 2 Practice: Percent\ifdefined\iskey\ --- Answer Key\fi}
+\lfoot{\small\color{gray}\textcopyright\ 2026 Yanqin Fang (FangMath)}
+\rfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\color{fangblue}\hrule width\headwidth height\headrulewidth}
+\setlength{\parindent}{0pt}
+\newtcolorbox{sol}[2]{enhanced,breakable,colback=white,colframe=fangblue,boxrule=0.7pt,arc=3pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt,
+  title={\textbf{#1}\hfill #2},coltitle=white,fonttitle=\small,colbacktitle=fangblue}
+\newcommand{\ans}[1]{\par\smallskip\colorbox{fanglight}{\textbf{\color{fangblue}Answer:\ #1}}}
+\newcommand{\note}[1]{\par\smallskip{\small\color{fanggold!80!black}\textit{Note: #1}}}
+\newcommand{\parthead}[2]{\begin{tcolorbox}[colback=fangblue,colframe=fangblue,arc=4pt,halign=center]
+  {\color{white}\Large\bfseries #1}\\[2pt]{\color{white}\small #2}\end{tcolorbox}}
+\newcommand{\formulas}{\begin{tcolorbox}[colback=fanglight,colframe=fangblue!60,boxrule=0.5pt,arc=3pt,title={\small\bfseries Key Formulas},colbacktitle=fangblue!80,coltitle=white]
+\small
+\begin{multicols}{2}
+\textbf{Percent of change} $=\dfrac{\text{new}-\text{original}}{\text{original}}\times100\%$\\[3pt]
+\textbf{Markup:} retail $=$ cost $\times(1+r)$\\[3pt]
+\textbf{Discount:} sale $=$ original $\times(1-r)$\\[3pt]
+\textbf{Tax / tip:} amount $=$ price $\times r$
+\columnbreak
+
+\textbf{Commission:} pay $=$ base $+\ r\times$ sales\\[3pt]
+\textbf{Simple interest:} $I=Prt$\\[3pt]
+\textbf{Total owed:} $A=P+I$\\[3pt]
+\textbf{Percent of a whole:} $\dfrac{\text{part}}{\text{whole}}\times100\%$
+\end{multicols}
+\end{tcolorbox}}
+\begin{document}
+\ifdefined\iskey
+\parthead{Practice A --- Answer Key}{Worked Solutions}
+\formulas
+
+\begin{sol}{1. 45 to 72}{percent change}
+$72-45=27$;\quad $\dfrac{27}{45}=0.60$ \ans{60\% increase}\end{sol}
+
+\begin{sol}{2. 80 to 62}{percent change}
+$62-80=-18$;\quad $\dfrac{18}{80}=0.225$ \ans{22.5\% decrease}\end{sol}
+
+\begin{sol}{3. Wholesale \$48, markup 25\%}{markup}
+$0.25\times48=12$;\quad $48+12=60$\quad (or $48\times1.25$) \ans{\$60.00}\end{sol}
+
+\begin{sol}{4. Wholesale \$36, markup 37.5\%}{markup}
+$0.375\times36=13.50$;\quad $36+13.50=49.50$\quad (or $36\times1.375$) \ans{\$49.50}\end{sol}
+
+\begin{sol}{5. \$80, 15\% off}{discount}
+$0.15\times80=12$;\quad $80-12=68$\quad (or $80\times0.85$) \ans{\$68.00}\end{sol}
+
+\begin{sol}{6. \$240, 35\% off}{discount}
+$0.35\times240=84$;\quad $240-84=156$\quad (or $240\times0.65$) \ans{\$156.00}\end{sol}
+
+\begin{sol}{7. \$400 + 5.5\% of \$6200}{commission}
+$0.055\times6200=341$;\quad $400+341=741$ \ans{\$741.00}\end{sol}
+
+\begin{sol}{8. \$86.50 out of \$2480}{percent of a whole}
+$\dfrac{86.50}{2480}\approx0.03488\approx3.49\%$ \ans{3.5\%}\end{sol}
+
+\begin{sol}{9. 16\% more than \$12.50}{percent increase}
+$0.16\times12.50=2.00$;\quad $12.50+2.00=14.50$\quad (or $12.50\times1.16$) \ans{\$14.50 per hour}\end{sol}
+
+\begin{sol}{10. Meal \$62, tax 7.5\%, 18\% tip on pre-tax}{tax \& tip}
+Tax $=0.075\times62=4.65$;\quad Tip $=0.18\times62=11.16$\\
+Total $=62+4.65+11.16=77.81$\quad (or $62\times1.255$) \ans{\$77.81}\end{sol}
+
+\begin{sol}{11. \$50, jacket \$44.90, tax 8\%}{sales tax}
+Tax $=0.08\times44.90=3.592\approx3.59$;\quad Cost $=44.90+3.59=48.49$\\
+Left over $=50-48.49=1.51$ \ans{\$1.51 left over}\end{sol}
+
+\begin{sol}{12. \$3500 at 6\% for 4 years}{simple interest}
+$I=3500\times0.06\times4=840$;\quad Total $=3500+840=4340$ \ans{Interest \$840; total cost \$4340}\end{sol}
+
+\begin{sol}{13. 3 books at \$14.99, 15\% off, 7.75\% tax}{discount + tax}
+Subtotal $=3\times14.99=44.97$\\
+After discount $=44.97\times0.85=38.2245$\\
+Tax $=0.0775\times38.2245\approx2.962$;\quad Total $=38.2245+2.962\approx41.187$ \ans{\$41.19}\end{sol}
+
+\begin{sol}{14. \$620 + 4.5\% of \$8350}{commission}
+$0.045\times8350=375.75$;\quad $620+375.75=995.75$ \ans{\$995.75}\end{sol}
+
+\begin{sol}{15. \$800 grows to \$932 in 3 years}{find the rate}
+$I=932-800=132$;\quad $132=800\cdot r\cdot3=2400r$\;$\Rightarrow$\; $r=0.055$ \ans{5.5\% per year}\end{sol}
+
+\begin{sol}{16. \$28{,}000 at 6.5\%, interest \$9100}{find the time}
+$9100=28000\times0.065\times t=1820t$\;$\Rightarrow$\; $t=5$ \ans{5 years}\end{sol}
+
+\begin{sol}{17. \$1800 laptop, 25\% cash, loan at 9\% for 3 years}{simple interest}
+Loan $=1800\times0.75=1350$;\quad $I=1350\times0.09\times3=364.50$ \ans{\$364.50 in interest}\end{sol}
+
+\begin{sol}{18. Cost \$85, markup 40\%, tax 8.25\%}{markup + tax}
+Retail $=85\times1.40=119.00$;\quad Tax $=0.0825\times119=9.8175\approx9.82$\\
+Customer pays $=119+9.82=128.82$ \ans{\$128.82}\end{sol}
+
+\begin{sol}{19. 12 girls : 18 boys; school of 900}{ratio / proportion}
+Club total $=30$; boys are $\dfrac{18}{30}=\dfrac35$ of the students.\\
+Boys $=\dfrac35\times900=540$ \ans{540 boys}\end{sol}
+\newpage
+\parthead{Practice B --- Answer Key}{Correct Expression, Value, and Why}
+{\renewcommand{\arraystretch}{1.55}\small
+\begin{tabular}{@{}>{\bfseries\color{fangblue}}c c >{\raggedright}p{1.55in} >{\raggedright\arraybackslash}p{3.55in}@{}}
+\textbf{\#} & \textbf{Ans} & \textbf{Value} & \textbf{Why / common trap}\\ \hline
+1 & \colorbox{fanglight}{\textbf{B}} & $45\%$ increase & Divide the change by the \emph{original} (40), not the new value.\\
+2 & \colorbox{fanglight}{\textbf{D}} & $-20\%$, a 20\% decrease & (B) gives 80\%, the part that is left, not the change.\\
+3 & \colorbox{fanglight}{\textbf{A}} & \$64.80 & (B) is only the markup amount; (D) adds 20 dollars, not 20\%.\\
+4 & \colorbox{fanglight}{\textbf{C}} & \$49.50 & 12.5\% $=0.125$, not $0.25$; (B) would be a 25\% markup.\\
+5 & \colorbox{fanglight}{\textbf{B}} & \$57.40 & After an 18\% discount you pay $100\%-18\%=82\%$.\\
+6 & \colorbox{fanglight}{\textbf{A}} & \$112 & (B) is the amount saved, not the price paid.\\
+7 & \colorbox{fanglight}{\textbf{D}} & \$662 & The commission is only on sales; 6\% $=0.06$, not $0.6$.\\
+8 & \colorbox{fanglight}{\textbf{A}} & $3\%$ & part $\div$ whole; (D) is the percent he did \emph{not} spend on gas.\\
+9 & \colorbox{fanglight}{\textbf{C}} & \$12.65 & ``15\% more'' means $100\%+15\%=115\%$.\\
+10 & \colorbox{fanglight}{\textbf{B}} & \$64.00 & (A) charges the tip on the price \emph{with} tax included, which is not what the problem says.\\
+11 & \colorbox{fanglight}{\textbf{A}} & $\$30-\$28.25=\$1.75$ & (D) subtracts only the tax, not the full cost.\\
+12 & \colorbox{fanglight}{\textbf{C}} & $\$4000+\$600=\$4600$ & (A) is only the interest; total $=P+Prt$.\\
+13 & \colorbox{fanglight}{\textbf{D}} & $\approx\$38.83$ & Discount: multiply by $0.90$; then tax: multiply by $1.08$.\\
+14 & \colorbox{fanglight}{\textbf{B}} & \$1002 & 3.5\% $=0.035$ (move the decimal point two places to the left).\\
+15 & \colorbox{fanglight}{\textbf{A}} & $0.05=5\%$ per year & (B) is the rate for all 3 years together; divide by $t=3$ too.\\
+16 & \colorbox{fanglight}{\textbf{C}} & 4 years & $t=\dfrac{I}{Pr}$, and use $r=0.05$, not 5.\\
+17 & \colorbox{fanglight}{\textbf{D}} & \$7200 & Interest is only on the 80\% that was borrowed.\\
+18 & \colorbox{fanglight}{\textbf{B}} & \$196.20 & Markup first ($\times1.50$), then tax ($\times1.09$); you can't just add the two percents as in (D).\\
+19 & \colorbox{fanglight}{\textbf{A}} & 350 girls & Compare girls to the \emph{total} ($10+14=24$), not to the boys.\\
+\end{tabular}}
+\else
+\parthead{Percent Unit --- Practice A}{Grade 7 Enhanced Math \quad$\cdot$\quad Show your work \quad}
+\vspace{2pt}
+Name: \rule{2.6in}{0.4pt}\hfill Date: \rule{1.3in}{0.4pt}\hfill Score: \rule{0.7in}{0.4pt}
+\vspace{6pt}
+\begin{enumerate}[leftmargin=*,itemsep=30pt,label=\textbf{\color{fangblue}\arabic*.}]
+\item Find the percent of change from 45 to 72.
+\item Find the percent of change from 80 to 62.
+\item A sporting-goods store buys soccer balls at a wholesale price of \$48. The store markup is 25\%. What is the retail price of a soccer ball?
+\item A clothing store buys jackets at a wholesale price of \$36. The store markup is 37.5\%. What is the retail price of a jacket?
+\item The original price of a pair of headphones is \$80. The headphones are discounted 15\%. What is the sale price?
+\item The original price of a bike is \$240. The bike is on sale for 35\% off. What is the sale price?
+\item Maria earns a weekly salary of \$400 plus a 5.5\% commission on sales. How much would she make if she sold \$6200 in merchandise?
+\item Leo earns \$2480 each month and pays \$86.50 for his phone and internet. To the nearest tenth of a percent, what percent of Leo's earnings is spent on phone and internet?
+\item Ava and Mia work at a bakery. Ava makes \$12.50 per hour. Mia makes 16\% more than Ava. What does Mia make per hour?
+\item The Chen family goes out to dinner and the price of the meal is \$62. The sales tax on the meal is 7.5\%. Mr.\ Chen leaves an 18\% tip on the pre-tax amount. What was the total cost of the meal?
+\item Noah has \$50 to spend on a jacket. The jacket he likes is \$44.90 and the sales tax is 8\%. How much money will he have left over after the purchase?
+\item Mr.\ Lee borrowed \$3500 from the bank at a rate of 6\% simple interest for 4 years. How much interest did he pay? What was the total cost of the loan?
+\item Grace orders three books online. Each book costs \$14.99. She has a 15\% discount code and the tax is 7.75\%. What is the total cost of her order?
+\item Priya earns a 4.5\% commission on everything she sells at a furniture store. She also has a base salary of \$620 per week. How much did she earn last week if she sold \$8350 in furniture? Round to the nearest cent.
+\item Ms.\ Diaz puts \$800 into the bank for three years. At the end of three years the account is worth \$932. What was the simple interest rate?
+\item Mr.\ Park buys a car for \$28{,}000. He gets a loan at 6.5\%. The interest he pays is \$9100. For how many years did he have the loan?
+\item Owen buys a laptop for \$1800 and uses cash to pay for 25\% of it; for the rest he takes out a loan. If the interest rate is 9\% and it takes him 3 years to pay off the loan, how much interest will he pay?
+\item Mr.\ Brooks owns a sneaker store. Each pair of sneakers costs him \$85. He marks up the items in his store 40\%. The sales tax in his city is 8.25\%. What will a customer pay for one pair of sneakers?
+\item A school club has 12 girls and 18 boys. If this represents the ratio of girls to boys at the whole school, how many boys would be at the school if there are 900 students?
+\end{enumerate}
+\newpage
+\parthead{Percent Unit --- Practice B}{Grade 7 Enhanced Math \quad$\cdot$\quad Multiple Choice: Choose the Expression \quad}
+\vspace{2pt}Name: \rule{2.6in}{0.4pt}\hfill Date: \rule{1.3in}{0.4pt}\hfill Score: \rule{0.7in}{0.4pt}\par\vspace{4pt}
+\textit{Circle the letter of the expression that correctly answers each question. You do not need to calculate.}\par\vspace{6pt}
+\begin{enumerate}[leftmargin=*,itemsep=12pt,label=\textbf{\color{fangblue}\arabic*.}]
+\item Which expression gives the percent of change from 40 to 58?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $\dfrac{58-40}{58}\times100\%$ & \textbf{B.}\ $\dfrac{58-40}{40}\times100\%$\\[8pt]
+\textbf{C.}\ $\dfrac{58}{40}\times100\%$ & \textbf{D.}\ $\dfrac{40-58}{58}\times100\%$
+\end{tabular}
+\item Which expression gives the percent of change from 75 to 60?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $\dfrac{75-60}{60}\times100\%$ & \textbf{B.}\ $\dfrac{60}{75}\times100\%$\\[8pt]
+\textbf{C.}\ $\dfrac{75}{60}\times100\%$ & \textbf{D.}\ $\dfrac{60-75}{75}\times100\%$
+\end{tabular}
+\item A store buys backpacks at a wholesale price of \$54 and marks them up 20\%. Which expression gives the retail price?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $54\times1.20$ & \textbf{B.}\ $54\times0.20$\\[8pt]
+\textbf{C.}\ $54\times0.80$ & \textbf{D.}\ $54+20$
+\end{tabular}
+\item A store buys hats at a wholesale price of \$44 with a 12.5\% markup. Which expression gives the retail price?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $44+0.125$ & \textbf{B.}\ $44\times1.25$\\[8pt]
+\textbf{C.}\ $44\,(1+0.125)$ & \textbf{D.}\ $44\times0.125$
+\end{tabular}
+\item A board game costs \$70 and is discounted 18\%. Which expression gives the sale price?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $70\times0.18$ & \textbf{B.}\ $70\times0.82$\\[8pt]
+\textbf{C.}\ $70-18$ & \textbf{D.}\ $70\times1.18$
+\end{tabular}
+\item A scooter costs \$160 and is 30\% off. Which expression gives the sale price?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $160-0.30\,(160)$ & \textbf{B.}\ $160\times0.30$\\[8pt]
+\textbf{C.}\ $160-30$ & \textbf{D.}\ $160\div0.70$
+\end{tabular}
+\item Lily earns \$350 a week plus a 6\% commission on sales. Which expression gives her pay if she sells \$5200?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $(350+5200)\times0.06$ & \textbf{B.}\ $0.06\,(350)+5200$\\[8pt]
+\textbf{C.}\ $350+0.6\,(5200)$ & \textbf{D.}\ $350+0.06\,(5200)$
+\end{tabular}
+\item Ben earns \$2160 a month and spends \$64.80 on gas. Which expression gives the percent of his earnings spent on gas?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $\dfrac{64.80}{2160}\times100$ & \textbf{B.}\ $\dfrac{2160}{64.80}\times100$\\[8pt]
+\textbf{C.}\ $64.80\times2160$ & \textbf{D.}\ $\dfrac{2160-64.80}{2160}\times100$
+\end{tabular}
+\item Kai makes \$11 per hour. Zoe makes 15\% more than Kai. Which expression gives Zoe's hourly pay?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $11\times0.15$ & \textbf{B.}\ $11+15$\\[8pt]
+\textbf{C.}\ $11\times1.15$ & \textbf{D.}\ $11\times0.85$
+\end{tabular}
+\item A meal costs \$50. Tax is 8\% and the tip is 20\% of the pre-tax amount. Which expression gives the total cost?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $50\,(1.08)(1.20)$ & \textbf{B.}\ $50+0.08\,(50)+0.20\,(50)$\\[8pt]
+\textbf{C.}\ $50+0.28$ & \textbf{D.}\ $50\times0.28$
+\end{tabular}
+\item Mia has \$30. A book costs \$26.40 and tax is 7\%. Which expression gives the money she has left?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $30-26.40\,(1.07)$ & \textbf{B.}\ $30-26.40-0.07$\\[8pt]
+\textbf{C.}\ $26.40\,(1.07)-30$ & \textbf{D.}\ $30-26.40\,(0.07)$
+\end{tabular}
+\item Mr.\ Ortiz borrows \$4000 at 5\% simple interest for 3 years. Which expression gives the total cost of the loan?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $4000\,(0.05)(3)$ & \textbf{B.}\ $4000\,(1.05)(3)$\\[8pt]
+\textbf{C.}\ $4000+4000\,(0.05)(3)$ & \textbf{D.}\ $4000+0.05+3$
+\end{tabular}
+\item Five notebooks cost \$7.99 each. There is a 10\% discount, then 8\% tax. Which expression gives the total cost?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $5\,(7.99)(0.10)(1.08)$ & \textbf{B.}\ $5\,(7.99)(0.90)+0.08$\\[8pt]
+\textbf{C.}\ $5\,(7.99)(1.10)(0.92)$ & \textbf{D.}\ $5\,(7.99)(0.90)(1.08)$
+\end{tabular}
+\item Jay has a base salary of \$680 per week plus a 3.5\% commission. Which expression gives his pay if he sells \$9200?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $680+0.35\,(9200)$ & \textbf{B.}\ $680+0.035\,(9200)$\\[8pt]
+\textbf{C.}\ $0.035\,(680+9200)$ & \textbf{D.}\ $680+3.5\,(9200)$
+\end{tabular}
+\item \$1200 grows to \$1380 in 3 years with simple interest. Which expression gives the yearly rate $r$?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $r=\dfrac{1380-1200}{1200\times3}$ & \textbf{B.}\ $r=\dfrac{1380-1200}{1200}$\\[8pt]
+\textbf{C.}\ $r=\dfrac{1380}{1200\times3}$ & \textbf{D.}\ $r=\dfrac{1380-1200}{1380}$
+\end{tabular}
+\item A \$40{,}000 loan at 5\% simple interest costs \$8000 in interest. Which expression gives the number of years?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $8000\times40000\times0.05$ & \textbf{B.}\ $\dfrac{40000\times0.05}{8000}$\\[8pt]
+\textbf{C.}\ $\dfrac{8000}{40000\times0.05}$ & \textbf{D.}\ $\dfrac{8000}{40000\times5}$
+\end{tabular}
+\item A \$30{,}000 car: 20\% is paid in cash and the rest is borrowed at 6\% for 5 years. Which expression gives the interest?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $30000\,(0.06)(5)$ & \textbf{B.}\ $0.20\,(30000)(0.06)(5)$\\[8pt]
+\textbf{C.}\ $0.80\,(30000)(1.06)(5)$ & \textbf{D.}\ $0.80\,(30000)(0.06)(5)$
+\end{tabular}
+\item A store pays \$120 for a lamp, marks it up 50\%, and the tax is 9\%. Which expression gives what a customer pays?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $120\,(0.50)(1.09)$ & \textbf{B.}\ $120\,(1.50)(1.09)$\\[8pt]
+\textbf{C.}\ $120\,(1.50)+0.09$ & \textbf{D.}\ $120\,(1.59)$
+\end{tabular}
+\item A class has 10 girls and 14 boys. If the school has the same ratio and 840 students, which expression gives the number of girls?\par\nopagebreak\smallskip
+\begin{tabular}{@{}p{3.1in}p{3.1in}@{}}
+\textbf{A.}\ $\dfrac{10}{24}\times840$ & \textbf{B.}\ $\dfrac{10}{14}\times840$\\[8pt]
+\textbf{C.}\ $\dfrac{14}{24}\times840$ & \textbf{D.}\ $\dfrac{840}{10}$
+\end{tabular}
+\end{enumerate}
+\fi
+\end{document}

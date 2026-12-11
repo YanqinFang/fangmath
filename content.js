@@ -339,6 +339,22 @@ const COURSES = [
             { q: "Estimated $50$, actual $40$. Percent error? (number only)", answer: "25", simpler: "Divide the difference by the actual amount." },
             { q: "Shrink a photo to $80\\%$, then to $80\\%$ again. The area is about what percent of the original?", choices: ["$64\\%$", "$60\\%$", "$41\\%$", "$80\\%$"], answer: 2, simpler: "Lengths: $0.8 \\times 0.8 = 0.64$. Area: $0.64 \\times 0.64$." },
             { q: "Raj earns $\\$500$ plus $7\\%$ of sales over $\\$5000$. He sold $\\$12{,}000$. Total pay?", answer: "990" }
+          ] },
+        { title: "Unit 2 Practice: Percent (Grade 7 Enhanced)", grade: "7",
+          notes: "materials/grade7/unit2/G7_Percent_Practice_Worksheet.pdf",
+          worksheet: "materials/grade7/unit2/G7_Percent_Practice_Worksheet.pdf", bw: true,
+          answers: "materials/grade7/unit2/G7_Percent_Practice_Key.pdf",
+          summary: "Two practice sets for the percent unit. Practice A: 19 show-your-work problems (percent change, markup, discount, commission, percent of a whole, tax and tip, simple interest for I, r and t, cash plus loan, markup plus tax, ratio). Practice B: 19 multiple-choice problems: choose the expression that answers the question. The key has worked solutions and the common trap for each choice.",
+          example: { q: "Ella pays $30\\%$ of a $\\$65{,}000$ car in cash and borrows the rest at $8\\%$ simple interest for $8$ years. How much interest does she pay?",
+            steps: ["Amount borrowed: $65000 \\times 0.70 = 45500$.", "$I = Prt = 45500 \\times 0.08 \\times 8$.", "$I = \\$29{,}120$."],
+            simpler: "Interest is charged only on the money borrowed, not on the cash part." },
+          quiz: [
+            { q: "Find the percent of change from $45$ to $72$. (number only)", answer: "60", simpler: "Change $\\div$ original: $27 \\div 45$." },
+            { q: "Which expression gives the sale price of a $\\$70$ game that is $18\\%$ off?", choices: ["$70 \\times 0.18$", "$70 \\times 0.82$", "$70 - 18$", "$70 \\times 1.18$"], answer: 1, simpler: "$18\\%$ off means you pay $82\\%$." },
+            { q: "Maria earns $\\$400$ plus $5.5\\%$ of $\\$6200$ in sales. How much does she earn?", answer: "741" },
+            { q: "$\\$800$ grows to $\\$932$ in $3$ years. What is the simple interest rate? (percent, number only)", answer: "5.5", simpler: "$I = 132$; $r = \\dfrac{132}{800 \\times 3}$." },
+            { q: "Which expression gives the total for 5 notebooks at $\\$7.99$, $10\\%$ off, then $8\\%$ tax?", choices: ["$5(7.99)(0.10)(1.08)$", "$5(7.99)(0.90)+0.08$", "$5(7.99)(1.10)(0.92)$", "$5(7.99)(0.90)(1.08)$"], answer: 3 },
+            { q: "A class has $12$ girls and $18$ boys. At the same ratio, how many boys are in a school of $900$?", answer: "540", simpler: "Boys are $\\tfrac{18}{30} = \\tfrac{3}{5}$ of the students." }
           ] }
       ], tools: [
         { t: "Proportional tables, solving proportions, tax, discount, tip, percent change, interest · Grade 7", href: "practice/numbers.html?level=g7p", ic: "⚖️", tag: "Printable" } ] },

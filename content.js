@@ -634,6 +634,12 @@ const COURSES = [
       { title: "1. Quadratic, Exponential & Logarithmic Functions; Inverses", lessons: [
         { title: "Practice · Intercepts, Exponential & Log Graphs, Equations and Inverse Functions", worksheet: "materials/enhancedmath3/EM3_Quadratics_Exp_Log_Inverses_Worksheet.pdf", bw: true, summary: "45 problems: x- and y-intercepts of 10 quadratics; graphing 5 exponential and 5 logarithmic functions with domain, range, asymptote and intercepts; 5 calculator power equations such as $4(x+5)^{2.3}=8$; 5 exponential and 5 logarithmic equations; and 5 restricted functions with their graphs, domains, ranges and inverses. Graphing grids and a full answer key included." }
       ] },
+      { title: "2. Exponential Models, Radical Functions, Inverses & Triangle Trigonometry", lessons: [
+        { title: "Practice · Exponential Inequalities & Models, Radical Intersections, Inverses, Law of Sines & Law of Cosines",
+          worksheet: "materials/enhancedmath3/EM3_ExpModels_Radicals_Inverses_LawSinesCosines_Worksheet.pdf", bw: true,
+          answers: "materials/enhancedmath3/EM3_ExpModels_Radicals_Inverses_LawSinesCosines_Key.pdf",
+          summary: "40 problems: 5 exponential inequalities solved from graphs, such as $2^x > x + 1$; 5 exponential models $y = ab^x + c$ with a horizontal asymptote; 5 intersections of radical functions (including no-solution and extraneous cases); 5 inverse functions with restricted domains; 10 Law of Sines and 10 Law of Cosines word problems, each with a diagram. The key has full step-by-step solutions." }
+      ] },
     ],
   },
   {

@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in,headheight=14pt]{geometry}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{multicol}
+\definecolor{fangblue}{HTML}{1F4E79}
+\definecolor{fangred}{HTML}{B03A2E}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{fangblue}\textbf{FangMath} \;|\; Enhanced Math 3 Practice: Answer Key with Detailed Solutions}
+\cfoot{\small \textcopyright\ 2026 Yanqin Fang (FangMath) \quad -- \thepage\ --}
+\renewcommand{\headrulewidth}{0.6pt}
+\newtcolorbox{typebox}[1]{colback=fangblue!6,colframe=fangblue,fonttitle=\bfseries,title={#1},boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newcommand{\sol}[1]{\par\medskip\noindent{\color{fangblue}\textbf{#1}}\quad}
+\newcommand{\ans}[1]{\par\noindent\hfill\colorbox{fangred!10}{\textbf{Answer:} #1}\par}
+\setlength{\parindent}{0pt}
+\begin{document}
+
+\begin{center}
+{\LARGE\color{fangblue}\textbf{Answer Key: Detailed Solutions}}\\[3pt]
+{\large Exponentials, Radicals, Inverses \& Triangles}
+\end{center}
+
+%==========================================================
+\begin{typebox}{Type A \quad Exponential inequalities from a graph}
+Method: (1) find where the curves cross, (2) look at which curve is on top on each side of the crossing, (3) check with a test value.
+\end{typebox}
+
+\sol{A1. $2^x+2<4^x$}
+The curves cross at $x=1$: \;$2^1+2=4$ and $4^1=4$, so the point is $(1,4)$.\\
+To the right of $x=1$, the red curve $4^x$ is above the blue curve, so $2^x+2<4^x$ there.\\
+Check $x=2$: \;$2^2+2=6<16=4^2$ \checkmark. \quad Check $x=0$: \;$3<1$ is false \checkmark.
+\ans{$x>1$}
+
+\sol{A2. $3^x+6>9^x$}
+Cross at $x=1$: \;$3+6=9=9^1$, point $(1,9)$.\\
+To the left of $x=1$, the blue curve $3^x+6$ is above $9^x$.\\
+Check $x=0$: \;$1+6=7>1$ \checkmark. \quad Check $x=2$: \;$15>81$ is false \checkmark.
+\ans{$x<1$}
+
+\sol{A3. $2^{x+1}\ge4^x$}
+Same base: \;$4^x=(2^2)^x=2^{2x}$. \;$2^{x+1}=2^{2x}\Rightarrow x+1=2x\Rightarrow x=1$, point $(1,4)$.\\
+Left of $x=1$, the blue curve $2^{x+1}$ is above. The inequality has ``$\ge$'', so $x=1$ is included.\\
+Check $x=0$: \;$2\ge1$ \checkmark.
+\ans{$x\le1$}
+
+\sol{A4. $2^x>x+1$}
+The curve and the line cross twice: at $x=0$ ($2^0=1=0+1$) and at $x=1$ ($2^1=2=1+1$).\\
+Between $0$ and $1$ the line is above the curve; outside that interval the curve is above.\\
+Check $x=0.5$: \;$2^{0.5}\approx1.41>1.5$ is false \checkmark. \quad Check $x=3$: \;$8>4$ \checkmark. \quad Check $x=-1$: \;$0.5>0$ \checkmark.
+\ans{$x<0$ or $x>1$}
+
+\sol{A5. $4^x+2<3\cdot2^x$}
+Let $u=2^x$, so $4^x=u^2$. \;$u^2+2=3u\Rightarrow u^2-3u+2=0\Rightarrow(u-1)(u-2)=0\Rightarrow u=1$ or $u=2$.\\
+$2^x=1\Rightarrow x=0$; \;$2^x=2\Rightarrow x=1$. Crossing points $(0,3)$ and $(1,6)$.\\
+Between them the red curve $3\cdot2^x$ is above. \;Check $x=0.5$: \;$4^{0.5}+2=4<3\sqrt2\approx4.24$ \checkmark.
+\ans{$0<x<1$}
+
+%==========================================================
+\begin{typebox}{Type B \quad Exponential models $y=ab^x+c$}
+Method: (1) $c$ = asymptote, (2) use ``now'' ($x=0$) to get $a$, since $b^0=1$, (3) use the other data point to solve for $b$, (4) evaluate.
+\end{typebox}
+
+\sol{B1. Movie ticket}
+Asymptote $c=0.50$, so $y=ab^x+0.50$.\\
+Now ($x=0$): \;$15.60=a\cdot1+0.50\Rightarrow a=15.10$.\\
+40 years ago ($x=-40$): \;$2.10=15.10\,b^{-40}+0.50\Rightarrow b^{-40}=\dfrac{1.60}{15.10}\Rightarrow b^{40}=\dfrac{15.10}{1.60}=9.4375\Rightarrow b=9.4375^{1/40}\approx1.0577$.\\
+a. \;$y=15.10(1.0577)^x+0.50$\\
+b. \;$y(25)=15.10(1.0577)^{25}+0.50\approx15.10(4.0671)+0.50\approx61.91$
+\ans{a. $y=15.10(1.0577)^x+0.50$ \quad b. about \$61.91}
+
+\sol{B2. Coffee}
+Room temperature is the asymptote: $c=70$, so $T=ab^t+70$.\\
+$t=0$: \;$190=a+70\Rightarrow a=120$.\\
+$t=10$: \;$130=120b^{10}+70\Rightarrow b^{10}=\dfrac{60}{120}=\dfrac12\Rightarrow b=0.5^{1/10}\approx0.9330$.\\
+a. \;$T=120(0.9330)^t+70$ \;(the coffee's extra heat halves every 10 minutes).\\
+b. \;$T(25)=120(0.5)^{2.5}+70\approx120(0.1768)+70\approx91.2^\circ$F.\\
+c. \;$100=120b^t+70\Rightarrow b^t=\dfrac{30}{120}=\dfrac14=\left(\dfrac12\right)^2$, which takes two 10-minute halvings.
+\ans{a. $T=120(0.9330)^t+70$ \quad b. about $91.2^\circ$F \quad c. 20 minutes}
+
+\sol{B3. House}
+$c=20{,}000$. \;Now: \;$620{,}000=a+20{,}000\Rightarrow a=600{,}000$.\\
+$x=-30$: \;$85{,}000=600{,}000\,b^{-30}+20{,}000\Rightarrow b^{-30}=\dfrac{65{,}000}{600{,}000}\Rightarrow b^{30}=\dfrac{600{,}000}{65{,}000}\approx9.2308\Rightarrow b\approx1.0769$.\\
+a. \;$y=600{,}000(1.0769)^x+20{,}000$\\
+b. \;$y(10)\approx600{,}000(2.0977)+20{,}000\approx1{,}278{,}600$
+\ans{a. $y=600{,}000(1.0769)^x+20{,}000$ \quad b. about \$1{,}278{,}600}
+
+\sol{B4. Car}
+$c=1{,}500$. \;Now: \;$14{,}500=a+1{,}500\Rightarrow a=13{,}000$.\\
+$x=-6$: \;$32{,}000=13{,}000\,b^{-6}+1{,}500\Rightarrow b^{-6}=\dfrac{30{,}500}{13{,}000}\Rightarrow b^{6}=\dfrac{13{,}000}{30{,}500}\approx0.4262\Rightarrow b\approx0.8675$.\\
+a. \;$y=13{,}000(0.8675)^x+1{,}500$\\
+b. \;$y(4)\approx13{,}000(0.5664)+1{,}500\approx8{,}863$\\
+c. \;$b<1$, so this is \emph{decay}. Each year the part of the value above \$1{,}500 keeps about 86.75\% (loses about 13\%).
+\ans{a. $y=13{,}000(0.8675)^x+1{,}500$ \quad b. about \$8{,}863 \quad c. $b<1$, decay}
+
+\sol{B5. Gas}
+$c=0.10$. \;Now: \;$4.85=a+0.10\Rightarrow a=4.75$.\\
+$x=-45$: \;$0.65=4.75\,b^{-45}+0.10\Rightarrow b^{-45}=\dfrac{0.55}{4.75}\Rightarrow b^{45}=\dfrac{4.75}{0.55}\approx8.6364\Rightarrow b\approx1.0491$.\\
+a. \;$y=4.75(1.0491)^x+0.10$\\
+b. \;$y(20)\approx4.75(2.6070)+0.10\approx12.48$\\
+c. \;$y(-100)\approx4.75(0.0083)+0.10\approx0.14$. Going far into the past, $b^x\to0$, so the price gets closer and closer to the asymptote \$0.10 but never goes below it.
+\ans{a. $y=4.75(1.0491)^x+0.10$ \quad b. about \$12.48 \quad c. about \$0.14}
+
+%==========================================================
+\begin{typebox}{Type C \quad Intersections of radical functions}
+Method: set $f(x)=g(x)$, undo the radical (cube both sides or square both sides), solve, and then \emph{check} every answer in the original equation. Squaring can create extraneous solutions; cubing cannot.
+\end{typebox}
+
+\sol{C1. $\sqrt[3]{x+5}=\sqrt[3]{3x-1}$}
+Graph: the curves cross once, near $(3,2)$.\\
+Cube both sides: \;$x+5=3x-1\Rightarrow 6=2x\Rightarrow x=3$. \;$f(3)=\sqrt[3]{8}=2$, \;$g(3)=\sqrt[3]{8}=2$ \checkmark.
+\ans{$(3,2)$}
+
+\sol{C2. $\sqrt{x+3}=\sqrt{x}+1$}
+Graph: one crossing near $(1,2)$.\\
+Square: \;$x+3=(\sqrt x+1)^2=x+2\sqrt x+1\Rightarrow 2=2\sqrt x\Rightarrow\sqrt x=1\Rightarrow x=1$.\\
+Check: \;$\sqrt4=2$ and $\sqrt1+1=2$ \checkmark.
+\ans{$(1,2)$}
+
+\sol{C3. $\sqrt{x}=\sqrt{x-4}$}
+Graph: $g$ is $f$ shifted 4 units right. The curves look ``parallel'' and never touch.\\
+Square: \;$x=x-4\Rightarrow0=-4$, which is false. No value of $x$ works.
+\ans{No point of intersection}
+
+\sol{C4. $\sqrt[3]{x^2-1}=\sqrt[3]{3x-1}$}
+Graph: two crossings, near $(0,-1)$ and $(3,2)$.\\
+Cube: \;$x^2-1=3x-1\Rightarrow x^2-3x=0\Rightarrow x(x-3)=0\Rightarrow x=0$ or $x=3$.\\
+$x=0$: \;$\sqrt[3]{-1}=-1$ for both. \;$x=3$: \;$\sqrt[3]{8}=2$ for both \checkmark.
+\ans{$(0,-1)$ and $(3,2)$}
+
+\sol{C5. $\sqrt{x+2}=x$}
+Graph: only one crossing, near $(2,2)$.\\
+Square: \;$x+2=x^2\Rightarrow x^2-x-2=0\Rightarrow(x-2)(x+1)=0\Rightarrow x=2$ or $x=-1$.\\
+Check $x=2$: \;$\sqrt4=2$ \checkmark. \quad Check $x=-1$: \;$\sqrt1=1\ne-1$ \;$\times$ \;(extraneous: a square root is never negative).
+\ans{$(2,2)$ only; $x=-1$ is extraneous}
+
+%==========================================================
+\begin{typebox}{Type D \quad Inverse functions}
+Method: write $y=f(x)$, swap $x$ and $y$, solve for $y$. If $f$ is not one-to-one, restrict its domain first. The domain of $f^{-1}$ = the range of $f$.
+\end{typebox}
+
+\sol{D1. $f(x)=(x-2)^2-5$}
+This is a parabola with vertex $(2,-5)$. It is not one-to-one, so restrict to $x\ge2$ (right half). Then the range is $y\ge-5$.\\
+Swap: \;$x=(y-2)^2-5\Rightarrow x+5=(y-2)^2\Rightarrow y-2=\sqrt{x+5}$ \;(positive root, because $y\ge2$) $\Rightarrow y=2+\sqrt{x+5}$.
+\ans{$f^{-1}(x)=2+\sqrt{x+5}$, \;$x\ge-5$ \;(with $f$ restricted to $x\ge2$)}
+
+\sol{D2. $f(x)=\left(\tfrac13x-2\right)^3$}
+A cubic in this form is one-to-one, so no restriction is needed.\\
+Swap: \;$x=\left(\tfrac13y-2\right)^3\Rightarrow\sqrt[3]{x}=\tfrac13y-2\Rightarrow\tfrac13y=\sqrt[3]x+2\Rightarrow y=3\sqrt[3]x+6$.
+\ans{$f^{-1}(x)=3\sqrt[3]{x}+6$}
+
+\sol{D3. $f(x)=\sqrt{2x+8}-1$}
+Domain of $f$: $2x+8\ge0\Rightarrow x\ge-4$. \;Range: $\sqrt{\;\cdot\;}\ge0$, so $y\ge-1$.\\
+Swap: \;$x=\sqrt{2y+8}-1\Rightarrow x+1=\sqrt{2y+8}\Rightarrow(x+1)^2=2y+8\Rightarrow y=\dfrac{(x+1)^2-8}{2}$.\\
+The inverse must use only $x\ge-1$ (the range of $f$), or it would be a whole parabola.
+\ans{$f^{-1}(x)=\dfrac{(x+1)^2-8}{2}$, \;$x\ge-1$}
+
+\sol{D4. $f(x)=-\sqrt{3-x}+4$}
+Domain of $f$: $3-x\ge0\Rightarrow x\le3$. \;Range: $-\sqrt{\;\cdot\;}\le0$, so $y\le4$.\\
+Swap: \;$x=-\sqrt{3-y}+4\Rightarrow\sqrt{3-y}=4-x\Rightarrow3-y=(4-x)^2\Rightarrow y=3-(4-x)^2$.
+\ans{$f^{-1}(x)=3-(4-x)^2$, \;$x\le4$}
+
+\sol{D5. $f(x)=\sqrt[3]{4x+1}+2$}
+Cube roots are one-to-one, so no restriction is needed.\\
+Swap: \;$x=\sqrt[3]{4y+1}+2\Rightarrow x-2=\sqrt[3]{4y+1}\Rightarrow(x-2)^3=4y+1\Rightarrow y=\dfrac{(x-2)^3-1}{4}$.
+\ans{$f^{-1}(x)=\dfrac{(x-2)^3-1}{4}$}
+
+%==========================================================
+\newpage
+\begin{typebox}{Type E \quad Law of Sines \qquad $\dfrac{\sin A}{a}=\dfrac{\sin B}{b}=\dfrac{\sin C}{c}$}
+Method: (1) find the missing angle with $180^\circ$, (2) pair each side with its \emph{opposite} angle, (3) set up one proportion.
+\end{typebox}
+
+\sol{E1. Fire}
+Angle at the fire: $C=180^\circ-48^\circ-61^\circ=71^\circ$. \;$AC$ is opposite $\angle B=61^\circ$; the known side $AB=12$ is opposite $\angle C=71^\circ$.\\
+$\dfrac{AC}{\sin61^\circ}=\dfrac{12}{\sin71^\circ}\Rightarrow AC=\dfrac{12\sin61^\circ}{\sin71^\circ}=\dfrac{12(0.8746)}{0.9455}\approx11.1$
+\ans{about 11.1 miles}
+
+\sol{E2. River}
+$\angle C=180^\circ-72^\circ-55^\circ=53^\circ$. \;$AC$ is opposite $\angle B=55^\circ$; $AB=200$ is opposite $\angle C$.\\
+$AC=\dfrac{200\sin55^\circ}{\sin53^\circ}=\dfrac{200(0.8192)}{0.7986}\approx205.1$ ft.\\
+The width is the perpendicular (dashed) segment. In the right triangle at $A$: \;width $=AC\sin72^\circ\approx205.1(0.9511)\approx195.1$ ft.
+\ans{$AC\approx205.1$ ft; \;width $\approx195.1$ ft}
+
+\sol{E3. Balloon}
+Angle at the balloon: $180^\circ-40^\circ-58^\circ=82^\circ$, opposite the 3-km side.\\
+Balloon to $P_2$ (opposite $40^\circ$): \;$\dfrac{3\sin40^\circ}{\sin82^\circ}=\dfrac{3(0.6428)}{0.9903}\approx1.95$ km.\\
+Balloon to $P_1$ (opposite $58^\circ$): \;$\dfrac{3\sin58^\circ}{\sin82^\circ}=\dfrac{3(0.8480)}{0.9903}\approx2.57$ km.\\
+Height (right triangle at $P_2$): \;$h=1.95\sin58^\circ\approx1.65$ km \;(check: $2.57\sin40^\circ\approx1.65$ \checkmark).
+\ans{about 1.9 km and 2.6 km; height about 1.7 km}
+
+\sol{E4. Lighthouse}
+The $62^\circ$ is outside the triangle, so the angle at $B$ is $180^\circ-62^\circ=118^\circ$. \;Angle at $L$: $180^\circ-35^\circ-118^\circ=27^\circ$.\\
+$BL$ is opposite $\angle A=35^\circ$; $AB=8$ is opposite $\angle L=27^\circ$.\\
+$BL=\dfrac{8\sin35^\circ}{\sin27^\circ}=\dfrac{8(0.5736)}{0.4540}\approx10.1$
+\ans{about 10.1 miles}
+
+\sol{E5. Leaning tree}
+The tree leans $10^\circ$ \emph{away} from you, so the angle between the ground (toward you) and the tree is $90^\circ+10^\circ=100^\circ$.\\
+Angle at the top: $180^\circ-50^\circ-100^\circ=30^\circ$. \;The tree is opposite your $50^\circ$; the 40 ft is opposite $30^\circ$.\\
+Tree $=\dfrac{40\sin50^\circ}{\sin30^\circ}=\dfrac{40(0.7660)}{0.5}\approx61.3$
+\ans{about 61.3 ft}
+
+\sol{E6. Lot}
+Third angle: $180^\circ-62^\circ-75^\circ=43^\circ$, opposite the 150-ft side.\\
+Side opposite $75^\circ$: \;$\dfrac{150\sin75^\circ}{\sin43^\circ}=\dfrac{150(0.9659)}{0.6820}\approx212.4$ ft. \quad Side opposite $62^\circ$: \;$\dfrac{150\sin62^\circ}{\sin43^\circ}\approx194.2$ ft.
+\ans{about 212.4 ft and 194.2 ft}
+
+\sol{E7. Garden (SSA, ambiguous case)}
+Given $\angle A=40^\circ$, $a=9$ (opposite), $b=12$. \;$\sin B=\dfrac{12\sin40^\circ}{9}=\dfrac{12(0.6428)}{9}\approx0.8571$.\\
+Two angles have this sine: $B\approx59.0^\circ$ or $B\approx180^\circ-59.0^\circ=121.0^\circ$. Both work, since $40^\circ+121.0^\circ<180^\circ$.\\
+\emph{Quick test:} height $h=12\sin40^\circ\approx7.7$; \;$7.7<9<12$, so there are 2 triangles.\\
+Triangle 1: $C=180^\circ-40^\circ-59.0^\circ=81.0^\circ$, \;$c=\dfrac{9\sin81.0^\circ}{\sin40^\circ}\approx13.8$ ft.\\
+Triangle 2: $C=180^\circ-40^\circ-121.0^\circ=19.0^\circ$, \;$c=\dfrac{9\sin19.0^\circ}{\sin40^\circ}\approx4.6$ ft.
+\ans{2 triangles; third side about 13.8 ft or 4.6 ft}
+
+\sol{E8. Frame}
+$\sin B=\dfrac{8\sin50^\circ}{5}=\dfrac{8(0.7660)}{5}\approx1.23$. \;But $\sin B$ can never be greater than 1.\\
+\emph{Picture:} the height from $C$ is $8\sin50^\circ\approx6.1$ in, and the 5-in rod is too short to reach the base.
+\ans{Not possible; no triangle}
+
+\sol{E9. Plane}
+Angle at the plane: $180^\circ-41^\circ-67^\circ=72^\circ$, opposite the 150 mi.\\
+From $P$ (opposite $67^\circ$): \;$\dfrac{150\sin67^\circ}{\sin72^\circ}=\dfrac{150(0.9205)}{0.9511}\approx145.2$ mi.\\
+From $Q$ (opposite $41^\circ$): \;$\dfrac{150\sin41^\circ}{\sin72^\circ}=\dfrac{150(0.6561)}{0.9511}\approx103.5$ mi.
+\ans{about 145.2 mi from $P$ and 103.5 mi from $Q$}
+
+\sol{E10. Mountain}
+In $\triangle ABT$: $\angle A=28^\circ$, $\angle ABT=180^\circ-39^\circ=141^\circ$, so $\angle T=180^\circ-28^\circ-141^\circ=11^\circ$.\\
+$BT$ is opposite $\angle A$: \;$BT=\dfrac{1000\sin28^\circ}{\sin11^\circ}=\dfrac{1000(0.4695)}{0.1908}\approx2460.4$ ft.\\
+Right triangle at $B$: \;$h=BT\sin39^\circ\approx2460.4(0.6293)\approx1548.4$ ft.
+\ans{$BT\approx2460.4$ ft; \;height $\approx1548.4$ ft}
+
+%==========================================================
+\newpage
+\begin{typebox}{Type F \quad Law of Cosines \qquad $c^2=a^2+b^2-2ab\cos C$}
+Method: SAS, so use the angle \emph{between} the two known sides. SSS, so solve for the cosine: $\cos C=\dfrac{a^2+b^2-c^2}{2ab}$.
+\end{typebox}
+
+\sol{F1. Ships}
+Distances after 2 h: $18(2)=36$ and $14(2)=28$ nautical miles, with $65^\circ$ between them.\\
+$d^2=36^2+28^2-2(36)(28)\cos65^\circ=1296+784-2016(0.4226)\approx2080-852.0=1228.0$, \;so $d\approx35.0$.
+\ans{about 35.0 nautical miles}
+
+\sol{F2. Golf}
+$d^2=380^2+240^2-2(380)(240)\cos15^\circ=144{,}400+57{,}600-182{,}400(0.9659)\approx25{,}815$, \;so $d\approx160.7$.
+\ans{about 160.7 yards}
+
+\sol{F3. Park}
+The largest angle is opposite the longest side (200 m).\\
+$\cos C=\dfrac{120^2+150^2-200^2}{2(120)(150)}=\dfrac{14{,}400+22{,}500-40{,}000}{36{,}000}=\dfrac{-3100}{36{,}000}\approx-0.0861$, \;so $C\approx94.9^\circ$.\\
+(A negative cosine means the angle is obtuse.)
+\ans{about $94.9^\circ$}
+
+\sol{F4. Baseball}
+The diagonal from home to 2nd bisects the $90^\circ$ corner, so the angle at home between the mound and 1st base is $45^\circ$.\\
+$d^2=60.5^2+90^2-2(60.5)(90)\cos45^\circ=3660.25+8100-10{,}890(0.7071)\approx4059.8$, \;so $d\approx63.7$.
+\ans{about 63.7 ft}
+
+\sol{F5. Parallelogram}
+Adjacent angles of a parallelogram add to $180^\circ$, so the angles are $70^\circ$ and $110^\circ$.\\
+Short diagonal: \;$d^2=8^2+12^2-2(8)(12)\cos70^\circ=208-192(0.3420)\approx142.3$, \;so $d\approx11.9$ cm.\\
+Long diagonal: \;$d^2=208-192\cos110^\circ=208+65.7\approx273.7$, \;so $d\approx16.5$ cm.
+\ans{about 11.9 cm and 16.5 cm}
+
+\sol{F6. Plane}
+A $25^\circ$ turn means the angle \emph{inside} the triangle is $180^\circ-25^\circ=155^\circ$.\\
+$d^2=200^2+150^2-2(200)(150)\cos155^\circ=62{,}500-60{,}000(-0.9063)\approx116{,}878$, \;so $d\approx341.9$.
+\ans{about 341.9 miles}
+
+\sol{F7. Tunnel}
+$AB^2=420^2+580^2-2(420)(580)\cos72^\circ=512{,}800-487{,}200(0.3090)\approx362{,}247$, \;so $AB\approx601.9$.
+\ans{about 601.9 m}
+
+\sol{F8. Sail (SSS)}
+Largest angle first (opposite 15): \;$\cos\theta=\dfrac{7^2+10^2-15^2}{2(7)(10)}=\dfrac{-76}{140}\approx-0.5429$, \;so $\theta\approx122.9^\circ$.\\
+Opposite 10: \;$\cos\alpha=\dfrac{7^2+15^2-10^2}{2(7)(15)}=\dfrac{174}{210}\approx0.8286$, \;so $\alpha\approx34.0^\circ$.\\
+Opposite 7: \;$180^\circ-122.9^\circ-34.0^\circ=23.1^\circ$.
+\ans{about $122.9^\circ$, $34.0^\circ$, $23.1^\circ$}
+
+\sol{F9. Hiker}
+A $40^\circ$ turn makes an interior angle of $180^\circ-40^\circ=140^\circ$.\\
+$d^2=3.5^2+5^2-2(3.5)(5)\cos140^\circ=37.25-35(-0.7660)\approx64.06$, \;so $d\approx8.0$ km.\\
+Angle $\theta$ at the start is opposite the 5-km side. Law of Sines: \;$\sin\theta=\dfrac{5\sin140^\circ}{8.004}\approx0.4016$, \;so $\theta\approx23.7^\circ$ (acute, because $140^\circ$ is already the obtuse angle).
+\ans{about 8.0 km; about $23.7^\circ$}
+
+\sol{F10. Clock}
+At 4:00 the hands are 4 hour marks apart, and each mark is $360^\circ\div12=30^\circ$, so the angle is $4(30^\circ)=120^\circ$.\\
+$d^2=4^2+6^2-2(4)(6)\cos120^\circ=16+36-48\left(-\tfrac12\right)=76$, \;so $d=\sqrt{76}=2\sqrt{19}\approx8.7$.
+\ans{$2\sqrt{19}\approx8.7$ inches}
+
+\end{document}

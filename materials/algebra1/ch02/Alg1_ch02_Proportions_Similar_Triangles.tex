@@ -1,0 +1,207 @@
+% Ink-saver version: compile with  pdflatex "\def\INK{1}\input{Proportions_Similar_Triangles_2026-12-11.tex}"
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.7in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\ifdefined\INK
+  \definecolor{fangblue}{HTML}{000000}\definecolor{fanglight}{HTML}{FFFFFF}\definecolor{fanggold}{HTML}{000000}
+  \colorlet{figfill}{white}\colorlet{figfillB}{white}\colorlet{unk}{black}
+\else\ifdefined\BW
+  \definecolor{fangblue}{HTML}{222222}\definecolor{fanglight}{HTML}{F2F2F2}\definecolor{fanggold}{HTML}{555555}
+  \colorlet{figfill}{black!6}\colorlet{figfillB}{black!14}\colorlet{unk}{black}
+\else
+  \definecolor{fangblue}{HTML}{1F4E79}\definecolor{fanglight}{HTML}{F6F9FC}\definecolor{fanggold}{HTML}{C9A227}
+  \colorlet{figfill}{fangblue!4}\colorlet{figfillB}{fanggold!9}\colorlet{unk}{red!70!black}
+\fi\fi
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{fangblue}\textbf{Fang Math}}
+\rhead{\color{fangblue}Proportions \& Similar Triangles}
+\cfoot{\small\thepage}
+\lfoot{\footnotesize\color{gray}\copyright\ 2026 Yanqin Fang (FangMath)}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fangblue}\leaders\hrule height \headrulewidth\hfill}}
+
+\ifdefined\INK\tcbset{inkstyle/.style={colbacktitle=white,coltitle=black,titlerule=0.4pt,boxrule=0.5pt}}\else\tcbset{inkstyle/.style={colback=white,colframe=fangblue!45,colbacktitle=white,coltitle=fangblue,titlerule=0.4pt,boxrule=0.6pt}}\fi
+\newtcolorbox{formula}[1]{enhanced,colback=fanglight,colframe=fangblue,fonttitle=\bfseries,inkstyle,
+  title={#1},arc=2mm,boxrule=0.8pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=4pt,after skip=6pt}
+\newcommand{\topic}[2]{\noindent{\color{fangblue}\Large\bfseries Topic #1: #2}\par
+  \noindent{\color{fangblue}\rule{\linewidth}{0.8pt}}\par\vspace{2pt}}
+
+% problem cell: number, content, fixed height for work space
+\newcounter{prob}
+\newcommand{\cell}[2]{\begin{minipage}[t][#1][t]{0.485\linewidth}\stepcounter{prob}%
+  {\color{fangblue}\bfseries\theprob.}\ #2\end{minipage}}
+\newcommand{\cellrow}[3]{\noindent\cell{#1}{#2}\hfill\cell{#1}{#3}\par
+  \noindent{\color{fangblue!35}\rule{\linewidth}{0.4pt}}\par\vspace{3pt}}
+\newcommand{\ansline}{\hfill $x=$\,\underline{\hspace{1.6cm}}}
+
+% ---------- figures (not to scale) ----------
+\tikzset{lab/.style={font=\small,inner sep=1.5pt},vx/.style={font=\scriptsize\itshape,inner sep=1pt}}
+% similar pair: #1 AB, #2 BC, #3 DE, #4 EF
+\newcommand{\pairtri}[4]{\begin{tikzpicture}[scale=0.78,baseline=0]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.2,0); \coordinate (C) at (0.8,1.4);
+  \coordinate (D) at (3.3,0); \coordinate (E) at (6.6,0); \coordinate (F) at (4.5,2.1);
+  \draw[thick,fill=figfill] (A)--(B)--(C)--cycle; \draw[thick,fill=figfillB] (D)--(E)--(F)--cycle;
+  \pic[draw,angle radius=2.6mm] {angle=B--A--C}; \pic[draw,angle radius=3.4mm] {angle=E--D--F};
+  \pic[draw,angle radius=2.4mm] {angle=C--B--A}; \pic[draw,angle radius=3.0mm] {angle=C--B--A};
+  \pic[draw,angle radius=3.2mm] {angle=F--E--D}; \pic[draw,angle radius=3.9mm] {angle=F--E--D};
+  \node[vx,below left] at (A){A}; \node[vx,below right] at (B){B}; \node[vx,above] at (C){C};
+  \node[vx,below left] at (D){D}; \node[vx,below right] at (E){E}; \node[vx,above] at (F){F};
+  \node[lab,below] at ($(A)!.5!(B)$){#1}; \node[lab,above right] at ($(B)!.5!(C)$){#2};
+  \node[lab,below] at ($(D)!.5!(E)$){#3}; \node[lab,above right] at ($(E)!.5!(F)$){#4};
+  \end{tikzpicture}}
+% nested (DE parallel BC): #1 AD #2 DB #3 AE #4 EC #5 DE #6 BC
+\newcommand{\nested}[6]{\begin{tikzpicture}[scale=0.78,baseline=0]
+  \coordinate (A) at (1.6,3.0); \coordinate (B) at (0,0); \coordinate (C) at (4.4,0);
+  \coordinate (D) at ($(A)!0.45!(B)$); \coordinate (E) at ($(A)!0.45!(C)$);
+  \draw[thick,fill=figfill] (A)--(B)--(C)--cycle; \draw[thick,fill=figfillB] (A)--(D)--(E)--cycle;
+  \draw[thick] (D)--(E);
+  \draw[-{latex},thick] ($(D)!.12!(E)$)--($(D)!.26!(E)$); \draw[-{latex},thick] ($(B)!.14!(C)$)--($(B)!.24!(C)$);
+  \node[vx,above] at (A){A}; \node[vx,below left] at (B){B}; \node[vx,below right] at (C){C};
+  \node[vx,left] at (D){D}; \node[vx,right] at (E){E};
+  \node[lab,left] at ($(A)!.5!(D)$){#1}; \node[lab,left] at ($(D)!.5!(B)$){#2};
+  \node[lab,right] at ($(A)!.5!(E)$){#3}; \node[lab,right] at ($(E)!.5!(C)$){#4};
+  \node[lab,below] at ($(D)!.5!(E)$){#5}; \node[lab,below] at ($(B)!.5!(C)$){#6};
+  \end{tikzpicture}}
+% bowtie (AB parallel DE): #1 AB #2 DE #3 AC #4 CE
+\newcommand{\bowtri}[4]{\begin{tikzpicture}[scale=0.78,baseline=0]
+  \coordinate (A) at (0,1.8); \coordinate (B) at (0,0); \coordinate (D) at (5,2.7); \coordinate (E) at (5,0);
+  \coordinate (C) at (2,1.08);
+  \draw[thick,fill=figfill] (A)--(B)--(C)--cycle; \draw[thick,fill=figfillB] (C)--(D)--(E)--cycle;
+  \draw[-{latex},thick] (0,1.3)--(0,1.58); \draw[-{latex},thick] (5,2.0)--(5,2.3);
+  \node[vx,above left] at (A){A}; \node[vx,below left] at (B){B}; \node[vx,above right] at (D){D}; \node[vx,below right] at (E){E};
+  \node[vx,below=2pt] at (C){C};
+  \node[lab,left] at ($(A)!.5!(B)$){#1}; \node[lab,right] at ($(D)!.5!(E)$){#2};
+  \node[lab,above] at ($(A)!.5!(C)$){#3}; \node[lab,above] at ($(C)!.5!(E)$){#4};
+  \end{tikzpicture}}
+% shadow picture
+\newcommand{\shadowpic}{\begin{tikzpicture}[scale=0.55,baseline=0]
+  \ifdefined\INK\draw[thick] (-0.3,0)--(8.6,0);\else\fill[green!40!black!25] (-0.3,-0.12) rectangle (8.6,0);\fi
+  \draw[thick,fill=figfillB] (0,0)--(0,2.0)--(1.35,0)--cycle;
+  \draw[thick,fill=figfill] (3.4,0)--(3.4,4.2)--(6.2,0)--cycle;
+  \ifdefined\INK\draw (3.32,0) rectangle (3.48,3.4); \draw (3.4,3.9) circle (0.6);\else\draw[fill=brown!60] (3.32,0) rectangle (3.48,3.4); \fill[green!50!black!60] (3.4,3.9) circle (0.6);\fi
+  \draw[thick,fangblue!70] (0,1.75) circle (0.16); \draw[thick,fangblue!70] (0,1.6)--(0,0.7) (0,0.7)--(-0.15,0) (0,0.7)--(0.15,0) (-0.25,1.25)--(0.25,1.25);
+  \node[lab,left] at (0,1.0){6 ft}; \node[lab,below] at (0.68,-0.1){4 ft};
+  \node[lab,left] at (3.3,2.1){$x$}; \node[lab,below] at (4.8,-0.1){18 ft};
+  \draw[dashed,gray] (1.35,0)--(-0.4,2.6) (6.2,0)--(2.5,5.5);
+  \end{tikzpicture}}
+\newcommand{\X}{\textcolor{unk}{$x$}}
+
+\begin{document}
+
+\begin{center}
+{\color{fangblue}\LARGE\bfseries Proportions \& Similar Triangles}\\[2pt]
+{\normalsize Solve with cross products}
+\end{center}
+\noindent Name: \underline{\hspace{6cm}} \hfill Date: \underline{\hspace{3.5cm}}
+\vspace{4pt}
+
+%=====================================================
+\topic{1}{Solving Proportions with Cross Products}
+
+\begin{formula}{Cross Product Property}
+\begin{minipage}[c]{0.43\linewidth}
+\[ \frac{a}{b} = \frac{c}{d} \quad\Longrightarrow\quad a\cdot d = b\cdot c \]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.55\linewidth}
+\textbf{In easy words:} two equal fractions ``cross multiply'' equally. Multiply each top by the
+\emph{other} bottom, set them equal, then solve the simple equation.
+\textbf{Use parentheses} when a top or bottom has more than one term!
+\end{minipage}\\[3pt]
+\textbf{Example.} $\dfrac{x+1}{3}=\dfrac{x-1}{2}
+\;\Rightarrow\; 2(x+1)=3(x-1) \;\Rightarrow\; 2x+2=3x-3 \;\Rightarrow\; x=5.$
+\quad \textbf{Check:} $\frac{6}{3}=2$ and $\frac{4}{2}=2$ \checkmark
+\end{formula}
+
+\cellrow{2.72cm}{$\dfrac{x}{5}=\dfrac{12}{20}$ \ansline}{$\dfrac{4}{x}=\dfrac{6}{9}$ \ansline}
+\cellrow{2.72cm}{$\dfrac{x}{x-1}=\dfrac{3}{2}$ \ansline}{$\dfrac{x+2}{4}=\dfrac{5}{2}$ \ansline}
+\cellrow{2.72cm}{$\dfrac{3}{x+1}=\dfrac{6}{10}$ \ansline}{$\dfrac{x-3}{6}=\dfrac{x+1}{10}$ \ansline}
+\cellrow{2.72cm}{$\dfrac{2x+1}{5}=\dfrac{x+4}{3}$ \ansline}{$\dfrac{x}{x+4}=\dfrac{2}{3}$ \ansline}
+\cellrow{2.72cm}{$\dfrac{x+5}{x-1}=\dfrac{4}{3}$ \ansline}{$\dfrac{3x-2}{4}=\dfrac{2x+3}{3}$ \ansline}
+
+%=====================================================
+\newpage
+\topic{2}{Similar Triangles}
+
+\begin{formula}{Similar Triangles: Same Shape, Different Size}
+\begin{minipage}[c]{0.52\linewidth}
+If $\triangle ABC \sim \triangle DEF$, matching angles are equal and matching sides are in proportion:
+\[ \frac{AB}{DE}=\frac{BC}{EF}=\frac{AC}{DF} \]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}
+\textbf{In easy words:} one triangle is a zoomed-in copy of the other. Every side grows by the
+\emph{same} scale factor. Match small to big \emph{in the same order}, write a proportion, then
+cross multiply.
+\end{minipage}\\[3pt]
+\textbf{Three common pictures:}
+\textbf{(1)} two separate triangles with matching angles marked;
+\textbf{(2)} a small triangle inside a big one with a \emph{parallel} side (they share angle $A$, so use the \emph{whole} side $AB=AD+DB$);
+\textbf{(3)} a ``bowtie'' with parallel sides (vertical angles at $C$ are equal).
+\end{formula}
+
+\noindent\textbf{Example.} In the nested picture, $DE\parallel BC$, $AD=2$, $DB=4$, $DE=3$. Find $BC$.\quad
+$\dfrac{AD}{AB}=\dfrac{DE}{BC} \Rightarrow \dfrac{2}{6}=\dfrac{3}{BC} \Rightarrow 2\,BC=18 \Rightarrow BC=9.$
+\vspace{4pt}
+
+\noindent{\color{fangblue!35}\rule{\linewidth}{0.4pt}}\par\vspace{3pt}
+\cellrow{4.85cm}
+  {$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{6}{8}{9}{\X}\par\ansline}
+  {$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{5}{7}{15}{\X}\par\ansline}
+\cellrow{4.85cm}
+  {$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{4}{\X}{10}{15}\par\ansline}
+  {$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{6}{9}{$x+2$}{12}\par\ansline}
+
+\cellrow{5.3cm}
+  {$DE\parallel BC$. Find \X\ (the length of $BC$).\\[3pt]\centering\nested{4}{6}{}{}{6}{\X}\par\ansline}
+  {$DE\parallel BC$. Find \X.\\[3pt]\centering\nested{3}{\X}{5}{10}{}{}\par\ansline}
+\cellrow{8.5cm}
+  {$AB\parallel DE$. Find \X.\\[3pt]\centering\bowtri{10}{\X}{8}{12}\par\ansline}
+  {$AB\parallel DE$. Find \X.\\[3pt]\centering\bowtri{4}{6}{\X}{9}\par\ansline}
+\cellrow{9.0cm}
+  {A 6 ft person casts a 4 ft shadow. At the same time, a tree casts an 18 ft shadow. How tall is the tree?\\[3pt]\centering\shadowpic\par\ansline}
+  {$DE\parallel BC$. Find \X.\\[3pt]\centering\nested{\X}{6}{}{}{8}{20}\par\ansline}
+
+%=====================================================
+\newpage
+\begin{center}{\color{fangblue}\LARGE\bfseries Answer Key}\end{center}
+\renewcommand{\arraystretch}{1.55}
+
+\noindent{\color{fangblue}\bfseries Topic 1: Proportions}\\[2pt]
+\begin{tabular}{r l l l}
+1. & $20x=60$ & & $x=\mathbf{3}$\\
+2. & $6x=36$ & & $x=\mathbf{6}$\\
+3. & $2x=3(x-1)$ & $2x=3x-3$ & $x=\mathbf{3}$\\
+4. & $2(x+2)=20$ & $2x+4=20$ & $x=\mathbf{8}$\\
+5. & $6(x+1)=30$ & $6x+6=30$ & $x=\mathbf{4}$\\
+6. & $10(x-3)=6(x+1)$ & $10x-30=6x+6,\ 4x=36$ & $x=\mathbf{9}$\\
+7. & $3(2x+1)=5(x+4)$ & $6x+3=5x+20$ & $x=\mathbf{17}$\\
+8. & $3x=2(x+4)$ & $3x=2x+8$ & $x=\mathbf{8}$\\
+9. & $3(x+5)=4(x-1)$ & $3x+15=4x-4$ & $x=\mathbf{19}$\\
+10. & $3(3x-2)=4(2x+3)$ & $9x-6=8x+12$ & $x=\mathbf{18}$
+\end{tabular}
+
+\vspace{10pt}
+\noindent{\color{fangblue}\bfseries Topic 2: Similar Triangles}\\[2pt]
+\begin{tabular}{r l l l}
+11. & $\frac{6}{9}=\frac{8}{x}$ & $6x=72$ & $x=\mathbf{12}$\\
+12. & $\frac{5}{15}=\frac{7}{x}$ & $5x=105$ & $x=\mathbf{21}$\\
+13. & $\frac{4}{10}=\frac{x}{15}$ & $10x=60$ & $x=\mathbf{6}$\\
+14. & $\frac{6}{x+2}=\frac{9}{12}$ & $72=9x+18$ & $x=\mathbf{6}$\\
+15. & $\frac{AD}{AB}=\frac{DE}{BC}:\ \frac{4}{10}=\frac{6}{x}$ & $4x=60$ & $x=\mathbf{15}$\\
+16. & $\frac{AD}{AB}=\frac{AE}{AC}:\ \frac{3}{3+x}=\frac{5}{15}$ & $45=15+5x$ & $x=\mathbf{6}$\\
+17. & $\frac{AC}{EC}=\frac{AB}{ED}:\ \frac{8}{12}=\frac{10}{x}$ & $8x=120$ & $x=\mathbf{15}$\\
+18. & $\frac{AC}{EC}=\frac{AB}{ED}:\ \frac{x}{9}=\frac{4}{6}$ & $6x=36$ & $x=\mathbf{6}$\\
+19. & $\frac{6}{4}=\frac{x}{18}$ & $4x=108$ & $x=\mathbf{27}$ ft\\
+20. & $\frac{AD}{AB}=\frac{DE}{BC}:\ \frac{x}{x+6}=\frac{8}{20}$ & $20x=8x+48$ & $x=\mathbf{4}$
+\end{tabular}
+
+\end{document}

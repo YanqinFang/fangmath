@@ -1,0 +1,211 @@
+%=====================================================================
+%  FangMath  ·  Algebra
+%  Absolute Value: Equations and Inequalities
+%  Dr. Yanqin Fang
+%
+%  Compile:  pdflatex Absolute_Value_Packet.tex   (run twice)
+%  Style:    pure black and white, outlined boxes only, no fills
+%=====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=0.85in,bottom=0.9in,left=0.85in,right=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+%---------------------------------------------------------------------
+%  Black-and-white style definitions
+%---------------------------------------------------------------------
+\definecolor{inkblack}{gray}{0}
+\definecolor{rulegrey}{gray}{0.45}   % medium-dark grey for grid lines
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textsc{FangMath $\cdot$ Algebra 1}}
+\rhead{\small Chapter 3 $\cdot$ Absolute Value}
+\lfoot{\scriptsize\textcopyright\ 2026 Yanqin Fang (FangMath). All rights reserved.}
+\rfoot{\small\thepage}
+
+% Outlined worked-example box: white background, black rule, black title
+\newtcolorbox{worked}[1]{%
+  enhanced, sharp corners,
+  colback=white, colframe=inkblack, boxrule=0.6pt,
+  colbacktitle=white, coltitle=inkblack,
+  fonttitle=\bfseries\small,
+  attach title to upper=\par\medskip,
+  title={#1},
+  left=9pt, right=9pt, top=8pt, bottom=8pt,
+  toptitle=2pt, bottomtitle=0pt
+}
+
+% Outlined key-fact box
+\newtcolorbox{keyfact}{%
+  enhanced, breakable, sharp corners,
+  colback=white, colframe=inkblack, boxrule=0.8pt,
+  left=9pt, right=9pt, top=8pt, bottom=8pt
+}
+
+\newcommand{\parthead}[1]{%
+  \par\vspace{14pt}%
+  {\noindent\rule{\textwidth}{0.9pt}}\par\vspace{3pt}%
+  {\noindent\large\bfseries #1}\par\vspace{3pt}%
+  {\noindent\rule{\textwidth}{0.4pt}}\par\vspace{8pt}%
+}
+
+\newcommand{\sectionhead}[1]{%
+  \par\vspace{11pt}%
+  {\noindent\bfseries #1}\par\vspace{2pt}%
+  {\noindent\rule{\textwidth}{0.4pt}}\par\vspace{6pt}%
+}
+
+\newcommand{\ptype}[2]{%
+  \par\vspace{12pt}%
+  {\noindent\bfseries Type #1 \ \textbar\ \ #2}\par\vspace{2pt}%
+  {\noindent\rule{\textwidth}{0.4pt}}\par\vspace{7pt}%
+}
+
+% Answer line: bold reaches the math as well as the text
+\newcommand{\sol}[1]{{\boldmath\bfseries #1}}
+\setlist[enumerate]{itemsep=10pt, topsep=4pt, leftmargin=*}
+\setlist[itemize]{itemsep=3pt, topsep=3pt, leftmargin=*}
+
+% Practice list: itemsep leaves white working space under each problem.
+% Adjust the value below to give students more or less room.
+\newenvironment{practice}
+  {\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=20pt, topsep=6pt]}
+  {\end{enumerate}}
+
+%---------------------------------------------------------------------
+%  Number line helper
+%  #1 = extra tikz drawing commands layered on the line
+%---------------------------------------------------------------------
+\newcommand{\numline}[1]{%
+\begin{center}
+\begin{tikzpicture}[scale=0.62, line width=0.8pt]
+  \draw[<->] (-6.6,0) -- (6.6,0);
+  \foreach \x in {-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6} {
+    \draw (\x,0.15) -- (\x,-0.15);
+    \node[below] at (\x,-0.18) {\scriptsize $\x$};
+  }
+  #1
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\closeddot}[1]{\filldraw (#1,0) circle (0.13);}
+\newcommand{\opendot}[1]{\draw[fill=white] (#1,0) circle (0.13);}
+
+%---------------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  \fbox{\small\bfseries\ ANSWER KEY\ }\quad
+  {\Large\bfseries Absolute Value: Equations and Inequalities}
+\end{center}
+
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{8pt}
+
+
+\begin{multicols}{2}
+\small
+
+\noindent\textbf{Type A}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $12$
+  \item $12$
+  \item $-5$
+  \item $6$
+  \item $10$
+  \item $5$
+  \item $12$
+  \item $0$
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{Type B}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $x < 4$
+  \item $x \ge -4$ \ (flip)
+  \item $x \ge 9$
+  \item $x \ge -4$ \ (flip)
+  \item $k \le -4$
+  \item $k < -4$ \ (flip)
+  \item $k \le 5$ \ (flip)
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{Type C}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $x = \pm 9$
+  \item $x = 0$
+  \item no solution
+  \item $x = \pm\frac{1}{2}$
+  \item $x = \pm 7$
+  \item $x = \pm 7$
+  \item $x = 0$
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{Type D}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $x = 11$ or $x = -3$
+  \item $x = 4$ or $x = -5$
+  \item $x = 3$
+  \item $x = 3$ or $x = -13$
+  \item $x = \pm 3$
+  \item no solution
+  \item $x = 5$ or $x = -3$
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{Type E}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $x > 5$ or $x < -5$
+  \item $x \ge 2$ or $x \le -2$
+  \item all real except $0$
+  \item all real numbers
+  \item all real numbers
+  \item $x \ge 3$ or $x \le -4$
+  \item $x > -2$ or $x < -4$
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{Type F}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $-6 < x < 6$
+  \item $-1 \le x \le 1$
+  \item $-5 \le x \le 5$
+  \item $2 \le x \le 8$
+  \item $-10 \le x \le 2$
+  \item $-3 < x < 3$
+  \item $-1 < x < 3$
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{Type G}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item no solution
+  \item all real numbers
+  \item no solution
+  \item all real numbers
+  \item $x = 0$
+  \item all real except $0$
+  \item $x = 0$
+  \item no solution
+\end{enumerate}
+
+\end{multicols}
+
+\end{document}

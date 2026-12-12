@@ -1,0 +1,602 @@
+%=====================================================================
+%  FangMath  ·  Algebra
+%  Absolute Value: Equations and Inequalities
+%  Dr. Yanqin Fang
+%
+%  Compile:  pdflatex Absolute_Value_Packet.tex   (run twice)
+%  Style:    pure black and white, outlined boxes only, no fills
+%=====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=0.85in,bottom=0.9in,left=0.85in,right=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+%---------------------------------------------------------------------
+%  Black-and-white style definitions
+%---------------------------------------------------------------------
+\definecolor{inkblack}{gray}{0}
+\definecolor{rulegrey}{gray}{0.45}   % medium-dark grey for grid lines
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textsc{FangMath $\cdot$ Algebra 1}}
+\rhead{\small Chapter 3 $\cdot$ Absolute Value}
+\lfoot{\scriptsize\textcopyright\ 2026 Yanqin Fang (FangMath). All rights reserved.}
+\rfoot{\small\thepage}
+
+% Outlined worked-example box: white background, black rule, black title
+\newtcolorbox{worked}[1]{%
+  enhanced, sharp corners,
+  colback=white, colframe=inkblack, boxrule=0.6pt,
+  colbacktitle=white, coltitle=inkblack,
+  fonttitle=\bfseries\small,
+  attach title to upper=\par\medskip,
+  title={#1},
+  left=9pt, right=9pt, top=8pt, bottom=8pt,
+  toptitle=2pt, bottomtitle=0pt
+}
+
+% Outlined key-fact box
+\newtcolorbox{keyfact}{%
+  enhanced, breakable, sharp corners,
+  colback=white, colframe=inkblack, boxrule=0.8pt,
+  left=9pt, right=9pt, top=8pt, bottom=8pt
+}
+
+\newcommand{\parthead}[1]{%
+  \par\vspace{14pt}%
+  {\noindent\rule{\textwidth}{0.9pt}}\par\vspace{3pt}%
+  {\noindent\large\bfseries #1}\par\vspace{3pt}%
+  {\noindent\rule{\textwidth}{0.4pt}}\par\vspace{8pt}%
+}
+
+\newcommand{\sectionhead}[1]{%
+  \par\vspace{11pt}%
+  {\noindent\bfseries #1}\par\vspace{2pt}%
+  {\noindent\rule{\textwidth}{0.4pt}}\par\vspace{6pt}%
+}
+
+\newcommand{\ptype}[2]{%
+  \par\vspace{12pt}%
+  {\noindent\bfseries Type #1 \ \textbar\ \ #2}\par\vspace{2pt}%
+  {\noindent\rule{\textwidth}{0.4pt}}\par\vspace{7pt}%
+}
+
+% Answer line: bold reaches the math as well as the text
+\newcommand{\sol}[1]{{\boldmath\bfseries #1}}
+\setlist[enumerate]{itemsep=10pt, topsep=4pt, leftmargin=*}
+\setlist[itemize]{itemsep=3pt, topsep=3pt, leftmargin=*}
+
+% Practice list: itemsep leaves white working space under each problem.
+% Adjust the value below to give students more or less room.
+\newenvironment{practice}
+  {\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=20pt, topsep=6pt]}
+  {\end{enumerate}}
+
+%---------------------------------------------------------------------
+%  Number line helper
+%  #1 = extra tikz drawing commands layered on the line
+%---------------------------------------------------------------------
+\newcommand{\numline}[1]{%
+\begin{center}
+\begin{tikzpicture}[scale=0.62, line width=0.8pt]
+  \draw[<->] (-6.6,0) -- (6.6,0);
+  \foreach \x in {-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6} {
+    \draw (\x,0.15) -- (\x,-0.15);
+    \node[below] at (\x,-0.18) {\scriptsize $\x$};
+  }
+  #1
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\closeddot}[1]{\filldraw (#1,0) circle (0.13);}
+\newcommand{\opendot}[1]{\draw[fill=white] (#1,0) circle (0.13);}
+
+%---------------------------------------------------------------------
+\begin{document}
+
+%=====================================================================
+\begin{center}
+  {\Large\bfseries Absolute Value: Equations and Inequalities}\\[3pt]
+  {\small Distance from zero $\cdot$ solving $|x|=a$ $\cdot$ the ``or'' case and the ``and'' case $\cdot$ special cases}
+\end{center}
+
+\vspace{6pt}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{4pt}
+
+\noindent
+Name: \rule{0.42\textwidth}{0.4pt}\hfill Date: \rule{0.22\textwidth}{0.4pt}
+
+\vspace{2pt}
+\noindent\rule{\textwidth}{0.4pt}
+
+%=====================================================================
+\parthead{Part 1 \ \textbar\ \ Notes}
+
+\sectionhead{1. First, a reminder about inequalities}
+
+\noindent
+Absolute value problems turn into inequalities, so the inequality rules have to be
+solid first. Everything works like an equation, with \textbf{one exception}.
+
+\vspace{8pt}
+\begin{keyfact}
+\textbf{When you multiply or divide both sides by a negative number, the inequality
+sign flips.}
+
+\vspace{6pt}
+Why? Look at a true statement and multiply both sides by $-1$:
+\[
+  1 \;\le\; 2
+  \qquad\text{becomes}\qquad
+  -1 \;\ge\; -2
+\]
+On the number line, $-1$ really does sit to the \emph{right} of $-2$. Multiplying by a
+negative reverses the order, so the sign has to turn around to stay true.
+\end{keyfact}
+
+\vspace{10pt}
+\begin{worked}{Worked Example --- no flip needed}
+Solve $3(k-5) + 9k \ge -3$.
+
+\vspace{6pt}
+\begin{align*}
+  3(k-5) + 9k &\ge -3 &&\text{distribute}\\
+  3k - 15 + 9k &\ge -3 &&\text{combine like terms}\\
+  12k - 15 &\ge -3 &&\text{add } 15 \text{ to both sides}\\
+  12k &\ge 12 &&\text{divide both sides by } 12\\
+  k &\ge 1
+\end{align*}
+
+We divided by $+12$, which is positive, so the sign stayed as it was.
+
+\vspace{4pt}
+\sol{$k \ge 1$}
+\end{worked}
+
+\vspace{10pt}
+\begin{worked}{Worked Example --- flip needed}
+Solve $-3k \ge 12$.
+
+\vspace{6pt}
+\begin{align*}
+  -3k &\ge 12 &&\text{divide both sides by } -3\\
+  k &\le -4 &&\text{the sign flips}
+\end{align*}
+
+\emph{Check:} try $k=-5$. Then $-3 \cdot (-5) = 15$, and $15 \ge 12$. \checkmark
+
+\vspace{4pt}
+\sol{$k \le -4$}
+\end{worked}
+
+\sectionhead{2. What absolute value means}
+
+\noindent
+$|x|$ is the \textbf{distance} from $x$ to $0$ on the number line. Distance has no
+direction, so it is never negative.
+
+\vspace{6pt}
+\numline{
+  \draw[line width=1.6pt] (-2,0) -- (0,0);
+  \closeddot{-2}
+  \closeddot{0}
+  \draw[<->, line width=0.6pt] (-2,0.75) -- (0,0.75);
+  \node[above] at (-1,0.75) {\small $2$ units};
+}
+
+\vspace{-4pt}
+\noindent
+\[
+  |-2| \;=\; |-2 - 0| \;=\; 2
+  \qquad\qquad
+  |-3| = 3
+  \qquad\qquad
+  |3| = 3
+\]
+
+\vspace{6pt}
+\noindent
+$-3$ sits $3$ units away to the \emph{left}; $3$ sits $3$ units away to the
+\emph{right}. Both are $3$ units from zero, so both have absolute value $3$.
+
+\vspace{10pt}
+\begin{keyfact}
+\[
+  |x| \;\ge\; 0 \quad\text{for every number } x
+  \qquad\qquad
+  |x| \;=\;
+  \begin{cases}
+    \phantom{-}x & \text{if } x \ge 0\\[3pt]
+    -x & \text{if } x < 0
+  \end{cases}
+\]
+
+\vspace{4pt}
+\small
+The second line looks strange at first. If $x$ is already negative, then $-x$ is
+positive --- for example $|-2| = -(-2) = 2$. The minus sign is not making the answer
+negative; it is undoing a negative.
+\end{keyfact}
+
+\sectionhead{3. Equations: $|x| = a$}
+
+\noindent
+Ask: which numbers sit exactly $a$ units from zero? If $a$ is positive, there are
+always \textbf{two} --- one on each side.
+
+\vspace{4pt}
+\numline{
+  \closeddot{-3}
+  \closeddot{3}
+  \node[above] at (-3,0.2) {\small $x=-3$};
+  \node[above] at (3,0.2) {\small $x=3$};
+}
+
+\vspace{-6pt}
+\begin{keyfact}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  \textbf{Equation} & \textbf{Solution}\\
+  \midrule
+  $|x| = a$ \ \ where $a > 0$ & $x = a$ \ or \ $x = -a$, written $x = \pm a$\\
+  $|x| = 0$                   & $x = 0$ \ (only one solution)\\
+  $|x| = a$ \ \ where $a < 0$ & \textbf{no solution} --- a distance cannot be negative\\
+  \bottomrule
+\end{tabular}
+\end{center}
+\end{keyfact}
+
+\sectionhead{4. Inequalities with $>$ and $\ge$ : the ``or'' case}
+
+\noindent
+$|x| \ge 3$ asks: which numbers are \emph{at least} $3$ units from zero? Those are the
+numbers far out on \emph{both} ends. The solution splits into two pieces joined by
+\textbf{or}.
+
+\vspace{4pt}
+\numline{
+  \draw[line width=1.6pt] (-6.4,0) -- (-3,0);
+  \draw[line width=1.6pt] (3,0) -- (6.4,0);
+  \closeddot{-3}
+  \closeddot{3}
+}
+
+\vspace{-4pt}
+\[
+  |x| \ge 3
+  \qquad\Longleftrightarrow\qquad
+  x \ge 3 \ \text{ or } \ x \le -3
+\]
+
+\sectionhead{5. Inequalities with $<$ and $\le$ : the ``and'' case}
+
+\noindent
+$|x| \le 4$ asks: which numbers are \emph{at most} $4$ units from zero? Those are the
+numbers squeezed in the middle. The solution is a single stretch.
+
+\vspace{4pt}
+\numline{
+  \draw[line width=1.6pt] (-4,0) -- (4,0);
+  \closeddot{-4}
+  \closeddot{4}
+}
+
+\vspace{-4pt}
+\[
+  |x| \le 4
+  \qquad\Longleftrightarrow\qquad
+  -4 \le x \le 4
+\]
+
+\vspace{10pt}
+\begin{keyfact}
+\textbf{The memory hook.} \emph{Great}er than $\rightarrow$ ``\textbf{or}'', and the
+graph splits apart. \emph{Less} than $\rightarrow$ ``\textbf{and}'', and the graph
+stays together in one piece.
+\end{keyfact}
+
+\sectionhead{6. The complete reference, special cases included}
+
+\noindent
+These are the ones that catch people out. Each line answers the same question:
+\emph{how far from zero, and is that even possible?}
+
+\vspace{8pt}
+\begin{center}
+\begin{tabular}{@{}llp{0.42\textwidth}@{}}
+  \toprule
+  \textbf{Statement} & \textbf{Solution} & \textbf{Why}\\
+  \midrule
+  \multicolumn{3}{@{}l}{\emph{Equations}}\\[2pt]
+  $|x| = 1$   & $x = 1$ \ or \ $x = -1$ & two numbers sit $1$ unit from $0$\\
+  $|x| = 0$   & $x = 0$                 & only $0$ is $0$ units from $0$\\
+  $|x| = -1$  & \textbf{no solution}    & distance is never negative\\
+  \midrule
+  \multicolumn{3}{@{}l}{\emph{Greater than --- ``or''}}\\[2pt]
+  $|x| \ge 1$ & $x \ge 1$ \ or \ $x \le -1$ & at least $1$ unit out, either side\\
+  $|x| > 1$   & $x > 1$ \ or \ $x < -1$     & strictly more than $1$ unit out\\
+  $|x| > 0$   & all real numbers except $0$ & every number but $0$ is some distance out\\
+  $|x| \ge 0$ & all real numbers            & always true\\
+  $|x| > -1$  & all real numbers            & always true; distance beats any negative\\
+  \midrule
+  \multicolumn{3}{@{}l}{\emph{Less than --- ``and''}}\\[2pt]
+  $|x| \le 1$ & $-1 \le x \le 1$     & within $1$ unit of $0$\\
+  $|x| < 1$   & $-1 < x < 1$         & strictly inside\\
+  $|x| \le 0$ & $x = 0$              & distance $\le 0$ forces distance $=0$\\
+  $|x| < 0$   & \textbf{no solution} & distance is never below $0$\\
+  $|x| \le -1$ & \textbf{no solution} & never\\
+  $|x| < -1$  & \textbf{no solution} & never\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{10pt}
+\noindent
+\textbf{Watch this pair.} $|x| < 0$ has \emph{no solution}, but $|x| \le 0$ has the
+single solution $x = 0$. The difference is whether zero distance is allowed.
+
+\clearpage
+
+%=====================================================================
+\parthead{Part 2 \ \textbar\ \ Worked Examples and Practice}
+
+%---------------------------------------------------------------------
+\ptype{A}{Evaluate}
+
+\begin{worked}{Worked Example}
+Find $|-8 - 2|$.
+
+\vspace{6pt}
+Simplify what is inside the bars first, then take the distance:
+\[
+  |-8-2| \;=\; |-10| \;=\; 10
+\]
+
+\sol{$10$}
+\end{worked}
+
+\vspace{4pt}
+\noindent
+\begin{tabular}{@{}p{0.45\textwidth}p{0.45\textwidth}@{}}
+  \textbf{1.} \ $|12|$          & \textbf{5.} \ $|-8 - 2|$ \\[26pt]
+  \textbf{2.} \ $|-12|$         & \textbf{6.} \ $|4 - 9|$ \\[26pt]
+  \textbf{3.} \ $-|-5|$         & \textbf{7.} \ $|-6| \cdot |-2|$ \\[26pt]
+  \textbf{4.} \ $|-3| + |3|$    & \textbf{8.} \ $-|7 - 7|$ \\[20pt]
+\end{tabular}
+
+%---------------------------------------------------------------------
+\ptype{B}{Solve the inequality (watch for the flip)}
+
+\begin{worked}{Worked Example}
+Solve $-2(x + 3) > 8$.
+
+\vspace{6pt}
+\begin{align*}
+  -2(x+3) &> 8 &&\text{distribute}\\
+  -2x - 6 &> 8 &&\text{add } 6\\
+  -2x &> 14 &&\text{divide by } -2 \text{, so the sign flips}\\
+  x &< -7
+\end{align*}
+
+\sol{$x < -7$}
+\end{worked}
+
+\begin{practice}
+  \item $2x + 7 < 15$
+  \item $-5x \le 20$
+  \item $4(x-2) \ge 3x + 1$
+  \item $6 - x \le 10$
+  \item $5(k+1) - 2k \le -7$
+  \item $-4k + 9 > 25$
+  \item $3 - 2(k - 4) \ge 1$
+\end{practice}
+
+%---------------------------------------------------------------------
+\ptype{C}{Basic absolute value equations}
+
+\begin{worked}{Worked Example}
+Solve $|x| = 6$.
+
+\vspace{6pt}
+Which numbers are $6$ units from zero? One on each side:
+\[
+  x = 6 \qquad\text{or}\qquad x = -6
+\]
+
+\sol{$x = \pm 6$}
+\end{worked}
+
+\begin{practice}
+  \item $|x| = 9$
+  \item $|x| = 0$
+  \item $|x| = -4$
+  \item $|x| = \dfrac{1}{2}$
+  \item $|x| + 3 = 10$
+  \item $2|x| = 14$
+  \item $|x| - 5 = -5$
+\end{practice}
+
+%---------------------------------------------------------------------
+\ptype{D}{Isolate the bars first, then solve}
+
+\begin{worked}{Worked Example --- a solution exists}
+Solve $2|x - 3| + 1 = 11$.
+
+\vspace{6pt}
+Get the absolute value alone before splitting into two cases:
+\begin{align*}
+  2|x-3| + 1 &= 11 &&\text{subtract } 1\\
+  2|x-3| &= 10 &&\text{divide by } 2\\
+  |x-3| &= 5 &&\text{now split}
+\end{align*}
+\[
+  x - 3 = 5 \ \Rightarrow\ x = 8
+  \qquad\text{or}\qquad
+  x - 3 = -5 \ \Rightarrow\ x = -2
+\]
+
+\sol{$x = 8$ \ or \ $x = -2$}
+\end{worked}
+
+\vspace{10pt}
+\begin{worked}{Worked Example --- no solution}
+Solve $4|3m - 5| + 9 = 1$.
+
+\vspace{6pt}
+\begin{align*}
+  4|3m-5| + 9 &= 1 &&\text{subtract } 9\\
+  4|3m-5| &= -8 &&\text{divide by } 4\\
+  |3m-5| &= -2
+\end{align*}
+
+Stop here. An absolute value can never equal a negative number, so no $m$ works.
+\textbf{Do not keep solving} --- isolating the bars is what exposes the contradiction.
+
+\vspace{4pt}
+\sol{No solution}
+\end{worked}
+
+\begin{practice}
+  \item $|x - 4| = 7$
+  \item $|2x + 1| = 9$
+  \item $|4x - 12| = 0$
+  \item $|x + 5| - 2 = 6$
+  \item $4|x| + 1 = 13$
+  \item $|2x + 7| + 4 = 1$
+  \item $5|x - 1| = 20$
+\end{practice}
+
+%---------------------------------------------------------------------
+\ptype{E}{Inequalities with $>$ and $\ge$ \ (``or'')}
+
+\begin{worked}{Worked Example}
+Solve $|x - 2| > 4$ and graph it.
+
+\vspace{6pt}
+``More than $4$ units from zero'' splits into two directions:
+\[
+  x - 2 > 4 \ \Rightarrow\ x > 6
+  \qquad\text{or}\qquad
+  x - 2 < -4 \ \Rightarrow\ x < -2
+\]
+
+\vspace{-2pt}
+\numline{
+  \draw[line width=1.6pt] (-6.4,0) -- (-2,0);
+  \draw[line width=1.6pt] (6,0) -- (6.4,0);
+  \opendot{-2}
+  \opendot{6}
+}
+
+\vspace{-10pt}
+Open circles, because $x=-2$ and $x=6$ are not included.
+
+\vspace{4pt}
+\sol{$x > 6$ \ or \ $x < -2$}
+\end{worked}
+
+\begin{practice}
+  \item $|x| > 5$
+  \item $|x| \ge 2$
+  \item $|x| > 0$
+  \item $|x| \ge 0$
+  \item $|x| > -1$
+  \item $|2x + 1| \ge 7$
+  \item $|x + 3| > 1$
+\end{practice}
+
+%---------------------------------------------------------------------
+\ptype{F}{Inequalities with $<$ and $\le$ \ (``and'')}
+
+\begin{worked}{Worked Example}
+Solve $|x - 5| < 3$ and graph it.
+
+\vspace{6pt}
+``Less than $3$ units from zero'' is one stretch, so write it as a double inequality:
+\[
+  -3 < x - 5 < 3
+\]
+Add $5$ to all three parts:
+\[
+  2 < x < 8
+\]
+
+\vspace{-2pt}
+\numline{
+  \draw[line width=1.6pt] (2,0) -- (6.4,0);
+  \opendot{2}
+  \node[above] at (4.5,0.15) {\scriptsize continues to $8$};
+}
+
+\vspace{-10pt}
+\sol{$2 < x < 8$}
+\end{worked}
+
+\begin{practice}
+  \item $|x| < 6$
+  \item $|x| \le 1$
+  \item $|2x| \le 10$
+  \item $|x - 5| \le 3$
+  \item $|x + 4| \le 6$
+  \item $|3x| < 9$
+  \item $|x - 1| < 2$
+\end{practice}
+
+%---------------------------------------------------------------------
+\ptype{G}{The special cases --- think before you solve}
+
+\begin{worked}{Worked Example}
+Solve $|x| \le 0$.
+
+\vspace{6pt}
+It is tempting to write ``no solution,'' but read it carefully. $|x|$ is a distance, so
+$|x| \ge 0$ is always true. The only way to also have $|x| \le 0$ is
+\[
+  |x| = 0, \qquad\text{which means}\qquad x = 0.
+\]
+
+\sol{$x = 0$}
+\end{worked}
+
+\vspace{8pt}
+\noindent
+Each of the following is either \emph{no solution}, \emph{all real numbers}, \emph{all
+real numbers except $0$}, or a single value. Decide which, and say why in a few words.
+
+\begin{practice}
+  \item $|x| < -2$
+  \item $|x| > -2$
+  \item $|x| = -2$
+  \item $|x| \ge 0$
+  \item $|x| \le 0$
+  \item $|x| > 0$
+  \item $|x| = 0$
+  \item $|x| < 0$
+\end{practice}
+
+\vspace{16pt}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{4pt}
+
+\noindent
+\textbf{The one thing to remember.} $|x|$ is a distance, so it is never negative. Every
+question above is really the same question: \emph{how far from zero, and is that
+distance possible?}
+
+\end{document}

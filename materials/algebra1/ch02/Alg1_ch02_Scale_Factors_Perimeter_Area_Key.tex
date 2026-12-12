@@ -1,0 +1,177 @@
+%=====================================================================
+%  FangMath  ·  Geometry
+%  Scale Factors: Perimeter and Area
+%  Dr. Yanqin Fang
+%
+%  Compile:  pdflatex Scale_Factors_Packet.tex   (run twice)
+%  Style:    pure black and white, outlined boxes only, no fills
+%=====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=0.85in,bottom=0.9in,left=0.85in,right=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\usetikzlibrary{calc}
+
+%---------------------------------------------------------------------
+%  Black-and-white style definitions
+%---------------------------------------------------------------------
+\definecolor{inkblack}{gray}{0}
+\definecolor{rulegrey}{gray}{0.45}   % medium-dark grey for grid lines
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small\textsc{FangMath $\cdot$ Algebra 1}}
+\rhead{\small Chapter 2 $\cdot$ Scale Factors}
+\lfoot{\scriptsize\textcopyright\ 2026 Yanqin Fang (FangMath). All rights reserved.}
+\rfoot{\small\thepage}
+
+% Outlined worked-example box: white background, black rule, black title
+\newtcolorbox{worked}[1]{%
+  enhanced, sharp corners,
+  colback=white, colframe=inkblack, boxrule=0.6pt,
+  colbacktitle=white, coltitle=inkblack,
+  fonttitle=\bfseries\small,
+  attach title to upper=\par\medskip,
+  title={#1},
+  left=9pt, right=9pt, top=8pt, bottom=8pt,
+  toptitle=2pt, bottomtitle=0pt
+}
+
+% Outlined key-fact box
+\newtcolorbox{keyfact}{%
+  enhanced, breakable, sharp corners,
+  colback=white, colframe=inkblack, boxrule=0.8pt,
+  left=9pt, right=9pt, top=8pt, bottom=8pt
+}
+
+% Ruled part heading (no filled bar)
+\newcommand{\parthead}[1]{%
+  \par\vspace{14pt}%
+  {\noindent\rule{\textwidth}{0.9pt}}\par\vspace{3pt}%
+  {\noindent\large\bfseries #1}\par\vspace{3pt}%
+  {\noindent\rule{\textwidth}{0.4pt}}\par\vspace{8pt}%
+}
+
+% Ruled section heading
+\newcommand{\sectionhead}[1]{%
+  \par\vspace{11pt}%
+  {\noindent\bfseries #1}\par\vspace{2pt}%
+  {\noindent\rule{\textwidth}{0.4pt}}\par\vspace{6pt}%
+}
+
+% Problem-type heading
+\newcommand{\ptype}[2]{%
+  \par\vspace{12pt}%
+  {\noindent\bfseries Type #1 \ \textbar\ \ #2}\par\vspace{2pt}%
+  {\noindent\rule{\textwidth}{0.4pt}}\par\vspace{7pt}%
+}
+
+% Answer line: bold reaches the math as well as the text
+\newcommand{\sol}[1]{{\boldmath\bfseries #1}}
+\setlist[enumerate]{itemsep=10pt, topsep=4pt, leftmargin=*}
+\setlist[itemize]{itemsep=3pt, topsep=3pt, leftmargin=*}
+
+% Practice list with room to work
+% Practice list: itemsep leaves white working space under each problem.
+% Adjust the value below to give students more or less room.
+\newenvironment{practice}
+  {\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=20pt, topsep=6pt]}
+  {\end{enumerate}}
+
+%---------------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  \fbox{\small\bfseries\ ANSWER KEY\ }\quad
+  {\Large\bfseries Scale Factors: Perimeter and Area}
+\end{center}
+
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{8pt}
+
+
+\begin{multicols}{2}
+\small
+
+\noindent\textbf{Type A}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $k=3$, enlargement
+  \item $k=\frac{2}{5}$, reduction
+  \item $k=1$, congruent
+  \item $k=\frac{5}{2}$, enlargement
+  \item $k=\frac{3}{8}$, reduction
+  \item $k=\frac{5}{2}$, enlargement
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{Type B}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $10$, $16$, $22$
+  \item $2$, $3$, $5$
+  \item $4$, $6$
+  \item $5$ and $7$
+  \item $3$
+  \item $12$ by $7.5$
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{Type C}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $P_I = 48$
+  \item $P_I = 10$
+  \item $P_I = 9$
+  \item $P_P = 12$
+  \item $P_P = 14$
+  \item $P_P = 12$, $P_I = 48$
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{Type D}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $A_I = 48$
+  \item $A_I = 2$
+  \item $A_I = 81$
+  \item $A_P = 4$
+  \item $A_P = 16$, $A_I = 144$; new side $12$, and $12^2 = 144$ \checkmark
+  \item $A_I = 2$
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{Type E}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $k=3$
+  \item $k=\frac{1}{5}$
+  \item $k=\frac{3}{2}$; area $\times\,\frac{9}{4}$
+  \item $k=4$; perimeter $\times\,4$
+  \item each side $\times\,7$
+  \item area $\times\,4$
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{Type F}
+\begin{enumerate}[label=\arabic*., itemsep=2pt, topsep=3pt]
+  \item $9$ ft by $15$ ft, area $135\ \text{ft}^2$
+  \item $8$ in.
+  \item $k=5$, new area $150\ \text{cm}^2$
+  \item $k=\frac{5}{2}$, area $100\ \text{in}^2$
+  \item $k=2$, new side $6$ in.
+  \item $270\ \text{ft}^2$
+\end{enumerate}
+
+\end{multicols}
+
+\end{document}

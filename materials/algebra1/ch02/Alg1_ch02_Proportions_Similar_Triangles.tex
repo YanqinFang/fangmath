@@ -42,12 +42,14 @@
   {\color{fangblue}\bfseries\theprob.}\ #2\end{minipage}}
 \newcommand{\cellrow}[3]{\noindent\cell{#1}{#2}\hfill\cell{#1}{#3}\par
   \noindent{\color{fangblue!35}\rule{\linewidth}{0.4pt}}\par\vspace{3pt}}
+\newcommand{\cellt}[2]{\begin{minipage}[t][#1][t]{0.32\linewidth}\stepcounter{prob}%
+  {\color{fangblue}\bfseries\theprob.}\ #2\end{minipage}}
 \newcommand{\ansline}{\hfill $x=$\,\underline{\hspace{1.6cm}}}
 
 % ---------- figures (not to scale) ----------
 \tikzset{lab/.style={font=\small,inner sep=1.5pt},vx/.style={font=\scriptsize\itshape,inner sep=1pt}}
 % similar pair: #1 AB, #2 BC, #3 DE, #4 EF
-\newcommand{\pairtri}[4]{\begin{tikzpicture}[scale=0.78,baseline=0]
+\newcommand{\pairtri}[4]{\begin{tikzpicture}[scale=0.62,baseline=0]
   \coordinate (A) at (0,0); \coordinate (B) at (2.2,0); \coordinate (C) at (0.8,1.4);
   \coordinate (D) at (3.3,0); \coordinate (E) at (6.6,0); \coordinate (F) at (4.5,2.1);
   \draw[thick,fill=figfill] (A)--(B)--(C)--cycle; \draw[thick,fill=figfillB] (D)--(E)--(F)--cycle;
@@ -60,7 +62,7 @@
   \node[lab,below] at ($(D)!.5!(E)$){#3}; \node[lab,above right] at ($(E)!.5!(F)$){#4};
   \end{tikzpicture}}
 % nested (DE parallel BC): #1 AD #2 DB #3 AE #4 EC #5 DE #6 BC
-\newcommand{\nested}[6]{\begin{tikzpicture}[scale=0.78,baseline=0]
+\newcommand{\nested}[6]{\begin{tikzpicture}[scale=0.62,baseline=0]
   \coordinate (A) at (1.6,3.0); \coordinate (B) at (0,0); \coordinate (C) at (4.4,0);
   \coordinate (D) at ($(A)!0.45!(B)$); \coordinate (E) at ($(A)!0.45!(C)$);
   \draw[thick,fill=figfill] (A)--(B)--(C)--cycle; \draw[thick,fill=figfillB] (A)--(D)--(E)--cycle;
@@ -73,7 +75,7 @@
   \node[lab,below] at ($(D)!.5!(E)$){#5}; \node[lab,below] at ($(B)!.5!(C)$){#6};
   \end{tikzpicture}}
 % bowtie (AB parallel DE): #1 AB #2 DE #3 AC #4 CE
-\newcommand{\bowtri}[4]{\begin{tikzpicture}[scale=0.78,baseline=0]
+\newcommand{\bowtri}[4]{\begin{tikzpicture}[scale=0.62,baseline=0]
   \coordinate (A) at (0,1.8); \coordinate (B) at (0,0); \coordinate (D) at (5,2.7); \coordinate (E) at (5,0);
   \coordinate (C) at (2,1.08);
   \draw[thick,fill=figfill] (A)--(B)--(C)--cycle; \draw[thick,fill=figfillB] (C)--(D)--(E)--cycle;
@@ -122,11 +124,11 @@
 \quad \textbf{Check:} $\frac{6}{3}=2$ and $\frac{4}{2}=2$ \checkmark
 \end{formula}
 
-\cellrow{2.72cm}{$\dfrac{x}{5}=\dfrac{12}{20}$ \ansline}{$\dfrac{4}{x}=\dfrac{6}{9}$ \ansline}
-\cellrow{2.72cm}{$\dfrac{x}{x-1}=\dfrac{3}{2}$ \ansline}{$\dfrac{x+2}{4}=\dfrac{5}{2}$ \ansline}
-\cellrow{2.72cm}{$\dfrac{3}{x+1}=\dfrac{6}{10}$ \ansline}{$\dfrac{x-3}{6}=\dfrac{x+1}{10}$ \ansline}
-\cellrow{2.72cm}{$\dfrac{2x+1}{5}=\dfrac{x+4}{3}$ \ansline}{$\dfrac{x}{x+4}=\dfrac{2}{3}$ \ansline}
-\cellrow{2.72cm}{$\dfrac{x+5}{x-1}=\dfrac{4}{3}$ \ansline}{$\dfrac{3x-2}{4}=\dfrac{2x+3}{3}$ \ansline}
+\cellrow{2.45cm}{$\dfrac{x}{5}=\dfrac{12}{20}$ \ansline}{$\dfrac{4}{x}=\dfrac{6}{9}$ \ansline}
+\cellrow{2.45cm}{$\dfrac{x}{x-1}=\dfrac{3}{2}$ \ansline}{$\dfrac{x+2}{4}=\dfrac{5}{2}$ \ansline}
+\cellrow{2.45cm}{$\dfrac{3}{x+1}=\dfrac{6}{10}$ \ansline}{$\dfrac{x-3}{6}=\dfrac{x+1}{10}$ \ansline}
+\cellrow{2.45cm}{$\dfrac{2x+1}{5}=\dfrac{x+4}{3}$ \ansline}{$\dfrac{x}{x+4}=\dfrac{2}{3}$ \ansline}
+\cellrow{2.45cm}{$\dfrac{x+5}{x-1}=\dfrac{4}{3}$ \ansline}{$\dfrac{3x-2}{4}=\dfrac{2x+3}{3}$ \ansline}
 
 %=====================================================
 \newpage
@@ -145,30 +147,20 @@ cross multiply.
 \textbf{Three common pictures:}
 \textbf{(1)} two separate triangles with matching angles marked;
 \textbf{(2)} a small triangle inside a big one with a \emph{parallel} side (they share angle $A$, so use the \emph{whole} side $AB=AD+DB$);
-\textbf{(3)} a ``bowtie'' with parallel sides (vertical angles at $C$ are equal).
+\textbf{(3)} a ``bowtie'' with parallel sides (vertical angles at $C$ are equal).\\[2pt]
+\textbf{Example.} Nested picture, $DE\parallel BC$, $AD=2$, $DB=4$, $DE=3$:\;
+$\dfrac{AD}{AB}=\dfrac{DE}{BC} \Rightarrow \dfrac{2}{6}=\dfrac{3}{BC} \Rightarrow BC=9.$
 \end{formula}
 
-\noindent\textbf{Example.} In the nested picture, $DE\parallel BC$, $AD=2$, $DB=4$, $DE=3$. Find $BC$.\quad
-$\dfrac{AD}{AB}=\dfrac{DE}{BC} \Rightarrow \dfrac{2}{6}=\dfrac{3}{BC} \Rightarrow 2\,BC=18 \Rightarrow BC=9.$
-\vspace{4pt}
-
+\setcounter{prob}{10}
+\noindent\cellt{4.05cm}{$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{6}{8}{9}{\X}\par\ansline}\hfill\cellt{4.05cm}{$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{5}{7}{15}{\X}\par\ansline}\hfill\cellt{4.05cm}{$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{4}{\X}{10}{15}\par\ansline}\par
 \noindent{\color{fangblue!35}\rule{\linewidth}{0.4pt}}\par\vspace{3pt}
-\cellrow{4.85cm}
-  {$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{6}{8}{9}{\X}\par\ansline}
-  {$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{5}{7}{15}{\X}\par\ansline}
-\cellrow{4.85cm}
-  {$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{4}{\X}{10}{15}\par\ansline}
-  {$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{6}{9}{$x+2$}{12}\par\ansline}
-
-\cellrow{5.3cm}
-  {$DE\parallel BC$. Find \X\ (the length of $BC$).\\[3pt]\centering\nested{4}{6}{}{}{6}{\X}\par\ansline}
-  {$DE\parallel BC$. Find \X.\\[3pt]\centering\nested{3}{\X}{5}{10}{}{}\par\ansline}
-\cellrow{8.5cm}
-  {$AB\parallel DE$. Find \X.\\[3pt]\centering\bowtri{10}{\X}{8}{12}\par\ansline}
-  {$AB\parallel DE$. Find \X.\\[3pt]\centering\bowtri{4}{6}{\X}{9}\par\ansline}
-\cellrow{9.0cm}
-  {A 6 ft person casts a 4 ft shadow. At the same time, a tree casts an 18 ft shadow. How tall is the tree?\\[3pt]\centering\shadowpic\par\ansline}
-  {$DE\parallel BC$. Find \X.\\[3pt]\centering\nested{\X}{6}{}{}{8}{20}\par\ansline}
+\noindent\cellt{4.05cm}{$\triangle ABC\sim\triangle DEF$. Find \X.\\[3pt]\centering\pairtri{6}{9}{$x+2$}{12}\par\ansline}\hfill\cellt{4.05cm}{$DE\parallel BC$. Find \X\ ($=BC$).\\[3pt]\centering\nested{4}{6}{}{}{6}{\X}\par\ansline}\hfill\cellt{4.05cm}{$DE\parallel BC$. Find \X.\\[3pt]\centering\nested{3}{\X}{5}{10}{}{}\par\ansline}\par
+\noindent{\color{fangblue!35}\rule{\linewidth}{0.4pt}}\par\vspace{3pt}
+\noindent\cellt{4.05cm}{$AB\parallel DE$. Find \X.\\[3pt]\centering\bowtri{10}{\X}{8}{12}\par\ansline}\hfill\cellt{4.05cm}{$AB\parallel DE$. Find \X.\\[3pt]\centering\bowtri{4}{6}{\X}{9}\par\ansline}\hfill\cellt{4.05cm}{$DE\parallel BC$. Find \X.\\[3pt]\centering\nested{\X}{6}{}{}{8}{20}\par\ansline}\par
+\noindent{\color{fangblue!35}\rule{\linewidth}{0.4pt}}\par\vspace{3pt}
+\noindent\stepcounter{prob}\begin{minipage}[t][3.4cm][t]{0.42\linewidth}{\color{fangblue}\bfseries\theprob.}\ A 6 ft person casts a 4 ft shadow. At the same time, a tree casts an 18 ft shadow. How tall is the tree?\par\vspace{1.6cm}\ansline\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}\centering\shadowpic\end{minipage}\par
 
 %=====================================================
 \newpage
@@ -200,8 +192,8 @@ $\dfrac{AD}{AB}=\dfrac{DE}{BC} \Rightarrow \dfrac{2}{6}=\dfrac{3}{BC} \Rightarro
 16. & $\frac{AD}{AB}=\frac{AE}{AC}:\ \frac{3}{3+x}=\frac{5}{15}$ & $45=15+5x$ & $x=\mathbf{6}$\\
 17. & $\frac{AC}{EC}=\frac{AB}{ED}:\ \frac{8}{12}=\frac{10}{x}$ & $8x=120$ & $x=\mathbf{15}$\\
 18. & $\frac{AC}{EC}=\frac{AB}{ED}:\ \frac{x}{9}=\frac{4}{6}$ & $6x=36$ & $x=\mathbf{6}$\\
-19. & $\frac{6}{4}=\frac{x}{18}$ & $4x=108$ & $x=\mathbf{27}$ ft\\
-20. & $\frac{AD}{AB}=\frac{DE}{BC}:\ \frac{x}{x+6}=\frac{8}{20}$ & $20x=8x+48$ & $x=\mathbf{4}$
+19. & $\frac{AD}{AB}=\frac{DE}{BC}:\ \frac{x}{x+6}=\frac{8}{20}$ & $20x=8x+48$ & $x=\mathbf{4}$\\
+20. & $\frac{6}{4}=\frac{x}{18}$ & $4x=108$ & $x=\mathbf{27}$ ft
 \end{tabular}
 
 \end{document}

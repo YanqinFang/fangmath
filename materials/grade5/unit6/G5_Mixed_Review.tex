@@ -1,0 +1,291 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.8in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{array}
+
+\ifdefined\BW
+  \definecolor{fangblue}{HTML}{222222}\definecolor{fanglight}{HTML}{F2F2F2}\definecolor{fanggold}{HTML}{555555}
+  \colorlet{cubeA}{black!12}\colorlet{cubeB}{black!25}\colorlet{cubeC}{black!40}
+\else
+  \definecolor{fangblue}{HTML}{1F4E79}\definecolor{fanglight}{HTML}{EAF1F8}\definecolor{fanggold}{HTML}{C9A227}
+  \colorlet{cubeA}{red!25}\colorlet{cubeB}{red!35}\colorlet{cubeC}{red!45}
+\fi
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{fangblue}\textbf{Fang Math}}
+\rhead{\color{fangblue}Mixed Review: Cubes, Equations, Like Terms, Perimeter \& Area}
+\cfoot{\small\thepage}
+\lfoot{\footnotesize\color{gray}\copyright\ 2026 Yanqin Fang (FangMath)}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fangblue}\leaders\hrule height \headrulewidth\hfill}}
+
+\newtcolorbox{formula}[1]{enhanced,colback=fanglight,colframe=fangblue,fonttitle=\bfseries,
+  title={#1},arc=2mm,boxrule=0.8pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=6pt,after skip=8pt}
+\newcommand{\topic}[2]{\vspace{4pt}\noindent{\color{fangblue}\Large\bfseries Topic #1: #2}\par
+  \noindent{\color{fangblue}\rule{\linewidth}{0.8pt}}\par\vspace{2pt}}
+\newcommand{\badge}[1]{\tikz[baseline=-0.6ex]\node[fill=fanggold,text=white,rounded corners=2pt,inner sep=2pt,font=\scriptsize\bfseries]{#1};}
+\newcommand{\ans}{\par\vspace{2pt}\noindent\hfill Answer: \underline{\hspace{2.2cm}}}
+
+% ---------- small figures (not to scale) ----------
+\newcommand{\sq}[1]{\begin{tikzpicture}[scale=1.05]
+  \draw[thick,fill=fanglight] (0,0) rectangle (1.6,1.6);
+  \node[below,font=\small] at (0.8,0) {#1}; \node[left,font=\small] at (0,0.8) {#1};
+  \draw (0,0.18)--(0.18,0.18)--(0.18,0);
+  \end{tikzpicture}}
+\newcommand{\rect}[2]{\begin{tikzpicture}[scale=1.05]
+  \draw[thick,fill=fanglight] (0,0) rectangle (2.6,1.4);
+  \node[below,font=\small] at (1.3,0) {#1}; \node[left,font=\small] at (0,0.7) {#2};
+  \draw (0,0.18)--(0.18,0.18)--(0.18,0);
+  \end{tikzpicture}}
+\newcommand{\tri}[3]{\begin{tikzpicture}[scale=1.05]
+  \draw[thick,fill=fanglight] (0,0)--(2.6,0)--(0.9,1.7)--cycle;
+  \node[below,font=\small] at (1.3,0) {#1}; \node[left,font=\small] at (0.45,0.9) {#2}; \node[right,font=\small] at (1.75,0.9) {#3};
+  \end{tikzpicture}}
+\newcommand{\trih}[2]{\begin{tikzpicture}[scale=1.05]
+  \draw[thick,fill=fanglight] (0,0)--(2.6,0)--(0.9,1.7)--cycle;
+  \draw[dashed,thick,fangblue] (0.9,1.7)--(0.9,0); \draw (0.9,0.18)--(1.08,0.18)--(1.08,0);
+  \node[below,font=\small] at (1.3,0) {$b=#1$}; \node[right,font=\small,fangblue] at (0.92,0.45) {$h=#2$};
+  \end{tikzpicture}}
+
+\begin{document}
+
+\begin{center}
+{\color{fangblue}\LARGE\bfseries Mixed Review Worksheet}\\[4pt]
+{\large Painted Cubes $\cdot$ Two-Step Equations $\cdot$ Like Terms $\cdot$ Perimeter $\cdot$ Area}
+\end{center}
+\noindent Name: \underline{\hspace{6cm}} \hfill Date: \underline{\hspace{3.5cm}}
+\vspace{6pt}
+
+%=====================================================
+\topic{1}{Painted Cubes \badge{5 problems}}
+
+\begin{formula}{Formula: Unpainted Small Cubes}
+\begin{minipage}{0.62\linewidth}
+A big cube is painted on the outside, then cut into small cubes.\\[3pt]
+If the big cube is cut into $n \times n \times n = n^3$ small cubes, then
+\[ \text{Unpainted cubes} = (n-2)^3 \]
+\textbf{In easy words:} the paint only touches the outside layer. Peel off one layer from
+\emph{each} side, so every edge loses 2 cubes (one on each end). What is left inside is a
+smaller cube with $n-2$ cubes on each edge, and none of it has paint.\\[3pt]
+\textbf{Tip:} first find $n$ by asking ``what number times itself 3 times gives the total?''
+(For example, $64 = 4\times4\times4$, so $n=4$.)
+\end{minipage}\hfill
+\begin{minipage}{0.33\linewidth}\centering
+\begin{tikzpicture}[scale=0.5]
+  % 4x4x4 cube: front, top, right faces
+  \foreach \i in {0,...,3} \foreach \j in {0,...,3} {
+    \draw[fill=cubeB] (\i,\j) rectangle (\i+1,\j+1);
+    \draw[fill=cubeA] (\i+0.5*\j,4+0.5*\j) -- ++(1,0) -- ++(0.5,0.5) -- ++(-1,0) -- cycle;
+    \draw[fill=cubeC] (4+0.5*\i,\j+0.5*\i) -- ++(0.5,0.5) -- ++(0,1) -- ++(-0.5,-0.5) -- cycle;}
+  \node[below,font=\scriptsize] at (2,0) {$n=4$ \quad inside: $2\times2\times2=8$};
+\end{tikzpicture}
+\end{minipage}
+\end{formula}
+
+\noindent\textbf{Example.} 27 small cubes: $27=3^3$, so $n=3$. Unpainted $=(3-2)^3=1^3=1$ cube (the one in the very center).
+
+\begin{enumerate}[leftmargin=*,itemsep=6pt]
+\item A painted big cube is cut into \textbf{64} equal small cubes. How many small cubes have \textbf{no} paint? \ans
+\item A painted big cube is cut into \textbf{125} equal small cubes. How many small cubes have no paint? \ans
+\item A painted big cube is cut into \textbf{216} equal small cubes. How many small cubes have no paint? \ans
+\item A painted big cube is cut into \textbf{343} equal small cubes. How many small cubes have no paint? \ans
+\item A painted big cube is cut into \textbf{512} equal small cubes. How many small cubes have no paint? \ans
+\end{enumerate}
+
+%=====================================================
+\newpage
+\topic{2}{Two-Step Linear Equations \badge{5 problems}}
+
+\begin{formula}{Method: Undo in Reverse Order}
+For an equation like $ax + b = c$:
+\[ \textbf{Step 1: } ax = c - b \qquad\qquad \textbf{Step 2: } x = \frac{c-b}{a} \]
+\textbf{In easy words:} the equation is a balance. Whatever you do to one side, do to the other side.
+First undo the adding or subtracting (move the plain number away), then undo the multiplying or
+dividing (get $x$ by itself). Check by putting your answer back into the equation.
+\end{formula}
+
+\noindent\textbf{Example.} $3x+4=19 \;\Rightarrow\; 3x=19-4=15 \;\Rightarrow\; x=15\div3=5$. \quad Check: $3(5)+4=19$ \checkmark
+
+\begin{enumerate}[leftmargin=*,itemsep=16pt]
+\setcounter{enumi}{5}
+\item $2x+5=17$ \ans
+\item $3x-4=11$ \ans
+\item $5x+8=-7$ \ans
+\item $\dfrac{x}{4}-3=2$ \ans
+\item $-2x+9=1$ \ans
+\end{enumerate}
+
+%=====================================================
+\newpage
+\topic{3}{Combine Like Terms \badge{10 problems}}
+
+\begin{formula}{Rule: Like Terms}
+\textbf{Like terms} have the \emph{same variable} with the \emph{same power}: $3x$ and $5x$ are like terms; $3x$ and $3y$ are not; plain numbers are like terms with each other.
+\[ ax + bx = (a+b)x \]
+\textbf{In easy words:} only add or subtract things of the same kind, like counting apples with apples
+and bananas with bananas: $3$ apples $+ 5$ apples $= 8$ apples. Keep the letter the same and just add or
+subtract the numbers in front. Watch the sign ($+$ or $-$) in front of each term, because it goes with that term.
+\end{formula}
+
+\noindent\textbf{Example.} $4x+7+2x-3 = (4x+2x)+(7-3) = 6x+4$
+
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*,itemsep=30pt]
+\setcounter{enumi}{10}
+\item $3x+5x$
+\item $7y-2y$
+\item $4a+3+2a$
+\item $9m-4m+6$
+\item $2x+3y+5x+y$
+\item $6+3k-2+k$
+\item $8p-p+2p$
+\item $5x+2-3x+7$
+\item $4n+6-n-6$
+\item $3a+2b-a+4b-1$
+\end{enumerate}
+\end{multicols}
+
+%=====================================================
+\newpage
+\topic{4}{Perimeter \badge{15 problems}}
+
+\begin{formula}{Formulas: Perimeter}
+\textbf{Perimeter} is the distance \emph{all the way around} a shape. Imagine walking along every edge and
+adding up the steps.
+\renewcommand{\arraystretch}{1.5}
+\begin{center}
+\begin{tabular}{>{\bfseries}l l p{8.2cm}}
+Square & $P = 4s$ & All 4 sides are the same length $s$, so add $s$ four times.\\
+Rectangle & $P = 2l + 2w$ & Two long sides ($l$) and two short sides ($w$). Also $P=2(l+w)$.\\
+Triangle & $P = a + b + c$ & Just add the 3 sides.
+\end{tabular}
+\end{center}
+Perimeter is a length, so the unit is plain: cm, in, m, \dots
+\end{formula}
+
+\noindent\textbf{Square} (side length given, units in cm)\\[2pt]
+\setlength{\tabcolsep}{3pt}\begin{tabular}{*{5}{c}}
+\sq{7} & \sq{9} & \sq{11} & \sq{15} & \sq{20}\\
+21.\ $P=$\underline{\hspace{1.1cm}} & 22.\ $P=$\underline{\hspace{1.1cm}} & 23.\ $P=$\underline{\hspace{1.1cm}} & 24.\ $P=$\underline{\hspace{1.1cm}} & 25.\ $P=$\underline{\hspace{1.1cm}}
+\end{tabular}
+
+\vspace{26pt}
+\noindent\textbf{Rectangle} (length and width given, units in cm)\\[2pt]
+\setlength{\tabcolsep}{3pt}\begin{tabular}{*{5}{c}}
+\rect{8}{3} & \rect{10}{4} & \rect{12}{5} & \rect{7}{6} & \rect{15}{9}\\
+26.\ $P=$\underline{\hspace{1.1cm}} & 27.\ $P=$\underline{\hspace{1.1cm}} & 28.\ $P=$\underline{\hspace{1.1cm}} & 29.\ $P=$\underline{\hspace{1.1cm}} & 30.\ $P=$\underline{\hspace{1.1cm}}
+\end{tabular}
+
+\vspace{26pt}
+\noindent\textbf{Triangle} (three sides given, units in cm)\\[2pt]
+\setlength{\tabcolsep}{3pt}\begin{tabular}{*{5}{c}}
+\tri{5}{3}{4} & \tri{6}{6}{6} & \tri{9}{5}{7} & \tri{12}{8}{10} & \tri{4}{9}{9}\\
+31.\ $P=$\underline{\hspace{1.1cm}} & 32.\ $P=$\underline{\hspace{1.1cm}} & 33.\ $P=$\underline{\hspace{1.1cm}} & 34.\ $P=$\underline{\hspace{1.1cm}} & 35.\ $P=$\underline{\hspace{1.1cm}}
+\end{tabular}
+
+\vspace{14pt}{\footnotesize\color{gray} Figures are not drawn to scale.}
+
+%=====================================================
+\newpage
+\topic{5}{Area \badge{15 problems}}
+
+\begin{formula}{Formulas: Area}
+\textbf{Area} is how much flat space is \emph{inside} a shape, counted in little unit squares.
+\renewcommand{\arraystretch}{1.5}
+\begin{center}
+\begin{tabular}{>{\bfseries}l l p{8.4cm}}
+Square & $A = s \times s = s^2$ & Rows times columns: $s$ rows of $s$ unit squares.\\
+Rectangle & $A = l \times w$ & Length times width: $w$ rows with $l$ squares in each row.\\
+Triangle & $A = \tfrac12 \times b \times h$ & A triangle is half of a rectangle with the same base and height.
+\end{tabular}
+\end{center}
+The \textbf{height} $h$ of a triangle goes straight up from the base at a right angle (the dashed line), not along a slanted side.
+Area units are \emph{square} units: cm$^2$, in$^2$, m$^2$, \dots
+\end{formula}
+
+\noindent\textbf{Square} (side length given, units in cm)\\[2pt]
+\setlength{\tabcolsep}{3pt}\begin{tabular}{*{5}{c}}
+\sq{12} & \sq{15} & \sq{20} & \sq{11} & \sq{25}\\
+36.\ $A=$\underline{\hspace{1.1cm}} & 37.\ $A=$\underline{\hspace{1.1cm}} & 38.\ $A=$\underline{\hspace{1.1cm}} & 39.\ $A=$\underline{\hspace{1.1cm}} & 40.\ $A=$\underline{\hspace{1.1cm}}
+\end{tabular}
+
+\vspace{26pt}
+\noindent\textbf{Rectangle} (length and width given, units in cm)\\[2pt]
+\setlength{\tabcolsep}{3pt}\begin{tabular}{*{5}{c}}
+\rect{15}{12} & \rect{14}{10} & \rect{23}{11} & \rect{25}{16} & \rect{18}{12}\\
+41.\ $A=$\underline{\hspace{1.1cm}} & 42.\ $A=$\underline{\hspace{1.1cm}} & 43.\ $A=$\underline{\hspace{1.1cm}} & 44.\ $A=$\underline{\hspace{1.1cm}} & 45.\ $A=$\underline{\hspace{1.1cm}}
+\end{tabular}
+
+\vspace{26pt}
+\noindent\textbf{Triangle} (base $b$ and height $h$ given, units in cm)\\[2pt]
+\setlength{\tabcolsep}{3pt}\begin{tabular}{*{5}{c}}
+\trih{12}{10} & \trih{14}{16} & \trih{20}{13} & \trih{18}{25} & \trih{24}{15}\\
+46.\ $A=$\underline{\hspace{1.1cm}} & 47.\ $A=$\underline{\hspace{1.1cm}} & 48.\ $A=$\underline{\hspace{1.1cm}} & 49.\ $A=$\underline{\hspace{1.1cm}} & 50.\ $A=$\underline{\hspace{1.1cm}}
+\end{tabular}
+
+\vspace{14pt}{\footnotesize\color{gray} Figures are not drawn to scale.}
+
+%=====================================================
+\newpage
+\begin{center}{\color{fangblue}\LARGE\bfseries Answer Key}\end{center}
+\renewcommand{\arraystretch}{1.35}
+
+\noindent{\color{fangblue}\bfseries Topic 1: Painted Cubes}\\[2pt]
+\begin{tabular}{l l l l}
+1. & $64=4^3$ & $(4-2)^3=2^3$ & $=\mathbf{8}$\\
+2. & $125=5^3$ & $(5-2)^3=3^3$ & $=\mathbf{27}$\\
+3. & $216=6^3$ & $(6-2)^3=4^3$ & $=\mathbf{64}$\\
+4. & $343=7^3$ & $(7-2)^3=5^3$ & $=\mathbf{125}$\\
+5. & $512=8^3$ & $(8-2)^3=6^3$ & $=\mathbf{216}$
+\end{tabular}
+
+\vspace{8pt}
+\noindent{\color{fangblue}\bfseries Topic 2: Two-Step Equations}\\[2pt]
+\begin{tabular}{l l l}
+6. & $2x=12$ & $x=\mathbf{6}$\\
+7. & $3x=15$ & $x=\mathbf{5}$\\
+8. & $5x=-15$ & $x=\mathbf{-3}$\\
+9. & $\frac{x}{4}=5$ & $x=\mathbf{20}$\\
+10. & $-2x=-8$ & $x=\mathbf{4}$
+\end{tabular}
+
+\vspace{8pt}
+\noindent{\color{fangblue}\bfseries Topic 3: Combine Like Terms}\\[2pt]
+\begin{tabular}{l l @{\hspace{1.5cm}} l l}
+11. & $8x$ & 16. & $4k+4$\\
+12. & $5y$ & 17. & $9p$\\
+13. & $6a+3$ & 18. & $2x+9$\\
+14. & $5m+6$ & 19. & $3n$\\
+15. & $7x+4y$ & 20. & $2a+6b-1$
+\end{tabular}
+
+\vspace{8pt}
+\noindent{\color{fangblue}\bfseries Topic 4: Perimeter} (cm)\\[2pt]
+\begin{tabular}{l l @{\hspace{1cm}} l l @{\hspace{1cm}} l l}
+21. & $4(7)=28$ & 26. & $2(8)+2(3)=22$ & 31. & $3+4+5=12$\\
+22. & $4(9)=36$ & 27. & $2(10)+2(4)=28$ & 32. & $6+6+6=18$\\
+23. & $4(11)=44$ & 28. & $2(12)+2(5)=34$ & 33. & $5+7+9=21$\\
+24. & $4(15)=60$ & 29. & $2(7)+2(6)=26$ & 34. & $8+10+12=30$\\
+25. & $4(20)=80$ & 30. & $2(15)+2(9)=48$ & 35. & $9+9+4=22$
+\end{tabular}
+
+\vspace{8pt}
+\noindent{\color{fangblue}\bfseries Topic 5: Area} (cm$^2$)\\[2pt]
+\begin{tabular}{l l @{\hspace{0.8cm}} l l @{\hspace{0.8cm}} l l}
+36. & $12^2=144$ & 41. & $15\times12=180$ & 46. & $\frac12(12)(10)=60$\\
+37. & $15^2=225$ & 42. & $14\times10=140$ & 47. & $\frac12(14)(16)=112$\\
+38. & $20^2=400$ & 43. & $23\times11=253$ & 48. & $\frac12(20)(13)=130$\\
+39. & $11^2=121$ & 44. & $25\times16=400$ & 49. & $\frac12(18)(25)=225$\\
+40. & $25^2=625$ & 45. & $18\times12=216$ & 50. & $\frac12(24)(15)=180$
+\end{tabular}
+
+\end{document}

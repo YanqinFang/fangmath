@@ -260,7 +260,23 @@ const COURSES = [
         { t: "Adding & subtracting unlike fractions, multiplying fractions, dividing unit fractions · Grade 5", href: "practice/numbers.html?level=g5f", ic: "🍕", tag: "Printable" } ] },
       { title: "5. Measurement, Data & Volume", cal: { id: "grade5", weeks: [21, 26] }, lessons: [], tools: [
         { t: "Volume with cubes and V = l × w × h, two-box solids, converting units · Grade 5", href: "practice/numbers.html?level=g5v", ic: "🧊", tag: "Printable" } ] },
-      { title: "6. Expressions, Patterns & Geometry", cal: { id: "grade5", weeks: [27, 31] }, lessons: [], tools: [
+      { title: "6. Expressions, Patterns & Geometry", cal: { id: "grade5", weeks: [27, 31] }, lessons: [
+        { title: "Mixed Review: Painted Cubes, Equations, Like Terms, Perimeter & Area", grade: "5",
+          worksheet: "materials/grade5/unit6/G5_Mixed_Review_Worksheet.pdf", bw: true,
+          answers: "materials/grade5/unit6/G5_Mixed_Review_Key.pdf",
+          summary: "50 problems in 5 topics: unpainted cubes inside a painted cube, two-step equations, combining like terms, perimeter and area of squares, rectangles and triangles. Each topic starts with the formula explained in easy words and a worked example. Answer key included.",
+          example: { q: "A painted big cube is cut into $64$ equal small cubes. How many small cubes have no paint?",
+            steps: ["Find $n$: $64 = 4 \\times 4 \\times 4$, so $n = 4$ cubes on each edge.", "Peel off the painted outside layer: each edge loses $2$ cubes, leaving $4 - 2 = 2$.", "Unpainted cubes $= (n-2)^3 = 2^3 = 8$."],
+            simpler: "A $3 \\times 3 \\times 3$ cube: only the one cube in the very center has no paint, and $(3-2)^3 = 1$." },
+          quiz: [
+            { q: "A painted cube is cut into $125$ small cubes. How many have no paint?", answer: "27", simpler: "$125 = 5^3$, so $(5-2)^3 = 3^3$." },
+            { q: "Solve $2x + 5 = 17$. $x = ?$", answer: "6", simpler: "Subtract $5$: $2x = 12$. Then divide by $2$." },
+            { q: "Simplify $5x + 2 - 3x + 7$.", choices: ["$2x + 9$", "$8x + 9$", "$2x + 5$", "$11x$"], answer: 0, simpler: "$x$-terms: $5x - 3x$. Numbers: $2 + 7$." },
+            { q: "Find the perimeter of a rectangle $12$ cm by $5$ cm (in cm).", answer: "34", simpler: "$2 \\times 12 + 2 \\times 5$." },
+            { q: "Find the area of a triangle with base $20$ cm and height $13$ cm (in cm$^2$).", answer: "130", simpler: "Half of $20 \\times 13 = 260$." },
+            { q: "A square has sides of $15$ cm. What is its area?", choices: ["$60$ cm$^2$", "$225$ cm$^2$", "$30$ cm$^2$", "$150$ cm$^2$"], answer: 1, simpler: "$15 \\times 15$." }
+          ] }
+      ], tools: [
         { t: "Coordinate plane, order of operations, writing expressions, two-rule patterns · Grade 5", href: "practice/numbers.html?level=g5g", ic: "📍", tag: "Printable" } ] },
     ],
   },

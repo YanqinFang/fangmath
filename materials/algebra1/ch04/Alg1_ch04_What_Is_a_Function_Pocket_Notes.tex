@@ -1,0 +1,145 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,landscape,margin=0.4in,top=0.45in,bottom=0.4in]{geometry}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.3in}
+\setlength{\columnseprule}{0.4pt}
+\newtcolorbox{bx}[1][]{colback=white,colframe=black,boxrule=0.6pt,arc=1.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fonttitle=\bfseries\small,coltitle=white,colbacktitle=black,#1}
+\newcommand{\hd}[1]{\par\medskip{\large\textbf{#1}}\par\smallskip}
+\newcommand{\yes}{\textbf{\checkmark\ function}}
+\newcommand{\no}{\textbf{$\times$ not a function}}
+\begin{document}
+\normalsize
+\begin{center}
+{\LARGE\textbf{Functions}}\quad{\normalsize — Pocket Notes \;|\; FangMath Algebra 1, Ch.\,4}
+\end{center}
+\vspace{-4pt}
+\begin{multicols}{3}
+
+\hd{1. A function from a story}
+Let $x$ = number of \textbf{hamburgers}. \\
+Let $y$ = \textbf{cost} (\$5 each).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c|c|c|c}
+$x$ & 0 & 1 & 2 & 3\\ \hline
+$y$ & \$0 & \$5 & \$10 & \$15
+\end{tabular}
+\end{center}
+
+\begin{bx}
+\centering $y=5\cdot x$\\[2pt]
+$5$ = \textbf{price} = \textbf{rate} = \textbf{rate of change} = \textbf{slope}
+\end{bx}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=5.6cm,axis lines=middle,xmin=-0.5,xmax=3.9,ymin=-2,ymax=19,
+  xtick={1,2,3},ytick={5,10,15},xlabel={$x$},ylabel={$y$},grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\scriptsize}]
+\addplot[black,thick,domain=0:3.5,-{Stealth}] {5*x} node[pos=0.8,left,font=\scriptsize] {$y=5x$};
+\addplot[only marks,mark=*,black,mark size=1.6pt] coordinates {(0,0)(1,5)(2,10)(3,15)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Straight line $\Rightarrow$ \textbf{linear function}.\\
+A \textbf{relation} pairs $x$ with $y$.
+
+\begin{bx}[title={Review}]
+$|x|<-1$: \textbf{no solution}, because an absolute value is never negative.
+\end{bx}
+
+\columnbreak
+\hd{2. To be a function}
+\begin{bx}
+Each input $x$ has \textbf{exactly one} output $y$.
+\end{bx}
+
+\textbf{\textcircled{1} In a table}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c|c|c}
+$x$ & 1 & 2 & 3\\ \hline
+$y$ & 4 & 5 & 4
+\end{tabular}\; \yes\\[5pt]
+\begin{tabular}{c|c|c|c}
+$x$ & 1 & 1 & 3\\ \hline
+$y$ & 2 & 3 & 4
+\end{tabular}\; \no
+\end{center}
+\textit{Same $y$ twice: OK. \;Same $x$ with two $y$'s: no.}
+
+\medskip
+\textbf{\textcircled{2} In ordered pairs}
+\[(1,2)\text{ and }(1,3)\;\Rightarrow\;x=1\text{ has 2 outputs}\]
+\centerline{\no}
+
+\medskip
+\textbf{\textcircled{3} On a graph: vertical line test}
+\begin{bx}
+A vertical line hits the graph \textbf{more than once} $\Rightarrow$ \textbf{not} a function.
+\end{bx}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=4.4cm,height=4.4cm,axis lines=middle,xmin=-3,xmax=3.2,ymin=-1.5,ymax=6,
+  ticks=none,title={\scriptsize\yes},title style={yshift=-4pt}]
+\addplot[black,thick,domain=-3:2.9,samples=50] {0.5*exp(0.8*x)};
+\addplot[black,dashed] coordinates {(1.5,-1.5)(1.5,6)};
+\addplot[only marks,mark=*,black,mark size=1.5pt] coordinates {(1.5,{0.5*exp(1.2)})};
+\end{axis}
+\end{tikzpicture}%
+\begin{tikzpicture}
+\begin{axis}[width=4.4cm,height=4.4cm,axis lines=middle,xmin=-1,xmax=4.5,ymin=-3,ymax=3,
+  ticks=none,title={\scriptsize\no},title style={yshift=-4pt}]
+\addplot[black,thick,domain=-2.8:2.8,samples=50] ({0.5+0.45*x^2},{x});
+\addplot[black,dashed] coordinates {(2,-3)(2,3)};
+\addplot[only marks,mark=*,black,mark size=1.5pt] coordinates {(2,{sqrt(1.5/0.45)}) (2,{-sqrt(1.5/0.45)})};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\columnbreak
+\textbf{\textcircled{4} From an equation}\\
+Ask: one $x$ $\to$ two $y$'s?
+
+\begin{center}
+\renewcommand{\arraystretch}{1.75}
+\begin{tabular}{>{$}l<{$} l}
+y=x^2+x & \yes\\
+y=\sqrt{x} & \yes\\
+y=\dfrac1x & \yes\\
+y=|x| & \yes\\ \hline
+y=\pm\sqrt{x} & \no\\
+y=\pm x & \no
+\end{tabular}
+\end{center}
+
+\textbf{Why?}\\
+$y=\pm\sqrt x$: \;$x=4\to y=2$ \emph{and} $y=-2$.\\
+$y=\pm x$: \;$x=3\to y=3$ \emph{and} $y=-3$.\\
+$y=|x|$: \;$x=-2\to y=2$ only.\\
+$\sqrt{\phantom{x}}$ means the \textbf{positive} root only.
+
+\begin{bx}[title={Watch the $\pm$ sign}]
+$\pm$ gives \textbf{two} outputs for one input, so it is \textbf{not} a function.
+\end{bx}
+
+\begin{bx}[title={Quick check}]
+\textbf{Table / pairs:} look for a repeated $x$.\\
+\textbf{Graph:} vertical line test.\\
+\textbf{Equation:} look for $\pm$ (or $y^2$).
+\end{bx}
+
+\vfill
+{\scriptsize \textcopyright\ 2026 Yanqin Fang (FangMath)}
+\end{multicols}
+\end{document}

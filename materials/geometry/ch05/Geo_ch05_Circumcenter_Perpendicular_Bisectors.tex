@@ -65,6 +65,103 @@
 \end{center}
 
 % =====================================================================
+\sect{Big Picture: How Lines Meet}
+
+Let's start with a simpler question: \emph{when lines are drawn in the same plane, where can they meet?}
+
+\textbf{Two lines.} There are only three possibilities.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+ \begin{scope}
+  \draw[FangBlue,thick] (-1.3,-1)--(1.3,1); \draw[FangRed,thick] (-1.3,0.8)--(1.3,-0.8);
+  \fill (0,0) circle (2.4pt);
+  \node[below,font=\small,align=center] at (0,-1.3) {\textbf{Intersecting}\\one point};
+ \end{scope}
+ \begin{scope}[xshift=5cm]
+  \draw[FangBlue,thick] (-1.3,-0.9)--(1.3,0.5); \draw[FangRed,thick] (-1.3,-0.3)--(1.3,1.1);
+  \node[below,font=\small,align=center] at (0,-1.3) {\textbf{Parallel}\\no point};
+ \end{scope}
+ \begin{scope}[xshift=10cm]
+  \draw[FangBlue,line width=3pt,opacity=0.35] (-1.3,-0.8)--(1.3,0.8); \draw[FangRed,thick,dashed] (-1.3,-0.8)--(1.3,0.8);
+  \node[below,font=\small,align=center] at (0,-1.3) {\textbf{Same line}\\every point};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+& \textbf{Picture} & \textbf{Algebra} (solve the two equations together)\\
+\midrule
+Intersecting & different slopes & exactly \textbf{one} solution $(x,y)$\\
+Parallel & same slope, different $y$-intercept & \textbf{no} solution (e.g.\ $0=5$)\\
+Same line & same slope, same $y$-intercept & \textbf{infinitely many} solutions (e.g.\ $0=0$)\\
+\bottomrule
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Three lines} (all different). Count the meeting points: there are four possible pictures.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \begin{scope}
+  \foreach \c/\k in {FangBlue/0,FangRed/0.6,FangGreen/1.2} {\draw[\c,thick] (-1.3,-1+\k)--(1.3,-0.2+\k);}
+  \node[below,font=\small,align=center] at (0,-1.4) {\textbf{All parallel}\\0 points};
+ \end{scope}
+ \begin{scope}[xshift=4.3cm]
+  \draw[FangBlue,thick] (-1.3,-0.6)--(1.3,-0.6); \draw[FangRed,thick] (-1.3,0.6)--(1.3,0.6);
+  \draw[FangGreen,thick] (-0.6,-1.1)--(0.6,1.1);
+  \fill (-0.327,-0.6) circle (2.2pt); \fill (0.327,0.6) circle (2.2pt);
+  \node[below,font=\small,align=center] at (0,-1.4) {\textbf{Two parallel}\\2 points};
+ \end{scope}
+ \begin{scope}[xshift=8.6cm]
+  \coordinate (T1) at (-0.75,-0.6); \coordinate (T2) at (0.85,-0.6); \coordinate (T3) at (0.1,0.75);
+  \draw[FangBlue,thick] ($(T1)!-0.35!(T2)$)--($(T1)!1.35!(T2)$);
+  \draw[FangRed,thick] ($(T1)!-0.3!(T3)$)--($(T1)!1.3!(T3)$);
+  \draw[FangGreen,thick] ($(T2)!-0.3!(T3)$)--($(T2)!1.3!(T3)$);
+  \foreach \t in {T1,T2,T3} {\fill (\t) circle (2.2pt);}
+  \node[below,font=\small,align=center] at (0,-1.4) {\textbf{A triangle}\\3 points};
+ \end{scope}
+ \begin{scope}[xshift=12.9cm]
+  \draw[FangBlue,thick] (-1.3,-1)--(1.3,1); \draw[FangRed,thick] (-1.3,0.8)--(1.3,-0.8);
+  \draw[FangGreen,thick] (-0.35,-1.1)--(0.35,1.1);
+  \fill[FangRed] (0,0) circle (3pt);
+  \node[below,font=\small,align=center] at (0,-1.4) {\textbf{Concurrent}\\1 point};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}{Concurrent lines}
+Three (or more) lines are \textbf{concurrent} if they all pass through \textbf{one point}.
+For three lines picked at random, this almost never happens: usually you get a \textbf{triangle} (3 points).
+So when three special lines of a triangle \emph{always} meet at one point, that is a real theorem, and it needs a proof.
+\end{keybox}
+
+\textbf{How to test three lines for concurrency.}
+(1) Solve two of the equations to get their meeting point. (2) Put that point into the third equation.
+If it works, the lines are concurrent; if not, they form a triangle.
+
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Example 1.} $y=x$,\; $y=-x+4$,\; $y=2x-2$.\\
+First two: $x=-x+4\Rightarrow x=2$, so $(2,2)$.\\
+Third: $2(2)-2=2$ \checkmark\; \textbf{Concurrent} at $(2,2)$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Example 2.} $y=x$,\; $y=-x+4$,\; $y=2x-1$.\\
+First two meet at $(2,2)$ again.\\
+Third: $2(2)-1=3\neq2$.\\ \textbf{Not concurrent}: they form a triangle.
+\end{minipage}
+
+\begin{tipbox}
+\textbf{A shortcut we will use.} If the third equation is the \emph{sum} (or any combination) of the first two,
+then any point that makes the first two true also makes the third true. So the three lines are concurrent.
+In Example 1, write the lines as $x-y=0$, \;$x+y=4$, \;$2x-y=2$. Then
+$\tfrac32(x-y)+\tfrac12(x+y)=2x-y$ and $\tfrac32(0)+\tfrac12(4)=2$. \checkmark\;
+This is exactly the idea of the general proof below.
+\end{tipbox}
+
+% =====================================================================
 \sect{Key Ideas}
 
 \begin{keybox}{Remember}
@@ -153,103 +250,6 @@ PB^2=(5-1)^2+\left(4-\tfrac72\right)^2=\tfrac{65}{4},\quad
 PC^2=(3-1)^2+\left(\tfrac72\right)^2=\tfrac{65}{4}
 \]
 $PA=PB=PC=\dfrac{\sqrt{65}}{2}\approx 4.03$: the circle centered at $P$ passes through $A$, $B$ and $C$.
-
-% =====================================================================
-\sect{Big Picture: How Lines Meet}
-
-Before the proof, let's ask a simpler question: \emph{when lines are drawn in the same plane, where can they meet?}
-
-\textbf{Two lines.} There are only three possibilities.
-
-\begin{center}
-\begin{tikzpicture}[scale=0.75]
- \begin{scope}
-  \draw[FangBlue,thick] (-1.3,-1)--(1.3,1); \draw[FangRed,thick] (-1.3,0.8)--(1.3,-0.8);
-  \fill (0,0) circle (2.4pt);
-  \node[below,font=\small,align=center] at (0,-1.3) {\textbf{Intersecting}\\one point};
- \end{scope}
- \begin{scope}[xshift=5cm]
-  \draw[FangBlue,thick] (-1.3,-0.9)--(1.3,0.5); \draw[FangRed,thick] (-1.3,-0.3)--(1.3,1.1);
-  \node[below,font=\small,align=center] at (0,-1.3) {\textbf{Parallel}\\no point};
- \end{scope}
- \begin{scope}[xshift=10cm]
-  \draw[FangBlue,line width=3pt,opacity=0.35] (-1.3,-0.8)--(1.3,0.8); \draw[FangRed,thick,dashed] (-1.3,-0.8)--(1.3,0.8);
-  \node[below,font=\small,align=center] at (0,-1.3) {\textbf{Same line}\\every point};
- \end{scope}
-\end{tikzpicture}
-\end{center}
-
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{@{}l X X@{}}
-\toprule
-& \textbf{Picture} & \textbf{Algebra} (solve the two equations together)\\
-\midrule
-Intersecting & different slopes & exactly \textbf{one} solution $(x,y)$\\
-Parallel & same slope, different $y$-intercept & \textbf{no} solution (e.g.\ $0=5$)\\
-Same line & same slope, same $y$-intercept & \textbf{infinitely many} solutions (e.g.\ $0=0$)\\
-\bottomrule
-\end{tabularx}
-
-\vspace{6pt}
-\textbf{Three lines} (all different). Count the meeting points: there are four possible pictures.
-
-\begin{center}
-\begin{tikzpicture}[scale=0.7]
- \begin{scope}
-  \foreach \c/\k in {FangBlue/0,FangRed/0.6,FangGreen/1.2} {\draw[\c,thick] (-1.3,-1+\k)--(1.3,-0.2+\k);}
-  \node[below,font=\small,align=center] at (0,-1.4) {\textbf{All parallel}\\0 points};
- \end{scope}
- \begin{scope}[xshift=4.3cm]
-  \draw[FangBlue,thick] (-1.3,-0.6)--(1.3,-0.6); \draw[FangRed,thick] (-1.3,0.6)--(1.3,0.6);
-  \draw[FangGreen,thick] (-0.6,-1.1)--(0.6,1.1);
-  \fill (-0.327,-0.6) circle (2.2pt); \fill (0.327,0.6) circle (2.2pt);
-  \node[below,font=\small,align=center] at (0,-1.4) {\textbf{Two parallel}\\2 points};
- \end{scope}
- \begin{scope}[xshift=8.6cm]
-  \coordinate (T1) at (-0.75,-0.6); \coordinate (T2) at (0.85,-0.6); \coordinate (T3) at (0.1,0.75);
-  \draw[FangBlue,thick] ($(T1)!-0.35!(T2)$)--($(T1)!1.35!(T2)$);
-  \draw[FangRed,thick] ($(T1)!-0.3!(T3)$)--($(T1)!1.3!(T3)$);
-  \draw[FangGreen,thick] ($(T2)!-0.3!(T3)$)--($(T2)!1.3!(T3)$);
-  \foreach \t in {T1,T2,T3} {\fill (\t) circle (2.2pt);}
-  \node[below,font=\small,align=center] at (0,-1.4) {\textbf{A triangle}\\3 points};
- \end{scope}
- \begin{scope}[xshift=12.9cm]
-  \draw[FangBlue,thick] (-1.3,-1)--(1.3,1); \draw[FangRed,thick] (-1.3,0.8)--(1.3,-0.8);
-  \draw[FangGreen,thick] (-0.35,-1.1)--(0.35,1.1);
-  \fill[FangRed] (0,0) circle (3pt);
-  \node[below,font=\small,align=center] at (0,-1.4) {\textbf{Concurrent}\\1 point};
- \end{scope}
-\end{tikzpicture}
-\end{center}
-
-\begin{keybox}{Concurrent lines}
-Three (or more) lines are \textbf{concurrent} if they all pass through \textbf{one point}.
-For three lines picked at random, this almost never happens: usually you get a \textbf{triangle} (3 points).
-So when three special lines of a triangle \emph{always} meet at one point, that is a real theorem, and it needs a proof.
-\end{keybox}
-
-\textbf{How to test three lines for concurrency.}
-(1) Solve two of the equations to get their meeting point. (2) Put that point into the third equation.
-If it works, the lines are concurrent; if not, they form a triangle.
-
-\begin{minipage}[t]{0.48\linewidth}
-\textbf{Example 1.} $y=x$,\; $y=-x+4$,\; $y=2x-2$.\\
-First two: $x=-x+4\Rightarrow x=2$, so $(2,2)$.\\
-Third: $2(2)-2=2$ \checkmark\; \textbf{Concurrent} at $(2,2)$.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-\textbf{Example 2.} $y=x$,\; $y=-x+4$,\; $y=2x-1$.\\
-First two meet at $(2,2)$ again.\\
-Third: $2(2)-1=3\neq2$. \textbf{Not concurrent}: a triangle.
-\end{minipage}
-
-\begin{tipbox}
-\textbf{A shortcut we will use.} If the third equation is the \emph{sum} (or any combination) of the first two,
-then any point that makes the first two true also makes the third true. So the three lines are concurrent.
-In Example 1, write the lines as $x-y=0$, \;$x+y=4$, \;$2x-y=2$. Then
-$\tfrac32(x-y)+\tfrac12(x+y)=2x-y$ and $\tfrac32(0)+\tfrac12(4)=2$. \checkmark\;
-This is exactly the idea of the general proof below.
-\end{tipbox}
 
 % =====================================================================
 \sect{Coordinate Proof: The Perpendicular Bisectors Are Concurrent}

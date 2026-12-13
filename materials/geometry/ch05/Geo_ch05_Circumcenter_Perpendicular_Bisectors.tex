@@ -61,7 +61,7 @@
 
 \begin{center}
 {\LARGE\bfseries\color{FangBlue} Perpendicular Bisectors \& the Circumcenter}\\[3pt]
-{\large Notes: Coordinate Method and Coordinate Proof}
+{\large Notes: Coordinate Method, Coordinate Proof \& General Proof}
 \end{center}
 
 % =====================================================================
@@ -224,6 +224,65 @@ using side $\overline{BC}$ or side $\overline{AB}$ gives the same answer.\\[2pt]
 \textbf{Check with the example:} $a=-1,\ b=5,\ c=3,\ d=4$ gives
 $P\left(1,\ \frac{16+(6)(2)}{8}\right)=\left(1,\tfrac72\right)$. \checkmark
 \end{tipbox}
+
+% =====================================================================
+\sect{General Proof: Any Triangle, Anywhere}
+
+The proof above put one side on the $x$-axis. Now let the triangle be \emph{anywhere}:
+\[
+A(x_A,\,y_A),\qquad B(x_B,\,y_B),\qquad C(x_C,\,y_C)\qquad(\text{not on one line}).
+\]
+\textbf{Idea.} Do not use slopes (a vertical side would have no slope). Use distance instead:
+a point $P(x,y)$ is on the perpendicular bisector of $\overline{AB}$ exactly when $PA=PB$, that is, $PA^2=PB^2$.
+
+\textbf{Step 1. Write each bisector as an equation.}
+\[
+(x-x_A)^2+(y-y_A)^2=(x-x_B)^2+(y-y_B)^2 .
+\]
+Expand. The $x^2$ and $y^2$ cancel, and we get a \textbf{linear} equation. To make it short, write
+$s_A=x_A^2+y_A^2$, \; $s_B=x_B^2+y_B^2$, \; $s_C=x_C^2+y_C^2$:
+\[
+\begin{array}{lrcl}
+\overline{AB}: & 2(x_B-x_A)\,x+2(y_B-y_A)\,y &=& s_B-s_A \qquad (1)\\[4pt]
+\overline{BC}: & 2(x_C-x_B)\,x+2(y_C-y_B)\,y &=& s_C-s_B \qquad (2)\\[4pt]
+\overline{AC}: & 2(x_C-x_A)\,x+2(y_C-y_A)\,y &=& s_C-s_A \qquad (3)
+\end{array}
+\]
+
+\textbf{Step 2. Two bisectors meet.} Lines (1) and (2) are perpendicular to $\overline{AB}$ and $\overline{BC}$.
+If they were parallel, then $\overline{AB}\parallel\overline{BC}$, so $A$, $B$, $C$ would be on one line, which is not a triangle.
+So (1) and (2) meet at exactly one point $P$.
+
+\textbf{Step 3. Add (1) and (2).}
+\[
+2(x_C-x_A)\,x+2(y_C-y_A)\,y = s_C-s_A ,
+\]
+which is exactly equation (3)! The point $P$ makes (1) and (2) true, so it makes their sum (3) true.
+So $P$ is also on the perpendicular bisector of $\overline{AC}$. \hfill$\blacksquare$
+
+\begin{tipbox}
+\textbf{In words:} $PA=PB$ and $PB=PC$ \;$\Longrightarrow$\; $PA=PC$. Being equally far from $A$ and $B$, and from $B$ and $C$,
+forces $P$ to be equally far from $A$ and $C$. The algebra above is this sentence written with coordinates.
+\end{tipbox}
+
+\textbf{Bonus: a formula for the circumcenter.} Solving (1) and (2) gives
+\[
+x_P=\frac{s_A(y_B-y_C)+s_B(y_C-y_A)+s_C(y_A-y_B)}{D},\qquad
+y_P=\frac{s_A(x_C-x_B)+s_B(x_A-x_C)+s_C(x_B-x_A)}{D},
+\]
+\[
+\text{where }\; D=2\big[x_A(y_B-y_C)+x_B(y_C-y_A)+x_C(y_A-y_B)\big]\neq 0 .
+\]
+($D=0$ exactly when $A$, $B$, $C$ are on one line.)
+
+\textbf{Check with the example} $A(-1,0)$, $B(5,4)$, $C(3,0)$: \; $s_A=1$, $s_B=41$, $s_C=9$,
+\[
+D=2[(-1)(4)+5(0)+3(-4)]=-32,\qquad
+x_P=\frac{1(4)+41(0)+9(-4)}{-32}=\frac{-32}{-32}=1,
+\]
+\[
+y_P=\frac{1(3-5)+41(-1-3)+9(5+1)}{-32}=\frac{-112}{-32}=\frac72 . \;\checkmark
+\]
 
 % =====================================================================
 \sect{Try It}

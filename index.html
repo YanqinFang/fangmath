@@ -200,7 +200,7 @@
   .lesson-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
   @media (max-width:860px){.lesson-grid{grid-template-columns:minmax(0,1fr)}}
   .video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#101a2d;display:grid;place-items:center;color:#c9d2e3;text-align:center}
-  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
   .res-list{display:flex;flex-direction:column;gap:10px}
   .res{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;background:#fff}
   .res:hover{border-color:var(--teal)}
@@ -955,7 +955,9 @@ function pageLesson(v, cid, ui, li, mode){
       nextBtn.textContent = shown >= ex.steps.length ? "All steps shown" : "Show next step"; nextBtn.disabled = shown >= ex.steps.length; };
     main = h("div", {},
       l.video ? h("div", { class:"video" },
-          h("iframe", { src:"https://www.youtube-nocookie.com/embed/" + encodeURIComponent(l.video), title:l.title, allow:"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture", allowfullscreen:true, loading:"lazy" })
+          /\.mp4$/i.test(l.video)
+            ? h("video", { src:l.video, controls:true, preload:"metadata", playsinline:true, title:l.title })
+            : h("iframe", { src:"https://www.youtube-nocookie.com/embed/" + encodeURIComponent(l.video), title:l.title, allow:"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture", allowfullscreen:true, loading:"lazy" })
         ) : null,
       ex ? h("div", { class:"card", style:l.video ? "margin-top:18px" : "" },
         h("span", { class:"tag", style:"background:var(--green-soft);color:var(--green)" }, "Watch me"),

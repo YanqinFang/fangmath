@@ -528,7 +528,9 @@ const COURSES = [
       { title: "2. Reasoning & Proof", app: "practice/geometry.html?chapter=g2", appTopics: 5, lessons: [] },
       { title: "3. Parallel & Perpendicular Lines", app: "practice/geometry.html?chapter=g3", appTopics: 5, lessons: [] },
       { title: "4. Congruent Triangles", app: "practice/geometry.html?chapter=g4", appTopics: 5, lessons: [] },
-      { title: "5. Relationships Within Triangles", app: "practice/geometry.html?chapter=g5", appTopics: 5, lessons: [] },
+      { title: "5. Relationships Within Triangles", app: "practice/geometry.html?chapter=g5", appTopics: 5, lessons: [
+        { title: "Notes · Perpendicular Bisectors & the Circumcenter", notes: "materials/geometry/ch05/Geo_ch05_Circumcenter_Perpendicular_Bisectors.pdf", bw: true, summary: "Find the circumcenter of a triangle on the coordinate plane: midpoints, the perpendicular bisector of each side (slopes that multiply to $-1$), where two bisectors meet, and a check with the third bisector and with $PA = PB = PC$. Then a coordinate proof with $A(a,0)$, $B(b,d)$, $C(c,0)$ that the three perpendicular bisectors always meet at one point, and three practice problems with answers." }
+      ] },
       { title: "6. Polygons & Quadrilaterals", app: "practice/geometry.html?chapter=g6", appTopics: 5, lessons: [] },
       { title: "7. Similarity", app: "practice/geometry.html?chapter=g7", appTopics: 5, lessons: [
         { title: "Practice · Getting Ready for Similarity", worksheet: "materials/geometry/ch07/Geo_ch07_Getting_Ready_for_Similarity.pdf", answers: "materials/geometry/ch07/Geo_ch07_Getting_Ready_for_Similarity_Key.pdf", summary: "Similar rectangles and similar triangles: same shape, different size. Find the scale factor, decide whether two figures are similar, and find a missing side two ways (scale factor or proportion). A worked example before each part. Separate answer key." }

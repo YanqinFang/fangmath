@@ -1,0 +1,245 @@
+% =====================================================================
+%  Perpendicular Bisectors & the Circumcenter -- notes
+%  Worked example (coordinates) + coordinate proof of concurrency.
+%  Fang Math house style. Self-contained; compile with pdflatex (twice).
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.8in,headheight=15pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{array,booktabs,tabularx}
+\usepackage{multicol}
+
+\definecolor{FangBlue}{HTML}{1F4E79}
+\definecolor{FangLight}{HTML}{E8EEF5}
+\definecolor{FangGold}{HTML}{C9932B}
+\definecolor{FangGreen}{HTML}{2E7D4F}
+\definecolor{FangRed}{HTML}{B03A2E}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{FangBlue}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{FangBlue}\textbf{Fang Math}\quad Relationships Within Triangles}
+\fancyhead[R]{\small\color{FangBlue}Perpendicular Bisectors \& the Circumcenter}
+\fancyfoot[L]{\footnotesize\color{gray}\copyright\ 2026 Yanqin Fang (FangMath)}
+\fancyfoot[R]{\footnotesize\color{gray}\thepage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---- boxes ----
+\newtcolorbox{keybox}[1]{enhanced,colback=FangLight,colframe=FangBlue,
+  fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt,left=6pt,right=6pt,top=4pt,bottom=4pt
+  ,colbacktitle=white
+  ,coltitle=FangBlue}
+\newtcolorbox{example}[1]{enhanced,breakable,colback=white,colframe=FangBlue,
+  coltitle=FangBlue,colbacktitle=white,fonttitle=\bfseries,title=#1,
+  arc=2mm,boxrule=0.8pt,left=6pt,right=6pt}
+\newtcolorbox{tipbox}{enhanced,colback=FangGold!10,colframe=FangGold,
+  arc=2mm,boxrule=0.6pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+% ---- difficulty badges ----
+\newcommand{\badge}[2]{\tikz[baseline=(b.base)]\node[fill=#1,text=white,rounded corners=2pt,
+  inner xsep=4pt,inner ysep=1.5pt,font=\scriptsize\bfseries](b){#2};}
+\newcommand{\lvA}{\badge{FangGreen}{Level 1}}
+\newcommand{\lvB}{\badge{FangGold}{Level 2}}
+\newcommand{\lvC}{\badge{FangRed}{Level 3}}
+
+\newcommand{\ans}[1]{\par\hfill\rule{0pt}{#1}}
+\newcommand{\sect}[1]{\vspace{6pt}{\Large\bfseries\color{FangBlue}#1}\par\vspace{-2pt}{\color{FangBlue}\rule{\linewidth}{1pt}}\par}
+
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{FangBlue} Perpendicular Bisectors \& the Circumcenter}\\[3pt]
+{\large Notes: Coordinate Method and Coordinate Proof}
+\end{center}
+
+% =====================================================================
+\sect{Key Ideas}
+
+\begin{keybox}{Remember}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item The \textbf{perpendicular bisector} of a segment passes through its \textbf{midpoint} and is \textbf{perpendicular} to it.
+\item Every point on the perpendicular bisector of $\overline{XY}$ is the same distance from $X$ and $Y$.
+\item The three perpendicular bisectors of a triangle meet at one point, the \textbf{circumcenter} $P$.
+      Since $PA=PB=PC$, $P$ is the center of the circle through all three vertices.
+\item Perpendicular lines have slopes that multiply to $-1$: \;$m_1\cdot m_2=-1$ \;(negative reciprocals).
+\end{itemize}
+\end{keybox}
+
+\begin{tipbox}
+\textbf{Plan.} You only need \emph{two} perpendicular bisectors to find $P$. Pick the easy ones first
+(a horizontal side gives a vertical bisector $x=\dots$). Use the third one to \emph{check}.
+\end{tipbox}
+
+% =====================================================================
+\sect{Worked Example}
+
+\textbf{Find the circumcenter of $\triangle ABC$ with $A(-1,0)$, $B(5,4)$, $C(3,0)$.}
+
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+\textbf{Step 1. Midpoints}
+\[
+\begin{array}{ll}
+D=\text{mid of }\overline{AC}: & \left(\tfrac{-1+3}{2},\tfrac{0+0}{2}\right)=(1,0)\\[4pt]
+E=\text{mid of }\overline{BC}: & \left(\tfrac{5+3}{2},\tfrac{4+0}{2}\right)=(4,2)\\[4pt]
+F=\text{mid of }\overline{AB}: & \left(\tfrac{-1+5}{2},\tfrac{0+4}{2}\right)=(2,2)
+\end{array}
+\]
+
+\textbf{Step 2. Perpendicular bisector of $\overline{AC}$}\\
+$\overline{AC}$ is horizontal, so its bisector is vertical through $D(1,0)$:
+\[ x=1 \]
+
+\textbf{Step 3. Perpendicular bisector of $\overline{BC}$}\\
+Slope of $\overline{BC}$: $\dfrac{4-0}{5-3}=\dfrac{4}{2}=2$.\\
+Perpendicular slope: $-\dfrac12$, through $E(4,2)$:
+\[
+y-2=-\tfrac12(x-4)\;\Longrightarrow\; y=-\tfrac12x+4
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}
+\begin{tikzpicture}[scale=0.72,>=Stealth]
+  \draw[step=1,gray!25] (-2,-1) grid (6,6);
+  \draw[->] (-2,0)--(6.4,0) node[right]{$x$};
+  \draw[->] (0,-1)--(0,6.4) node[above]{$y$};
+  \foreach \i in {-1,1,2,3,4,5} {\node[below,font=\tiny] at (\i,0) {$\i$};}
+  \foreach \i in {1,...,5} {\node[left,font=\tiny] at (0,\i) {$\i$};}
+  \coordinate (A) at (-1,0); \coordinate (B) at (5,4); \coordinate (C) at (3,0);
+  \coordinate (P) at (1,3.5);
+  \draw[FangBlue,thick] (P) circle ({sqrt(65)/2});
+  \draw[very thick,FangBlue,fill=FangLight,fill opacity=0.6] (A)--(B)--(C)--cycle;
+  \draw[FangRed,thick,dashed] (1,-1)--(1,6);
+  \draw[FangRed,thick,dashed] (-0.4,4.2)--(6,1);
+  \draw[FangRed,thick,dashed] (P)--($(P)!1.6!(2,2)$);
+  \draw[FangRed,thick,dashed] (P)--($(P)!-0.35!(2,2)$);
+  \foreach \p/\n/\pos in {A/A/below left,B/B/above right,C/C/below right}
+     {\fill (\p) circle (2.2pt); \node[\pos] at (\p) {$\n$};}
+  \foreach \q/\n/\pos in {{(1,0)}/D/below right,{(4,2)}/E/right,{(2,2)}/F/above left}
+     {\fill[FangGold] \q circle (2pt); \node[\pos,font=\small] at \q {$\n$};}
+  \fill[FangRed] (P) circle (2.6pt); \node[left=3pt,FangRed,fill=white,inner sep=1pt] at (P) {$P\!\left(1,\tfrac72\right)$};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Step 4. Intersect the two bisectors.} Substitute $x=1$ into $y=-\tfrac12x+4$:
+\[
+y=-\tfrac12(1)+4=\tfrac72 \qquad\Longrightarrow\qquad \boxed{P\left(1,\tfrac72\right)}
+\]
+
+\textbf{Step 5. Check with the third bisector.} The third bisector passes through $F(2,2)$. Is $\overline{FP}\perp\overline{AB}$?
+\[
+m_{AB}=\frac{4-0}{5-(-1)}=\frac46=\frac23,\qquad
+m_{FP}=\frac{\tfrac72-2}{1-2}=\frac{\tfrac32}{-1}=-\frac32,\qquad
+\frac23\cdot\left(-\frac32\right)=-1\;\checkmark
+\]
+So $\overline{FP}\perp\overline{AB}$ and $P$ lies on the perpendicular bisector of $\overline{AB}$ too. All three bisectors meet at $P$.
+
+\textbf{Step 6. Check the distances.}
+\[
+PA^2=(1+1)^2+\left(\tfrac72\right)^2=\tfrac{65}{4},\quad
+PB^2=(5-1)^2+\left(4-\tfrac72\right)^2=\tfrac{65}{4},\quad
+PC^2=(3-1)^2+\left(\tfrac72\right)^2=\tfrac{65}{4}
+\]
+$PA=PB=PC=\dfrac{\sqrt{65}}{2}\approx 4.03$: the circle centered at $P$ passes through $A$, $B$ and $C$.
+
+% =====================================================================
+\sect{Coordinate Proof: The Perpendicular Bisectors Are Concurrent}
+
+\textbf{Goal.} Show that for \emph{every} triangle, the three perpendicular bisectors meet at one point.
+
+\begin{minipage}[t]{0.52\linewidth}
+\vspace{0pt}
+\textbf{Set up.} Place one side on the $x$-axis (this keeps the algebra simple):
+\[
+A(a,0),\qquad B(b,d),\qquad C(c,0),\qquad d\neq 0 .
+\]
+Midpoints:
+\[
+\begin{array}{ll}
+\overline{AC}: & \left(\tfrac{a+c}{2},\,0\right)\\[4pt]
+\overline{BC}: & \left(\tfrac{b+c}{2},\,\tfrac d2\right)\\[4pt]
+\overline{AB}: & \left(\tfrac{a+b}{2},\,\tfrac d2\right)
+\end{array}
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}
+\vspace{0pt}
+\begin{tikzpicture}[scale=0.8,>=Stealth]
+  \draw[->] (-2.6,0)--(4.2,0) node[right]{$x$};
+  \draw[->] (0,-0.6)--(0,4.4) node[above]{$y$};
+  \coordinate (A) at (-2,0); \coordinate (B) at (2.2,3.6); \coordinate (C) at (3.4,0);
+  \draw[very thick,FangBlue,fill=FangLight] (A)--(B)--(C)--cycle;
+  \fill (A) circle (2pt) node[below]{$A(a,0)$};
+  \fill (C) circle (2pt) node[below]{$C(c,0)$};
+  \fill (B) circle (2pt) node[above]{$B(b,d)$};
+  \coordinate (M1) at (0.7,0); \coordinate (M2) at (2.8,1.8); \coordinate (M3) at (0.1,1.8);
+  \fill[FangGold] (M1) circle (1.8pt); \fill[FangGold] (M2) circle (1.8pt); \fill[FangGold] (M3) circle (1.8pt);
+  \draw[FangRed,thick,dashed] (0.7,-0.5)--(0.7,3.2);
+  \node[FangRed,font=\small] at (0.7,-0.95) {$x=\frac{a+c}{2}$};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{1. Bisector of $\overline{AC}$.} $\overline{AC}$ is horizontal, so its bisector is the vertical line
+\[ x=\frac{a+c}{2}. \]
+
+\textbf{2. Bisector of $\overline{BC}$.} Slope of $\overline{BC}=\dfrac{d}{b-c}$, so the perpendicular slope is $-\dfrac{b-c}{d}$:
+\[
+y-\frac d2=-\frac{b-c}{d}\left(x-\frac{b+c}{2}\right).
+\]
+Put in $x=\frac{a+c}{2}$. Then $x-\frac{b+c}{2}=\frac{a-b}{2}$, so
+\[
+y=\frac d2-\frac{(b-c)(a-b)}{2d}=\frac{d^2+(b-a)(b-c)}{2d}.
+\]
+The two bisectors meet at
+\[
+\boxed{P\left(\frac{a+c}{2},\;\frac{d^2+(b-a)(b-c)}{2d}\right)}
+\]
+
+\textbf{3. Bisector of $\overline{AB}$.} Slope of $\overline{AB}=\dfrac{d}{b-a}$, so the perpendicular slope is $-\dfrac{b-a}{d}$:
+\[
+y-\frac d2=-\frac{b-a}{d}\left(x-\frac{a+b}{2}\right).
+\]
+Put in $x=\frac{a+c}{2}$. Then $x-\frac{a+b}{2}=\frac{c-b}{2}$, so
+\[
+y=\frac d2-\frac{(b-a)(c-b)}{2d}=\frac{d^2+(b-a)(b-c)}{2d}.
+\]
+\textbf{Same point!} So $P$ is on all three perpendicular bisectors: they are concurrent. \hfill$\blacksquare$
+
+\begin{tipbox}
+\textbf{Why it works.} The $y$-value $\dfrac{d^2+(b-a)(b-c)}{2d}$ does not change if you swap $a$ and $c$, so
+using side $\overline{BC}$ or side $\overline{AB}$ gives the same answer.\\[2pt]
+\textbf{Special case.} If $b=c$ (or $b=a$), that side is vertical, its bisector is the horizontal line $y=\tfrac d2$, and the formula still gives $y=\tfrac d2$.\\[2pt]
+\textbf{Check with the example:} $a=-1,\ b=5,\ c=3,\ d=4$ gives
+$P\left(1,\ \frac{16+(6)(2)}{8}\right)=\left(1,\tfrac72\right)$. \checkmark
+\end{tipbox}
+
+% =====================================================================
+\sect{Try It}
+
+Find the circumcenter $P$ and the radius $PA$ of the circle through the three vertices.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=6pt]
+\item $A(0,0)$,\; $B(2,6)$,\; $C(8,0)$
+\item $A(-2,0)$,\; $B(2,4)$,\; $C(4,0)$
+\item $A(0,0)$,\; $B(0,6)$,\; $C(8,0)$. \;What do you notice about where $P$ is?
+\end{enumerate}
+
+\vspace{4pt}
+{\small\color{gray}\textbf{Answers.}
+1.~$P(4,2)$, $PA=\sqrt{20}=2\sqrt5$.\quad
+2.~$P(1,1)$, $PA=\sqrt{10}$.\quad
+3.~$P(4,3)$, $PA=5$. In a right triangle the circumcenter is the midpoint of the hypotenuse $\overline{BC}$.}
+
+\end{document}

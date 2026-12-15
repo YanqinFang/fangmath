@@ -667,7 +667,7 @@ const MORE=[
  ]}
 ]},
 {id:"ch5",title:"Relationships Within Triangles",topics:[
- {id:"conc",title:"5.1 Points of Concurrency",idea:"Medians meet at the <b>centroid</b>; perpendicular bisectors at the <b>circumcenter</b>; angle bisectors at the <b>incenter</b>; altitudes at the <b>orthocenter</b>.",
+ {id:"conc",title:"5.1 Points of Concurrency",idea:"Three lines are <b>concurrent</b> when all three pass through a single point. Each kind of special segment is concurrent: medians meet at the <b>centroid</b>, perpendicular bisectors at the <b>circumcenter</b>, angle bisectors at the <b>incenter</b>, altitudes at the <b>orthocenter</b>.",
   lesson:{steps:[["A(0, 0),\\ B(6, 0),\\ C(3, 9)","Find the centroid."],["\\left(\\dfrac{0 + 6 + 3}{3}, \\dfrac{0 + 0 + 9}{3}\\right)","Average the coordinates."],["(3, 3)","The centroid."]],warn:"The circumcenter is equally far from the <b>vertices</b>; the incenter is equally far from the <b>sides</b>."},
   gen:[
   ()=>{const D=[["medians","centroid"],["perpendicular bisectors","circumcenter"],["angle bisectors","incenter"],["altitudes","orthocenter"]],k=rnd(0,3);return mcQ(`The ${D[k][0]} of a triangle meet at the:`,D[k][1],D.filter((_,i)=>i!==k).map(d=>d[1]),"Medians → centroid, perpendicular bisectors → circumcenter, angle bisectors → incenter, altitudes → orthocenter.",[`The ${D[k][0]} meet at the ${D[k][1]}.`]);},

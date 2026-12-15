@@ -17,23 +17,14 @@
 -- progress can only ever go up, never backwards.
 
 -- ---------------------------------------------------------------- table ----
-do $$
-declare stype text;
-begin
-  -- match whatever type fm_students.id has in this project (uuid or bigint)
-  select format_type(a.atttypid, a.atttypmod) into stype
-  from pg_attribute a
-  where a.attrelid = 'public.fm_students'::regclass and a.attname = 'id';
-  execute format($f$
-    create table if not exists public.fm_progress (
-      student_id %s not null references public.fm_students(id) on delete cascade,
-      course     text not null check (char_length(course) between 1 and 40),
-      state      jsonb not null default '{}'::jsonb,
-      hist       jsonb not null default '[]'::jsonb,
-      updated_at timestamptz not null default now(),
-      primary key (student_id, course)
-    )$f$, stype);
-end $$;
+create table if not exists public.fm_progress (
+  student_id uuid not null references public.fm_students(id) on delete cascade,
+  course     text not null check (char_length(course) between 1 and 40),
+  state      jsonb not null default '{}'::jsonb,
+  hist       jsonb not null default '[]'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (student_id, course)
+);
 
 -- Locked down: no direct table access for anybody.  Everything goes through the
 -- functions below, which check the token.  (The parent/teacher dashboard gets its own
@@ -121,25 +112,18 @@ returns jsonb language sql immutable as $$
 $$;
 
 -- ------------------------------------------------------------ token → id ----
--- ⚠ THE ONE THING TO CONFIRM.  This resolves a child's sign-in token to their student id
--- the same way fm_kid_record already does.  It assumes the token is fm_students.token.
--- If your tokens live somewhere else, change ONLY the body of this function; nothing else
--- in this file refers to the token layout.
---   To check:  select prosrc from pg_proc where proname = 'fm_kid_record';
-create or replace function public.fm_kid_student(p_token text)
-returns setof public.fm_students
-language sql stable security definer set search_path = public as $$
-  select * from public.fm_students where token = p_token limit 1;
-$$;
-revoke all on function public.fm_kid_student(text) from public, anon, authenticated;
+-- No new token logic: fm_kid_record already resolves a child's sign-in token with
+-- fm_session_student(p_token), which returns the student uuid (or null) and owns
+-- whatever expiry/lockout rules the sessions table has. Both functions below call it,
+-- so there is exactly one token check on the site and it cannot drift.
 
 -- ------------------------------------------------------------- read/write ----
 create or replace function public.fm_kid_progress_get(p_token text, p_course text)
 returns table (state jsonb, hist jsonb, updated_at timestamptz)
-language sql stable security definer set search_path = public as $$
+language sql security definer set search_path = public as $$
   select p.state, p.hist, p.updated_at
   from public.fm_progress p
-  where p.student_id = (select s.id from public.fm_kid_student(p_token) s)
+  where p.student_id = public.fm_session_student(p_token)
     and p.course = p_course;
 $$;
 revoke all on function public.fm_kid_progress_get(text, text) from public;
@@ -150,10 +134,9 @@ grant execute on function public.fm_kid_progress_get(text, text) to anon, authen
 create or replace function public.fm_kid_progress_put(p_token text, p_course text, p_state jsonb, p_hist jsonb)
 returns table (state jsonb, hist jsonb, updated_at timestamptz)
 language plpgsql security definer set search_path = public as $$
-declare sid_row public.fm_students%rowtype;
+declare sid uuid := public.fm_session_student(p_token);
 begin
-  select * into sid_row from public.fm_kid_student(p_token);
-  if sid_row.id is null then
+  if sid is null then
     raise exception 'Please sign in again';
   end if;
   if p_course is null or char_length(p_course) > 40 then
@@ -161,7 +144,7 @@ begin
   end if;
 
   insert into public.fm_progress as p (student_id, course, state, hist, updated_at)
-  values (sid_row.id, p_course, coalesce(p_state, '{}'::jsonb), coalesce(p_hist, '[]'::jsonb), now())
+  values (sid, p_course, coalesce(p_state, '{}'::jsonb), coalesce(p_hist, '[]'::jsonb), now())
   on conflict (student_id, course) do update
     set state      = public.fm_state_merge(p.state, excluded.state),
         hist       = public.fm_hist_merge (p.hist,  excluded.hist),
@@ -170,7 +153,7 @@ begin
   return query
     select p.state, p.hist, p.updated_at
     from public.fm_progress p
-    where p.student_id = sid_row.id and p.course = p_course;
+    where p.student_id = sid and p.course = p_course;
 end $$;
 revoke all on function public.fm_kid_progress_put(text, text, jsonb, jsonb) from public;
 grant execute on function public.fm_kid_progress_put(text, text, jsonb, jsonb) to anon, authenticated;

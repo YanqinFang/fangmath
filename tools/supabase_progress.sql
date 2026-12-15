@@ -113,12 +113,12 @@ $$;
 
 -- ------------------------------------------------------------ token → id ----
 -- No new token logic: fm_kid_record already resolves a child's sign-in token with
--- fm_session_student(p_token), which returns the student uuid (or null) and owns
+-- fm_session_student(p_token uuid), which returns the student uuid (or null) and owns
 -- whatever expiry/lockout rules the sessions table has. Both functions below call it,
 -- so there is exactly one token check on the site and it cannot drift.
 
 -- ------------------------------------------------------------- read/write ----
-create or replace function public.fm_kid_progress_get(p_token text, p_course text)
+create or replace function public.fm_kid_progress_get(p_token uuid, p_course text)
 returns table (state jsonb, hist jsonb, updated_at timestamptz)
 language sql security definer set search_path = public as $$
   select p.state, p.hist, p.updated_at
@@ -126,12 +126,12 @@ language sql security definer set search_path = public as $$
   where p.student_id = public.fm_session_student(p_token)
     and p.course = p_course;
 $$;
-revoke all on function public.fm_kid_progress_get(text, text) from public;
-grant execute on function public.fm_kid_progress_get(text, text) to anon, authenticated;
+revoke all on function public.fm_kid_progress_get(uuid, text) from public;
+grant execute on function public.fm_kid_progress_get(uuid, text) to anon, authenticated;
 
 -- Merges what the browser sends into what is already stored and returns the result,
 -- so the browser can adopt the merged version straight away.
-create or replace function public.fm_kid_progress_put(p_token text, p_course text, p_state jsonb, p_hist jsonb)
+create or replace function public.fm_kid_progress_put(p_token uuid, p_course text, p_state jsonb, p_hist jsonb)
 returns table (state jsonb, hist jsonb, updated_at timestamptz)
 language plpgsql security definer set search_path = public as $$
 declare sid uuid := public.fm_session_student(p_token);
@@ -155,5 +155,5 @@ begin
     from public.fm_progress p
     where p.student_id = sid and p.course = p_course;
 end $$;
-revoke all on function public.fm_kid_progress_put(text, text, jsonb, jsonb) from public;
-grant execute on function public.fm_kid_progress_put(text, text, jsonb, jsonb) to anon, authenticated;
+revoke all on function public.fm_kid_progress_put(uuid, text, jsonb, jsonb) from public;
+grant execute on function public.fm_kid_progress_put(uuid, text, jsonb, jsonb) to anon, authenticated;

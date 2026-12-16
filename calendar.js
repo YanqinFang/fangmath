@@ -14,6 +14,35 @@
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   let DATA = null, loading = null;
 
+  /* ---------- a day's resources ----------
+     A day carries sec ("2.5") and/or ch (3). Everything else is resolved from
+     tables that already exist, so a lesson's video or handout is named once:
+       video    <- FM_VIDEOS[course][sec]      (practice/videos.js)
+       notes    <- FM_HANDOUTS[course][sec] + "_Notes.pdf"
+       practice <- FM_HANDOUTS[course][sec] + "_Practice.pdf"
+       online   <- practice/<course>-levels.html#ch<n>-practice
+     FM_HANDOUTS paths are written relative to practice/, and the calendar runs
+     at the site root, so the leading "../" is stripped. */
+  const CALCOURSE = { "grade10-geometry": "geometry" };
+
+  function dayLinks(calId, d, cls) {
+    const course = CALCOURSE[calId];
+    if (!course || !d) return [];
+    const out = [];
+    const sec = d.sec;
+    const vid = sec && (window.FM_VIDEOS || {})[course] && window.FM_VIDEOS[course][sec];
+    const rawStem = sec && (window.FM_HANDOUTS || {})[course] && window.FM_HANDOUTS[course][sec];
+    const stem = rawStem ? rawStem.replace(/^(\.\.\/)+/, "") : null;
+    const ch = d.ch || (sec ? parseInt(String(sec).split(".")[0], 10) : null);
+    if (vid) out.push(h("a", { class: cls, href: vid, target: "_blank", rel: "noopener" }, "▶ Watch"));
+    if (stem) {
+      out.push(h("a", { class: cls, href: stem + "_Notes.pdf", target: "_blank", rel: "noopener" }, "📝 Notes"));
+      out.push(h("a", { class: cls, href: stem + "_Practice.pdf", target: "_blank", rel: "noopener" }, "✏️ Worksheet"));
+    }
+    if (ch) out.push(h("a", { class: cls, href: "practice/" + course + "-levels.html#ch" + ch + "-practice" }, "💻 Do it online"));
+    return out;
+  }
+
   /* ---------- dates (local, no time zones) ---------- */
   const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -168,6 +197,7 @@
           hol ? h("p", { class: "cal-hol" }, "🏖 " + hol + ": no class that day. Do this practice on the weekend.") : null,
           next.d.kind === "try" ? h("div", { class: "cal-try" }, h("span", { class: "cal-trylbl" }, "TRY"), rich("span", next.d.text)) : rich("p", next.d.text, { class: "cal-task" }),
           h("p", { class: "muted", style: "font-size:14px;margin:8px 0 0" }, next.d.kind === "try" ? "Warm up with this Try problem, then do the day's 10 problems (8 new + 2 review)." : "Today's work is listed above."),
+          (() => { const L = dayLinks(id, next.d, "btn sm ghost"); return L.length ? h("div", { class: "cal-res" }, ...L) : null; })(),
           h("div", { class: "cal-actions" },
             ans ? h("button", { type: "button", class: "btn sm ghost", onclick: e => { ans.hidden = !ans.hidden; e.target.textContent = ans.hidden ? "Show answer" : "Hide answer"; } }, "Show answer") : null,
             h("button", { type: "button", class: "btn sm teal", onclick: () => { st.done.add(next.i); save(id, st); render(); } }, "✓ Mark this day done"),
@@ -205,6 +235,7 @@
                   HOLIDAYS[pd] ? h("div", { class: "cal-hol" }, "🏖 " + HOLIDAYS[pd] + ": do this one on the weekend") : null,
                   s.d.kind === "try" ? h("div", { class: "cal-try" }, h("span", { class: "cal-trylbl" }, "TRY"), rich("span", s.d.text)) : rich("div", s.d.text, { class: "cal-task" }),
                   h("div", { class: "cal-rowbtns" },
+                    ...dayLinks(id, s.d, "cal-link"),
                     ans ? h("button", { type: "button", class: "cal-link", onclick: e => { ans.hidden = !ans.hidden; e.target.textContent = ans.hidden ? "Show answer" : "Hide answer"; } }, "Show answer") : null,
                     mistakeBtn("cal-link", "📒 Log a mistake", () => logMistake(C, s, pd))),
                   ans));

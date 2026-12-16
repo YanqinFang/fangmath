@@ -645,7 +645,9 @@ const COURSES = [
       { title: "4. Factoring & Solving Quadratics", lessons: [] },
       { title: "5. Radicals & Complex Numbers", lessons: [] },
       { title: "6. Congruence & Proof", lessons: [] },
-      { title: "7. Similarity & Right Triangle Trigonometry", lessons: [] },
+      { title: "7. Similarity & Right Triangle Trigonometry", lessons: [
+        { title: "Practice · Radicals, Special Right Triangles & Trigonometry", worksheet: "materials/integratedmath2/ch07/IM2_ch07_Radicals_SpecialTriangles_Trig.pdf", bw: true, summary: "65 problems in six parts, each after a worked example. Part A: 20 radicals — simplifying ($\\sqrt{18}$, $\\sqrt{288}$), rationalizing a denominator ($1/\\sqrt{54}$), and products and quotients. Parts B and C: 10 problems each on the $45^\\circ$-$45^\\circ$-$90^\\circ$ and $30^\\circ$-$60^\\circ$-$90^\\circ$ triangles, worked in both directions so several answers need rationalizing. Part D: 10 trigonometric equations, five on special angles with exact answers and five needing a calculator, with $x$ on the top and on the bottom. Part E: 5 word problems — ladder, angle of elevation, ramp angle by inverse sine, kite, and a square's diagonal. Part F: 10 isosceles triangle areas found with the Pythagorean theorem, the last two giving radical heights. Detailed answer key at the end of the same file." }
+      ] },
       { title: "8. Circles", lessons: [] },
       { title: "9. Probability", lessons: [] },
     ],

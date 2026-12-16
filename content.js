@@ -634,6 +634,23 @@ const COURSES = [
     ],
   },
   {
+    id: "im2", group: "High School", title: "Integrated Math 2", short: "Int. Math 2", color: "#00897B",
+    blurb: "The integrated pathway's second year — sequences and models, systems and inequalities, quadratics, proof, similarity, circles and probability.",
+    units: [
+      { title: "1. Sequences & Linear-Exponential Models", lessons: [] },
+      { title: "2. Systems of Equations & Inequalities", lessons: [
+        { title: "Practice · Systems of Inequalities, Sequences, Diamonds & Area Models", worksheet: "materials/integratedmath2/ch02/IM2_ch02_Mixed_Inequalities_Sequences.pdf", bw: true, summary: "42 problems in four parts, each after a worked example. Part A: 10 multiple choice on systems of linear inequalities (dashed vs. solid boundaries, which side to shade, testing a point), then two problems that build a system step by step, naming the variables and checking a point in both inequalities. Part B: arithmetic and geometric sequences — 8 multiple choice, a table of recursive and $n$th-term formulas for six sequences, and 10 word problems on seating, salaries, bacteria, bouncing and depreciation. Part C: 3 diamond puzzles, product on top and sum on the bottom, covering all three sign cases. Part D: 3 area models of binomial multiplication, the last with a negative term. Detailed answer key at the end of the same file." }
+      ] },
+      { title: "3. Quadratic Functions", lessons: [] },
+      { title: "4. Factoring & Solving Quadratics", lessons: [] },
+      { title: "5. Radicals & Complex Numbers", lessons: [] },
+      { title: "6. Congruence & Proof", lessons: [] },
+      { title: "7. Similarity & Right Triangle Trigonometry", lessons: [] },
+      { title: "8. Circles", lessons: [] },
+      { title: "9. Probability", lessons: [] },
+    ],
+  },
+  {
     id: "em3", group: "High School", title: "Enhanced Math 3", short: "Enh. Math 3", color: "#00796B",
     blurb: "Quadratic, exponential and logarithmic functions, equations, and inverse functions — with printable practice.",
     units: [

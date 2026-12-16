@@ -120,7 +120,7 @@
   }
 
   // shared with the Quiz & Test tab below
-  window.fmLv = { client, getKid, loadQ, saveQ, flush, CID, CTITLE, page, NAMES, MLOG, SIGNIN, progRefresh };
+  window.fmLv = { client, getKid, loadQ, saveQ, flush, CID, CTITLE, page, NAMES, MLOG, SIGNIN };
 
   /* ---------- arrowheads: give every SVG picture its own marker ids ----------
      Many pictures reuse the same <marker id="..."> text. A browser draws url(#id) from the FIRST
@@ -1326,6 +1326,9 @@
   window.fmEOC = d => eocHome(d);
   window.fmCertificate = () => certificate();      // for checking in the browser console
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+  // progRefresh lives in this IIFE, not the one that creates window.fmLv,
+  // so attach it here instead of referencing it from out of scope.
+  try { if (window.fmLv) window.fmLv.progRefresh = progRefresh; } catch (e) {}
 })();
 
 /* ---------- Hide / show the chapter list (left sidebar) ----------

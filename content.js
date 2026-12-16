@@ -643,6 +643,11 @@ const COURSES = [
       { title: "12. Matrices", app: "practice/algebra2.html?chapter=mx", appTopics: 8, lessons: [] },
       { title: "13. Periodic Functions & Trigonometry", app: "practice/algebra2.html?chapter=tr", appTopics: 7, lessons: [] },
       { title: "14. Trigonometric Identities & Equations", app: "practice/algebra2.html?chapter=tr2", appTopics: 7, lessons: [] },
+      { title: "Checkpoint Tests", lessons: [
+        { title: "Test · Checkpoint 1: Units 1–2 (Week 10)", worksheet: "materials/algebra2/checkpoints/Alg2_Checkpoint_1.pdf", summary: "45 minutes: 14 multiple choice + 6 show-your-work problems on transformations, inverses, complex numbers and polynomials. Answer key and scoring guide included." },
+        { title: "Test · Checkpoint 2: Units 1–4 (Week 20, Mid-Year)", worksheet: "materials/algebra2/checkpoints/Alg2_Checkpoint_2.pdf", summary: "60 minutes: 16 multiple choice + 8 show-your-work problems, adding radical and rational functions, exponentials and logarithms. Answer key and scoring guide included." },
+        { title: "Test · Final Checkpoint: Whole Course (Week 34)", worksheet: "materials/algebra2/checkpoints/Alg2_Checkpoint_3.pdf", summary: "90 minutes: 20 multiple choice + 10 show-your-work problems covering all six units, through trigonometry, series and statistics. Answer key and scoring guide included." },
+      ] },
     ],
   },
   {
@@ -920,7 +925,8 @@ const COURSES = [
   if (pre) pre.units[2].tools = [{ href:P + "trig-graph.html", ic:"📈", t:"Trig Graph Discovery · read a sine or cosine graph, write its equation (4 levels)" }];
   if (pre) pre.extras = [{ href:P + "trig-graph.html", ic:"📈", t:"Trig Graph Discovery", d:"Read a sine or cosine graph and write its equation. Your graph appears on top of the target as you type." }];
   const alg2 = COURSES.find(c => c.id === "alg2");
-  if (alg2) alg2.extras = [{ href:P + "alg2-graph.html", ic:"📈", t:"Graph Discovery", d:"Read a graph and write its equation: absolute value, square root, polynomial, rational, exponential and log. Your graph appears on top of the target as you type." },
+  if (alg2) alg2.extras = [{ href:P + "algebra2-guide.html", ic:"🧭", t:"Course Guide", d:"Course map, the 34-week class schedule, grading and the three checkpoint tests." },
+    { href:P + "alg2-graph.html", ic:"📈", t:"Graph Discovery", d:"Read a graph and write its equation: absolute value, square root, polynomial, rational, exponential and log. Your graph appears on top of the target as you type." },
     { href:P + "trig-graph.html", ic:"〰️", t:"Trig Graph Discovery", d:"Sine and cosine graphs: amplitude, period, midline and phase shift." }];
   const alg1 = COURSES.find(c => c.id === "alg1");
   if (alg1) alg1.extras = [{ href:P + "algebra1-guide.html", ic:"🧭", t:"Course Guide", d:"Course map, the 34-week class schedule, grading, statistics notes and the three checkpoint tests." },

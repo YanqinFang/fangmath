@@ -520,6 +520,15 @@ const COURSES = [
         { title: "Review · Algebra 1 Comprehensive Review", worksheet: "materials/algebra1/ch13/Alg1_ch13_Comprehensive_Review.pdf", summary: "An end-of-course review: solving by factoring, completing the square, graphing quadratics and more. Answer key included." },
         { title: "Review · Algebra & Geometry Practice Packet", worksheet: "materials/algebra1/ch13/Alg1_ch13_Algebra_Geometry_Practice_Packet.pdf", summary: "Easy, Medium and Hard practice on linear equations, quadratics by factoring and by the formula, square-root and cube-root functions, and polygon angles. Answer key included." }
       ] },
+      { title: "14. Statistics", lessons: [
+        { title: "Notes · Statistics: Center, Spread & Scatter Plots", notes: "materials/algebra1/ch14/Alg1_ch14_Statistics_Notes.pdf", summary: "Mean, median and mode; range, IQR, box plots and standard deviation; choosing measures by shape; scatter plots, correlation, lines of fit and residuals. Five worked examples." },
+        { title: "Practice · Statistics Practice: 22 Problems", worksheet: "materials/algebra1/ch14/Alg1_ch14_Statistics_Practice.pdf", summary: "Six parts: center, spread, shape, correlation, lines of fit and residuals, and challenge problems. Answer key on the last page." },
+      ] },
+      { title: "Checkpoint Tests", lessons: [
+        { title: "Test · Checkpoint 1: Units 1–2 (Week 10)", worksheet: "materials/algebra1/checkpoints/Alg1_Checkpoint_1.pdf", summary: "45 minutes: 14 multiple choice + 6 show-your-work problems on equations, inequalities and linear functions. Answer key and scoring guide included." },
+        { title: "Test · Checkpoint 2: Units 1–4 (Week 20, Mid-Year)", worksheet: "materials/algebra1/checkpoints/Alg1_Checkpoint_2.pdf", summary: "60 minutes: 16 multiple choice + 8 show-your-work problems, adding systems, exponents and exponential functions. Answer key and scoring guide included." },
+        { title: "Test · Final Checkpoint: Whole Course (Week 34)", worksheet: "materials/algebra1/checkpoints/Alg1_Checkpoint_3.pdf", summary: "90 minutes: 20 multiple choice + 10 show-your-work problems covering all six units, from equations to quadratics and statistics. Answer key and scoring guide included." },
+      ] },
     ],
   },
   {
@@ -914,7 +923,8 @@ const COURSES = [
   if (alg2) alg2.extras = [{ href:P + "alg2-graph.html", ic:"📈", t:"Graph Discovery", d:"Read a graph and write its equation: absolute value, square root, polynomial, rational, exponential and log. Your graph appears on top of the target as you type." },
     { href:P + "trig-graph.html", ic:"〰️", t:"Trig Graph Discovery", d:"Sine and cosine graphs: amplitude, period, midline and phase shift." }];
   const alg1 = COURSES.find(c => c.id === "alg1");
-  if (alg1) alg1.extras = [{ href:P + "tutor.html", ic:"🧭", t:"Step-by-Step Tutor", d:"20 equations broken into small guided steps, with hints and choices." },
+  if (alg1) alg1.extras = [{ href:P + "algebra1-guide.html", ic:"🧭", t:"Course Guide", d:"Course map, the 34-week class schedule, grading, statistics notes and the three checkpoint tests." },
+    { href:P + "tutor.html", ic:"🪜", t:"Step-by-Step Tutor", d:"20 equations broken into small guided steps, with hints and choices." },
     { href:P + "alg1-graph.html", ic:"📈", t:"Graph Discovery", d:"Read a graph and write its equation: lines, parabolas and exponentials. Your graph appears on top of the target as you type." }];
 })();
 

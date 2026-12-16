@@ -102,6 +102,9 @@ const GROUPS = {
       { title:"Algebra 2 Competition Math (Grade 9) — Daily Practice Calendar (2027–28)",
         text:"Free · 34 weeks · Monday–Friday · 10 problems a day. Algebra, trigonometry and counting for AMC 10, with a first look at AMC 12.",
         file:"materials/competition/algebra2/algebra2_competition_daily_calendar.pdf", cal:"algebra2-comp" },
+      { title:"Number Theory (Competition, Grades 6–9) — Daily Practice Calendar (2027)",
+        text:"Free · 30 weeks · Monday–Friday · one contest problem a day with answers, plus a weekly quiz. Follows the Number Theory Course Notes chapter by chapter.",
+        file:"materials/competition/number-theory/number_theory_daily_calendar.pdf", cal:"number-theory" },
     ] },
 };
 
@@ -834,6 +837,22 @@ const COURSES = [
       { title: "6. Geometry: Trig, Coordinates & Complex Numbers", lessons: [] },
       { title: "7. Sequences & Functional Equations", lessons: [] },
       { title: "8. Full-Length AIME Practice", lessons: [] },
+    ],
+  },
+  {
+    id: "number-theory", group: "Competition", title: "Number Theory (Competition)", short: "Number Theory", color: "#0F7C7C",
+    blurb: "Divisibility, primes, divisors, GCD & LCM, modular arithmetic, CRT, bases and Diophantine equations, taught at AMC 8 / AMC 10 / MATHCOUNTS level. Grades 6–9.",
+    extras: [
+      { href:"practice/number-theory.html", ic:"🧭", t:"Course Guide", d:"Course map, how the 5 units connect, and the 30-session schedule." },
+      { href:"practice/number-theory/Number_Theory_Notes.pdf", ic:"📘", t:"Course Notes (PDF, 24 pages)", d:"15 chapters: key ideas, theorems, worked examples and a contest tip for each." },
+      { href:"practice/number-theory/Number_Theory_Practice.pdf", ic:"🎯", t:"Practice Problems (PDF, 22 pages)", d:"104 problems in 15 sets, with ★ challenge problems and a full answer key." },
+    ],
+    units: [
+      { title: "1. Foundations: Divisibility, Primes & Factorization", lessons: [], cal: { id:"number-theory", weeks:[1, 6], tag:"1 a day" } },
+      { title: "2. Divisors, GCD & LCM, Factorials", lessons: [], cal: { id:"number-theory", weeks:[7, 12], tag:"1 a day" } },
+      { title: "3. Modular Arithmetic, Inverses, Powers & CRT", lessons: [], cal: { id:"number-theory", weeks:[13, 20], tag:"1 a day" } },
+      { title: "4. Bases, Digits, Decimals & Diophantine Equations", lessons: [], cal: { id:"number-theory", weeks:[21, 26], tag:"1 a day" } },
+      { title: "5. Proof & Contest Problem Solving", lessons: [], cal: { id:"number-theory", weeks:[27, 30], tag:"1 a day" } },
     ],
   },
   {

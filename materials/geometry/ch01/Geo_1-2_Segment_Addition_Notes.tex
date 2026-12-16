@@ -3,7 +3,7 @@
 \usepackage[scaled]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{amsmath,amssymb}
-\usepackage[margin=0.8in,bottom=0.9in]{geometry}
+\usepackage[margin=0.6in,top=0.5in,bottom=0.45in,footskip=0.28in]{geometry}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
 \usetikzlibrary{calc}
@@ -28,7 +28,8 @@
 \fancyfoot[C]{\footnotesize\color{fmgray}\textcopyright\ 2026 Yanqin Fang (FangMath). All rights reserved.}
 \fancyfoot[R]{\footnotesize\color{fmgray}\thepage}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
 
 \newcommand{\badge}[1]{\fcolorbox{fmtitle}{white}{\color{fmtitle}\bfseries\small\ #1\ }}
 \newcommand{\leveltag}[2]{\fcolorbox{#1}{white}{\color{#1}\bfseries\scriptsize\ #2\ }}
@@ -42,41 +43,65 @@
   \color{fmtitle}\bfseries\large #1\hfill{\normalsize\mdseries #2}
   \end{tcolorbox}}
 
-\newtcolorbox{keyidea}{enhanced,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
-  title={Key Idea},coltitle=fmkey,fonttitle=\bfseries,
+\newtcolorbox{keyidea}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+  title={Key Idea},coltitle=fmkey,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{watchme}{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
-  title={Watch Me --- Worked Example},coltitle=fmwatch,fonttitle=\bfseries,
+\newtcolorbox{watchme}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  title={Watch Me --- Worked Example},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{mistakebox}{enhanced,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
-  title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries,
+\newtcolorbox{mistakebox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+  title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{yourturn}{enhanced,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
-  title={Your Turn},coltitle=fmturn,fonttitle=\bfseries,
+\newtcolorbox{yourturn}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+  title={Your Turn},coltitle=fmturn,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt}}
 \newtcolorbox{answerbox}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
-  title={#1},coltitle=fmwatch,fonttitle=\bfseries,
+  title={#1},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
   ,colbacktitle=white}
+
+
+% ---- compact layout: the video cue rides in the box title ----
+\newcommand{\vcue}[1]{\ding{43}\ #1}
+\newtcolorbox{keyideav}[1]{enhanced,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Key Idea --- #1}},coltitle=fmkey,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{watchmev}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Watch Me --- #1}},coltitle=fmwatch,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{mistakeboxv}[1]{enhanced,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Common Mistake --- #1}},coltitle=fmmistake,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{yourturnv}[1]{enhanced,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Your Turn --- #1}},coltitle=fmturn,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt},colbacktitle=white}
 
 \newcommand{\work}[1]{\par\vspace{#1}}
 \setlist[enumerate]{itemsep=2pt,topsep=3pt}
 
 % ---------------- extra boxes ----------------
-\newtcolorbox{notebox}{enhanced,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
-  title={Notice},coltitle=fmnotice,fonttitle=\bfseries,
+\newtcolorbox{notebox}{enhanced,fontupper=\small,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
+  title={Notice},coltitle=fmnotice,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmnotice,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{exbox}{enhanced,colback=white,colframe=fmwatch,boxrule=0.8pt,arc=2mm,
+\newtcolorbox{exbox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmwatch,boxrule=0.8pt,arc=2mm,
   title={Example},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.8pt},fontupper=\small
@@ -111,13 +136,12 @@
 \usetikzlibrary{decorations.pathreplacing}
 
 \begin{document}
-\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WATCH \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 1.2}\par\vspace{4mm}
-{\color{fmtitle}\LARGE\bfseries Segment Addition Postulate --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
-{\color{fmgray}Watch the video and fill in each blank. Pause when you see ``Your turn.''}\par\vspace{3mm}
-Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{2mm}
+\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WATCH \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 1.2}\par\vspace{2mm}
+{\color{fmtitle}\Large\bfseries Segment Addition Postulate --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
+{\color{fmgray}Watch the video and fill in each blank. Pause when you see ``Your turn.''}\par\vspace{1.5mm}
+Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{0.5mm}
 
-\vid{Walk 4 steps, then 7 more}
-\begin{keyidea}\begin{minipage}[c]{0.55\linewidth}\centering
+\begin{keyideav}{Walk 4 steps, then 7 more}\begin{minipage}[c]{0.55\linewidth}\centering
 \begin{tikzpicture}[x=0.45cm]
 \draw[thick] (0,0)--(11,0);\foreach \i in {0,...,11} \draw (\i,-0.08)--(\i,0.08);
 \fill (0,0) circle(2.2pt) node[below=3pt,font=\small]{start};
@@ -126,10 +150,9 @@ Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{2mm}
 \fill (11,0) circle(2.2pt);
 \end{tikzpicture}\end{minipage}\hfill
 \begin{minipage}[c]{0.42\linewidth}Walk $4$, then $7$ more.\par\vspace{1mm}
-Distance from the start: \ $4 + 7 = $ \fb[1.2cm]{$11$}\end{minipage}\end{keyidea}
+Distance from the start: \ $4 + 7 = $ \fb[1.2cm]{$11$}\end{minipage}\end{keyideav}
 
-\vid{The postulate}
-\begin{keyidea}\begin{center}\begin{tikzpicture}[x=1cm]
+\begin{keyideav}{The postulate}\begin{center}\begin{tikzpicture}[x=1cm]
 \draw[very thick] (0,0)--(8,0);
 \fill (0,0) circle(2.4pt) node[below=3pt]{$A$} (3,0) circle(2.4pt) node[below=3pt]{$B$} (8,0) circle(2.4pt) node[below=3pt]{$C$};
 \draw[fmkey,thick,decorate,decoration={brace,amplitude=5pt}] (0,0.2)--(2.95,0.2) node[midway,above=5pt]{$AB$};
@@ -137,35 +160,31 @@ Distance from the start: \ $4 + 7 = $ \fb[1.2cm]{$11$}\end{minipage}\end{keyidea
 \draw[fmmistake,thick,decorate,decoration={brace,amplitude=5pt,mirror}] (0,-0.55)--(8,-0.55) node[midway,below=5pt]{$AC$};
 \end{tikzpicture}\end{center}
 \textbf{Segment Addition Postulate:} If $B$ is \fb[2cm]{between} $A$ and $C$, then \ \fb[3.4cm]{$AB + BC = AC$}.\par\vspace{2mm}
-In words: \ part $+$ part $=$ \fb[1.8cm]{whole}.\end{keyidea}
+In words: \ part $+$ part $=$ \fb[1.8cm]{whole}.\end{keyideav}
 
-\vid{Simple cases first}
-\begin{keyidea}\begin{minipage}[t]{0.47\linewidth}\textbf{Find the whole:} \fb[1.6cm]{add}\par\vspace{1mm}
+\begin{keyideav}{Simple cases first}\begin{minipage}[t]{0.47\linewidth}\textbf{Find the whole:} \fb[1.6cm]{add}\par\vspace{1mm}
 $AB = 4,\ BC = 7$\par\vspace{1mm}
 $AC = AB + BC = 4 + 7 = $ \fb[1.2cm]{$11$}\end{minipage}\hfill
 \begin{minipage}[t]{0.47\linewidth}\textbf{Know the whole and one piece:} \fb[1.8cm]{subtract}\par\vspace{1mm}
 $AC = 20,\ AB = 8$\par\vspace{1mm}
-$BC = AC - AB = 20 - 8 = $ \fb[1.2cm]{$12$}\end{minipage}\end{keyidea}
+$BC = AC - AB = 20 - 8 = $ \fb[1.2cm]{$12$}\end{minipage}\end{keyideav}
 
-\vid{With algebra}
-\begin{watchme}$AB = x + 3,\quad BC = 2x,\quad AC = 21.$ \ Find $x$ and $BC$.\par\vspace{2mm}
-\renewcommand{\arraystretch}{1.7}\begin{tabular}{@{}l l@{}}
+\begin{watchmev}{With algebra}$AB = x + 3,\quad BC = 2x,\quad AC = 21.$ \ Find $x$ and $BC$.\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}l l@{}}
 $(x + 3) + 2x = 21$ & part $+$ part $=$ \fb[1.4cm]{whole}\\
 \fb[2.2cm]{$3x + 3$} $= 21$ & combine like terms\\
 $3x = $ \fb[1.2cm]{$18$} & subtract 3\\
 $x = $ \fb[1.2cm]{$6$} & \textbf{don't stop at $x$!}\\
 $BC = 2(6) = $ \fb[1.2cm]{$12$} & answer the question they asked\\
 Check: $AB = $ \fb[1cm]{$9$}, \ $9 + 12 = 21$ \ \ding{51} & \\
-\end{tabular}\end{watchme}
+\end{tabular}\end{watchmev}
 
-\vid{Only when $B$ is between $A$ and $C$}
-\begin{mistakebox}\begin{minipage}[c]{0.3\linewidth}\centering
+\begin{mistakeboxv}{Only when $B$ is between $A$ and $C$}\begin{minipage}[c]{0.3\linewidth}\centering
 \begin{tikzpicture}[scale=0.8]\draw[very thick] (0,0)--(1.8,1.4)--(4,0);\draw[thick,dashed,fmmistake] (0,0)--(4,0);
 \fill (0,0) circle(2.2pt) node[below]{$A$} (1.8,1.4) circle(2.2pt) node[above]{$B$} (4,0) circle(2.2pt) node[below]{$C$};\end{tikzpicture}\end{minipage}\hfill
 \begin{minipage}[c]{0.66\linewidth}The postulate only works when $B$ is \fb[1.8cm]{between} $A$ and $C$ on one line.\par\vspace{1mm}
-If $A$, $B$, $C$ make a triangle, then $AB + BC$ is \fb[1.6cm]{more} than $AC$.\end{minipage}\end{mistakebox}
+If $A$, $B$, $C$ make a triangle, then $AB + BC$ is \fb[1.6cm]{more} than $AC$.\end{minipage}\end{mistakeboxv}
 
-\vid{Your turn}
 \begin{yourturn}$Q$ is between $P$ and $R$. \quad $PQ = 3x - 1,\quad QR = x + 5,\quad PR = 24.$ \ Find $x$ and $PQ$.\par\vspace{2mm}
 $(3x - 1) + (x + 5) = 24$\par\vspace{1mm}
 \fb[2.2cm]{$4x + 4$} $= 24$ \quad $\Rightarrow$ \quad $x = $ \fb[1.2cm]{$5$}\par\vspace{1mm}

@@ -120,7 +120,7 @@
   }
 
   // shared with the Quiz & Test tab below
-  window.fmLv = { client, getKid, loadQ, saveQ, flush, CID, CTITLE, page, NAMES, MLOG, SIGNIN };
+  window.fmLv = { client, getKid, loadQ, saveQ, flush, CID, CTITLE, page, NAMES, MLOG, SIGNIN, progRefresh };
 
   /* ---------- arrowheads: give every SVG picture its own marker ids ----------
      Many pictures reuse the same <marker id="..."> text. A browser draws url(#id) from the FIRST

@@ -102,8 +102,8 @@ const GROUPS = {
       { title:"Algebra 2 Competition Math (Grade 9) — Daily Practice Calendar (2027–28)",
         text:"Free · 34 weeks · Monday–Friday · 10 problems a day. Algebra, trigonometry and counting for AMC 10, with a first look at AMC 12.",
         file:"materials/competition/algebra2/algebra2_competition_daily_calendar.pdf", cal:"algebra2-comp" },
-      { title:"Number Theory (Competition, Grades 6–9) — Daily Practice Calendar (2027)",
-        text:"Free · 30 weeks · Monday–Friday · one contest problem a day with answers, plus a weekly quiz. Follows the Number Theory Course Notes chapter by chapter.",
+      { title:"Number Theory Competition Math (Grades 6–9) — Daily Practice Calendar (2027–28)",
+        text:"Free · 30 weeks · Monday–Friday · one contest problem a day + a weekly quiz. Divisibility to modular arithmetic for AMC 8, MATHCOUNTS & AMC 10, matching the Course Notes chapter by chapter.",
         file:"materials/competition/number-theory/number_theory_daily_calendar.pdf", cal:"number-theory" },
     ] },
 };

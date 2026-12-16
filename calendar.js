@@ -167,7 +167,7 @@
           rich("h2", next.d.focus),
           hol ? h("p", { class: "cal-hol" }, "🏖 " + hol + ": no class that day. Do this practice on the weekend.") : null,
           next.d.kind === "try" ? h("div", { class: "cal-try" }, h("span", { class: "cal-trylbl" }, "TRY"), rich("span", next.d.text)) : rich("p", next.d.text, { class: "cal-task" }),
-          h("p", { class: "muted", style: "font-size:14px;margin:8px 0 0" }, next.d.kind === "try" ? "Warm up with this Try problem, then do the day's 10 problems (8 new + 2 review)." : "Today's work is listed above."),
+          h("p", { class: "muted", style: "font-size:14px;margin:8px 0 0" }, next.d.kind === "try" ? (C.tryNote || "Warm up with this Try problem, then do the day's 10 problems (8 new + 2 review).") : "Today's work is listed above."),
           h("div", { class: "cal-actions" },
             ans ? h("button", { type: "button", class: "btn sm ghost", onclick: e => { ans.hidden = !ans.hidden; e.target.textContent = ans.hidden ? "Show answer" : "Hide answer"; } }, "Show answer") : null,
             h("button", { type: "button", class: "btn sm teal", onclick: () => { st.done.add(next.i); save(id, st); render(); } }, "✓ Mark this day done"),

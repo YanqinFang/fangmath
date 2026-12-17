@@ -14,6 +14,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjs@14.9.1/lib/browser/math.js"></script>
 <script src="content.js"></script>
+<script src="samples.js"></script>
+<script src="fm-files.js"></script>
 <script src="testprep.js"></script>
 <script src="practice/videos.js"></script>
 <script src="calendar.js"></script>
@@ -1150,6 +1152,11 @@ let kid = (() => { try { return JSON.parse(localStorage.getItem("fm-kid") || "nu
 const AVATARS = ["🦊", "🐼", "🐯", "🐸", "🦉", "🐙", "🦄", "🐳", "🐝", "🦖", "🐱", "🐶"];
 const GRADES = ["3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
 function setKid(k){ kid = k; try { k ? localStorage.setItem("fm-kid", JSON.stringify(k)) : localStorage.removeItem("fm-kid"); } catch (e) {} updateAcct(); }
+/* what fm-files.js needs to prove who is asking for a worksheet — it holds no session of its own */
+window.FM_AUTH = {
+  kidToken: () => (kid && kid.token) || null,
+  jwt: async () => { if (!sb) return null; try { const { data } = await sb.auth.getSession(); return (data && data.session && data.session.access_token) || null; } catch (e) { return null; } }
+};
 function updateAcct(){
   const a = $("acctLink"); if (!accountsOn) { a.classList.add("hidden"); return; }
   a.classList.remove("hidden");

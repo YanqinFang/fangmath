@@ -3,7 +3,7 @@
 \usepackage[scaled]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{amsmath,amssymb}
-\usepackage[margin=0.8in,bottom=0.9in]{geometry}
+\usepackage[margin=0.6in,top=0.5in,bottom=0.45in,footskip=0.28in]{geometry}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
 \usetikzlibrary{calc}
@@ -28,7 +28,8 @@
 \fancyfoot[C]{\footnotesize\color{fmgray}\textcopyright\ 2026 Yanqin Fang (FangMath). All rights reserved.}
 \fancyfoot[R]{\footnotesize\color{fmgray}\thepage}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
 
 \newcommand{\badge}[1]{\fcolorbox{fmtitle}{white}{\color{fmtitle}\bfseries\small\ #1\ }}
 \newcommand{\leveltag}[2]{\fcolorbox{#1}{white}{\color{#1}\bfseries\scriptsize\ #2\ }}
@@ -42,41 +43,65 @@
   \color{fmtitle}\bfseries\large #1\hfill{\normalsize\mdseries #2}
   \end{tcolorbox}}
 
-\newtcolorbox{keyidea}{enhanced,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
-  title={Key Idea},coltitle=fmkey,fonttitle=\bfseries,
+\newtcolorbox{keyidea}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+  title={Key Idea},coltitle=fmkey,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{watchme}{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
-  title={Watch Me --- Worked Example},coltitle=fmwatch,fonttitle=\bfseries,
+\newtcolorbox{watchme}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  title={Watch Me --- Worked Example},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{mistakebox}{enhanced,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
-  title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries,
+\newtcolorbox{mistakebox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+  title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{yourturn}{enhanced,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
-  title={Your Turn},coltitle=fmturn,fonttitle=\bfseries,
+\newtcolorbox{yourturn}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+  title={Your Turn},coltitle=fmturn,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt}}
 \newtcolorbox{answerbox}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
-  title={#1},coltitle=fmwatch,fonttitle=\bfseries,
+  title={#1},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
   ,colbacktitle=white}
+
+
+% ---- compact layout: the video cue rides in the box title ----
+\newcommand{\vcue}[1]{\ding{43}\ #1}
+\newtcolorbox{keyideav}[1]{enhanced,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Key Idea --- #1}},coltitle=fmkey,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{watchmev}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Watch Me --- #1}},coltitle=fmwatch,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{mistakeboxv}[1]{enhanced,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Common Mistake --- #1}},coltitle=fmmistake,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{yourturnv}[1]{enhanced,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Your Turn --- #1}},coltitle=fmturn,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt},colbacktitle=white}
 
 \newcommand{\work}[1]{\par\vspace{#1}}
 \setlist[enumerate]{itemsep=2pt,topsep=3pt}
 
 % ---------------- extra boxes ----------------
-\newtcolorbox{notebox}{enhanced,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
-  title={Notice},coltitle=fmnotice,fonttitle=\bfseries,
+\newtcolorbox{notebox}{enhanced,fontupper=\small,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
+  title={Notice},coltitle=fmnotice,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmnotice,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{exbox}{enhanced,colback=white,colframe=fmwatch,boxrule=0.8pt,arc=2mm,
+\newtcolorbox{exbox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmwatch,boxrule=0.8pt,arc=2mm,
   title={Example},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.8pt},fontupper=\small
@@ -109,13 +134,12 @@
 \newcommand{\pt}[2]{\fill (#1) circle (2.2pt) node[above=1pt,font=\small]{$#2$};}
 
 \begin{document}
-\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WATCH \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 1.1}\par\vspace{4mm}
-{\color{fmtitle}\LARGE\bfseries Undefined \& Defined Terms --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
-{\color{fmgray}Watch the video. The \underline{underlined} words in the video are the ones you fill in here.}\par\vspace{3mm}
-Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{2mm}
+\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WATCH \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 1.1}\par\vspace{2mm}
+{\color{fmtitle}\Large\bfseries Undefined \& Defined Terms --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
+{\color{fmgray}Watch the video. The \underline{underlined} words in the video are the ones you fill in here.}\par\vspace{1.5mm}
+Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{0.5mm}
 
-\vid{Three words we never define}
-\begin{keyidea}Every word in geometry is built from three \fb{undefined} terms.\par\vspace{2mm}
+\begin{keyideav}{Three words we never define}Every word in geometry is built from three \fb{undefined} terms.\par\vspace{2mm}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
 \centering\tikz{\fill[fmtitle] (0,0) circle (3pt) node[above=3pt]{$A$};\path (-1,-0.4) rectangle (1,0.7);} &
 \centering\tikz{\draw[thick,{Stealth}-{Stealth}] (-1.3,0)--(1.3,0);\fill (-0.5,0) circle (2.2pt) node[above=2pt]{$A$} (0.5,0) circle (2.2pt) node[above=2pt]{$B$};\path (-1,-0.4) rectangle (1,0.7);} &
@@ -123,35 +147,30 @@ Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{2mm}
 \textbf{Point} $A$: a location with \fb[1.8cm]{no size}. Like the \fb[1.6cm]{pin} on a map. &
 \textbf{Line} $AB$: \fb[1.8cm]{straight}, goes on \fb[1.6cm]{forever} both ways. &
 \textbf{Plane} $P$: a \fb[1.6cm]{flat} surface that goes on forever, like a floor that never ends.
-\end{tabular}\end{keyidea}
+\end{tabular}\end{keyideav}
 
-\vid{Defined terms --- and their symbols}
-\begin{keyidea}\renewcommand{\arraystretch}{1.9}
+\begin{keyideav}{Defined terms --- and their symbols}\renewcommand{\arraystretch}{1.9}
 \begin{tabular}{@{}l c c >{\raggedright\arraybackslash}p{6.6cm}@{}}
 \textbf{Term} & \textbf{Picture} & \textbf{Symbol} & \textbf{What the symbol tells you}\\ \hline
 Line & \tikz{\draw[thick,{Stealth}-{Stealth}] (0,0)--(2.4,0);\fill (0.5,0) circle(2pt) node[above]{\small$A$} (1.9,0) circle(2pt) node[above]{\small$B$};} & \fb[1.4cm]{$\overleftrightarrow{AB}$} & \fb[1cm]{two} arrows: goes on forever \fb[1.8cm]{both ways}\\
 Ray & \tikz{\draw[thick,-{Stealth}] (0.5,0)--(2.4,0);\fill (0.5,0) circle(2pt) node[above]{\small$A$} (1.9,0) circle(2pt) node[above]{\small$B$};} & \fb[1.4cm]{$\overrightarrow{AB}$} & starts at $A$ --- the endpoint is written \fb[1.4cm]{first}\\
 Segment & \tikz{\draw[thick] (0.5,0)--(1.9,0);\fill (0.5,0) circle(2pt) node[above]{\small$A$} (1.9,0) circle(2pt) node[above]{\small$B$};} & \fb[1.4cm]{$\overline{AB}$} & \fb[1cm]{two} endpoints --- it can be \fb[2cm]{measured}\\
-\end{tabular}\end{keyidea}
+\end{tabular}\end{keyideav}
 
-\vid{Length and angle}
-\begin{keyidea}\textbf{Length:} \ $AB$ with \fb[1.6cm]{no bar} is a \fb[1.8cm]{number}, the length of $\overline{AB}$ (like $5$ cm).\par\vspace{2mm}
+\begin{keyideav}{Length and angle}\textbf{Length:} \ $AB$ with \fb[1.6cm]{no bar} is a \fb[1.8cm]{number}, the length of $\overline{AB}$ (like $5$ cm).\par\vspace{2mm}
 \begin{minipage}[c]{0.36\linewidth}\centering\tikz[scale=0.8]{\draw[thick,-{Stealth}] (0.6,0)--(3,0);\draw[thick,-{Stealth}] (0.6,0)--(2.4,1.1);\fill (0.6,0) circle(2pt) node[below]{\small$B$} (1.9,0.8) circle(2pt) node[above]{\small$A$} (2.3,0) circle(2pt) node[below]{\small$C$};}\end{minipage}\hfill
-\begin{minipage}[c]{0.6\linewidth}\textbf{Angle:} \ written \fb[1.8cm]{$\angle ABC$}. The \fb[1.6cm]{vertex} $B$ always goes in the \fb[1.6cm]{middle}.\end{minipage}\end{keyidea}
+\begin{minipage}[c]{0.6\linewidth}\textbf{Angle:} \ written \fb[1.8cm]{$\angle ABC$}. The \fb[1.6cm]{vertex} $B$ always goes in the \fb[1.6cm]{middle}.\end{minipage}\end{keyideav}
 
-\vid{The mistake almost everyone makes}
-\begin{mistakebox}$\overrightarrow{AB}$ and $\overrightarrow{BA}$ are \fb[2cm]{different} rays --- they start at different points.\par\vspace{1mm}
-But $\overline{AB}$ and $\overline{BA}$ are the \fb[1.8cm]{same} segment.\end{mistakebox}
+\begin{mistakeboxv}{The mistake almost everyone makes}$\overrightarrow{AB}$ and $\overrightarrow{BA}$ are \fb[2cm]{different} rays --- they start at different points.\par\vspace{1mm}
+But $\overline{AB}$ and $\overline{BA}$ are the \fb[1.8cm]{same} segment.\end{mistakeboxv}
 
-\vid{Collinear, coplanar, intersection}
-\begin{keyidea}\renewcommand{\arraystretch}{1.6}\begin{tabular}{@{}l l@{}}
+\begin{keyideav}{Collinear, coplanar, intersection}\renewcommand{\arraystretch}{1.6}\begin{tabular}{@{}l l@{}}
 \textbf{Collinear} & points on the same \fb[1.6cm]{line}\\
 \textbf{Coplanar} & points on the same \fb[1.6cm]{plane}\\
 Two lines intersect in a & \fb[1.6cm]{point}\\
 Two planes intersect in a & \fb[1.6cm]{line}\\
-\end{tabular}\end{keyidea}
+\end{tabular}\end{keyideav}
 
-\vid{Your turn}
 \begin{yourturn}\begin{minipage}[c]{0.45\linewidth}\centering\tikz{\draw[very thick,-{Stealth}] (0,0)--(3.6,0);\fill (0,0) circle(2.5pt) node[above]{$P$} (2,0) circle(2.5pt) node[above]{$Q$};}\end{minipage}\hfill
 \begin{minipage}[c]{0.52\linewidth}Name this figure with the right symbol: \ \fb[1.5cm]{$\overrightarrow{PQ}$}\par\vspace{1mm}It is a \fb[1.4cm]{ray}; the endpoint \fb[0.8cm]{$P$} comes first.\end{minipage}\end{yourturn}
 

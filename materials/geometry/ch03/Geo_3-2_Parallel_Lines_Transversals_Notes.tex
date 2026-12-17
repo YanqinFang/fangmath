@@ -3,7 +3,7 @@
 \usepackage[scaled]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{amsmath,amssymb}
-\usepackage[margin=0.8in,bottom=0.9in]{geometry}
+\usepackage[margin=0.6in,top=0.5in,bottom=0.45in,footskip=0.28in]{geometry}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
 \usetikzlibrary{calc}
@@ -28,7 +28,8 @@
 \fancyfoot[C]{\footnotesize\color{fmgray}\textcopyright\ 2026 Yanqin Fang (FangMath). All rights reserved.}
 \fancyfoot[R]{\footnotesize\color{fmgray}\thepage}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
 
 \newcommand{\badge}[1]{\fcolorbox{fmtitle}{white}{\color{fmtitle}\bfseries\small\ #1\ }}
 \newcommand{\leveltag}[2]{\fcolorbox{#1}{white}{\color{#1}\bfseries\scriptsize\ #2\ }}
@@ -42,41 +43,65 @@
   \color{fmtitle}\bfseries\large #1\hfill{\normalsize\mdseries #2}
   \end{tcolorbox}}
 
-\newtcolorbox{keyidea}{enhanced,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
-  title={Key Idea},coltitle=fmkey,fonttitle=\bfseries,
+\newtcolorbox{keyidea}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+  title={Key Idea},coltitle=fmkey,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{watchme}{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
-  title={Watch Me --- Worked Example},coltitle=fmwatch,fonttitle=\bfseries,
+\newtcolorbox{watchme}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  title={Watch Me --- Worked Example},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{mistakebox}{enhanced,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
-  title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries,
+\newtcolorbox{mistakebox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+  title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{yourturn}{enhanced,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
-  title={Your Turn},coltitle=fmturn,fonttitle=\bfseries,
+\newtcolorbox{yourturn}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+  title={Your Turn},coltitle=fmturn,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt}}
 \newtcolorbox{answerbox}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
-  title={#1},coltitle=fmwatch,fonttitle=\bfseries,
+  title={#1},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
   ,colbacktitle=white}
+
+
+% ---- compact layout: the video cue rides in the box title ----
+\newcommand{\vcue}[1]{\ding{43}\ #1}
+\newtcolorbox{keyideav}[1]{enhanced,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Key Idea --- #1}},coltitle=fmkey,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{watchmev}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Watch Me --- #1}},coltitle=fmwatch,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{mistakeboxv}[1]{enhanced,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Common Mistake --- #1}},coltitle=fmmistake,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{yourturnv}[1]{enhanced,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Your Turn --- #1}},coltitle=fmturn,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt},colbacktitle=white}
 
 \newcommand{\work}[1]{\par\vspace{#1}}
 \setlist[enumerate]{itemsep=2pt,topsep=3pt}
 
 % ---------------- extra boxes ----------------
-\newtcolorbox{notebox}{enhanced,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
-  title={Notice},coltitle=fmnotice,fonttitle=\bfseries,
+\newtcolorbox{notebox}{enhanced,fontupper=\small,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
+  title={Notice},coltitle=fmnotice,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmnotice,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{exbox}{enhanced,colback=white,colframe=fmwatch,boxrule=0.8pt,arc=2mm,
+\newtcolorbox{exbox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmwatch,boxrule=0.8pt,arc=2mm,
   title={Example},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.8pt},fontupper=\small
@@ -119,42 +144,36 @@
 \foreach \n/\x/\y in {1/-0.02/1.3,2/1.15/1.3,3/0.05/0.7,4/1.22/0.7,5/-1.22/-0.7,6/-0.05/-0.7,7/-1.15/-1.3,8/0.02/-1.3}{\node[font=\small\bfseries] at (\x,\y){\n};}
 \end{tikzpicture}}
 \begin{document}
-\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WATCH \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 3.2}\par\vspace{4mm}
-{\color{fmtitle}\LARGE\bfseries Parallel Lines \& Transversals --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
-{\color{fmgray}Watch the video and fill in each blank. Pause when you see ``Your turn.''}\par\vspace{3mm}
-Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{2mm}
+\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WATCH \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 3.2}\par\vspace{2mm}
+{\color{fmtitle}\Large\bfseries Parallel Lines \& Transversals --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
+{\color{fmgray}Watch the video and fill in each blank. Pause when you see ``Your turn.''}\par\vspace{1.5mm}
+Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{0.5mm}
 
 
-\vid{When the lines are parallel}
-\begin{keyidea}\begin{minipage}[c]{0.36\linewidth}\centering\tfig\end{minipage}\hfill
+\begin{keyideav}{When the lines are parallel}\begin{minipage}[c]{0.36\linewidth}\centering\tfig\end{minipage}\hfill
 \begin{minipage}[c]{0.6\linewidth}If $\ell \parallel m$:\par\vspace{1mm}
 Corresponding angles are \fb[2.4cm]{congruent}.\par\vspace{1mm}
 Alternate interior and alternate exterior angles are \fb[2.4cm]{congruent}.\par\vspace{1mm}
-Same-side interior angles are \fb[3cm]{supplementary} (add to \fb[1.2cm]{$180^\circ$}).\end{minipage}\end{keyidea}
+Same-side interior angles are \fb[3cm]{supplementary} (add to \fb[1.2cm]{$180^\circ$}).\end{minipage}\end{keyideav}
 
-\vid{The easy way to see it}
-\begin{keyidea}Every angle is either \fb[1.6cm]{acute} or \fb[1.6cm]{obtuse}.\par\vspace{1mm}
-Two acute angles are \fb[1.4cm]{equal}. \ Two obtuse angles are \fb[1.4cm]{equal}. \ Acute $+$ obtuse $=$ \fb[1.4cm]{$180^\circ$}.\end{keyidea}
+\begin{keyideav}{The easy way to see it}Every angle is either \fb[1.6cm]{acute} or \fb[1.6cm]{obtuse}.\par\vspace{1mm}
+Two acute angles are \fb[1.4cm]{equal}. \ Two obtuse angles are \fb[1.4cm]{equal}. \ Acute $+$ obtuse $=$ \fb[1.4cm]{$180^\circ$}.\end{keyideav}
 
-\vid{Find the angle}
-\begin{watchme}$\ell \parallel m$, \ $m\angle 1 = 110^\circ$. \ Find $m\angle 5$ and $m\angle 6$.\par\vspace{1mm}
+\begin{watchmev}{Find the angle}$\ell \parallel m$, \ $m\angle 1 = 110^\circ$. \ Find $m\angle 5$ and $m\angle 6$.\par\vspace{1mm}
 \renewcommand{\arraystretch}{1.6}\begin{tabular}{@{}l l@{}}
 $\angle 1$ and $\angle 5$ are \fb[3cm]{corresponding} & $m\angle 5 = $ \fb[1.4cm]{$110^\circ$}\\
 $\angle 5$ and $\angle 6$ are a \fb[2.4cm]{linear pair} & $m\angle 6 = 180 - 110 = $ \fb[1.4cm]{$70^\circ$}\\
-\end{tabular}\end{watchme}
+\end{tabular}\end{watchmev}
 
-\vid{With algebra}
-\begin{watchme}Alternate interior angles: $(3x + 15)^\circ$ and $(5x - 25)^\circ$.\par\vspace{1mm}
+\begin{watchmev}{With algebra}Alternate interior angles: $(3x + 15)^\circ$ and $(5x - 25)^\circ$.\par\vspace{1mm}
 \renewcommand{\arraystretch}{1.6}\begin{tabular}{@{}l l@{}}
 $3x + 15 = 5x - 25$ & alternate interior angles are \fb[2.4cm]{congruent}\\
 $40 = 2x$, \ $x = $ \fb[1.2cm]{$20$} & \\
 angle $= 3(20) + 15 = $ \fb[1.4cm]{$75^\circ$} & answer the question they asked\\
-\end{tabular}\end{watchme}
+\end{tabular}\end{watchmev}
 
-\vid{Watch out}
 \begin{mistakebox}Same-side interior angles are \fb[3cm]{supplementary}, not equal. Set them to add to \fb[1.4cm]{$180^\circ$}.\end{mistakebox}
 
-\vid{Your turn}
 \begin{yourturn}$\ell \parallel m$. Same-side interior angles are $(2x + 10)^\circ$ and $(3x - 5)^\circ$. Find $x$ and both angles.\par\vspace{2mm}
 $(2x + 10) + (3x - 5) = $ \fb[1.2cm]{$180$} \ $\Rightarrow$ \ $5x + 5 = 180$ \ $\Rightarrow$ \ $x = $ \fb[1.2cm]{$35$}\par\vspace{1mm}
 Angles: \fb[1.4cm]{$80^\circ$} and \fb[1.4cm]{$100^\circ$}\end{yourturn}

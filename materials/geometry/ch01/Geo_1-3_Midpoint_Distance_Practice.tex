@@ -3,7 +3,7 @@
 \usepackage[scaled]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{amsmath,amssymb}
-\usepackage[margin=0.8in,bottom=0.9in]{geometry}
+\usepackage[margin=0.6in,top=0.5in,bottom=0.45in,footskip=0.28in]{geometry}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
 \usetikzlibrary{calc}
@@ -28,7 +28,8 @@
 \fancyfoot[C]{\footnotesize\color{fmgray}\textcopyright\ 2026 Yanqin Fang (FangMath). All rights reserved.}
 \fancyfoot[R]{\footnotesize\color{fmgray}\thepage}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
 
 \newcommand{\badge}[1]{\fcolorbox{fmtitle}{white}{\color{fmtitle}\bfseries\small\ #1\ }}
 \newcommand{\leveltag}[2]{\fcolorbox{#1}{white}{\color{#1}\bfseries\scriptsize\ #2\ }}
@@ -42,27 +43,27 @@
   \color{fmtitle}\bfseries\large #1\hfill{\normalsize\mdseries #2}
   \end{tcolorbox}}
 
-\newtcolorbox{keyidea}{enhanced,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
-  title={Key Idea},coltitle=fmkey,fonttitle=\bfseries,
+\newtcolorbox{keyidea}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+  title={Key Idea},coltitle=fmkey,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{watchme}{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
-  title={Watch Me --- Worked Example},coltitle=fmwatch,fonttitle=\bfseries,
+\newtcolorbox{watchme}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  title={Watch Me --- Worked Example},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{mistakebox}{enhanced,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
-  title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries,
+\newtcolorbox{mistakebox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+  title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{yourturn}{enhanced,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
-  title={Your Turn},coltitle=fmturn,fonttitle=\bfseries,
+\newtcolorbox{yourturn}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+  title={Your Turn},coltitle=fmturn,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt}}
 \newtcolorbox{answerbox}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
-  title={#1},coltitle=fmwatch,fonttitle=\bfseries,
+  title={#1},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
   ,colbacktitle=white}
@@ -71,12 +72,12 @@
 \setlist[enumerate]{itemsep=2pt,topsep=3pt}
 
 % ---------------- extra boxes ----------------
-\newtcolorbox{notebox}{enhanced,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
-  title={Notice},coltitle=fmnotice,fonttitle=\bfseries,
+\newtcolorbox{notebox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
+  title={Notice},coltitle=fmnotice,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmnotice,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{exbox}{enhanced,colback=white,colframe=fmwatch,boxrule=0.8pt,arc=2mm,
+\newtcolorbox{exbox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmwatch,boxrule=0.8pt,arc=2mm,
   title={Example},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.8pt},fontupper=\small
@@ -115,11 +116,11 @@
 \newcommand{\algp}[3]{\begin{minipage}[t][4.2cm]{0.48\linewidth}{\color{fmturn}\bfseries #1.}\ #2\par\vfill\hfill \pans[4.4cm]{#3}\end{minipage}}
 \newcommand{\pair}[2]{\needspace{3.4cm}\noindent #1\hfill #2\par\vspace{2mm}}
 \newcommand{\head}[2]{\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{#1}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson #2}\par\vspace{4mm}}
-\newcommand{\nameline}{Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{2mm}}
+\newcommand{\nameline}{Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{0.5mm}}
 \renewcommand{\vid}[1]{\needspace{4.2cm}{\color{fmgray}\small\textit{\ding{43} Video: #1}}}
 \begin{document}
 \head{PRACTICE}{1.3}
-{\color{fmtitle}\LARGE\bfseries Midpoint \& Distance Formula --- Practice\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
+{\color{fmtitle}\Large\bfseries Midpoint \& Distance Formula --- Practice\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
 {\color{fmgray}A worked example comes before each type. Midpoint = Mean, Distance = Difference. Show your thinking.}\par\vspace{3mm}
 \nameline
 

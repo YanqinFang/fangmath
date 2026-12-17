@@ -62,7 +62,7 @@
   title={Your Turn},coltitle=fmturn,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt}}
-\newtcolorbox{answerbox}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+\newtcolorbox{answerbox}[1]{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
   title={#1},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
@@ -71,22 +71,22 @@
 
 % ---- compact layout: the video cue rides in the box title ----
 \newcommand{\vcue}[1]{\ding{43}\ #1}
-\newtcolorbox{keyideav}[1]{enhanced,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+\newtcolorbox{keyideav}[1]{enhanced,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
   left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
   title={\vcue{Key Idea --- #1}},coltitle=fmkey,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt},colbacktitle=white}
-\newtcolorbox{watchmev}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+\newtcolorbox{watchmev}[1]{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
   left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
   title={\vcue{Watch Me --- #1}},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt},colbacktitle=white}
-\newtcolorbox{mistakeboxv}[1]{enhanced,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+\newtcolorbox{mistakeboxv}[1]{enhanced,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
   left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
   title={\vcue{Common Mistake --- #1}},coltitle=fmmistake,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt},colbacktitle=white}
-\newtcolorbox{yourturnv}[1]{enhanced,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+\newtcolorbox{yourturnv}[1]{enhanced,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
   left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
   title={\vcue{Your Turn --- #1}},coltitle=fmturn,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
@@ -95,6 +95,8 @@
 \newcommand{\work}[1]{\par\vspace{#1}}
 \setlist[enumerate]{itemsep=2pt,topsep=3pt}
 
+% Boxes are unbreakable here: this sheet is laid out in two columns and a
+% callout split across the column gutter is unreadable.
 % ---------------- extra boxes ----------------
 \newtcolorbox{notebox}{enhanced,fontupper=\small,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
   title={Notice},coltitle=fmnotice,fonttitle=\bfseries\small,
@@ -136,49 +138,64 @@
 \usetikzlibrary{decorations.pathreplacing}
 
 \begin{document}
-\tcbset{before skip=1.8mm,after skip=1.8mm,top=1.2mm,bottom=1.2mm}
+\tcbset{before skip=1.6mm,after skip=1.6mm,top=1.2mm,bottom=1.2mm}
+\setlength{\columnsep}{7mm}
 \ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WORK \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 4.1}\par\vspace{2.5mm}
 {\color{fmtitle}\LARGE\bfseries Angles of a Triangle --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
 {\color{fmgray}Work through each example and fill in every blank. Stop when you reach ``Your turn.''}\par\vspace{1.5mm}
-Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{0.5mm}
+Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{1.5mm}
 
-\begin{keyidea}\begin{minipage}[c]{0.68\linewidth}\textbf{Triangle Sum Theorem.}\ \ The three interior angles of \emph{any} triangle add up to \fb[1.6cm]{$180^\circ$}.\par\vspace{1.5mm}
-$m\angle 1 + m\angle 2 + m\angle 3 = $ \fb[1.6cm]{$180^\circ$}\end{minipage}\hfill
-\begin{minipage}[c]{0.29\linewidth}\centering\begin{tikzpicture}[scale=0.62]
+\begin{multicols}{2}
+
+\begin{keyidea}\textbf{Triangle Sum Theorem.}\ \ The three interior angles of \emph{any} triangle add up to \fb[1.5cm]{$180^\circ$}.
+\begin{center}\begin{tikzpicture}[scale=0.55]
 \draw[very thick] (0,0)--(4,0)--(1.4,2.2)--cycle;
-\node at (0.62,0.26){\small $1$}; \node at (3.35,0.26){\small $2$}; \node at (1.45,1.68){\small $3$};
-\end{tikzpicture}\end{minipage}\end{keyidea}
+\node at (0.62,0.28){\small $1$}; \node at (3.35,0.28){\small $2$}; \node at (1.45,1.66){\small $3$};
+\end{tikzpicture}\end{center}
+$m\angle 1 + m\angle 2 + m\angle 3 = $ \fb[1.5cm]{$180^\circ$}\end{keyidea}
 
-\begin{watchme}Two angles of a triangle measure $73^\circ$ and $54^\circ$. Find the third.\par
-Add the two you know: $73 + 54 = $ \fb[1.1cm]{$127$}\qquad Subtract from $180$: \ $180 - 127 = $ \fb[1.3cm]{$53^\circ$}\end{watchme}
+\begin{watchme}Two angles measure $73^\circ$ and $54^\circ$. Find the third.\par
+$73 + 54 = $ \fb[1cm]{$127$}\par
+$180 - 127 = $ \fb[1.3cm]{$53^\circ$}\end{watchme}
 
-\begin{keyidea}\textbf{Naming a triangle by its angles.}\par\vspace{1mm}
-\begin{tabular}{@{}l@{\ \ }l@{\hspace{8mm}}l@{\ \ }l@{}}
-\textbf{acute} & all three $<$ \fb[1.2cm]{$90^\circ$} & \textbf{obtuse} & one angle $>$ \fb[1.2cm]{$90^\circ$}\\
-\textbf{right} & one angle $=$ \fb[1.2cm]{$90^\circ$} & \textbf{equiangular} & all three $=$ \fb[1.2cm]{$60^\circ$}\\
-\end{tabular}\par\vspace{1mm}
-Two right angles in one triangle is impossible --- those two alone already use \fb[1.5cm]{$180^\circ$}.\end{keyidea}
+\begin{keyidea}\textbf{Naming a triangle by its angles.}\par\vspace{0.5mm}
+\begin{tabular}{@{}l@{\ \ }l@{}}
+\textbf{acute} & all three $<$ \fb[1.1cm]{$90^\circ$}\\
+\textbf{right} & one angle $=$ \fb[1.1cm]{$90^\circ$}\\
+\textbf{obtuse} & one angle $>$ \fb[1.1cm]{$90^\circ$}\\
+\textbf{equiangular} & all three $=$ \fb[1.1cm]{$60^\circ$}\\
+\end{tabular}\par\vspace{0.5mm}
+Two right angles is impossible --- those two alone already use \fb[1.4cm]{$180^\circ$}.\end{keyidea}
 
-\begin{keyidea}\begin{minipage}[c]{0.63\linewidth}\textbf{Exterior Angle Theorem.}\ \ Extend one side. The angle formed outside equals the \textbf{sum of the two interior angles far away from it} --- its two \emph{remote} interior angles.\par\vspace{1.5mm}
-$x = $ \fb[1.1cm]{$a$} $+$ \fb[1.1cm]{$b$} \qquad $x$ and $c$ are \fb[2.7cm]{supplementary}.\end{minipage}\hfill
-\begin{minipage}[c]{0.34\linewidth}\centering\begin{tikzpicture}[scale=0.62]
+\begin{keyidea}\textbf{Exterior Angle Theorem.}\ \ Extend one side. The angle outside equals the \textbf{sum of the two interior angles far from it} --- its two \emph{remote} interior angles.
+\begin{center}\begin{tikzpicture}[scale=0.55]
 \draw[very thick] (0,0)--(4,0)--(1.4,2.2)--cycle; \draw[very thick] (4,0)--(5.7,0);
-\node at (0.62,0.26){\small $a$}; \node at (1.45,1.68){\small $b$};
-\node at (3.38,0.26){\small $c$}; \node at (4.45,0.32){\small $x$};
-\end{tikzpicture}\end{minipage}\end{keyidea}
+\node at (0.62,0.28){\small $a$}; \node at (1.45,1.66){\small $b$};
+\node at (3.38,0.28){\small $c$}; \node at (4.45,0.34){\small $x$};
+\end{tikzpicture}\end{center}
+$x = $ \fb[1cm]{$a$} $+$ \fb[1cm]{$b$}\par\vspace{0.5mm}
+$x$ and $c$ are \fb[2.5cm]{supplementary}.\end{keyidea}
 
-\begin{watchme}The two remote interior angles measure $46^\circ$ and $68^\circ$. Find the exterior angle.\par
-$x = 46 + 68 = $ \fb[1.3cm]{$114^\circ$}\qquad Check: the angle next to $x$ is $180 - 114 = 66^\circ$, and $46 + 68 + 66 = 180$.\ \checkmark\end{watchme}
+\begin{watchme}The remote interior angles are $46^\circ$ and $68^\circ$. Find the exterior angle.\par
+$x = 46 + 68 = $ \fb[1.3cm]{$114^\circ$}\par
+Check: the angle next to $x$ is $66^\circ$, and $46 + 68 + 66 = 180$.\ \checkmark\end{watchme}
 
-\begin{mistakebox}The exterior angle equals the two angles \textbf{far} from it --- not the one \fb[2.2cm]{next to} it. The angle next to it is its \fb[2.6cm]{supplement}, so those two add to $180^\circ$, not to the exterior angle.\end{mistakebox}
+\begin{mistakebox}The exterior angle equals the two angles \textbf{far} from it --- not the one \fb[2cm]{next to} it. That one is its \fb[2.4cm]{supplement}.\end{mistakebox}
 
-\begin{keyidea}\textbf{Right triangle corollary.}\ \ One angle already takes $90^\circ$, so the other two share what is left: the two acute angles of a right triangle are \fb[2.8cm]{complementary} --- they add to \fb[1.3cm]{$90^\circ$}.\end{keyidea}
+\begin{keyidea}\textbf{Right triangle corollary.}\ \ One angle already takes $90^\circ$, so the other two share what is left. The acute angles of a right triangle are \fb[2.6cm]{complementary} --- they add to \fb[1.2cm]{$90^\circ$}.\end{keyidea}
 
-\begin{watchme}The angles of a triangle are $(2x + 5)^\circ$, $(3x - 15)^\circ$ and $(x + 10)^\circ$. Find all three.\par
-Set the sum equal to $180$:\quad $(2x + 5) + (3x - 15) + (x + 10) = 180$, so \fb[1.1cm]{$6x$} $= 180$ and $x = $ \fb[1.1cm]{$30$}\par
-Then:\quad $2(30) + 5 = $ \fb[1.1cm]{$65^\circ$},\quad $3(30) - 15 = $ \fb[1.1cm]{$75^\circ$},\quad $30 + 10 = $ \fb[1.1cm]{$40^\circ$}\quad Check: $65 + 75 + 40 = 180$\ \checkmark\end{watchme}
+\begin{watchme}The angles are $(2x + 5)^\circ$, $(3x - 15)^\circ$ and $(x + 10)^\circ$. Find all three.\par\vspace{0.5mm}
+$(2x + 5) + (3x - 15) + (x + 10) = 180$\par
+so \fb[1cm]{$6x$} $= 180$ and $x = $ \fb[1cm]{$30$}\par\vspace{0.5mm}
+$2(30) + 5 = $ \fb[1.1cm]{$65^\circ$}\qquad $3(30) - 15 = $ \fb[1.1cm]{$75^\circ$}\par
+$30 + 10 = $ \fb[1.1cm]{$40^\circ$}\qquad Check: $65 + 75 + 40 = 180$\ \checkmark\end{watchme}
 
-\begin{yourturn}\textbf{a.}\ Two angles of a triangle are $88^\circ$ and $35^\circ$. The third is \fb[1.5cm]{$57^\circ$}.\qquad\textbf{b.}\ The remote interior angles are $52^\circ$ and $61^\circ$. The exterior angle is \fb[1.6cm]{$113^\circ$}.\quad\textbf{c.}\ One acute angle of a right triangle is $29^\circ$. The other is \fb[1.5cm]{$61^\circ$}.\end{yourturn}
+\begin{yourturn}\textbf{a.}\ Two angles are $88^\circ$ and $35^\circ$. The third is \fb[1.4cm]{$57^\circ$}.\par\vspace{1mm}
+\textbf{b.}\ The remote interior angles are $52^\circ$ and $61^\circ$. The exterior angle is \fb[1.5cm]{$113^\circ$}.\par\vspace{1mm}
+\textbf{c.}\ One acute angle of a right triangle is $29^\circ$. The other is \fb[1.4cm]{$61^\circ$}.\end{yourturn}
 
 \begin{notebox}\textbf{Remember:}\ \ Interior angles add to $180^\circ$.\ \ An exterior angle $=$ its two \textbf{remote} interior angles.\ \ A right triangle's acute angles add to $90^\circ$.\end{notebox}
+
+\end{multicols}
+
 \end{document}

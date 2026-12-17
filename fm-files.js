@@ -20,6 +20,15 @@
     "materials/geometry/"
   ];
 
+  /* The repo still carries its own copy of every gated PDF, so while that is true a
+     failure here must not cost a student their worksheet: if the Edge Function is not
+     deployed yet, is down, or the bucket is empty, we quietly open the repo copy.
+     The gate is not real protection during this window anyway — the raw file is still
+     fetchable straight from GitHub.
+     Set this to false in the SAME commit that deletes the repo copies. From then on a
+     failure shows an error instead, because there is nothing left to fall back to. */
+  var REPO_COPIES_PRESENT = true;
+
   /* Free samples: these stay in the repo and open for everyone, signed in or not. */
   var FM_SAMPLES = window.FM_SAMPLES || {};
 
@@ -114,10 +123,16 @@
       );
     }
 
+    var href = a.getAttribute("href");
     fetchSignedUrl(key).then(function (url) {
       if (win) win.location.replace(url);
       else window.location.href = url;   // popup blocked — fall back to this tab
     }).catch(function (err) {
+      if (REPO_COPIES_PRESENT) {         // the file is still in the repo — just open it
+        if (win) win.location.replace(href);
+        else window.location.href = href;
+        return;
+      }
       if (win) win.close();
       toast(err && err.message ? err.message : "Couldn't open that file.");
     });

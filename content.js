@@ -784,7 +784,9 @@ const COURSES = [
     blurb: "Middle-school contest math: clever counting, number sense and geometry — speed through understanding.",
     units: [
       { title: "1. Number Sense & Mental Math Tricks", lessons: [] },
-      { title: "2. Ratios, Rates & Percents", lessons: [] },
+      { title: "2. Ratios, Rates & Percents", lessons: [
+        { title: "Practice · Ratios at Competition Level", worksheet: "materials/amc8/ch02/AMC8_ch02_Ratios_Competition_Practice.pdf", bw: true, summary: "15 problems for grades 5–6 in five types, each opening with a worked example, built on the bar-model idea that one part is one unit. Totals and differences; linking two ratios through a shared term; ratios that change, where the trick is spotting the quantity that stays the same (including an age problem, where the difference is preserved but the ratio is not); rates, speed and work, including two taps filling a tank and a runner lapping another on a circular track; and ratios in geometry, where lengths scale by $k$ but areas by $k^2$. Detailed answer key at the end of the same file." }
+      ] },
       { title: "3. Primes, Divisibility & Remainders", lessons: [] },
       { title: "4. Counting & Casework", lessons: [
         { title: "Handshakes & Choosing Pairs", grade: "6–8",

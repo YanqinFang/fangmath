@@ -36,10 +36,10 @@
     const ch = d.ch || (sec ? parseInt(String(sec).split(".")[0], 10) : null);
     if (vid) out.push(h("a", { class: cls, href: vid, target: "_blank", rel: "noopener" }, "▶ Watch"));
     if (stem) {
-      out.push(h("a", { class: cls, href: stem + "_Notes.pdf", target: "_blank", rel: "noopener" }, "\U0001f4dd Notes"));
+      out.push(h("a", { class: cls, href: stem + "_Notes.pdf", target: "_blank", rel: "noopener" }, "📝 Notes"));
       out.push(h("a", { class: cls, href: stem + "_Practice.pdf", target: "_blank", rel: "noopener" }, "✏️ Worksheet"));
     }
-    if (ch) out.push(h("a", { class: cls, href: "practice/" + course + "-levels.html#ch" + ch + "-practice" }, "\U0001f4bb Do it online"));
+    if (ch) out.push(h("a", { class: cls, href: "practice/" + course + "-levels.html#ch" + ch + "-practice" }, "💻 Do it online"));
     return out;
   }
 
@@ -72,6 +72,23 @@
   }
   function save(id, st) {
     try { localStorage.setItem(key(id), JSON.stringify({ start: st.start, days: st.days, skip: st.skip, done: [...st.done] })); localStorage.setItem("fmcal:last", id); } catch (e) {}
+    if (window.FM_CAL) window.FM_CAL.push(id, [...st.done]);   // follows the student's account when signed in
+  }
+
+  /* A day whose online practice is already finished counts as done without being ticked. */
+  function autoDoneDay(calId, d) {
+    const course = CALCOURSE[calId];
+    return !!(course && d && d.sec && window.FM_CAL && window.FM_CAL.autoDone(course, d.sec));
+  }
+  /* The one place that decides whether a day is finished — ticked by hand, or done online.
+     Every counter and the "next up" card go through this, so they cannot disagree. */
+  function dayDone(calId, st, s) {
+    return st.done.has(s.i) || autoDoneDay(calId, s.d);
+  }
+
+  /* "about 30 min" — set per day in calendars.json, measured from the material itself */
+  function minsBadge(d, cls) {
+    return d && d.min ? h("span", { class: cls, title: "About how long this should take" }, "⏱ " + d.min + " min") : null;
   }
 
   /* ---------- math ---------- */
@@ -159,7 +176,7 @@
       const plan = schedule(st.start, N, st.days, st.skip);
       const t = iso(today());
       const doneN = st.done.size;
-      const next = sessions.find(s => !st.done.has(s.i));
+      const next = sessions.find(s => !dayDone(id, st, s));
       const started = t >= st.start;
       const expected = plan.filter(d => d <= t).length;
       const remaining = N - doneN;
@@ -191,7 +208,7 @@
           : pd < t ? "Next up (planned for " + fmt(parse(pd)) + ")" : "Next practice day · " + fmt(parse(pd), true);
         const hol = HOLIDAYS[pd];
         todayBox.replaceChildren(h("div", { class: "card cal-today", style: "--c:" + (COLORS[next.w.color] || "#0F7C7C") },
-          h("div", { class: "cal-today-top" }, h("span", { class: "tag" }, head), h("span", { class: "tag" }, "Day " + (next.i + 1) + " of " + N)),
+          h("div", { class: "cal-today-top" }, h("span", { class: "tag" }, head), h("span", { class: "tag" }, "Day " + (next.i + 1) + " of " + N), minsBadge(next.d, "tag cal-min")),
           rich("div", "Week " + next.w.n + " · " + next.w.title, { class: "cal-wk" }),
           rich("h2", next.d.focus),
           hol ? h("p", { class: "cal-hol" }, "🏖 " + hol + ": no class that day. Do this practice on the weekend.") : null,
@@ -211,7 +228,7 @@
       list.replaceChildren(...C.weeks.map((w, wi) => {
         const rows = sessions.filter(s => s.wi === wi);
         const wd = rows.map(s => plan[s.i]);
-        const nDone = rows.filter(s => st.done.has(s.i)).length;
+        const nDone = rows.filter(s => dayDone(id, st, s)).length;
         const brk = BREAKS.filter(([a, b, name]) => st.skip && wi > 0 && a > plan[rows[0].i - 1] && b < wd[0]).map(b => b[2]);
         const det = h("details", { class: "card cal-week" + (nDone === 5 ? " cal-wdone" : ""), style: "--c:" + (COLORS[w.color] || "#0F7C7C"), open: wi === openWeek ? true : null },
           h("summary", {},
@@ -224,12 +241,14 @@
           if (box.childElementCount) return;
           box.append(rich("p", "<b>" + w.unit + "</b> · " + w.core, { class: "cal-core" }),
             ...rows.map(s => {
-              const pd = plan[s.i], done = st.done.has(s.i);
+              const pd = plan[s.i], auto = autoDoneDay(id, s.d), done = dayDone(id, st, s);
               const ans = s.d.ans ? h("div", { class: "cal-ans", hidden: true }, h("b", {}, "Answer: "), rich("span", s.d.ans)) : null;
               return h("div", { class: "cal-row" + (done ? " done" : "") + (pd === t ? " is-today" : "") },
-                h("label", { class: "cal-tick", title: "Mark done" }, h("input", { type: "checkbox", checked: done ? true : null,
-                  onchange: e => { e.target.checked ? st.done.add(s.i) : st.done.delete(s.i); save(id, st); render(); } })),
-                h("div", { class: "cal-date" }, h("b", {}, fmt(parse(pd))), h("small", {}, String(parse(pd).getFullYear())), pd === t ? h("span", { class: "tag cal-now" }, "Today") : null),
+                h("label", { class: "cal-tick", title: auto ? "Already finished in the online practice" : "Mark done" },
+                  h("input", { type: "checkbox", checked: done ? true : null, disabled: auto ? true : null,
+                    onchange: e => { e.target.checked ? st.done.add(s.i) : st.done.delete(s.i); save(id, st); render(); } })),
+                h("div", { class: "cal-date" }, h("b", {}, fmt(parse(pd))), h("small", {}, String(parse(pd).getFullYear())),
+                  minsBadge(s.d, "cal-min"), pd === t ? h("span", { class: "tag cal-now" }, "Today") : null),
                 h("div", { class: "cal-main" },
                   rich("div", s.d.focus, { class: "cal-focus" }),
                   HOLIDAYS[pd] ? h("div", { class: "cal-hol" }, "🏖 " + HOLIDAYS[pd] + ": do this one on the weekend") : null,
@@ -249,5 +268,17 @@
       }));
     }
     render();
+
+    /* If the student is signed in, adopt whatever the account already knows and
+       redraw once. Union, not replace: a day ticked on this device while the
+       request was in flight is never lost. */
+    if (window.FM_CAL && window.FM_CAL.signedIn()) {
+      window.FM_CAL.pull(id).then(days => {
+        if (!days || !days.length) return;
+        const before = st.done.size;
+        days.forEach(i => st.done.add(i));
+        if (st.done.size !== before) { save(id, st); render(); }
+      });
+    }
   }
 })();

@@ -18,6 +18,8 @@
 <script src="fm-files.js"></script>
 <script src="testprep.js"></script>
 <script src="practice/videos.js"></script>
+<script src="practice/sec-topics.js"></script>
+<script src="cal-sync.js"></script>
 <script src="calendar.js"></script>
 <script src="mistakes.js"></script>
 <script src="search.js"></script>
@@ -435,6 +437,9 @@
   .cal-row.done .cal-main{opacity:.55} .cal-row.is-today{background:var(--teal-soft);margin:0 -18px;padding:12px 18px}
   .cal-tick input{width:20px;height:20px;margin-top:2px;cursor:pointer}
   .cal-date{display:flex;flex-direction:column;font-size:14px} .cal-date small{color:var(--faint)} .cal-now{background:var(--teal);color:#fff;align-self:flex-start;margin-top:4px}
+  .cal-date .cal-min{align-self:flex-start;margin-top:4px;font-size:12px;color:var(--faint);white-space:nowrap}
+  .cal-today-top .cal-min{white-space:nowrap}
+  .cal-tick input:disabled{cursor:default}
   .cal-focus{font-weight:700;margin-bottom:6px}
   .cal-link{background:none;border:0;color:var(--teal);font-weight:600;cursor:pointer;padding:6px 0 0;font-size:14px}
   .cal-box{display:inline-block;width:1.1em;height:1.2em;border:1.5px solid var(--ink);vertical-align:-3px;margin:0 2px}
@@ -1152,6 +1157,12 @@ let kid = (() => { try { return JSON.parse(localStorage.getItem("fm-kid") || "nu
 const AVATARS = ["🦊", "🐼", "🐯", "🐸", "🦉", "🐙", "🦄", "🐳", "🐝", "🦖", "🐱", "🐶"];
 const GRADES = ["3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
 function setKid(k){ kid = k; try { k ? localStorage.setItem("fm-kid", JSON.stringify(k)) : localStorage.removeItem("fm-kid"); } catch (e) {} updateAcct(); }
+/* what fm-files.js needs to prove who is asking for a worksheet — it holds no session of its own */
+window.FM_AUTH = {
+  kidToken: () => (kid && kid.token) || null,
+  jwt: async () => { if (!sb) return null; try { const { data } = await sb.auth.getSession(); return (data && data.session && data.session.access_token) || null; } catch (e) { return null; } },
+  rpc: (name, args) => sb ? sb.rpc(name, args) : Promise.resolve({ error: "accounts off" })
+};
 /* what fm-files.js needs to prove who is asking for a worksheet — it holds no session of its own */
 window.FM_AUTH = {
   kidToken: () => (kid && kid.token) || null,

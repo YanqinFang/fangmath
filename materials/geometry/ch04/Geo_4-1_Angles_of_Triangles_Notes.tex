@@ -1,0 +1,167 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.8in,bottom=0.9in]{geometry}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{pifont}
+
+% ---- Palette "F. Bright & Playful" ----
+\definecolor{fmtitle}{HTML}{3D2C8D}
+\definecolor{fmkey}{HTML}{0096C7}
+\definecolor{fmwatch}{HTML}{2BB673}
+\definecolor{fmturn}{HTML}{F4A100}
+\definecolor{fmmistake}{HTML}{EF476F}
+\definecolor{fmnotice}{HTML}{9B5DE5}
+\definecolor{fmgray}{HTML}{6B6B6B}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{fmgray}\textcopyright\ 2026 Yanqin Fang (FangMath). All rights reserved.}
+\fancyfoot[R]{\footnotesize\color{fmgray}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\badge}[1]{\fcolorbox{fmtitle}{white}{\color{fmtitle}\bfseries\small\ #1\ }}
+\newcommand{\leveltag}[2]{\fcolorbox{#1}{white}{\color{#1}\bfseries\scriptsize\ #2\ }}
+\newcommand{\LE}{\leveltag{fmwatch}{EASY}}
+\newcommand{\LM}{\leveltag{fmturn}{MEDIUM}}
+\newcommand{\LH}{\leveltag{fmmistake}{HARD}}
+
+\newcommand{\sectionbar}[2]{\needspace{6cm}\par\vspace{4mm}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=fmtitle,boxrule=1.2pt,arc=2mm,
+    left=4mm,top=1.5mm,bottom=1.5mm]
+  \color{fmtitle}\bfseries\large #1\hfill{\normalsize\mdseries #2}
+  \end{tcolorbox}}
+
+\newtcolorbox{keyidea}{enhanced,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+  title={Key Idea},coltitle=fmkey,fonttitle=\bfseries,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt}
+  ,colbacktitle=white}
+\newtcolorbox{watchme}{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  title={Watch Me --- Worked Example},coltitle=fmwatch,fonttitle=\bfseries,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
+  ,colbacktitle=white}
+\newtcolorbox{mistakebox}{enhanced,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+  title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt}
+  ,colbacktitle=white}
+\newtcolorbox{yourturn}{enhanced,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+  title={Your Turn},coltitle=fmturn,fonttitle=\bfseries,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt}}
+\newtcolorbox{answerbox}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  title={#1},coltitle=fmwatch,fonttitle=\bfseries,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
+  ,colbacktitle=white}
+
+\newcommand{\work}[1]{\par\vspace{#1}}
+\setlist[enumerate]{itemsep=2pt,topsep=3pt}
+
+% ---------------- extra boxes ----------------
+\newtcolorbox{notebox}{enhanced,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
+  title={Notice},coltitle=fmnotice,fonttitle=\bfseries,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmnotice,boxrule=0.9pt}
+  ,colbacktitle=white}
+\newtcolorbox{exbox}{enhanced,colback=white,colframe=fmwatch,boxrule=0.8pt,arc=2mm,
+  title={Example},coltitle=fmwatch,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.8pt},fontupper=\small
+  ,colbacktitle=white}
+\newcommand{\topicbar}[1]{\needspace{4.5cm}\par\vspace{5mm}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=fmtitle,boxrule=1.2pt,arc=2mm,left=4mm,top=1.5mm,bottom=1.5mm]
+  \color{fmtitle}\bfseries\large #1
+  \end{tcolorbox}}
+\usepackage{multicol}
+
+% ---------------- practice layout ----------------
+\newcommand{\workline}{\par\vspace{7mm}{\color{gray!55}\rule{\linewidth}{0.4pt}}}
+\newcommand{\worklines}[1]{\foreach \i in {1,...,#1}{\workline}}
+\newcommand{\prob}[3]{\needspace{#3}\par\vspace{3mm}{\color{fmturn}\bfseries #1.}\ #2\par}
+\newcommand{\ansline}{\par\vspace{4mm}\hfill\textbf{Answer:}\ \rule{5cm}{0.4pt}\par}
+\newcommand{\keyitem}[3]{\needspace{3.2cm}\par\vspace{2mm}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=fmwatch!60,boxrule=0.6pt,arc=1.5mm,left=3mm,top=1.5mm,bottom=1.5mm]
+  {\color{fmwatch}\bfseries #1.}\quad\small #2\par\vspace{1mm}
+  \normalsize\textbf{Answer: #3}
+  \end{tcolorbox}}
+
+
+\usetikzlibrary{arrows.meta}
+\providecommand{\iskey}{0}
+% fill-in blank: line for students, pink answer in the key
+\newcommand{\fb}[2][2.6cm]{\ifnum\iskey=1 \underline{\makebox[#1][c]{\color{fmmistake}\bfseries #2}}\else\underline{\makebox[#1]{}}\fi}
+% answer line for practice problems
+\newcommand{\pans}[2][3.2cm]{\ifnum\iskey=1 \underline{\makebox[#1][c]{\color{fmmistake}\bfseries #2}}\else\rule{#1}{0.4pt}\fi}
+\newcommand{\vid}[1]{\needspace{3.8cm}\par{\color{fmgray}\small\textit{\ding{43} Video: #1}}}
+\newcommand{\pt}[2]{\fill (#1) circle (2.2pt) node[above=1pt,font=\small]{$#2$};}
+
+\usetikzlibrary{decorations.pathreplacing}
+
+\begin{document}
+\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WORK \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 4.1}\par\vspace{4mm}
+{\color{fmtitle}\LARGE\bfseries Angles of a Triangle --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
+{\color{fmgray}Work through each example and fill in every blank. Stop when you reach ``Your turn.''}\par\vspace{3mm}
+Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{2mm}
+
+\begin{keyidea}\textbf{Triangle Sum Theorem.}\ \ The three interior angles of \emph{any} triangle add up to \fb[1.8cm]{$180^\circ$}.
+\begin{center}\begin{tikzpicture}[scale=0.9]
+\draw[very thick] (0,0)--(4,0)--(1.4,2.2)--cycle;
+\node at (0.55,0.22) {\small $1$}; \node at (3.4,0.22) {\small $2$}; \node at (1.45,1.75) {\small $3$};
+\end{tikzpicture}\end{center}
+$m\angle 1 + m\angle 2 + m\angle 3 = $ \fb[1.8cm]{$180^\circ$}\end{keyidea}
+
+\begin{watchme}Two angles of a triangle measure $73^\circ$ and $54^\circ$. Find the third.\par\vspace{1mm}
+Add the two you know: $73 + 54 = $ \fb[1.2cm]{$127$}\par
+Subtract from $180$: \ $180 - 127 = $ \fb[1.4cm]{$53^\circ$}\end{watchme}
+
+\begin{keyidea}\textbf{Naming a triangle by its angles.}\par\vspace{1mm}
+\begin{tabular}{@{}ll@{}}
+\textbf{acute} & all three angles \fb[2.4cm]{less than} $90^\circ$\\
+\textbf{right} & exactly one angle equal to \fb[1.6cm]{$90^\circ$}\\
+\textbf{obtuse} & exactly one angle \fb[2.4cm]{greater than} $90^\circ$\\
+\textbf{equiangular} & all three angles equal to \fb[1.4cm]{$60^\circ$}\\
+\end{tabular}\par\vspace{1mm}
+A triangle can never have two right angles, because two alone already use up \fb[1.6cm]{$180^\circ$}.\end{keyidea}
+
+\begin{keyidea}\textbf{Exterior Angle Theorem.}\ \ Extend one side. The angle formed outside the triangle equals the \textbf{sum of the two interior angles far away from it} --- its two \emph{remote} interior angles.
+\begin{center}\begin{tikzpicture}[scale=0.9]
+\draw[very thick] (0,0)--(4,0)--(1.4,2.2)--cycle;
+\draw[very thick] (4,0)--(5.6,0);
+\node at (0.6,0.22) {\small $a$}; \node at (1.45,1.75) {\small $b$};
+\node at (3.45,0.22) {\small $c$}; \node at (4.35,0.3) {\small $x$};
+\end{tikzpicture}\end{center}
+$x = $ \fb[1.2cm]{$a$} $+$ \fb[1.2cm]{$b$} \qquad and \qquad $x$ and $c$ are \fb[3cm]{supplementary}.\end{keyidea}
+
+\begin{watchme}The two remote interior angles measure $46^\circ$ and $68^\circ$. Find the exterior angle.\par\vspace{1mm}
+$x = 46 + 68 = $ \fb[1.4cm]{$114^\circ$}\par
+Check: the interior angle next to $x$ is $180 - 114 = 66^\circ$, and $46 + 68 + 66 = $ \fb[1.4cm]{$180^\circ$}.\ \checkmark\end{watchme}
+
+\begin{mistakebox}The exterior angle equals the two angles \textbf{far} from it --- not the one \fb[2.4cm]{next to} it. The angle next to it is its \fb[2.8cm]{supplement}, so those two add to $180^\circ$, not to the exterior angle.\end{mistakebox}
+
+\begin{keyidea}\textbf{Right triangle corollary.}\ \ In a right triangle, one angle already takes $90^\circ$, so the other two must share what is left. The two acute angles of a right triangle are \fb[3cm]{complementary} --- they add to \fb[1.4cm]{$90^\circ$}.\end{keyidea}
+
+\begin{watchme}The angles of a triangle are $(2x + 5)^\circ$, $(3x - 15)^\circ$ and $(x + 10)^\circ$. Find all three.\par\vspace{1mm}
+Set the sum equal to $180$:\quad $(2x + 5) + (3x - 15) + (x + 10) = 180$\par
+Combine like terms:\quad \fb[1.2cm]{$6x$} $= 180$, so $x = $ \fb[1.2cm]{$30$}\par
+Put $x$ back in:\quad $2(30) + 5 = $ \fb[1.2cm]{$65^\circ$},\quad $3(30) - 15 = $ \fb[1.2cm]{$75^\circ$},\quad $30 + 10 = $ \fb[1.2cm]{$40^\circ$}\par
+Always check:\quad $65 + 75 + 40 = $ \fb[1.4cm]{$180$}\ \checkmark\end{watchme}
+
+\begin{yourturn}\textbf{a.}\ Two angles of a triangle are $88^\circ$ and $35^\circ$. The third is \fb[1.6cm]{$57^\circ$}.\par\vspace{2mm}
+\textbf{b.}\ The remote interior angles are $52^\circ$ and $61^\circ$. The exterior angle is \fb[1.8cm]{$113^\circ$}.\par\vspace{2mm}
+\textbf{c.}\ One acute angle of a right triangle is $29^\circ$. The other is \fb[1.6cm]{$61^\circ$}.\end{yourturn}
+
+\begin{notebox}\textbf{Remember:}\quad Three interior angles add to $180^\circ$.\quad An exterior angle equals the two \textbf{remote} interior angles added together.\quad The two acute angles of a right triangle add to $90^\circ$.\end{notebox}
+\end{document}

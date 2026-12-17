@@ -1,0 +1,10 @@
+# Supabase CLI config for the fangmath project.
+# Only the Edge Function settings are pinned here — everything else is managed in the Dashboard.
+
+project_id = "zelwkxoefgywnktauyuq"
+
+[functions.fm-file]
+# Students authenticate with a custom token, not a Supabase JWT, so the platform's
+# JWT gate is off and fm-file does its own auth check. Do not flip this to true:
+# it would lock every student out of their own materials.
+verify_jwt = false

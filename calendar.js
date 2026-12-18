@@ -39,6 +39,14 @@
       out.push(h("a", { class: cls, href: stem + "_Notes.pdf", target: "_blank", rel: "noopener" }, "📝 Notes"));
       out.push(h("a", { class: cls, href: stem + "_Practice.pdf", target: "_blank", rel: "noopener" }, "✏️ Worksheet"));
     }
+    /* A review or checkpoint day has no lesson section, so it carries its own sheet
+       instead: `doc` is the path stem, and `_Key.pdf` sits beside it. The key goes out
+       with the sheet on purpose — a checkpoint only helps if the student can mark it
+       straight away. */
+    if (d.doc) {
+      out.push(h("a", { class: cls, href: d.doc + ".pdf", target: "_blank", rel: "noopener" }, "📄 " + (d.docLabel || "Worksheet")));
+      out.push(h("a", { class: cls, href: d.doc + "_Key.pdf", target: "_blank", rel: "noopener" }, "🔑 Answer key"));
+    }
     if (ch) out.push(h("a", { class: cls, href: "practice/" + course + "-levels.html#ch" + ch + "-practice" }, "💻 Do it online"));
     return out;
   }

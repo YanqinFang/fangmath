@@ -58,5 +58,6 @@ window.FM_HANDOUTS = {
     "3.3": "../materials/geometry/ch03/Geo_3-3_Proving_Lines_Parallel",
     "3.4": "../materials/geometry/ch03/Geo_3-4_Perpendicular_Lines",
     "3.5": "../materials/geometry/ch03/Geo_3-5_Equations_Parallel_Perpendicular",
+    "4.1": "../materials/geometry/ch04/Geo_4-1_Angles_of_Triangles",
   },
 };

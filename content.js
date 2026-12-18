@@ -539,7 +539,16 @@ const COURSES = [
       { title: "1. Foundations of Geometry", app: "practice/geometry.html?chapter=g1", appTopics: 6, lessons: [] },
       { title: "2. Reasoning & Proof", app: "practice/geometry.html?chapter=g2", appTopics: 5, lessons: [] },
       { title: "3. Parallel & Perpendicular Lines", app: "practice/geometry.html?chapter=g3", appTopics: 5, lessons: [] },
-      { title: "4. Congruent Triangles", app: "practice/geometry.html?chapter=g4", appTopics: 5, lessons: [] },
+      { title: "4. Congruent Triangles", app: "practice/geometry.html?chapter=g4", appTopics: 5, lessons: [
+        {
+          title: "4.1 Angles of a Triangle",
+          notes: "materials/geometry/ch04/Geo_4-1_Angles_of_Triangles_Notes.pdf",
+          worksheet: "materials/geometry/ch04/Geo_4-1_Angles_of_Triangles_Practice.pdf",
+          answers: "materials/geometry/ch04/Geo_4-1_Angles_of_Triangles_Practice_Key.pdf",
+          bw: true,
+          summary: "The Triangle Sum Theorem, naming a triangle acute, right, obtuse or equiangular, the Exterior Angle Theorem, and the corollary that the two acute angles of a right triangle are complementary. Fill-in notes with four worked examples and a Your Turn, plus a 10-problem practice sheet in five types — find the third angle, angles written with $x$, exterior angles, right triangles, and find-it-then-name-it — each type opening with a worked example, with a full answer key."
+        }
+      ] },
       { title: "5. Relationships Within Triangles", app: "practice/geometry.html?chapter=g5", appTopics: 5, lessons: [
         { title: "Perpendicular Bisectors & the Circumcenter", video: "materials/geometry/ch05/Geo_ch05_Circumcenter_Video.mp4", notes: "materials/geometry/ch05/Geo_ch05_Circumcenter_Perpendicular_Bisectors.pdf", worksheet: "materials/geometry/ch05/Geo_ch05_Circumcenter_Practice.pdf", answers: "materials/geometry/ch05/Geo_ch05_Circumcenter_Practice_Key.pdf", bw: true, summary: "Start with the big picture: how two lines can meet (one point, none, or the same line), how three lines can meet (0, 1, 2 or 3 points), what concurrent means, and how to test three lines for concurrency. Then find the circumcenter of a triangle on the coordinate plane: midpoints, perpendicular bisectors (slopes that multiply to $-1$), where two bisectors meet, and a check with the third bisector and $PA = PB = PC$. Finish with a coordinate proof using $A(a,0)$, $B(b,d)$, $C(c,0)$, a general proof for any triangle $A(x_A, y_A)$, $B(x_B, y_B)$, $C(x_C, y_C)$ with a formula for the circumcenter, and three practice problems with answers. Includes a 3-minute video lesson and a 13-problem practice worksheet in three levels (midpoints and bisector equations, finding circumcenters inside, on and outside the triangle, and a right-triangle proof) with a full answer key." }
       ] },

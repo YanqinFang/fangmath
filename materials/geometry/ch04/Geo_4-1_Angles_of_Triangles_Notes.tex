@@ -1,0 +1,223 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.6in,top=0.5in,bottom=0.45in,footskip=0.28in]{geometry}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{pifont}
+
+% ---- Palette "F. Bright & Playful" ----
+\definecolor{fmtitle}{HTML}{3D2C8D}
+\definecolor{fmkey}{HTML}{0096C7}
+\definecolor{fmwatch}{HTML}{2BB673}
+\definecolor{fmturn}{HTML}{F4A100}
+\definecolor{fmmistake}{HTML}{EF476F}
+\definecolor{fmnotice}{HTML}{9B5DE5}
+\definecolor{fmgray}{HTML}{6B6B6B}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{fmgray}\textcopyright\ 2026 Yanqin Fang (FangMath). All rights reserved.}
+\fancyfoot[R]{\footnotesize\color{fmgray}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.2pt}
+\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+
+\newcommand{\badge}[1]{\fcolorbox{fmtitle}{white}{\color{fmtitle}\bfseries\small\ #1\ }}
+\newcommand{\leveltag}[2]{\fcolorbox{#1}{white}{\color{#1}\bfseries\scriptsize\ #2\ }}
+\newcommand{\LE}{\leveltag{fmwatch}{EASY}}
+\newcommand{\LM}{\leveltag{fmturn}{MEDIUM}}
+\newcommand{\LH}{\leveltag{fmmistake}{HARD}}
+
+\newcommand{\sectionbar}[2]{\needspace{6cm}\par\vspace{4mm}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=fmtitle,boxrule=1.2pt,arc=2mm,
+    left=4mm,top=1.5mm,bottom=1.5mm]
+  \color{fmtitle}\bfseries\large #1\hfill{\normalsize\mdseries #2}
+  \end{tcolorbox}}
+
+\newtcolorbox{keyidea}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+  title={Key Idea},coltitle=fmkey,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt}
+  ,colbacktitle=white}
+\newtcolorbox{watchme}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  title={Watch Me --- Worked Example},coltitle=fmwatch,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
+  ,colbacktitle=white}
+\newtcolorbox{mistakebox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+  title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt}
+  ,colbacktitle=white}
+\newtcolorbox{yourturn}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+  title={Your Turn},coltitle=fmturn,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt}}
+\newtcolorbox{answerbox}[1]{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  title={#1},coltitle=fmwatch,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
+  ,colbacktitle=white}
+
+
+% ---- compact layout: the video cue rides in the box title ----
+\newcommand{\vcue}[1]{\ding{43}\ #1}
+\newtcolorbox{keyideav}[1]{enhanced,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Key Idea --- #1}},coltitle=fmkey,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{watchmev}[1]{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Watch Me --- #1}},coltitle=fmwatch,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{mistakeboxv}[1]{enhanced,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Common Mistake --- #1}},coltitle=fmmistake,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt},colbacktitle=white}
+\newtcolorbox{yourturnv}[1]{enhanced,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+  left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
+  title={\vcue{Your Turn --- #1}},coltitle=fmturn,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt},colbacktitle=white}
+
+\newcommand{\work}[1]{\par\vspace{#1}}
+\setlist[enumerate]{itemsep=2pt,topsep=3pt}
+
+% Boxes are unbreakable here: this sheet is laid out in two columns and a
+% callout split across the column gutter is unreadable.
+% ---------------- extra boxes ----------------
+\newtcolorbox{notebox}{enhanced,fontupper=\small,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
+  title={Notice},coltitle=fmnotice,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmnotice,boxrule=0.9pt}
+  ,colbacktitle=white}
+\newtcolorbox{exbox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmwatch,boxrule=0.8pt,arc=2mm,
+  title={Example},coltitle=fmwatch,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmwatch,boxrule=0.8pt},fontupper=\small
+  ,colbacktitle=white}
+\newcommand{\topicbar}[1]{\needspace{4.5cm}\par\vspace{5mm}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=fmtitle,boxrule=1.2pt,arc=2mm,left=4mm,top=1.5mm,bottom=1.5mm]
+  \color{fmtitle}\bfseries\large #1
+  \end{tcolorbox}}
+\usepackage{multicol}
+
+% ---------------- practice layout ----------------
+\newcommand{\workline}{\par\vspace{7mm}{\color{gray!55}\rule{\linewidth}{0.4pt}}}
+\newcommand{\worklines}[1]{\foreach \i in {1,...,#1}{\workline}}
+\newcommand{\prob}[3]{\needspace{#3}\par\vspace{3mm}{\color{fmturn}\bfseries #1.}\ #2\par}
+\newcommand{\ansline}{\par\vspace{4mm}\hfill\textbf{Answer:}\ \rule{5cm}{0.4pt}\par}
+\newcommand{\keyitem}[3]{\needspace{3.2cm}\par\vspace{2mm}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=fmwatch!60,boxrule=0.6pt,arc=1.5mm,left=3mm,top=1.5mm,bottom=1.5mm]
+  {\color{fmwatch}\bfseries #1.}\quad\small #2\par\vspace{1mm}
+  \normalsize\textbf{Answer: #3}
+  \end{tcolorbox}}
+
+
+\usetikzlibrary{arrows.meta}
+\providecommand{\iskey}{0}
+% fill-in blank: line for students, pink answer in the key
+\newcommand{\fb}[2][2.6cm]{\ifnum\iskey=1 \underline{\makebox[#1][c]{\color{fmmistake}\bfseries #2}}\else\underline{\makebox[#1]{}}\fi}
+% answer line for practice problems
+\newcommand{\pans}[2][3.2cm]{\ifnum\iskey=1 \underline{\makebox[#1][c]{\color{fmmistake}\bfseries #2}}\else\rule{#1}{0.4pt}\fi}
+\newcommand{\vid}[1]{\needspace{3.4cm}\par\vspace{0.6mm}{\color{fmgray}\footnotesize\textit{\ding{43} Video: #1}}\par\vspace{-1.2mm}}
+\newcommand{\pt}[2]{\fill (#1) circle (2.2pt) node[above=1pt,font=\small]{$#2$};}
+
+\usetikzlibrary{decorations.pathreplacing}
+
+
+% ---------------- lesson openers ----------------
+% Every lesson starts by waking up what the student already knows, then asks them
+% to find the result themselves before it is written down for them.
+\definecolor{fmbrain}{HTML}{C1121F}
+\newtcolorbox{reviewbox}{enhanced,colback=white,colframe=fmgray,boxrule=1pt,arc=2mm,
+  title={Before We Start},coltitle=fmgray,fonttitle=\bfseries,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmgray,boxrule=0.9pt}
+  ,colbacktitle=white}
+\newtcolorbox{brainstorm}{enhanced,colback=white,colframe=fmbrain,boxrule=1pt,arc=2mm,
+  title={Find It Yourself},coltitle=fmbrain,fonttitle=\bfseries,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmbrain,boxrule=0.9pt}
+  ,colbacktitle=white}
+
+\begin{document}
+\tcbset{before skip=1.6mm,after skip=1.6mm,top=1.2mm,bottom=1.2mm}
+\setlength{\columnsep}{7mm}
+\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WORK \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 4.1}\par\vspace{2.5mm}
+{\color{fmtitle}\LARGE\bfseries Angles of a Triangle --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
+{\color{fmgray}Work through each example and fill in every blank. Stop when you reach ``Your turn.''}\par\vspace{1.5mm}
+Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{1.5mm}
+
+\begin{multicols}{2}
+
+\begin{reviewbox}A straight angle measures \fb[1.4cm]{$180^\circ$}.\par\vspace{0.5mm}
+Cut by a transversal, parallel lines make alternate interior angles that are \fb[2.4cm]{congruent}.\end{reviewbox}
+
+\begin{brainstorm}Draw any triangle. Tear off all three corners and fit the points together. They make a \fb[2.3cm]{straight angle}.\par\vspace{0.5mm}
+Try a completely different triangle. Same answer? \fb[1.1cm]{yes} \ So the three angles always add to \fb[1.4cm]{$180^\circ$}.\end{brainstorm}
+
+\begin{keyidea}\textbf{Triangle Sum Theorem.}\ \ The three interior angles of \emph{any} triangle add up to \fb[1.5cm]{$180^\circ$}.
+\begin{center}\begin{tikzpicture}[scale=0.55]
+\draw[very thick] (0,0)--(4,0)--(1.4,2.2)--cycle;
+\node at (0.62,0.28){\small $1$}; \node at (3.35,0.28){\small $2$}; \node at (1.45,1.66){\small $3$};
+\end{tikzpicture}\end{center}
+$m\angle 1 + m\angle 2 + m\angle 3 = $ \fb[1.5cm]{$180^\circ$}\end{keyidea}
+
+\begin{watchme}Two angles measure $73^\circ$ and $54^\circ$. Find the third.\par
+$73 + 54 = $ \fb[1cm]{$127$}\par
+$180 - 127 = $ \fb[1.3cm]{$53^\circ$}\end{watchme}
+
+\begin{keyidea}\textbf{Naming a triangle by its angles.}\par\vspace{0.5mm}
+\begin{tabular}{@{}l@{\ \ }l@{}}
+\textbf{acute} & all three $<$ \fb[1.1cm]{$90^\circ$}\\
+\textbf{right} & one angle $=$ \fb[1.1cm]{$90^\circ$}\\
+\textbf{obtuse} & one angle $>$ \fb[1.1cm]{$90^\circ$}\\
+\textbf{equiangular} & all three $=$ \fb[1.1cm]{$60^\circ$}\\
+\end{tabular}\par\vspace{0.5mm}
+Two right angles is impossible --- those two alone already use \fb[1.4cm]{$180^\circ$}.\end{keyidea}
+
+\begin{keyidea}\textbf{Exterior Angle Theorem.}\ \ Extend one side. The angle outside equals the sum of the two interior angles \textbf{far from it} --- its two \emph{remote} angles.
+\begin{center}\begin{tikzpicture}[scale=0.55]
+\draw[very thick] (0,0)--(4,0)--(1.4,2.2)--cycle; \draw[very thick] (4,0)--(5.7,0);
+\node at (0.62,0.28){\small $a$}; \node at (1.45,1.66){\small $b$};
+\node at (3.38,0.28){\small $c$}; \node at (4.45,0.34){\small $x$};
+\end{tikzpicture}\end{center}
+$x = $ \fb[1cm]{$a$} $+$ \fb[1cm]{$b$}\par\vspace{0.5mm}
+$x$ and $c$ are \fb[2.5cm]{supplementary}.\end{keyidea}
+
+\begin{watchme}The remote interior angles are $46^\circ$ and $68^\circ$. Find the exterior angle.\par
+$x = 46 + 68 = $ \fb[1.3cm]{$114^\circ$}\par
+Check: the angle next to $x$ is $66^\circ$, and $46 + 68 + 66 = 180$.\ \checkmark\end{watchme}
+
+\begin{mistakebox}The exterior angle equals the two angles \textbf{far} from it --- not the one \fb[2cm]{next to} it. That one is its \fb[2.4cm]{supplement}.\end{mistakebox}
+
+\begin{keyidea}\textbf{Right triangle corollary.}\ \ One angle already takes $90^\circ$, so the other two share what is left. The acute angles of a right triangle are \fb[2.6cm]{complementary} --- they add to \fb[1.2cm]{$90^\circ$}.\end{keyidea}
+
+\begin{watchme}The angles are $(2x + 5)^\circ$, $(3x - 15)^\circ$ and $(x + 10)^\circ$. Find all three.\par\vspace{0.5mm}
+$(2x + 5) + (3x - 15) + (x + 10) = 180$\par
+so \fb[1cm]{$6x$} $= 180$ and $x = $ \fb[1cm]{$30$}\par\vspace{0.5mm}
+$2(30) + 5 = $ \fb[1.1cm]{$65^\circ$}\qquad $3(30) - 15 = $ \fb[1.1cm]{$75^\circ$}\par
+$30 + 10 = $ \fb[1.1cm]{$40^\circ$}\qquad Check: $65 + 75 + 40 = 180$\ \checkmark\end{watchme}
+
+\begin{yourturn}\textbf{a.}\ Two angles are $88^\circ$ and $35^\circ$. The third is \fb[1.4cm]{$57^\circ$}.\par\vspace{1mm}
+\textbf{b.}\ The remote interior angles are $52^\circ$ and $61^\circ$. The exterior angle is \fb[1.5cm]{$113^\circ$}.\par\vspace{1mm}
+\textbf{c.}\ One acute angle of a right triangle is $29^\circ$. The other is \fb[1.4cm]{$61^\circ$}.\end{yourturn}
+
+\begin{notebox}\textbf{Remember:}\ \ Interior angles add to $180^\circ$.\ \ An exterior angle $=$ its two \textbf{remote} interior angles.\ \ A right triangle's acute angles add to $90^\circ$.\end{notebox}
+
+\end{multicols}
+
+\end{document}

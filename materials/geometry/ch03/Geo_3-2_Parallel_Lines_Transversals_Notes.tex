@@ -43,7 +43,7 @@
   \color{fmtitle}\bfseries\large #1\hfill{\normalsize\mdseries #2}
   \end{tcolorbox}}
 
-\newtcolorbox{keyidea}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+\newtcolorbox{keyidea}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
   title={Key Idea},coltitle=fmkey,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt}
@@ -53,16 +53,16 @@
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{mistakebox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+\newtcolorbox{mistakebox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
   title={Common Mistake},coltitle=fmmistake,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt}
   ,colbacktitle=white}
-\newtcolorbox{yourturn}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+\newtcolorbox{yourturn}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
   title={Your Turn},coltitle=fmturn,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmturn,boxrule=0.9pt}}
-\newtcolorbox{answerbox}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+\newtcolorbox{answerbox}[1]{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
   title={#1},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt}
@@ -71,22 +71,22 @@
 
 % ---- compact layout: the video cue rides in the box title ----
 \newcommand{\vcue}[1]{\ding{43}\ #1}
-\newtcolorbox{keyideav}[1]{enhanced,breakable,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
+\newtcolorbox{keyideav}[1]{enhanced,colback=white,colframe=fmkey,boxrule=1pt,arc=2mm,
   left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
   title={\vcue{Key Idea --- #1}},coltitle=fmkey,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmkey,boxrule=0.9pt},colbacktitle=white}
-\newtcolorbox{watchmev}[1]{enhanced,breakable,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
+\newtcolorbox{watchmev}[1]{enhanced,colback=white,colframe=fmwatch,boxrule=1pt,arc=2mm,
   left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
   title={\vcue{Watch Me --- #1}},coltitle=fmwatch,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmwatch,boxrule=0.9pt},colbacktitle=white}
-\newtcolorbox{mistakeboxv}[1]{enhanced,breakable,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
+\newtcolorbox{mistakeboxv}[1]{enhanced,colback=white,colframe=fmmistake,boxrule=1pt,arc=2mm,
   left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
   title={\vcue{Common Mistake --- #1}},coltitle=fmmistake,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmmistake,boxrule=0.9pt},colbacktitle=white}
-\newtcolorbox{yourturnv}[1]{enhanced,breakable,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
+\newtcolorbox{yourturnv}[1]{enhanced,colback=white,colframe=fmturn,boxrule=1pt,arc=2mm,
   left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,
   title={\vcue{Your Turn --- #1}},coltitle=fmturn,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
@@ -96,7 +96,7 @@
 \setlist[enumerate]{itemsep=2pt,topsep=3pt}
 
 % ---------------- extra boxes ----------------
-\newtcolorbox{notebox}{enhanced,fontupper=\small,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,breakable,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
+\newtcolorbox{notebox}{enhanced,fontupper=\small,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmnotice,boxrule=1pt,arc=2mm,
   title={Notice},coltitle=fmnotice,fonttitle=\bfseries\small,
   attach boxed title to top left={xshift=4mm,yshift=-2mm},
   boxed title style={colback=white,colframe=fmnotice,boxrule=0.9pt}
@@ -143,40 +143,69 @@
 \draw[very thick,{Stealth}-{Stealth}] (-1.32,-2.2)--(1.32,2.2) node[above]{$t$};
 \foreach \n/\x/\y in {1/-0.02/1.3,2/1.15/1.3,3/0.05/0.7,4/1.22/0.7,5/-1.22/-0.7,6/-0.05/-0.7,7/-1.15/-1.3,8/0.02/-1.3}{\node[font=\small\bfseries] at (\x,\y){\n};}
 \end{tikzpicture}}
+
+% ---------------- lesson openers ----------------
+% Every lesson starts by waking up what the student already knows, then asks them
+% to find the result themselves before it is written down for them.
+\definecolor{fmbrain}{HTML}{C1121F}
+\newtcolorbox{reviewbox}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmgray,boxrule=1pt,arc=2mm,
+  title={Before We Start},coltitle=fmgray,fonttitle=\bfseries,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmgray,boxrule=0.9pt}
+  ,colbacktitle=white}
+\newtcolorbox{brainstorm}{enhanced,left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,before skip=1.6mm,after skip=1.6mm,colback=white,colframe=fmbrain,boxrule=1pt,arc=2mm,
+  title={Find It Yourself},coltitle=fmbrain,fonttitle=\bfseries,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={colback=white,colframe=fmbrain,boxrule=0.9pt}
+  ,colbacktitle=white}
 \begin{document}
-\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WATCH \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 3.2}\par\vspace{2mm}
-{\color{fmtitle}\Large\bfseries Parallel Lines \& Transversals --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
-{\color{fmgray}Watch the video and fill in each blank. Pause when you see ``Your turn.''}\par\vspace{1.5mm}
-Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{0.5mm}
+\tcbset{before skip=1.6mm,after skip=1.6mm,top=1.2mm,bottom=1.2mm}
+\setlength{\columnsep}{7mm}
+\ifnum\iskey=1 \fcolorbox{fmwatch}{white}{\color{fmwatch}\bfseries\small\ ANSWER KEY\ }\else\badge{WORK \& FILL IN}\fi\hfill{\small\color{fmgray}Geometry \textperiodcentered\ Lesson 3.2}\par\vspace{2.5mm}
+{\color{fmtitle}\LARGE\bfseries Parallel Lines \& Transversals --- Notes\ifnum\iskey=1 \ --- Answer Key\fi}\par\vspace{1mm}
+{\color{fmgray}Do the measuring first, then fill in what you found. Stop when you reach ``Your turn.''}\par\vspace{1.5mm}
+Name: \rule{6cm}{0.4pt}\hspace{1cm}Date: \rule{3.5cm}{0.4pt}\par\vspace{1.5mm}
 
+\begin{multicols}{2}
 
-\begin{keyideav}{When the lines are parallel}\begin{minipage}[c]{0.36\linewidth}\centering\tfig\end{minipage}\hfill
-\begin{minipage}[c]{0.6\linewidth}If $\ell \parallel m$:\par\vspace{1mm}
-Corresponding angles are \fb[2.4cm]{congruent}.\par\vspace{1mm}
-Alternate interior and alternate exterior angles are \fb[2.4cm]{congruent}.\par\vspace{1mm}
-Same-side interior angles are \fb[3cm]{supplementary} (add to \fb[1.2cm]{$180^\circ$}).\end{minipage}\end{keyideav}
+\begin{reviewbox}Two angles that together make a straight line add to \fb[1.4cm]{$180^\circ$}.\par\vspace{0.5mm}
+In 3.1 you learned the names for the eight angles a transversal makes. You need \textbf{corresponding}, \textbf{alternate interior} and \textbf{same-side interior} today.\end{reviewbox}
 
-\begin{keyideav}{The easy way to see it}Every angle is either \fb[1.6cm]{acute} or \fb[1.6cm]{obtuse}.\par\vspace{1mm}
-Two acute angles are \fb[1.4cm]{equal}. \ Two obtuse angles are \fb[1.4cm]{equal}. \ Acute $+$ obtuse $=$ \fb[1.4cm]{$180^\circ$}.\end{keyideav}
+\begin{brainstorm}\textbf{Before you read on, go and measure.}\par\vspace{0.5mm}
+Use two ruled lines on your paper as $\ell$ and $m$. Draw one straight line $t$ across them both. Number the eight angles. Now measure all eight with a protractor.\par\vspace{1mm}
+How many \emph{different} measures did you get in all eight? \fb[1cm]{$2$}\par\vspace{0.5mm}
+What do those two measures add to? \fb[1.4cm]{$180^\circ$}\par\vspace{0.5mm}
+$\angle 1$ and $\angle 5$ sit in matching corners. Equal, or not? \fb[1.6cm]{equal}\par\vspace{0.5mm}
+Everything below is the name for what you just found.\end{brainstorm}
 
-\begin{watchmev}{Find the angle}$\ell \parallel m$, \ $m\angle 1 = 110^\circ$. \ Find $m\angle 5$ and $m\angle 6$.\par\vspace{1mm}
-\renewcommand{\arraystretch}{1.6}\begin{tabular}{@{}l l@{}}
-$\angle 1$ and $\angle 5$ are \fb[3cm]{corresponding} & $m\angle 5 = $ \fb[1.4cm]{$110^\circ$}\\
-$\angle 5$ and $\angle 6$ are a \fb[2.4cm]{linear pair} & $m\angle 6 = 180 - 110 = $ \fb[1.4cm]{$70^\circ$}\\
-\end{tabular}\end{watchmev}
+\begin{keyidea}\begin{center}\tfig\end{center}
+If $\ell \parallel m$:\par\vspace{0.5mm}
+Corresponding angles are \fb[2.2cm]{congruent}.\par\vspace{0.5mm}
+Alternate interior and alternate exterior angles are \fb[2.2cm]{congruent}.\par\vspace{0.5mm}
+Same-side interior angles are \fb[2.7cm]{supplementary} --- they add to \fb[1.2cm]{$180^\circ$}.\end{keyidea}
 
-\begin{watchmev}{With algebra}Alternate interior angles: $(3x + 15)^\circ$ and $(5x - 25)^\circ$.\par\vspace{1mm}
-\renewcommand{\arraystretch}{1.6}\begin{tabular}{@{}l l@{}}
-$3x + 15 = 5x - 25$ & alternate interior angles are \fb[2.4cm]{congruent}\\
-$40 = 2x$, \ $x = $ \fb[1.2cm]{$20$} & \\
-angle $= 3(20) + 15 = $ \fb[1.4cm]{$75^\circ$} & answer the question they asked\\
-\end{tabular}\end{watchmev}
+\begin{keyidea}\textbf{The easy way to see it.}\ \ Every one of the eight angles is either \fb[1.4cm]{acute} or \fb[1.4cm]{obtuse}.\par\vspace{0.5mm}
+Two acute angles are \fb[1.3cm]{equal}.\par\vspace{0.5mm}
+Two obtuse angles are \fb[1.3cm]{equal}.\par\vspace{0.5mm}
+Acute $+$ obtuse $=$ \fb[1.3cm]{$180^\circ$}.\end{keyidea}
 
-\begin{mistakebox}Same-side interior angles are \fb[3cm]{supplementary}, not equal. Set them to add to \fb[1.4cm]{$180^\circ$}.\end{mistakebox}
+\begin{watchme}$\ell \parallel m$ and $m\angle 1 = 110^\circ$. Find $m\angle 5$ and $m\angle 6$.\par\vspace{0.5mm}
+$\angle 1$ and $\angle 5$ are \fb[2.5cm]{corresponding}, so $m\angle 5 = $ \fb[1.3cm]{$110^\circ$}\par\vspace{0.5mm}
+$\angle 5$ and $\angle 6$ are a \fb[2.2cm]{linear pair}, so $m\angle 6 = 180 - 110 = $ \fb[1.3cm]{$70^\circ$}\end{watchme}
 
-\begin{yourturn}$\ell \parallel m$. Same-side interior angles are $(2x + 10)^\circ$ and $(3x - 5)^\circ$. Find $x$ and both angles.\par\vspace{2mm}
-$(2x + 10) + (3x - 5) = $ \fb[1.2cm]{$180$} \ $\Rightarrow$ \ $5x + 5 = 180$ \ $\Rightarrow$ \ $x = $ \fb[1.2cm]{$35$}\par\vspace{1mm}
-Angles: \fb[1.4cm]{$80^\circ$} and \fb[1.4cm]{$100^\circ$}\end{yourturn}
+\begin{watchme}Alternate interior angles measure $(3x + 15)^\circ$ and $(5x - 25)^\circ$.\par\vspace{0.5mm}
+They are congruent: $3x + 15 = 5x - 25$\par\vspace{0.5mm}
+$40 = 2x$, so $x = $ \fb[1.1cm]{$20$}\par\vspace{0.5mm}
+Angle $= 3(20) + 15 = $ \fb[1.3cm]{$75^\circ$} --- answer what was asked, not just $x$.\end{watchme}
 
-\begin{notebox}\textbf{Remember:}\quad Parallel lines: corresponding and alternate angles are \textbf{congruent}; same-side interior angles are \textbf{supplementary}.\quad Acute $=$ acute, obtuse $=$ obtuse, acute $+$ obtuse $= 180^\circ$.\end{notebox}
+\begin{mistakebox}Same-side interior angles are \fb[2.7cm]{supplementary}, \textbf{not} equal. Set them to add to \fb[1.3cm]{$180^\circ$}.\end{mistakebox}
+
+\begin{yourturn}$\ell \parallel m$. Same-side interior angles measure $(2x + 10)^\circ$ and $(3x - 5)^\circ$. Find $x$ and both angles.\par\vspace{1mm}
+$(2x + 10) + (3x - 5) = $ \fb[1.1cm]{$180$}\par\vspace{0.5mm}
+$5x + 5 = 180$, so $x = $ \fb[1.1cm]{$35$}\par\vspace{0.5mm}
+The angles are \fb[1.3cm]{$80^\circ$} and \fb[1.4cm]{$100^\circ$}.\end{yourturn}
+
+\begin{notebox}\textbf{Remember:}\ \ Corresponding and alternate angles are \textbf{congruent}; same-side interior angles are \textbf{supplementary}.\ \ Acute $=$ acute, obtuse $=$ obtuse, acute $+$ obtuse $= 180^\circ$.\end{notebox}
+
+\end{multicols}
 \end{document}

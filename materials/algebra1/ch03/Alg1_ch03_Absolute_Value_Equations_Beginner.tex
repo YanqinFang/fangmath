@@ -2,39 +2,40 @@
 \documentclass[12pt]{article}
 \usepackage{amsmath, amssymb, geometry, multicol, enumitem, array, booktabs}
 \usepackage[most]{tcolorbox}
+\usepackage{needspace}
 \usepackage{xcolor, fancyhdr, tikz}
 \usetikzlibrary{arrows.meta, decorations.pathreplacing}
 
-\geometry{margin=0.85in, top=0.7in, bottom=0.85in}
+\geometry{margin=0.6in, top=0.5in, bottom=0.6in}
 
-\definecolor{navy}{RGB}{10,36,99}
-\definecolor{gold}{RGB}{195,150,30}
-\definecolor{teal}{RGB}{0,120,110}
-\definecolor{violet}{RGB}{90,30,140}
-\definecolor{crimson}{RGB}{160,30,40}
-\definecolor{sage}{RGB}{60,140,80}
-\definecolor{midgray}{RGB}{110,110,110}
-\definecolor{lightgray}{RGB}{242,242,242}
-\definecolor{ansgreen}{RGB}{0,130,60}
-\definecolor{exbg}{RGB}{235,248,245}
+\definecolor{navy}{RGB}{0,0,0}
+\definecolor{gold}{RGB}{0,0,0}
+\definecolor{teal}{RGB}{0,0,0}
+\definecolor{violet}{RGB}{0,0,0}
+\definecolor{crimson}{RGB}{0,0,0}
+\definecolor{sage}{RGB}{0,0,0}
+\definecolor{midgray}{RGB}{0,0,0}
+\definecolor{lightgray}{RGB}{255,255,255}
+\definecolor{ansgreen}{RGB}{0,0,0}
+\definecolor{exbg}{RGB}{255,255,255}
 
 \tcbuselibrary{skins, breakable}
 
 \newtcolorbox{partbox}[2]{%
   enhanced, breakable,
-  colback=#1!7, colframe=#1, coltitle=#1,
+  colback=white, colframe=#1, coltitle=#1,
   fonttitle=\bfseries\large,
-  title={#2},
-  arc=5pt, boxrule=1.5pt,
-  left=10pt, right=10pt, top=7pt, bottom=7pt
+  title={#2}, title after break={#2 \normalfont\itshape (continued)},
+  arc=2pt, boxrule=0.9pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt
   ,colbacktitle=white}
 
 \newtcolorbox{exbox}[1]{%
-  enhanced, breakable,
-  colback=exbg, colframe=teal, coltitle=teal,
+  enhanced,
+  colback=white, colframe=teal, coltitle=teal,
   fonttitle=\bfseries,
   title={#1},
-  arc=5pt, boxrule=1.4pt,
+  arc=2pt, boxrule=1.4pt,
   left=10pt, right=10pt, top=7pt, bottom=8pt
   ,colbacktitle=white}
 
@@ -43,8 +44,8 @@
   colback=navy!6, colframe=navy, coltitle=navy,
   fonttitle=\bfseries,
   title={Key Rule \textemdash{} Solving $|E| = c$},
-  arc=5pt, boxrule=1.4pt,
-  left=10pt, right=10pt, top=7pt, bottom=7pt
+  arc=2pt, boxrule=1.4pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt
   ,colbacktitle=white}
 
 \pagestyle{fancy}
@@ -92,9 +93,9 @@
 \vspace{6pt}
 
 %% ─── Student info ─────────────────────────────────────────────────────────────
-\begin{tcolorbox}[colback=lightgray, colframe=midgray, arc=3pt, boxrule=0.8pt,
+\begin{tcolorbox}[colback=white, colframe=midgray, arc=3pt, boxrule=0.8pt,
   left=8pt, right=8pt, top=5pt, bottom=5pt]
-\begin{tabular}{p{6cm} p{4cm} p{4cm}}
+\begin{tabular}{p{6.6cm} p{4.2cm} p{4cm}}
 Name:\;\underline{\hspace{5cm}} &
 Date:\;\underline{\hspace{2.8cm}} &
 Period:\;\underline{\hspace{2cm}}
@@ -232,7 +233,6 @@ then use the distance idea.
 \textbf{Solution set:} $\{-2,\ 8\}$
 \end{exbox}
 
-\newpage
 
 %% ══════════════════════════════════════════════════════════════════════════════
 %%  PART A — Level 1
@@ -242,36 +242,36 @@ then use the distance idea.
 
 \textit{Just like Example 1. The answer is $x = c$ or $x = -c$.}
 \vspace{8pt}
-\begin{multicols}{2}
+\begin{multicols}{3}
 \begin{enumerate}[label=\textbf{\arabic*.}, itemsep=0pt]
 
-  \item $|x| = 3$\\[3pt]
-  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[3pt]
+  \item $|x| = 3$\\[1.5pt]
+  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wspm
 
-  \item $|x| = 8$\\[3pt]
-  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[3pt]
+  \item $|x| = 8$\\[1.5pt]
+  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wspm
 
-  \item $|x| = 0$\\[3pt]
-  \textit{(Hint: $c = 0$, one answer)}\\[3pt]
+  \item $|x| = 0$\\[1.5pt]
+  \textit{(Hint: $c = 0$, one answer)}\\[1.5pt]
   \textbf{Answer:} \blank
   \wspm
 
-  \item $|x| = -4$\\[3pt]
-  \textit{(Hint: can distance be negative?)}\\[3pt]
+  \item $|x| = -4$\\[1.5pt]
+  \textit{(Hint: can distance be negative?)}\\[1.5pt]
   \textbf{Answer:} \blank
   \wspm
 
-  \item $|x| = 1$\\[3pt]
-  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[3pt]
+  \item $|x| = 1$\\[1.5pt]
+  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wspm
 
-  \item $|x| = 10$\\[3pt]
-  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[3pt]
+  \item $|x| = 10$\\[1.5pt]
+  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wspm
 
@@ -292,39 +292,39 @@ then use the distance idea.
 \begin{multicols}{2}
 \begin{enumerate}[label=\textbf{\arabic*.}, itemsep=0pt]
 
-  \item $|x - 2| = 5$\\[3pt]
-  $x - 2 = \sblank$ or $x - 2 = \sblank$\\[3pt]
-  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[3pt]
+  \item $|x - 2| = 5$\\[1.5pt]
+  $x - 2 = \sblank$ or $x - 2 = \sblank$\\[1.5pt]
+  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
-  \item $|x + 3| = 4$\\[3pt]
-  $x + 3 = \sblank$ or $x + 3 = \sblank$\\[3pt]
-  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[3pt]
+  \item $|x + 3| = 4$\\[1.5pt]
+  $x + 3 = \sblank$ or $x + 3 = \sblank$\\[1.5pt]
+  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
-  \item $|x - 1| = 6$\\[3pt]
-  $x - 1 = \sblank$ or $x - 1 = \sblank$\\[3pt]
-  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[3pt]
+  \item $|x - 1| = 6$\\[1.5pt]
+  $x - 1 = \sblank$ or $x - 1 = \sblank$\\[1.5pt]
+  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
-  \item $|x + 5| = 5$\\[3pt]
-  $x + 5 = \sblank$ or $x + 5 = \sblank$\\[3pt]
-  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[3pt]
+  \item $|x + 5| = 5$\\[1.5pt]
+  $x + 5 = \sblank$ or $x + 5 = \sblank$\\[1.5pt]
+  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
-  \item $|x - 4| = 0$\\[3pt]
-  \textit{(One answer only --- why?)}\\[3pt]
-  $x - 4 = \sblank \;\Rightarrow\; x = \sblank$\\[3pt]
+  \item $|x - 4| = 0$\\[1.5pt]
+  \textit{(One answer only --- why?)}\\[1.5pt]
+  $x - 4 = \sblank \;\Rightarrow\; x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
-  \item $|x + 1| = 7$\\[3pt]
-  $x + 1 = \sblank$ or $x + 1 = \sblank$\\[3pt]
-  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[3pt]
+  \item $|x + 1| = 7$\\[1.5pt]
+  $x + 1 = \sblank$ or $x + 1 = \sblank$\\[1.5pt]
+  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
@@ -332,7 +332,6 @@ then use the distance idea.
 \end{multicols}
 \end{partbox}
 
-\newpage
 
 %% ══════════════════════════════════════════════════════════════════════════════
 %%  PART C — Level 3
@@ -345,42 +344,42 @@ then use the distance idea.
 \begin{multicols}{2}
 \begin{enumerate}[label=\textbf{\arabic*.}, itemsep=0pt]
 
-  \item $|x| + 3 = 7$\\[3pt]
-  Step \textcircled{1}: $|x| = \sblank$\\[3pt]
-  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[3pt]
+  \item $|x| + 3 = 7$\\[1.5pt]
+  Step \textcircled{1}: $|x| = \sblank$\\[1.5pt]
+  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
-  \item $|x - 2| + 1 = 6$\\[3pt]
-  Step \textcircled{1}: $|x-2| = \sblank$\\[3pt]
-  $x - 2 = \sblank$ or $x - 2 = \sblank$\\[3pt]
-  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[3pt]
+  \item $|x - 2| + 1 = 6$\\[1.5pt]
+  Step \textcircled{1}: $|x-2| = \sblank$\\[1.5pt]
+  $x - 2 = \sblank$ or $x - 2 = \sblank$\\[1.5pt]
+  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
-  \item $2|x| = 10$\\[3pt]
-  Step \textcircled{1}: $|x| = \sblank$\\[3pt]
-  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[3pt]
+  \item $2|x| = 10$\\[1.5pt]
+  Step \textcircled{1}: $|x| = \sblank$\\[1.5pt]
+  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
-  \item $2|x + 3| = 8$\\[3pt]
-  Step \textcircled{1}: $|x+3| = \sblank$\\[3pt]
-  $x + 3 = \sblank$ or $x + 3 = \sblank$\\[3pt]
-  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[3pt]
+  \item $2|x + 3| = 8$\\[1.5pt]
+  Step \textcircled{1}: $|x+3| = \sblank$\\[1.5pt]
+  $x + 3 = \sblank$ or $x + 3 = \sblank$\\[1.5pt]
+  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
-  \item $|x + 2| - 3 = 1$\\[3pt]
-  Step \textcircled{1}: $|x+2| = \sblank$\\[3pt]
-  $x + 2 = \sblank$ or $x + 2 = \sblank$\\[3pt]
-  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[3pt]
+  \item $|x + 2| - 3 = 1$\\[1.5pt]
+  Step \textcircled{1}: $|x+2| = \sblank$\\[1.5pt]
+  $x + 2 = \sblank$ or $x + 2 = \sblank$\\[1.5pt]
+  $x = \sblank$ \hspace{0.9cm} $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
-  \item $3|x| = 9$\\[3pt]
-  Step \textcircled{1}: $|x| = \sblank$\\[3pt]
-  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[3pt]
+  \item $3|x| = 9$\\[1.5pt]
+  Step \textcircled{1}: $|x| = \sblank$\\[1.5pt]
+  Step \textcircled{2}: $x = \sblank$ or $x = \sblank$\\[1.5pt]
   \textbf{Answer:} \blank
   \wsp
 
@@ -396,7 +395,7 @@ then use the distance idea.
 \begin{partbox}{crimson}{Part D \quad Challenge
   \hfill{\normalfont\small Show all steps for both cases}}
 \vspace{6pt}
-\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=10pt]
+\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=4pt]
 
   \item $|2x - 4| = 6$
   \vspace{0.4cm}
@@ -449,13 +448,12 @@ then use the distance idea.
 %% ══════════════════════════════════════════════════════════════════════════════
 %%  ANSWER KEY
 %% ══════════════════════════════════════════════════════════════════════════════
-\newpage
 
-\begin{tcolorbox}[enhanced, arc=5pt,
+\begin{tcolorbox}[enhanced, arc=2pt,
   colback=sage!10, colframe=sage, coltitle=sage,
   fonttitle=\bfseries\large,
   title={\quad Answer Key \quad (Teacher Copy)},
-  boxrule=1.5pt, left=10pt, right=10pt, top=8pt, bottom=8pt
+  boxrule=0.9pt, left=10pt, right=10pt, top=8pt, bottom=8pt
   ,colbacktitle=white]
 
 \textbf{\color{teal}Part A}

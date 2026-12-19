@@ -680,7 +680,6 @@ const COURSES = [
   },
   {
     id: "em3", group: "High School", title: "Enhanced Math 3", short: "Enh. Math 3", color: "#00796B",
-    app: "practice/precalculus.html",
     blurb: "Quadratic, exponential and logarithmic functions, equations, and inverse functions — with printable practice.",
     units: [
       { title: "1. Quadratic, Exponential & Logarithmic Functions; Inverses", app: "practice/precalculus.html?chapter=p2", appTopics: 12, lessons: [

@@ -691,6 +691,16 @@ const COURSES = [
           answers: "materials/enhancedmath3/EM3_ExpModels_Radicals_Inverses_LawSinesCosines_Key.pdf",
           summary: "40 problems: 5 exponential inequalities solved from graphs, such as $2^x > x + 1$; 5 exponential models $y = ab^x + c$ with a horizontal asymptote; 5 intersections of radical functions (including no-solution and extraneous cases); 5 inverse functions with restricted domains; 10 Law of Sines and 10 Law of Cosines word problems, each with a diagram. The key has full step-by-step solutions." }
       ] },
+      { title: "3. Chapter 3", lessons: [] },
+      { title: "4. Chapter 4", lessons: [] },
+      { title: "5. Chapter 5", lessons: [] },
+      { title: "6. Chapter 6", lessons: [] },
+      { title: "7. Chapter 7", lessons: [] },
+      { title: "8. Polynomial Functions", lessons: [
+        { title: "Notes \u00b7 Polynomials, Their Graphs, and Logarithms", notes: "materials/enhancedmath3/ch08/EM3_ch08_Polynomials_Logarithms_Notes.pdf", summary: "The general form, degree and leading coefficient; domain and range; end behaviour from the parity of the degree and the sign of $a_n$; $x$-intercepts and what multiplicity does at each one \u2014 crossing, touching, or crossing flat. The Fundamental Theorem of Algebra and its corollaries, including why a cubic always has at least one real root and at most three. One worked example, $p(x)=(x+2)^2(x-1)(x-3)^3$, is carried through the whole first half with a table, a sign chart and a graph. Then inverses of the quadratic and square-root functions, and logarithms: evaluating, the three properties, change of base, and solving logarithmic and exponential equations with extraneous solutions checked." },
+        { title: "Practice \u00b7 Polynomials, Graphs & Logarithms \u2014 Set A", worksheet: "materials/enhancedmath3/ch08/EM3_ch08_Polynomials_Logarithms_Practice_A.pdf", answers: "materials/enhancedmath3/ch08/EM3_ch08_Polynomials_Logarithms_Practice_A_Key.pdf", summary: "35 problems in 9 types, a worked example before each: degree and leading coefficient; end behaviour; multiplicity with crossing or touching; full analysis from a factored form; domain and range; the root theorems; inverses; evaluating logarithms; solving logarithmic and exponential equations. One-page answer key." },
+        { title: "Practice \u00b7 Polynomials, Graphs & Logarithms \u2014 Set B", worksheet: "materials/enhancedmath3/ch08/EM3_ch08_Polynomials_Logarithms_Practice_B.pdf", answers: "materials/enhancedmath3/ch08/EM3_ch08_Polynomials_Logarithms_Practice_B_Key.pdf", summary: "A second set in the same format, with all new problems. Includes a degree-6 case that cannot exist \u2014 crossing needs odd multiplicity and touching needs even, so the two cannot sum to an even degree \u2014 and an inverse restricted to $x \\le 0$, where the answer is the negative root. One-page answer key." },
+      ] },
     ],
   },
   {

@@ -726,7 +726,9 @@ const COURSES = [
     units: [
       { title: "1. Limits & Continuity", app: "practice/calculus.html?chapter=c1&level=ab", appTopics: 7, lessons: [] },
       { title: "2. Differentiation: Definition & Fundamental Properties", app: "practice/calculus.html?chapter=c2&level=ab", appTopics: 7, lessons: [] },
-      { title: "3. Differentiation: Composite, Implicit & Inverse Functions", app: "practice/calculus.html?chapter=c3&level=ab", appTopics: 6, lessons: [] },
+      { title: "3. Differentiation: Composite, Implicit & Inverse Functions", app: "practice/calculus.html?chapter=c3&level=ab", appTopics: 6, lessons: [
+        { title: "Reference · Derivatives — every rule AB asks for", notes: "materials/calculus/ch03/Calc_ch03_Derivatives_Reference.pdf", bw: true, summary: "One page. Every derivative on the AB exam, with the plain form and the chain-rule form side by side on the same row, so $u = x$ in the third column returns the second. Powers, exponentials and logarithms; all six trigonometric; arcsin, arccos and arctan; the product, quotient and chain rules; the inverse-function rule and implicit differentiation, each worked through once. Every chain-rule $u'$ is marked, because that is the factor students drop. Closes with the five places marks are lost. Hyperbolic functions are left out: AB does not ask for them." },
+      ] },
       { title: "4. Contextual Applications of Differentiation", app: "practice/calculus.html?chapter=c4&level=ab", appTopics: 4, lessons: [] },
       { title: "5. Analytical Applications of Differentiation", app: "practice/calculus.html?chapter=c5&level=ab", appTopics: 8, lessons: [
         { title: "Notes · Graphing the Derivative from the Graph of f", notes: "materials/calculus/ch05/Calc_ch05_Graphing_the_Derivative_Notes.pdf", summary: "Start by turning slopes into points, then three questions (which way is f going, how steep, how does it bend), the 4-step routine with a graph-only example, a stacked gallery of f and f′ from constant to sine, concave up and down on the same axes with two cubics, common mistakes, quick checks and a one-page summary card." },

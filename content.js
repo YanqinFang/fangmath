@@ -680,12 +680,13 @@ const COURSES = [
   },
   {
     id: "em3", group: "High School", title: "Enhanced Math 3", short: "Enh. Math 3", color: "#00796B",
+    app: "practice/precalculus.html",
     blurb: "Quadratic, exponential and logarithmic functions, equations, and inverse functions — with printable practice.",
     units: [
-      { title: "1. Quadratic, Exponential & Logarithmic Functions; Inverses", lessons: [
+      { title: "1. Quadratic, Exponential & Logarithmic Functions; Inverses", app: "practice/precalculus.html?chapter=p2", appTopics: 12, lessons: [
         { title: "Practice · Intercepts, Exponential & Log Graphs, Equations and Inverse Functions", worksheet: "materials/enhancedmath3/EM3_Quadratics_Exp_Log_Inverses_Worksheet.pdf", bw: true, summary: "45 problems: x- and y-intercepts of 10 quadratics; graphing 5 exponential and 5 logarithmic functions with domain, range, asymptote and intercepts; 5 calculator power equations such as $4(x+5)^{2.3}=8$; 5 exponential and 5 logarithmic equations; and 5 restricted functions with their graphs, domains, ranges and inverses. Graphing grids and a full answer key included." }
       ] },
-      { title: "2. Exponential Models, Radical Functions, Inverses & Triangle Trigonometry", lessons: [
+      { title: "2. Exponential Models, Radical Functions, Inverses & Triangle Trigonometry", app: "practice/algebra2.html?chapter=rf", appTopics: 7, lessons: [
         { title: "Practice · Exponential Inequalities & Models, Radical Intersections, Inverses, Law of Sines & Law of Cosines",
           worksheet: "materials/enhancedmath3/EM3_ExpModels_Radicals_Inverses_LawSinesCosines_Worksheet.pdf", bw: true,
           answers: "materials/enhancedmath3/EM3_ExpModels_Radicals_Inverses_LawSinesCosines_Key.pdf",
@@ -696,7 +697,7 @@ const COURSES = [
       { title: "5. Chapter 5", lessons: [] },
       { title: "6. Chapter 6", lessons: [] },
       { title: "7. Chapter 7", lessons: [] },
-      { title: "8. Polynomial Functions", lessons: [
+      { title: "8. Polynomial Functions", app: "practice/precalculus.html?chapter=p1", appTopics: 13, lessons: [
         { title: "Notes \u00b7 Polynomials, Their Graphs, and Logarithms", notes: "materials/enhancedmath3/ch08/EM3_ch08_Polynomials_Logarithms_Notes.pdf", summary: "The general form, degree and leading coefficient; domain and range; end behaviour from the parity of the degree and the sign of $a_n$; $x$-intercepts and what multiplicity does at each one \u2014 crossing, touching, or crossing flat. The Fundamental Theorem of Algebra and its corollaries, including why a cubic always has at least one real root and at most three. One worked example, $p(x)=(x+2)^2(x-1)(x-3)^3$, is carried through the whole first half with a table, a sign chart and a graph. Then inverses of the quadratic and square-root functions, and logarithms: evaluating, the three properties, change of base, and solving logarithmic and exponential equations with extraneous solutions checked." },
         { title: "Practice \u00b7 Polynomials, Graphs & Logarithms \u2014 Set A", worksheet: "materials/enhancedmath3/ch08/EM3_ch08_Polynomials_Logarithms_Practice_A.pdf", answers: "materials/enhancedmath3/ch08/EM3_ch08_Polynomials_Logarithms_Practice_A_Key.pdf", summary: "35 problems in 9 types, a worked example before each: degree and leading coefficient; end behaviour; multiplicity with crossing or touching; full analysis from a factored form; domain and range; the root theorems; inverses; evaluating logarithms; solving logarithmic and exponential equations. One-page answer key." },
         { title: "Practice \u00b7 Polynomials, Graphs & Logarithms \u2014 Set B", worksheet: "materials/enhancedmath3/ch08/EM3_ch08_Polynomials_Logarithms_Practice_B.pdf", answers: "materials/enhancedmath3/ch08/EM3_ch08_Polynomials_Logarithms_Practice_B_Key.pdf", summary: "A second set in the same format, with all new problems. Includes a degree-6 case that cannot exist \u2014 crossing needs odd multiplicity and touching needs even, so the two cannot sum to an even degree \u2014 and an inverse restricted to $x \\le 0$, where the answer is the negative root. One-page answer key." },

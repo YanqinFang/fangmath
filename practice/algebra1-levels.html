@@ -368,6 +368,15 @@ const CHAPTERS=[
    ()=>{const a=rnd(2,5),c=rnd(2,9),b=rnd(2,5);return{q:`Solve for $y$: $${a}x + ${b}y = ${c}$.`,type:"expr",v:"y",ans:`(${c}-${a}*x)/${b}`,ansTex:`y = \\dfrac{${c} - ${a}x}{${b}}`,hint:`Subtract $${a}x$ from both sides, then divide by $${b}$.`,sol:[`$${b}y = ${c} - ${a}x$.`,`$y = \\dfrac{${c} - ${a}x}{${b}}$.`]}},
    ()=>({q:"Solve for $x$: $a(x - b) = c$.",type:"expr",ans:"c/a+b",ansTex:"x = \\dfrac{c}{a} + b",hint:"Divide both sides by $a$, then add $b$.",sol:["$x - b = \\dfrac{c}{a}$.","$x = \\dfrac{c}{a} + b$."]})
   ])()
+ ]},
+ {id:"abseq",title:"Absolute Value Equations",idea:"$|x| = k$ asks which numbers sit a distance $k$ from zero \u2014 so there are usually <b>two</b> answers, $x = k$ and $x = -k$.",
+  lesson:{steps:[["|x - 3| = 5","The distance from $3$ is $5$."],["x - 3 = 5 \\text{ or } x - 3 = -5","Two cases \u2014 the inside can be $+5$ or $-5$."],["x = 8 \\text{ or } x = -2","Solve each case on its own."]],warn:"Isolate the bars <b>before</b> you split. In $2|x| + 1 = 9$ you must reach $|x| = 4$ first \u2014 splitting too early gives the wrong answers."},
+  gen:[
+  ()=>{const k=rnd(2,12);return{q:`Solve $|x| = ${k}$.`,type:"roots",ans:[k,-k],ansTex:`\\pm ${k}`,hint:"Which two numbers sit that far from zero?",sol:[`$x = ${k}$ or $x = -${k}$.`]}},
+  ()=>{const h=nz(-8,8),k=rnd(1,9);return{q:`Solve $|x ${sg(-h)}| = ${k}$.`,type:"roots",ans:[h+k,h-k],ansTex:`${h+k} \\text{ or } ${h-k}`,hint:`The inside can be $${k}$ or $-${k}$.`,sol:[`$x ${sg(-h)} = ${k}$ or $x ${sg(-h)} = -${k}$.`,`$x = ${h+k}$ or $x = ${h-k}$.`]}},
+  ()=>{const a=rnd(2,4);let r1,r2;do{r1=nz(-7,7);r2=nz(-7,7)}while(r1===r2||(r1+r2)%2!==0);const lo=Math.min(r1,r2),hi=Math.max(r1,r2),b=a*(lo+hi)/2,c=a*(hi-lo)/2;return{q:`Solve $|${a}x ${sg(-b)}| = ${c}$.`,type:"roots",ans:[lo,hi],ansTex:`${lo} \\text{ or } ${hi}`,hint:`Set the inside equal to $${c}$, then to $-${c}$.`,sol:[`$${a}x ${sg(-b)} = ${c}$ gives $x = ${hi}$.`,`$${a}x ${sg(-b)} = -${c}$ gives $x = ${lo}$.`]}},
+  ()=>{const h=nz(-6,6),k=rnd(1,8),a=rnd(2,4),b=nz(-9,9),c=a*k+b;return{q:`Solve $${a}|x ${sg(-h)}| ${sg(b)} = ${c}$.`,type:"roots",ans:[h+k,h-k],ansTex:`${h+k} \\text{ or } ${h-k}`,hint:"Isolate the absolute value first \u2014 do not split while anything is still attached to the bars.",sol:[`$${a}|x ${sg(-h)}| = ${c-b}$.`,`$|x ${sg(-h)}| = ${k}$.`,`$x = ${h+k}$ or $x = ${h-k}$.`]}},
+  ()=>{const h=nz(-7,7);if(Math.random()<.5){const k=rnd(1,9);return{q:`How many solutions does $|x ${sg(-h)}| = -${k}$ have?`,type:"nsol",ans:"NONE",ansTex:"\\text{none}",hint:"An absolute value measures a distance. Can a distance come out negative?",sol:[`An absolute value is never negative, so it can never equal $-${k}$.`,`<b>No solution.</b>`]}}return{q:`Solve $|x ${sg(-h)}| = 0$.`,type:"roots",ans:[h],ansTex:`${h}`,hint:"Only one number sits at distance zero.",sol:[`$x ${sg(-h)} = 0$, so $x = ${h}$.`,`Exactly <b>one</b> solution \u2014 the two cases collapse together.`]}}
  ]}
 ]},
 {id:"ch3",title:"Linear Inequalities",topics:[
